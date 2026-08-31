@@ -21,6 +21,11 @@ export function AboutPageStyles() {
           url('/assets/client/images/kingexpressbus/cabin/2.jpg');
         background-size: cover;
         background-position: 58% center;
+        /* The hero keeps overflow visible so the search bar dropdown can escape
+           downward, so anchor the drift zoom to the right edge — scaling from
+           the centre pushes this layer past the viewport and gives the page a
+           few pixels of horizontal scroll on narrow screens. */
+        transform-origin: 100% 50%;
         transform: scale(1.015);
         animation: about-hero-drift 16s ease-in-out infinite alternate;
       }

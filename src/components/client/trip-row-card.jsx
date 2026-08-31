@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Ticket, Zap } from "lucide-react";
 import { getTranslations } from "next-intl/server";
@@ -30,7 +31,7 @@ function tripStatus(trip, t) {
       canBook: false,
       badge: t("trip_card.seats_full"),
       bookLabel: t("trip_card.sold_out_button"),
-      badgeClass: "bg-rose-100 text-rose-700",
+      badgeClass: "bg-neutral-100 text-neutral-600",
     };
   }
   return {
@@ -39,12 +40,15 @@ function tripStatus(trip, t) {
     canBook: true,
     badge: t("trip_card.seats_left", { count: trip.available_seats }),
     bookLabel: t("trip_card.book_button"),
-    badgeClass: "bg-emerald-100 text-emerald-700",
+    badgeClass: "bg-emerald-50 text-emerald-700 border border-emerald-200",
   };
 }
 
-export async function TripRowCard({ trip, date, locale }) {
-  const t = await getTranslations("client.route_show");
+export async function TripRowCard({ trip, locale, date }) {
+  const t = await getTranslations({
+    locale,
+    namespace: "client.route_show",
+  });
   const status = tripStatus(trip, t);
   const durationLabel = formatDurationMinutes(
     tripDurationMinutes(trip.start_time, trip.end_time),
@@ -59,11 +63,11 @@ export async function TripRowCard({ trip, date, locale }) {
     <article className="ksb-trip-row group" id={`trip-card-${trip.trip_id}`}>
       <div className="grid gap-4 p-4 md:grid-cols-[148px_minmax(0,1fr)] lg:p-5">
         <div className="relative aspect-16/10 overflow-hidden rounded-sm bg-panel md:aspect-square md:h-36 md:w-37">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <Image
             src={thumbnailSrc}
             alt={trip.bus_name}
-            loading="lazy"
+            fill
+            sizes="(min-width: 768px) 148px, 100vw"
             className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
           />
           <span
@@ -84,7 +88,7 @@ export async function TripRowCard({ trip, date, locale }) {
               </p>
             </div>
             <div className="shrink-0 sm:text-right">
-              <p className="kx-price text-xl font-extrabold leading-none sm:text-2xl">
+              <p className="ksb-price text-xl font-extrabold leading-none sm:text-2xl">
                 {formatMoney(tripPrice, locale)}
               </p>
               {trip.has_surcharge ? (

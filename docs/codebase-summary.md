@@ -18,11 +18,14 @@ src/
 │
 ├── components/           # Reusable UI & Logical Components
 │   ├── admin/            # Shared Admin components (Sidebar, Tables, Header, Forms)
-│   ├── client/           # Shared Client components (Navbar, Footer, SeatPicker, SearchBar)
-│   └── ui/               # Primitive shadcn/radix UI elements (Button, Dialog, Input, Select, etc.)
+│   ├── client/           # Client components (Navbar, Footer, SearchBar, DatePicker, Stepper)
+│   │   ├── booking/      # Shared booking chrome (Layout, SummaryCard, ActionBar, DetailSheet)
+│   │   └── form/         # Form primitives (Field, TextInput, SelectInput, TextareaInput)
+│   └── ui/               # Primitive radix UI elements (Button, Calendar, Dialog, Popover, Sheet)
 │
 ├── hooks/                # Custom React Hooks
-│   └── use-admin-list.js # Generic pagination & filter query hook cho Admin CRUD
+│   ├── use-admin-list.js # Generic pagination & filter query hook cho Admin CRUD
+│   └── use-body-scroll-lock.js # Safe-area scrollbar-compensating body scroll lock
 │
 ├── i18n/                 # next-intl Configuration
 │   ├── request.js        # Request-scoped locale loader

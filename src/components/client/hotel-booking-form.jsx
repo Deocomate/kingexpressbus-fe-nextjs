@@ -1,13 +1,23 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { BookingActionBar } from "@/components/client/booking/booking-action-bar";
+import { BookingDetailSheet } from "@/components/client/booking/booking-detail-sheet";
+import { BookingLayout } from "@/components/client/booking/booking-layout";
+import { BookingSummaryCard } from "@/components/client/booking/booking-summary-card";
+import { ClientDateRangePicker } from "@/components/client/date-picker";
+import { NumberStepper } from "@/components/client/number-stepper";
+import { Field } from "@/components/client/form/field";
+import { TextInput } from "@/components/client/form/text-input";
+import { SelectInput } from "@/components/client/form/select-input";
+import { TextareaInput } from "@/components/client/form/textarea";
 import { ApiError } from "@/services/api-base";
 import { createHotelBooking } from "@/services/hotel-api";
 import { CLIENT_ROUTES, localePath } from "@/services/client-routes";
-import { formatMoney } from "@/utils/client-format";
+import { formatMoney, todayIso } from "@/utils/client-format";
 
 function nightsBetween(checkIn, checkOut) {
   if (!checkIn || !checkOut) return 0;
@@ -17,7 +27,13 @@ function nightsBetween(checkIn, checkOut) {
   return diff > 0 ? diff : 0;
 }
 
-export function HotelBookingForm({ hotel, locale, initialRoomId, initialCheckIn, initialCheckOut }) {
+export function HotelBookingForm({
+  hotel,
+  locale,
+  initialRoomId,
+  initialCheckIn,
+  initialCheckOut,
+}) {
   const t = useTranslations("client.hotels.booking");
   const router = useRouter();
   const rooms = hotel.rooms || [];
@@ -38,23 +54,63 @@ export function HotelBookingForm({ hotel, locale, initialRoomId, initialCheckIn,
   const [paymentMethod, setPaymentMethod] = useState("cash_at_property");
   const [notes, setNotes] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState("");
+  const [errors, setErrors] = useState({});
+  const [formError, setFormError] = useState("");
+  const [detailSheetOpen, setDetailSheetOpen] = useState(false);
 
   const room = useMemo(
     () => rooms.find((r) => r.id === Number(roomId)) || null,
     [rooms, roomId]
   );
   const nights = nightsBetween(checkIn, checkOut);
+  const maxRooms = room?.available_rooms || 10;
+  const maxBreakfast = roomsCount * 4;
+
+  // Switching to a smaller room type (or fewer rooms) shrinks these ceilings;
+  // clamp so a previously valid count cannot be submitted over the new limit.
+  useEffect(() => {
+    setRoomsCount((prev) => Math.min(prev, maxRooms));
+  }, [maxRooms]);
+
+  useEffect(() => {
+    setBreakfastCount((prev) => Math.min(prev, maxBreakfast));
+  }, [maxBreakfast]);
+
   const total = room
     ? room.sale_price * nights * roomsCount +
       room.breakfast_price * breakfastCount * nights
     : 0;
 
+  function validate() {
+    const nextErrors = {};
+    if (!room) {
+      nextErrors.room = t("errors.generic");
+    }
+    if (!checkIn || !checkOut || nights < 1) {
+      nextErrors.dates = t("errors.dates");
+    }
+    if (!customerName.trim()) {
+      nextErrors.name = t("errors.name_required");
+    }
+    if (!customerEmail.trim()) {
+      nextErrors.email = t("errors.email_required");
+    } else if (!/^\S+@\S+\.\S+$/.test(customerEmail.trim())) {
+      nextErrors.email = t("errors.email_invalid");
+    }
+    if (roomsCount < 1) {
+      nextErrors.roomsCount = t("errors.rooms_min");
+    }
+    if (adults < 1) {
+      nextErrors.adults = t("errors.adults_min");
+    }
+    setErrors(nextErrors);
+    return Object.keys(nextErrors).length === 0;
+  }
+
   async function onSubmit(event) {
     event.preventDefault();
-    setError("");
-    if (!room || nights < 1) {
-      setError(t("errors.dates"));
+    setFormError("");
+    if (!validate()) {
       return;
     }
     setSubmitting(true);
@@ -84,7 +140,7 @@ export function HotelBookingForm({ hotel, locale, initialRoomId, initialCheckIn,
         err instanceof ApiError
           ? err.body?.detail || t("errors.generic")
           : t("errors.generic");
-      setError(typeof detail === "string" ? detail : t("errors.generic"));
+      setFormError(typeof detail === "string" ? detail : t("errors.generic"));
     } finally {
       setSubmitting(false);
     }
@@ -94,184 +150,240 @@ export function HotelBookingForm({ hotel, locale, initialRoomId, initialCheckIn,
     return <p className="text-muted">{t("no_rooms")}</p>;
   }
 
-  return (
-    <form onSubmit={onSubmit} className="grid gap-8 lg:grid-cols-[1fr_320px]">
-      <div className="space-y-6 border border-line bg-white p-5 md:p-6">
-        <div>
-          <label className="mb-1.5 block text-sm font-semibold">{t("room")}</label>
-          <select
-            className="w-full border border-line bg-page px-3 py-2"
-            value={roomId}
-            onChange={(e) => setRoomId(Number(e.target.value))}
-            required
-          >
-            {rooms.map((item) => (
-              <option key={item.id} value={item.id}>
-                {item.name} — {formatMoney(item.sale_price, locale)}/{t("night")}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <label className="mb-1.5 block text-sm font-semibold">{t("check_in")}</label>
-            <input
-              type="date"
-              className="w-full border border-line bg-page px-3 py-2"
-              value={checkIn}
-              onChange={(e) => setCheckIn(e.target.value)}
-              required
-            />
-          </div>
-          <div>
-            <label className="mb-1.5 block text-sm font-semibold">{t("check_out")}</label>
-            <input
-              type="date"
-              className="w-full border border-line bg-page px-3 py-2"
-              value={checkOut}
-              onChange={(e) => setCheckOut(e.target.value)}
-              required
-            />
-          </div>
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div>
-            <label className="mb-1.5 block text-sm font-semibold">{t("rooms_count")}</label>
-            <input
-              type="number"
-              min={1}
-              className="w-full border border-line bg-page px-3 py-2"
-              value={roomsCount}
-              onChange={(e) => setRoomsCount(e.target.value)}
-              required
-            />
-          </div>
-          <div>
-            <label className="mb-1.5 block text-sm font-semibold">{t("adults")}</label>
-            <input
-              type="number"
-              min={1}
-              className="w-full border border-line bg-page px-3 py-2"
-              value={adults}
-              onChange={(e) => setAdults(e.target.value)}
-              required
-            />
-          </div>
-          <div>
-            <label className="mb-1.5 block text-sm font-semibold">{t("children")}</label>
-            <input
-              type="number"
-              min={0}
-              className="w-full border border-line bg-page px-3 py-2"
-              value={children}
-              onChange={(e) => setChildren(e.target.value)}
-            />
-          </div>
-          <div>
-            <label className="mb-1.5 block text-sm font-semibold">{t("breakfast")}</label>
-            <input
-              type="number"
-              min={0}
-              className="w-full border border-line bg-page px-3 py-2"
-              value={breakfastCount}
-              onChange={(e) => setBreakfastCount(e.target.value)}
-            />
-          </div>
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div className="sm:col-span-2">
-            <label className="mb-1.5 block text-sm font-semibold">{t("name")}</label>
-            <input
-              className="w-full border border-line bg-page px-3 py-2"
-              value={customerName}
-              onChange={(e) => setCustomerName(e.target.value)}
-              required
-            />
-          </div>
-          <div>
-            <label className="mb-1.5 block text-sm font-semibold">{t("email")}</label>
-            <input
-              type="email"
-              className="w-full border border-line bg-page px-3 py-2"
-              value={customerEmail}
-              onChange={(e) => setCustomerEmail(e.target.value)}
-              required
-            />
-          </div>
-          <div>
-            <label className="mb-1.5 block text-sm font-semibold">{t("phone")}</label>
-            <input
-              className="w-full border border-line bg-page px-3 py-2"
-              value={customerPhone}
-              onChange={(e) => setCustomerPhone(e.target.value)}
-            />
-          </div>
-        </div>
-
-        <div>
-          <label className="mb-1.5 block text-sm font-semibold">{t("payment")}</label>
-          <select
-            className="w-full border border-line bg-page px-3 py-2"
-            value={paymentMethod}
-            onChange={(e) => setPaymentMethod(e.target.value)}
-          >
-            <option value="cash_at_property">{t("pay_cash")}</option>
-            <option value="bank_transfer">{t("pay_bank")}</option>
-          </select>
-          <p className="mt-2 text-sm text-muted">{t("payment_note")}</p>
-        </div>
-
-        <div>
-          <label className="mb-1.5 block text-sm font-semibold">{t("notes")}</label>
-          <textarea
-            className="min-h-24 w-full border border-line bg-page px-3 py-2"
-            value={notes}
-            onChange={(e) => setNotes(e.target.value)}
-          />
-        </div>
-
-        {error ? <p className="text-sm font-medium text-red-600">{error}</p> : null}
-
-        <button
-          type="submit"
-          disabled={submitting}
-          className="kx-btn-primary w-full disabled:opacity-60"
-        >
-          {submitting ? t("submitting") : t("submit")}
-        </button>
+  const summaryContent = (
+    <div className="space-y-4">
+      <div className="space-y-1">
+        <h2 className="font-display text-lg font-bold text-ink">{hotel.name}</h2>
+        <p className="text-sm font-semibold text-brand-600">{room?.name}</p>
       </div>
+      <dl className="space-y-2 border-t border-line pt-3 text-sm">
+        <div className="flex justify-between gap-3">
+          <dt className="text-muted">{t("nights")}</dt>
+          <dd className="font-semibold text-ink">{nights || "—"}</dd>
+        </div>
+        <div className="flex justify-between gap-3">
+          <dt className="text-muted">{t("rooms_count")}</dt>
+          <dd className="font-semibold text-ink">{roomsCount}</dd>
+        </div>
+        <div className="flex justify-between gap-3">
+          <dt className="text-muted">{t("unit_price")}</dt>
+          <dd className="font-semibold text-ink">
+            {room ? formatMoney(room.sale_price, locale) : "—"}
+          </dd>
+        </div>
+        {breakfastCount > 0 && room?.breakfast_price > 0 && (
+          <div className="flex justify-between gap-3">
+            <dt className="text-muted">{t("breakfast")}</dt>
+            <dd className="font-semibold text-ink">
+              {formatMoney(room.breakfast_price * breakfastCount * nights, locale)}
+            </dd>
+          </div>
+        )}
+        <div className="flex justify-between gap-3 border-t border-line pt-2">
+          <dt className="font-bold text-ink">{t("total")}</dt>
+          <dd className="ksb-price text-xl font-extrabold text-brand-600">
+            {formatMoney(total, locale)}
+          </dd>
+        </div>
+      </dl>
+      <Link
+        href={`${localePath(locale, CLIENT_ROUTES.hotels)}/${hotel.slug}`}
+        className="inline-flex text-sm font-semibold text-brand-700 hover:underline"
+      >
+        {t("back_to_hotel")}
+      </Link>
+    </div>
+  );
 
-      <aside className="h-fit space-y-3 border border-line bg-white p-5">
-        <h2 className="font-display text-lg font-extrabold">{hotel.name}</h2>
-        <p className="text-sm text-muted">{room?.name}</p>
-        <dl className="space-y-2 text-sm">
-          <div className="flex justify-between gap-3">
-            <dt className="text-muted">{t("nights")}</dt>
-            <dd className="font-semibold">{nights || "—"}</dd>
-          </div>
-          <div className="flex justify-between gap-3">
-            <dt className="text-muted">{t("unit_price")}</dt>
-            <dd className="font-semibold">
-              {room ? formatMoney(room.sale_price, locale) : "—"}
-            </dd>
-          </div>
-          <div className="flex justify-between gap-3 border-t border-line pt-2">
-            <dt className="font-semibold">{t("total")}</dt>
-            <dd className="kx-price text-xl font-extrabold">
-              {formatMoney(total, locale)}
-            </dd>
-          </div>
-        </dl>
-        <Link
-          href={`${localePath(locale, CLIENT_ROUTES.hotels)}/${hotel.slug}`}
-          className="inline-flex text-sm font-semibold text-brand-700"
-        >
-          {t("back_to_hotel")}
-        </Link>
-      </aside>
-    </form>
+  return (
+    <>
+      <BookingLayout
+        main={
+          <form
+            id="hotel-booking-form"
+            onSubmit={onSubmit}
+            noValidate
+            className="space-y-6 rounded-panel border border-line bg-surface p-5 md:p-6"
+          >
+            <Field label={t("room")} htmlFor="hotel_room_id" error={errors.room} required>
+              <SelectInput
+                id="hotel_room_id"
+                value={roomId}
+                onChange={(e) => {
+                  setRoomId(Number(e.target.value));
+                  setErrors((prev) => ({ ...prev, room: undefined }));
+                }}
+                error={errors.room}
+                required
+              >
+                {rooms.map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.name} — {formatMoney(item.sale_price, locale)}/{t("night")}
+                  </option>
+                ))}
+              </SelectInput>
+            </Field>
+
+            <Field
+              label={`${t("check_in")} — ${t("check_out")}`}
+              error={errors.dates}
+              required
+            >
+              <ClientDateRangePicker
+                from={checkIn}
+                to={checkOut}
+                onChange={({ from, to }) => {
+                  setCheckIn(from);
+                  setCheckOut(to);
+                  setErrors((prev) => ({ ...prev, dates: undefined }));
+                }}
+                min={todayIso()}
+                locale={locale}
+                nightsLabel={nights > 0 ? `${nights} ${t("night")}` : ""}
+              />
+            </Field>
+
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <Field error={errors.roomsCount}>
+                <NumberStepper
+                  label={t("rooms_count")}
+                  value={roomsCount}
+                  onChange={(val) => {
+                    setRoomsCount(val);
+                    setErrors((prev) => ({ ...prev, roomsCount: undefined }));
+                  }}
+                  min={1}
+                  max={maxRooms}
+                />
+              </Field>
+              <Field error={errors.adults}>
+                <NumberStepper
+                  label={t("adults")}
+                  value={adults}
+                  onChange={(val) => {
+                    setAdults(val);
+                    setErrors((prev) => ({ ...prev, adults: undefined }));
+                  }}
+                  min={1}
+                  max={20}
+                />
+              </Field>
+              <NumberStepper
+                label={t("children")}
+                value={children}
+                onChange={setChildren}
+                min={0}
+                max={20}
+              />
+              <NumberStepper
+                label={t("breakfast")}
+                value={breakfastCount}
+                onChange={setBreakfastCount}
+                min={0}
+                max={maxBreakfast}
+              />
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field
+                label={t("name")}
+                htmlFor="customer_name"
+                error={errors.name}
+                required
+                className="sm:col-span-2"
+              >
+                <TextInput
+                  id="customer_name"
+                  value={customerName}
+                  onChange={(e) => {
+                    setCustomerName(e.target.value);
+                    setErrors((prev) => ({ ...prev, name: undefined }));
+                  }}
+                  error={errors.name}
+                  required
+                />
+              </Field>
+              <Field label={t("email")} htmlFor="customer_email" error={errors.email} required>
+                <TextInput
+                  id="customer_email"
+                  type="email"
+                  value={customerEmail}
+                  onChange={(e) => {
+                    setCustomerEmail(e.target.value);
+                    setErrors((prev) => ({ ...prev, email: undefined }));
+                  }}
+                  error={errors.email}
+                  required
+                />
+              </Field>
+              <Field label={t("phone")} htmlFor="customer_phone" error={errors.phone}>
+                <TextInput
+                  id="customer_phone"
+                  value={customerPhone}
+                  onChange={(e) => {
+                    setCustomerPhone(e.target.value);
+                    setErrors((prev) => ({ ...prev, phone: undefined }));
+                  }}
+                  error={errors.phone}
+                />
+              </Field>
+            </div>
+
+            <Field label={t("payment")} htmlFor="payment_method" hint={t("payment_note")}>
+              <SelectInput
+                id="payment_method"
+                value={paymentMethod}
+                onChange={(e) => setPaymentMethod(e.target.value)}
+              >
+                <option value="cash_at_property">{t("pay_cash")}</option>
+                <option value="bank_transfer">{t("pay_bank")}</option>
+              </SelectInput>
+            </Field>
+
+            <Field label={t("notes")} htmlFor="booking_notes">
+              <TextareaInput
+                id="booking_notes"
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+              />
+            </Field>
+
+            {formError ? (
+              <p className="rounded-sm border border-rose-200 bg-rose-50 p-3 text-sm font-medium text-rose-600" role="alert">
+                {formError}
+              </p>
+            ) : null}
+
+            <button
+              type="submit"
+              disabled={submitting}
+              className="ksb-btn-primary hidden w-full disabled:opacity-60 xl:block"
+            >
+              {submitting ? t("submitting") : t("submit")}
+            </button>
+          </form>
+        }
+        summary={<BookingSummaryCard>{summaryContent}</BookingSummaryCard>}
+      />
+
+      <BookingActionBar
+        totalDisplay={formatMoney(total, locale)}
+        totalLabel={t("total")}
+        viewDetailsLabel={t("nights") + ": " + (nights || 0)}
+        submitLabel={t("submit")}
+        formId="hotel-booking-form"
+        onOpenDetails={() => setDetailSheetOpen(true)}
+        disabled={submitting}
+        submitting={submitting}
+      />
+
+      <BookingDetailSheet
+        open={detailSheetOpen}
+        onClose={() => setDetailSheetOpen(false)}
+        title={t("title")}
+      >
+        {summaryContent}
+      </BookingDetailSheet>
+    </>
   );
 }

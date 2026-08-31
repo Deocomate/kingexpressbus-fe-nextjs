@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Bolt, Earth, Gem, Heart, ShieldCheck } from "lucide-react";
 const CORE_VALUE_ICONS = [ShieldCheck, Gem, Heart, Bolt];
 
@@ -8,11 +9,11 @@ export function AboutVisionSection({ t }) {
   const coreValueItems = t.raw("about.core_values.items");
   return (
     <section className="about-editorial-band ksb-section px-4">
-      <div className="container mx-auto max-w-7xl">
+      <div className="ksb-container">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="ksb-section-label">{t("about.vision.title")}</p>
-            <h2 className="ksb-text-balance mt-3 font-display text-3xl font-extrabold leading-tight text-slate-950 md:text-5xl">
+            <h2 className="text-balance mt-3 font-display text-3xl font-extrabold leading-tight text-slate-950 md:text-5xl">
               {t("about.vision.badge")}
             </h2>
           </div>
@@ -25,21 +26,11 @@ export function AboutVisionSection({ t }) {
         <div className="mt-10 grid gap-3 md:grid-cols-3">
           <div className="about-image-mask md:col-span-2">
             {" "}
-            <img
-              src="/assets/client/images/kingexpressbus/cabin/4.jpg"
-              alt={t("about.hero.image_alt")}
-              loading="lazy"
-              className="aspect-[16/7] w-full object-cover"
-            />
+            <Image src="/assets/client/images/kingexpressbus/cabin/4.jpg" alt={t("about.hero.image_alt")} width={700} height={306} sizes="(min-width: 768px) 66vw, 100vw" className="aspect-[16/7] w-full object-cover" />
           </div>
           <div className="about-image-mask">
             {" "}
-            <img
-              src="/assets/client/images/kingexpressbus/sleeper/2.jpg"
-              alt={t("about_page.fleet_cards.sleeper.name")}
-              loading="lazy"
-              className="aspect-[16/7] w-full object-cover md:aspect-auto md:h-full"
-            />
+            <Image src="/assets/client/images/kingexpressbus/sleeper/2.jpg" alt={t("about_page.fleet_cards.sleeper.name")} width={350} height={306} sizes="(min-width: 768px) 33vw, 100vw" className="aspect-[16/7] w-full object-cover md:aspect-auto md:h-full" />
           </div>
         </div>
         <div className="mt-12 grid gap-8 border-t border-slate-200 pt-10 lg:grid-cols-2">

@@ -22,8 +22,8 @@ export default async function SepayRedirectPage({ params }) {
         ? String(err.body.detail)
         : t.payment_failed;
     return (
-      <main className="flex min-h-screen items-center justify-center bg-page px-6 py-12 font-sans">
-        <div className="kx-panel-strong max-w-[420px] p-8 text-center">
+      <main className="flex min-h-[100dvh] items-center justify-center bg-page px-6 py-12 font-sans">
+        <div className="ksb-panel-strong max-w-[420px] p-8 text-center">
           <h1 className="font-display text-xl font-extrabold text-dropoff">
             {message}
           </h1>
@@ -33,7 +33,7 @@ export default async function SepayRedirectPage({ params }) {
           </p>
           <Link
             href={`${localePath("vi", CLIENT_ROUTES.paymentStatus)}/${code}`}
-            className="kx-btn-primary mt-6 inline-flex px-5 py-2.5 text-sm"
+            className="ksb-btn-primary mt-6 inline-flex px-5 py-2.5 text-sm"
           >
             Xem trạng thái thanh toán
           </Link>
@@ -45,8 +45,8 @@ export default async function SepayRedirectPage({ params }) {
     redirect(result.success_url);
   }
   return (
-    <main className="flex min-h-screen items-center justify-center bg-page px-6 py-12 font-sans text-ink">
-      <div className="kx-panel-strong max-w-[420px] p-8 text-center">
+    <main className="flex min-h-[100dvh] items-center justify-center bg-page px-6 py-12 font-sans text-ink">
+      <div className="ksb-panel-strong max-w-[420px] p-8 text-center">
         <div
           className="mx-auto mb-6 h-12 w-12 animate-spin rounded-full border-4 border-brand-100 border-t-brand-600"
           aria-hidden="true"

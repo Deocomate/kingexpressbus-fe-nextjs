@@ -38,8 +38,8 @@ export default async function HotelBookingSuccessPage({ params, searchParams }) 
 
   return (
     <main className="ksb-container ksb-section">
-      <div className="mx-auto max-w-2xl border border-line bg-white p-6 md:p-8">
-        <p className="kx-section-label text-brand-700">{t("eyebrow")}</p>
+      <div className="ksb-panel mx-auto max-w-2xl p-6 md:p-8">
+        <p className="ksb-section-label text-brand-700">{t("eyebrow")}</p>
         <h1 className="mt-2 font-display text-3xl font-extrabold">{t("title")}</h1>
         <p className="mt-3 text-muted">{t("subtitle")}</p>
         {booking ? (
@@ -64,7 +64,7 @@ export default async function HotelBookingSuccessPage({ params, searchParams }) 
             </div>
             <div className="flex justify-between gap-4 border-t border-line pt-3">
               <dt className="font-semibold">{t("total")}</dt>
-              <dd className="kx-price text-xl font-extrabold">
+              <dd className="ksb-price text-xl font-extrabold">
                 {formatMoney(booking.total_price, locale)}
               </dd>
             </div>
@@ -74,7 +74,7 @@ export default async function HotelBookingSuccessPage({ params, searchParams }) 
         )}
         <Link
           href={localePath(locale, CLIENT_ROUTES.hotels)}
-          className="kx-btn-primary mt-8 inline-flex"
+          className="ksb-btn-primary mt-8 inline-flex"
         >
           {t("back")}
         </Link>

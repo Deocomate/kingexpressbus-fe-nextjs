@@ -3,8 +3,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { ArrowLeftRight, MapPin, Search, X } from "lucide-react";
+import { ClientDatePicker } from "@/components/client/date-picker";
 import { listRoutes } from "@/services/booking-api";
 import { localePath, CLIENT_ROUTES } from "@/services/client-routes";
+import { todayIso } from "@/utils/client-format";
 function normalize(value) {
   return value
     .normalize("NFD")
@@ -13,15 +15,6 @@ function normalize(value) {
     .replace(/Đ/g, "D")
     .toLowerCase()
     .trim();
-}
-function todayIso() {
-  return new Date().toISOString().slice(0, 10);
-}
-function formatDisplayDate(iso) {
-  if (!iso) return "";
-  const [y, m, d] = iso.split("-");
-  if (!y || !m || !d) return "";
-  return `${d}/${m}/${y}`;
 }
 function findLocation(locations, id) {
   if (id == null || id === "") return null;
@@ -73,8 +66,6 @@ export function SearchBar({
   const rootRef = useRef(null);
   const originSearchRef = useRef(null);
   const destinationSearchRef = useRef(null);
-  const departureInputRef = useRef(null);
-  const returnInputRef = useRef(null);
   // Keep fields in sync when the parent route/search context changes
   // (e.g. soft-nav between /tuyen-duong/[slug] pages).
   useEffect(() => {
@@ -148,21 +139,8 @@ export function SearchBar({
     setDestination(oldOrigin);
     setError(null);
   }
-  function openDeparturePicker() {
-    const input = departureInputRef.current;
-    if (!input) return;
-    if (typeof input.showPicker === "function") input.showPicker();
-    else input.focus();
-  }
-  function openReturnPicker() {
-    const input = returnInputRef.current;
-    if (!input) return;
-    if (typeof input.showPicker === "function") input.showPicker();
-    else input.focus();
-  }
   function enableReturnDate() {
     setShowReturn(true);
-    requestAnimationFrame(() => openReturnPicker());
   }
   function removeReturnDate() {
     setReturnDate("");
@@ -215,24 +193,24 @@ export function SearchBar({
     }
   }
   return (
-    <div ref={rootRef} className="kx-search-bar">
+    <div ref={rootRef} className="ksb-search-bar">
       <form
         onSubmit={handleSubmit}
-        className={`kx-surface p-3 sm:p-4 ${activeDropdown ? "overflow-visible" : ""}`}
+        className={`ksb-surface p-3 sm:p-4 ${activeDropdown ? "overflow-visible" : ""}`}
       >
         <div
           className={`grid gap-3 lg:grid-cols-[minmax(0,1.2fr)_auto_minmax(0,1.2fr)_minmax(0,0.85fr)_minmax(0,0.85fr)_auto] lg:items-center ${activeDropdown ? "overflow-visible" : ""}`}
         >
           {" "}
           <div
-            className={`relative ${activeDropdown === "origin" ? "kx-search-bar__field--open" : ""}`}
+            className={`relative ${activeDropdown === "origin" ? "ksb-search-bar__field--open" : ""}`}
           >
             <button
               type="button"
               onClick={() => toggleDropdown("origin")}
               aria-haspopup="listbox"
               aria-expanded={activeDropdown === "origin"}
-              className={`kx-form-control group flex h-14 w-full items-center gap-3 px-4 text-left ${activeDropdown === "origin" ? "border-brand-600 bg-white shadow-[0_0_0_3px_rgba(255,155,0,0.24)]" : ""}`}
+              className={`ksb-form-control group flex h-14 w-full items-center gap-3 px-4 text-left ${activeDropdown === "origin" ? "border-brand-600 bg-white shadow-[0_0_0_3px_rgba(255,155,0,0.24)]" : ""}`}
             >
               {" "}
               <img
@@ -251,7 +229,7 @@ export function SearchBar({
               <ChevronDownIcon open={activeDropdown === "origin"} />
             </button>
             {activeDropdown === "origin" && (
-              <div className="kx-search-bar__menu">
+              <div className="ksb-search-bar__menu">
                 <div className="overflow-hidden rounded-sm border border-line-strong bg-white shadow-card">
                   <div className="border-b border-line-strong p-3">
                     <label className="relative block">
@@ -266,7 +244,7 @@ export function SearchBar({
                         value={originQuery}
                         onChange={(e) => setOriginQuery(e.target.value)}
                         placeholder={t("origin_label")}
-                        className="kx-form-control h-11 w-full pl-9 pr-3 text-sm"
+                        className="ksb-form-control h-11 w-full pl-9 pr-3 text-sm"
                       />
                     </label>
                   </div>
@@ -313,14 +291,14 @@ export function SearchBar({
             <ArrowLeftRight className="h-4 w-4" aria-hidden="true" />
           </button>{" "}
           <div
-            className={`relative ${activeDropdown === "destination" ? "kx-search-bar__field--open" : ""}`}
+            className={`relative ${activeDropdown === "destination" ? "ksb-search-bar__field--open" : ""}`}
           >
             <button
               type="button"
               onClick={() => toggleDropdown("destination")}
               aria-haspopup="listbox"
               aria-expanded={activeDropdown === "destination"}
-              className={`kx-form-control group flex h-14 w-full items-center gap-3 px-4 text-left ${activeDropdown === "destination" ? "border-brand-600 bg-white shadow-[0_0_0_3px_rgba(255,155,0,0.24)]" : ""}`}
+              className={`ksb-form-control group flex h-14 w-full items-center gap-3 px-4 text-left ${activeDropdown === "destination" ? "border-brand-600 bg-white shadow-[0_0_0_3px_rgba(255,155,0,0.24)]" : ""}`}
             >
               {" "}
               <img
@@ -339,7 +317,7 @@ export function SearchBar({
               <ChevronDownIcon open={activeDropdown === "destination"} />
             </button>
             {activeDropdown === "destination" && (
-              <div className="kx-search-bar__menu">
+              <div className="ksb-search-bar__menu">
                 <div className="overflow-hidden rounded-sm border border-line-strong bg-white shadow-card">
                   <div className="border-b border-line-strong p-3">
                     <label className="relative block">
@@ -354,7 +332,7 @@ export function SearchBar({
                         value={destinationQuery}
                         onChange={(e) => setDestinationQuery(e.target.value)}
                         placeholder={t("destination_label")}
-                        className="kx-form-control h-11 w-full pl-9 pr-3 text-sm"
+                        className="ksb-form-control h-11 w-full pl-9 pr-3 text-sm"
                       />
                     </label>
                   </div>
@@ -392,86 +370,38 @@ export function SearchBar({
               </div>
             )}
           </div>{" "}
-          <button
-            type="button"
-            onClick={openDeparturePicker}
-            className="kx-form-control group relative flex h-14 w-full items-center gap-3 px-4 text-left"
-          >
-            {" "}
-            <img
-              src="/assets/client/icons/date.svg"
-              alt={t("departure_icon_alt")}
-              className="h-5 w-5 shrink-0"
-            />
-            <span className="min-w-0 flex-1">
-              <span className="block text-[11px] font-semibold uppercase tracking-wide text-muted">
-                {t("departure_label")}
-              </span>
-              <span
-                className={`block truncate text-sm font-bold ${departureDate ? "text-ink" : "text-muted"}`}
-              >
-                {formatDisplayDate(departureDate) || t("date_placeholder")}
-              </span>
-            </span>
-            <input
-              ref={departureInputRef}
-              type="date"
-              value={departureDate}
-              min={todayIso()}
-              onChange={(e) => onDepartureChange(e.target.value)}
-              onClick={(e) => e.stopPropagation()}
-              className="pointer-events-none absolute h-0 w-0 opacity-0"
-              aria-hidden="true"
-              tabIndex={-1}
-            />
-          </button>{" "}
+          <ClientDatePicker
+            label={t("departure_label")}
+            value={departureDate}
+            onChange={onDepartureChange}
+            min={todayIso()}
+            locale={locale}
+            placeholder={t("date_placeholder")}
+            className="h-14"
+          />
           <div className="relative">
             {showReturn ? (
               <div className="relative">
-                <button
-                  type="button"
-                  onClick={openReturnPicker}
-                  className="kx-form-control group flex h-14 w-full items-center gap-3 px-4 pr-10 text-left"
-                >
-                  {" "}
-                  <img
-                    src="/assets/client/icons/date.svg"
-                    alt={t("return_icon_alt")}
-                    className="h-5 w-5 shrink-0"
-                  />
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-[11px] font-semibold uppercase tracking-wide text-muted">
-                      {t("return_label")}
-                    </span>
-                    <span
-                      className={`block truncate text-sm font-bold ${returnDate ? "text-ink" : "text-muted"}`}
-                    >
-                      {formatDisplayDate(returnDate) || t("date_placeholder")}
-                    </span>
-                  </span>
-                </button>
+                <ClientDatePicker
+                  label={t("return_label")}
+                  value={returnDate}
+                  onChange={(val) => {
+                    setReturnDate(val);
+                    setError(null);
+                  }}
+                  min={departureDate || todayIso()}
+                  locale={locale}
+                  placeholder={t("date_placeholder")}
+                  className="h-14"
+                />
                 <button
                   type="button"
                   onClick={removeReturnDate}
-                  className="absolute right-2 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-sm text-muted transition hover:bg-rose-50 hover:text-rose-500"
+                  className="absolute right-2 top-1/2 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-sm text-muted transition hover:bg-rose-50 hover:text-rose-500"
                   aria-label={t("remove_return_aria")}
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
-                <input
-                  ref={returnInputRef}
-                  type="date"
-                  value={returnDate}
-                  min={departureDate || todayIso()}
-                  onChange={(e) => {
-                    setReturnDate(e.target.value);
-                    setError(null);
-                  }}
-                  onClick={(e) => e.stopPropagation()}
-                  className="pointer-events-none absolute h-0 w-0 opacity-0"
-                  aria-hidden="true"
-                  tabIndex={-1}
-                />
               </div>
             ) : (
               <button
@@ -496,7 +426,7 @@ export function SearchBar({
             <button
               type="submit"
               disabled={loading}
-              className="kx-btn-primary h-14 min-w-36 px-6 text-sm disabled:cursor-not-allowed disabled:opacity-70"
+              className="ksb-btn-primary h-14 min-w-36 px-6 text-sm disabled:cursor-not-allowed disabled:opacity-70"
             >
               {loading ? t("loading") : submitLabel || t("submit")}
             </button>

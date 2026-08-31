@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
@@ -7,9 +8,9 @@ export async function Footer({ locale, webProfile }) {
     locale,
     namespace: "client.footer",
   });
-  const brandTitle = webProfile.title ?? "King Express Bus";
+  const brandTitle = webProfile.title || "King Express Bus";
   const brandLogo =
-    webProfile.logo_url ?? "/assets/client/images/web-information/logo.jpg";
+    webProfile.logo_url || "/assets/client/images/web-information/logo.jpg";
   const hotlineTel = webProfile.hotline
     ? webProfile.hotline.replace(/[^\d+]/g, "")
     : "";
@@ -48,7 +49,7 @@ export async function Footer({ locale, webProfile }) {
     },
   ];
   return (
-    <footer className="kx-footer">
+    <footer className="ksb-footer">
       <div className="mx-auto max-w-7xl px-4 py-10 md:py-12">
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-1">
@@ -56,17 +57,18 @@ export async function Footer({ locale, webProfile }) {
               href={localePath(locale, CLIENT_ROUTES.home)}
               className="mb-4 inline-flex items-center gap-3"
             >
-              {" "}
-              <img
+              <Image
                 src={brandLogo}
                 alt={brandTitle}
+                width={44}
+                height={44}
                 className="h-11 w-11 rounded-sm border border-white/15 object-cover"
               />
               <span className="text-lg font-extrabold tracking-tight text-white">
                 {brandTitle}
               </span>
             </Link>
-            <p className="kx-footer-text mb-4">
+            <p className="ksb-footer-text mb-4">
               {webProfile.description ?? t("default_description")}
             </p>
             <div className="flex items-center gap-2">
@@ -76,7 +78,7 @@ export async function Footer({ locale, webProfile }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Facebook"
-                  className="kx-footer-social"
+                  className="ksb-footer-social"
                 >
                   <FacebookIcon className="h-4 w-4" />
                 </a>
@@ -87,7 +89,7 @@ export async function Footer({ locale, webProfile }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Zalo"
-                  className="kx-footer-social"
+                  className="ksb-footer-social"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 </a>
@@ -98,7 +100,7 @@ export async function Footer({ locale, webProfile }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="WhatsApp"
-                  className="kx-footer-social"
+                  className="ksb-footer-social"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 </a>
@@ -107,7 +109,7 @@ export async function Footer({ locale, webProfile }) {
                 <a
                   href={`mailto:${webProfile.email}`}
                   aria-label="Email"
-                  className="kx-footer-social"
+                  className="ksb-footer-social"
                 >
                   <Mail className="h-4 w-4" aria-hidden="true" />
                 </a>
@@ -115,11 +117,11 @@ export async function Footer({ locale, webProfile }) {
             </div>
           </div>
           <div>
-            <h4 className="kx-footer-heading">{t("about")}</h4>
+            <h4 className="ksb-footer-heading">{t("about")}</h4>
             <ul className="space-y-3">
               {aboutLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="kx-footer-link">
+                  <Link href={link.href} className="ksb-footer-link">
                     {link.label}
                   </Link>
                 </li>
@@ -127,11 +129,11 @@ export async function Footer({ locale, webProfile }) {
             </ul>
           </div>
           <div>
-            <h4 className="kx-footer-heading">{t("support")}</h4>
+            <h4 className="ksb-footer-heading">{t("support")}</h4>
             <ul className="space-y-3">
               {supportLinks.map((link) => (
                 <li key={`${link.href}-${link.label}`}>
-                  <Link href={link.href} className="kx-footer-link">
+                  <Link href={link.href} className="ksb-footer-link">
                     {link.label}
                   </Link>
                 </li>
@@ -139,12 +141,12 @@ export async function Footer({ locale, webProfile }) {
             </ul>
           </div>
           <div>
-            <h4 className="kx-footer-heading">{t("contact")}</h4>
+            <h4 className="ksb-footer-heading">{t("contact")}</h4>
             <ul className="space-y-3 text-sm text-white/70">
               {webProfile.address && (
                 <li className="flex items-start gap-2.5">
                   <MapPin
-                    className="kx-footer-contact-icon"
+                    className="ksb-footer-contact-icon"
                     aria-hidden="true"
                   />
                   <span className="leading-relaxed">{webProfile.address}</span>
@@ -153,10 +155,10 @@ export async function Footer({ locale, webProfile }) {
               {webProfile.hotline && (
                 <li className="flex items-center gap-2.5">
                   <Phone
-                    className="kx-footer-contact-icon"
+                    className="ksb-footer-contact-icon"
                     aria-hidden="true"
                   />
-                  <a href={`tel:${hotlineTel}`} className="kx-footer-hotline">
+                  <a href={`tel:${hotlineTel}`} className="ksb-footer-hotline">
                     {webProfile.hotline}
                   </a>
                 </li>
@@ -164,7 +166,7 @@ export async function Footer({ locale, webProfile }) {
               {webProfile.phone && (
                 <li className="flex items-center gap-2.5">
                   <Phone
-                    className="kx-footer-contact-icon"
+                    className="ksb-footer-contact-icon"
                     aria-hidden="true"
                   />
                   <a
@@ -177,7 +179,7 @@ export async function Footer({ locale, webProfile }) {
               )}
               {webProfile.email && (
                 <li className="flex items-center gap-2.5">
-                  <Mail className="kx-footer-contact-icon" aria-hidden="true" />
+                  <Mail className="ksb-footer-contact-icon" aria-hidden="true" />
                   <a
                     href={`mailto:${webProfile.email}`}
                     className="transition-colors duration-fast ease-out-soft hover:text-white"

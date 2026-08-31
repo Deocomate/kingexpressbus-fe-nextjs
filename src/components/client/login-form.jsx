@@ -80,8 +80,8 @@ export function LoginForm({ locale, redirectTo, initialEmail = "" }) {
     }
   }
   return (
-    <section className="relative flex min-h-[calc(100vh-4rem)] items-center justify-center overflow-hidden bg-page px-4 py-10 sm:px-6 lg:px-8">
-      <div className="relative z-10 grid w-full max-w-5xl grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-14">
+    <section className="relative flex min-h-[calc(100dvh-4rem)] items-center justify-center overflow-hidden bg-page px-4 py-10 sm:px-6 lg:px-8">
+      <div className="relative z-elevated grid w-full max-w-5xl grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-14">
         <div className="hidden space-y-8 pr-6 text-ink lg:block">
           <div>
             <span className="inline-flex items-center rounded-sm bg-accent-500 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">
@@ -96,7 +96,7 @@ export function LoginForm({ locale, redirectTo, initialEmail = "" }) {
               {t("welcome_description")}
             </p>
           </div>
-          <div className="kx-panel flex items-start gap-4 p-4">
+          <div className="ksb-panel flex items-start gap-4 p-4">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm bg-brand-600 text-white">
               <History className="h-5 w-5" aria-hidden="true" />
             </div>
@@ -111,7 +111,7 @@ export function LoginForm({ locale, redirectTo, initialEmail = "" }) {
           </div>
         </div>
 
-        <div className="kx-panel-strong relative mx-auto w-full max-w-md overflow-hidden p-7 sm:p-9 lg:ml-auto">
+        <div className="ksb-panel-strong relative mx-auto w-full max-w-md overflow-hidden p-7 sm:p-9 lg:ml-auto">
           <div className="absolute left-0 top-0 h-0.5 w-full bg-brand-600" />
           <div className="mb-7 text-center lg:text-left">
             <h2 className="font-display text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
@@ -139,7 +139,7 @@ export function LoginForm({ locale, redirectTo, initialEmail = "" }) {
                   type="text"
                   value={loginValue}
                   onChange={(e) => setLoginValue(e.target.value)}
-                  className="kx-form-control w-full py-3.5 pl-11 pr-4 font-medium placeholder:text-neutral-400"
+                  className="ksb-form-control w-full py-3.5 pl-11 pr-4 font-medium placeholder:text-neutral-400"
                   placeholder="example@gmail.com"
                   autoComplete="username"
                   autoFocus={!initialEmail}
@@ -178,7 +178,7 @@ export function LoginForm({ locale, redirectTo, initialEmail = "" }) {
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="kx-form-control w-full py-3.5 pl-11 pr-4 font-medium placeholder:text-neutral-400"
+                  className="ksb-form-control w-full py-3.5 pl-11 pr-4 font-medium placeholder:text-neutral-400"
                   placeholder="••••••••"
                   autoComplete="current-password"
                   autoFocus={Boolean(initialEmail)}
@@ -215,7 +215,7 @@ export function LoginForm({ locale, redirectTo, initialEmail = "" }) {
               type="submit"
               disabled={submitting}
               aria-busy={submitting}
-              className="kx-btn-primary w-full py-3.5 disabled:cursor-not-allowed disabled:opacity-60"
+              className="ksb-btn-primary w-full py-3.5 disabled:cursor-not-allowed disabled:opacity-60"
             >
               <span className="flex items-center justify-center gap-2">
                 <span>{submitting ? t("submitting") : t("submit")}</span>

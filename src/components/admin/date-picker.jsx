@@ -69,9 +69,6 @@ export function DateRangePicker({
   onEndChange,
   disabled,
 }) {
-  const start = parseDate(startDate);
-  const end = parseDate(endDate);
-
   return (
     <div className="grid grid-cols-2 gap-2">
       <DatePicker

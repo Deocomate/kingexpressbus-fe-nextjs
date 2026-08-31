@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import {
@@ -156,12 +157,13 @@ export function TripDetailModal({ trip, date, locale, hasSeats }) {
             </div>
           ) : (
             <>
-              <div className="overflow-hidden rounded-sm border border-line">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+              <div className="relative aspect-video w-full overflow-hidden rounded-sm border border-line">
+                <Image
                   src={images[0]}
                   alt={t("details_modal.bus_image_alt")}
-                  className="aspect-video w-full object-cover"
+                  fill
+                  sizes="(min-width: 768px) 60vw, 100vw"
+                  className="object-cover"
                 />
               </div>
 
@@ -175,7 +177,7 @@ export function TripDetailModal({ trip, date, locale, hasSeats }) {
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="kx-price text-2xl font-extrabold">
+                  <p className="ksb-price text-2xl font-extrabold">
                     {formatMoney(price, locale)}
                   </p>
                   {view.has_surcharge ? (
@@ -271,14 +273,18 @@ export function TripDetailModal({ trip, date, locale, hasSeats }) {
                   </h4>
                   <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
                     {images.slice(0, 4).map((src) => (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
+                      <div
                         key={src}
-                        src={src}
-                        alt=""
-                        className="aspect-video w-full rounded-sm border border-line object-cover"
-                        loading="lazy"
-                      />
+                        className="relative aspect-video w-full overflow-hidden rounded-sm border border-line"
+                      >
+                        <Image
+                          src={src}
+                          alt=""
+                          fill
+                          sizes="(min-width: 640px) 25vw, 33vw"
+                          className="object-cover"
+                        />
+                      </div>
                     ))}
                   </div>
                 </div>

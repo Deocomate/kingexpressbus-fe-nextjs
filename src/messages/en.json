@@ -49,7 +49,16 @@
       "contact_price": "Contact",
       "contact": "Contact",
       "not_available": "Not available",
-      "ok": "OK"
+      "ok": "OK",
+      "date_picker": {
+        "choose_date": "Select date",
+        "choose_range": "Select date range",
+        "clear_date": "Clear date"
+      },
+      "stepper": {
+        "decrease": "Decrease",
+        "increase": "Increase"
+      }
     },
     "seo": {
       "default_description": "Book bus tickets online - Connecting thousands of high-quality coach routes across Vietnam. Easy booking, secure payment.",
@@ -1266,7 +1275,12 @@
         "no_rooms": "No rooms available.",
         "errors": {
           "dates": "Please choose valid check-in/out dates.",
-          "generic": "Could not create booking. Please try again."
+          "generic": "Could not create booking. Please try again.",
+          "name_required": "Name is required.",
+          "email_required": "Email is required.",
+          "email_invalid": "Email is invalid.",
+          "rooms_min": "Minimum 1 room required.",
+          "adults_min": "Minimum 1 adult required."
         }
       },
       "success": {
@@ -1321,10 +1335,17 @@
         "notes": "Notes",
         "submit": "Submit tour request",
         "submitting": "Submitting…",
+        "unit_price": "Unit price",
         "total": "Estimated total",
         "back_to_tour": "Back to tour",
         "errors": {
-          "generic": "Could not create tour booking. Please try again."
+          "generic": "Could not create tour booking. Please try again.",
+          "date_required": "Tour date is required.",
+          "guests_min": "Minimum 1 guest required.",
+          "guests_max": "Number of guests exceeds the maximum allowed.",
+          "name_required": "Name is required.",
+          "email_required": "Email is required.",
+          "email_invalid": "Email is invalid."
         }
       },
       "success": {

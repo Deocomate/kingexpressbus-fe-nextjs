@@ -2,8 +2,6 @@
 
 import { useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { toast } from "sonner";
 import { ArrowDown, ArrowUp, Pencil, Plus, Trash2 } from "lucide-react";
@@ -259,17 +257,6 @@ function MenuFormSheet({
   onOpenChange,
   onSaved,
 }) {
-  const form = useForm({
-    resolver: zodResolver(schema),
-    values: open
-      ? {
-          name: editing?.name ?? "",
-          url: editing?.url ?? null,
-          parent_id: editing ? editing.parent_id : defaultParentId,
-        }
-      : undefined,
-  });
-
   async function onSubmit(values) {
     try {
       if (editing) {

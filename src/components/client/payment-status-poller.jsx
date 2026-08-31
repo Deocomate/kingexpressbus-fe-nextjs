@@ -49,7 +49,7 @@ export function PaymentStatusPoller({ code }) {
 
   const paid = status.payment_status === "paid";
   return (
-    <div className="kx-panel-strong space-y-3 p-6 text-center">
+    <div className="ksb-panel-strong space-y-3 p-6 text-center">
       <p className="font-header text-xl font-bold text-ink">
         {status.booking_code}
       </p>

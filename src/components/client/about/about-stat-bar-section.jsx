@@ -36,7 +36,7 @@ export function AboutStatBarSection({ t, stats }) {
   ];
   return (
     <section id="about-content" className="about-stat-bar px-4 py-7">
-      <div className="container mx-auto max-w-7xl">
+      <div className="ksb-container">
         <div className="grid gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((item) => (
             <AboutStatCounter

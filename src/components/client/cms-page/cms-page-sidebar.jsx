@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Headset, Home, Info, Phone, ShieldCheck } from "lucide-react";
 import { CLIENT_ROUTES, localePath } from "@/services/client-routes";
@@ -53,10 +54,11 @@ export function CmsPageSidebar({ t, locale }) {
               href={routesIndexHref}
               className="group flex items-center gap-3 rounded-sm border border-slate-100 p-2 transition-all duration-300 hover:border-primary-200"
             >
-              {" "}
-              <img
+              <Image
                 src={destination.image}
                 alt={destination.alt}
+                width={80}
+                height={56}
                 className="h-14 w-20 rounded-sm object-cover"
               />
               <div>

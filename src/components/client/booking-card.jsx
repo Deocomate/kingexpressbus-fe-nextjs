@@ -35,7 +35,7 @@ export function BookingCard({ locale, booking, type = "history" }) {
   );
   return (
     <article
-      className={`kx-card p-5 ${isUpcoming ? "ring-2 ring-brand-600/15" : ""}`}
+      className={`ksb-card p-5 ${isUpcoming ? "ring-2 ring-brand-600/15" : ""}`}
     >
       <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
         <div className="min-w-0 flex-1 space-y-4">
@@ -97,13 +97,13 @@ export function BookingCard({ locale, booking, type = "history" }) {
             <p className="text-[11px] font-bold uppercase tracking-wide text-muted">
               {t("total_payment")}
             </p>
-            <p className="kx-price text-xl font-extrabold lg:text-2xl">
+            <p className="ksb-price text-xl font-extrabold lg:text-2xl">
               {booking.totalPrice.toLocaleString("vi-VN")} đ
             </p>
           </div>
           <Link
             href={`${localePath(locale, CLIENT_ROUTES.routesIndex)}/${booking.routeSlug}`}
-            className="kx-btn-secondary px-4 py-2 text-sm"
+            className="ksb-btn-secondary px-4 py-2 text-sm"
           >
             {isUpcoming ? t("actions.details") : t("actions.rebook")}
             <ArrowRight className="h-3 w-3" aria-hidden="true" />

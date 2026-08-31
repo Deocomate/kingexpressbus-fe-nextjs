@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Check } from "lucide-react";
 const FLEET_CARDS = [
   {
@@ -22,22 +23,17 @@ export function AboutFleetSection({ t }) {
   const features = t.raw("about.fleet.features");
   return (
     <section className="ksb-section px-4">
-      <div className="container mx-auto max-w-7xl">
+      <div className="ksb-container">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
             <div className="about-image-mask">
               {" "}
-              <img
-                src="/assets/client/images/kingexpressbus/limousine/1.png"
-                alt={t("about.fleet.title")}
-                loading="lazy"
-                className="aspect-[16/10] w-full object-cover"
-              />
+              <Image src="/assets/client/images/kingexpressbus/limousine/1.png" alt={t("about.fleet.title")} width={600} height={375} sizes="(min-width: 1024px) 50vw, 100vw" className="aspect-[16/10] w-full object-cover" />
             </div>
           </div>
           <div className="lg:col-span-5">
             <p className="ksb-section-label">{t("about_page.fleet.label")}</p>
-            <h2 className="ksb-text-balance mt-3 font-display text-3xl font-extrabold leading-tight text-slate-950 md:text-5xl">
+            <h2 className="text-balance mt-3 font-display text-3xl font-extrabold leading-tight text-slate-950 md:text-5xl">
               {t("about.fleet.title")}
             </h2>
             <p className="mt-5 text-base leading-8 text-slate-600">
@@ -64,12 +60,7 @@ export function AboutFleetSection({ t }) {
             <article key={fleet.nameKey} className="group">
               <div className="about-image-mask">
                 {" "}
-                <img
-                  src={fleet.image}
-                  alt={t(fleet.nameKey)}
-                  loading="lazy"
-                  className="aspect-[16/10] w-full object-cover"
-                />
+                <Image src={fleet.image} alt={t(fleet.nameKey)} width={350} height={218} sizes="(min-width: 640px) 33vw, 100vw" className="aspect-[16/10] w-full object-cover" />
               </div>
               <div className="mt-4 border-l border-slate-200 pl-4">
                 <h3 className="text-base font-extrabold text-slate-950">

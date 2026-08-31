@@ -51,7 +51,7 @@ export default async function SearchRedirectPage({ params, searchParams }) {
   ]);
   return (
     <main className="ksb-section ksb-section-band">
-      <div className="container mx-auto max-w-lg px-4 py-16 text-center">
+      <div className="mx-auto max-w-lg px-4 py-16 text-center">
         <h1 className="mb-3 font-display text-2xl font-extrabold text-ink">
           {t("no_route_found")}
         </h1>

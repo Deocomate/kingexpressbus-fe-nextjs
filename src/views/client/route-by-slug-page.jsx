@@ -241,7 +241,7 @@ export default async function RouteShowPage({ params, searchParams }) {
     close: t("details_modal.close"),
   };
   return (
-    <main>
+    <main className="ksb-page-has-action-bar">
       <JsonLd
         data={[
           buildRouteJsonLd(route, locale, `${CLIENT_ROUTES.routesIndex}/${slug}`),
@@ -271,14 +271,14 @@ export default async function RouteShowPage({ params, searchParams }) {
             }}
           />
         </div>
-        <div className="container relative z-10 mx-auto max-w-7xl px-4">
+        <div className="ksb-container relative z-elevated">
           <div className="grid gap-6 lg:grid-cols-[1fr_0.55fr] lg:items-end">
             <div>
               <span className="mb-3 inline-flex items-center gap-2 rounded-sm border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-white/80">
                 <MapPinned className="h-3.5 w-3.5" aria-hidden="true" />
                 {t("hero_brand")}
               </span>
-              <h1 className="ksb-text-balance font-display text-4xl font-extrabold leading-tight md:text-5xl lg:text-6xl">
+              <h1 className="text-balance font-display text-4xl font-extrabold leading-tight md:text-5xl lg:text-6xl">
                 {route.name}
               </h1>
             </div>
@@ -311,8 +311,8 @@ export default async function RouteShowPage({ params, searchParams }) {
       {allTrips.length > 0 || hasActiveFilters ? (
         <>
           <section className="ksb-section-compact border-y border-line bg-surface">
-            <div className="container mx-auto max-w-7xl px-4">
-              <div className="flex items-center gap-2 overflow-x-auto pb-1">
+            <div className="ksb-container">
+              <div className="-mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 <span className="mr-1 whitespace-nowrap text-sm font-semibold text-muted">
                   {t("quick_filters.label")}
                 </span>
@@ -355,7 +355,7 @@ export default async function RouteShowPage({ params, searchParams }) {
             </div>
           </section>
           <section id="availabilities" className="ksb-section ksb-section-band">
-            <div className="container mx-auto max-w-7xl px-4">
+            <div className="ksb-container">
               <div className="mb-8 flex flex-col items-start justify-between gap-3 lg:flex-row lg:items-center">
                 <div>
                   <h2 className="font-display text-2xl font-extrabold text-ink md:text-3xl">
@@ -468,7 +468,7 @@ export default async function RouteShowPage({ params, searchParams }) {
         </>
       ) : (
         <section className="ksb-section ksb-section-band">
-          <div className="container mx-auto max-w-lg px-4 text-center">
+          <div className="mx-auto max-w-lg px-4 text-center">
             <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-sm border border-line bg-panel">
               <CalendarX className="h-9 w-9 text-muted" aria-hidden="true" />
             </div>

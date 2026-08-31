@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { CLIENT_ROUTES, localePath } from "@/services/client-routes";
 const DESTINATION_CARDS = [
@@ -28,13 +29,13 @@ export function AboutDestinationsSection({ t, locale }) {
   const routesIndexHref = localePath(locale, CLIENT_ROUTES.routesIndex);
   return (
     <section className="ksb-section px-4">
-      <div className="container mx-auto max-w-7xl">
+      <div className="ksb-container">
         <div className="mb-8 grid gap-4 md:grid-cols-[0.8fr_1.2fr] md:items-end">
           <div>
             <p className="ksb-section-label">
               {t("about_page.destinations.label")}
             </p>
-            <h2 className="ksb-text-balance mt-2 font-display text-3xl font-extrabold text-slate-950 md:text-4xl">
+            <h2 className="text-balance mt-2 font-display text-3xl font-extrabold text-slate-950 md:text-4xl">
               {t("about_page.destinations.title")}
             </h2>
           </div>
@@ -50,12 +51,7 @@ export function AboutDestinationsSection({ t, locale }) {
               className={`about-destination-tile group relative ${index === 0 ? "sm:col-span-2 lg:col-span-2 lg:row-span-2" : ""}`}
             >
               {" "}
-              <img
-                src={destination.image}
-                alt={t(`about_page.destinations.cities.${destination.key}`)}
-                loading="lazy"
-                className="h-full w-full object-cover"
-              />
+              <Image src={destination.image} alt={t(`about_page.destinations.cities.${destination.key}`)} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="h-full w-full object-cover" />
               <span className="absolute inset-x-0 bottom-0 bg-contrast-900/75 p-4 text-lg font-extrabold text-white">
                 {t(`about_page.destinations.cities.${destination.key}`)}
               </span>

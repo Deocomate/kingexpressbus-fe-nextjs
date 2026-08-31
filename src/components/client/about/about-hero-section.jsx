@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ShieldCheck, Info, Ticket } from "lucide-react";
 import { SearchBar } from "@/components/client/search-bar";
 import { CLIENT_ROUTES, localePath } from "@/services/client-routes";
@@ -10,14 +11,14 @@ import { CLIENT_ROUTES, localePath } from "@/services/client-routes";
 export function AboutHeroSection({ locale, provinces, t }) {
   return (
     <section className="about-hero relative z-elevated px-4 py-14 md:py-20 lg:py-24">
-      <div className="container relative z-10 mx-auto w-full max-w-7xl">
+      <div className="ksb-container relative z-elevated">
         <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(380px,0.78fr)] lg:gap-14">
           <div className="max-w-3xl text-white">
             <p className="inline-flex items-center gap-2 border-l-2 border-accent pl-3 text-xs font-extrabold uppercase tracking-[0.04em] text-accent">
               <ShieldCheck className="h-4 w-4" aria-hidden="true" />
               {t("about.hero.tagline")}
             </p>
-            <h1 className="ksb-text-balance mt-5 font-display text-4xl font-extrabold leading-tight sm:text-5xl lg:text-7xl">
+            <h1 className="text-balance mt-5 font-display text-4xl font-extrabold leading-tight sm:text-5xl lg:text-7xl">
               {t("about.hero.title")}
             </h1>
             <p className="mt-5 max-w-2xl text-lg font-semibold leading-8 text-accent md:text-2xl">
@@ -47,30 +48,18 @@ export function AboutHeroSection({ locale, provinces, t }) {
             <div className="grid grid-cols-[1.12fr_0.88fr] gap-3">
               <div className="about-hero-shot min-h-72">
                 {" "}
-                <img
-                  src="/assets/client/images/kingexpressbus/cabin/1.jpg"
-                  alt={t("about_page.fleet_cards.cabin.name")}
-                  className="h-full w-full object-cover"
-                />
+                <Image src="/assets/client/images/kingexpressbus/cabin/1.jpg" alt={t("about_page.fleet_cards.cabin.name")} fill sizes="(min-width: 1024px) 30vw, 50vw" priority className="h-full w-full object-cover" />
                 <span>{t("about_page.fleet_cards.cabin.name")}</span>
               </div>
               <div className="grid gap-3">
                 <div className="about-hero-shot min-h-[8.25rem]">
                   {" "}
-                  <img
-                    src="/assets/client/images/kingexpressbus/limousine/1.png"
-                    alt={t("about_page.fleet_cards.limousine.name")}
-                    className="h-full w-full object-cover"
-                  />
+                  <Image src="/assets/client/images/kingexpressbus/limousine/1.png" alt={t("about_page.fleet_cards.limousine.name")} fill sizes="(min-width: 1024px) 20vw, 50vw" priority className="h-full w-full object-cover" />
                   <span>{t("about_page.fleet_cards.limousine.name")}</span>
                 </div>
                 <div className="about-hero-shot min-h-[8.25rem]">
                   {" "}
-                  <img
-                    src="/assets/client/images/kingexpressbus/sleeper/1.jpg"
-                    alt={t("about_page.fleet_cards.sleeper.name")}
-                    className="h-full w-full object-cover"
-                  />
+                  <Image src="/assets/client/images/kingexpressbus/sleeper/1.jpg" alt={t("about_page.fleet_cards.sleeper.name")} fill sizes="(min-width: 1024px) 20vw, 50vw" priority className="h-full w-full object-cover" />
                   <span>{t("about_page.fleet_cards.sleeper.name")}</span>
                 </div>
               </div>

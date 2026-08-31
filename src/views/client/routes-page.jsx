@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Clock3, Globe2, MapPinned, Route as RouteIcon } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -22,7 +23,7 @@ function provinceName(provinces, id) {
   return provinces.find((p) => p.id === id)?.name ?? null;
 }
 
-function RouteCard({ route, locale, t, originName, destinationName }) {
+function RouteCard({ route, locale, t, originName, destinationName, isFirst = false }) {
   const priceDisplay =
     route.price_default > 0
       ? formatMoney(route.price_default, locale)
@@ -34,11 +35,12 @@ function RouteCard({ route, locale, t, originName, destinationName }) {
       className="ksb-route-card group grid overflow-hidden md:grid-cols-[200px_minmax(0,1fr)_auto]"
     >
       <div className="relative min-h-44 overflow-hidden md:min-h-full">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image
           src={routeThumbnail(route)}
           alt={route.name}
-          loading="lazy"
+          fill
+          priority={isFirst}
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
           className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
         />
         <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/35 via-transparent to-transparent md:bg-linear-to-r" />
@@ -83,9 +85,9 @@ function RouteCard({ route, locale, t, originName, destinationName }) {
           <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
             {t("routes.index.from")}
           </p>
-          <p className="kx-price mt-1 text-2xl font-extrabold">{priceDisplay}</p>
+          <p className="ksb-price mt-1 text-2xl font-extrabold">{priceDisplay}</p>
         </div>
-        <span className="kx-btn-primary px-4 text-sm">
+        <span className="ksb-btn-primary px-4 text-sm">
           {t("routes.index.cta_button")}
           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
         </span>
@@ -147,12 +149,12 @@ export default async function RoutesIndexPage({ params, searchParams }) {
             }}
           />
         </div>
-        <div className="container relative mx-auto max-w-7xl">
+        <div className="ksb-container relative">
           <div className="max-w-3xl text-white">
-            <p className="kx-section-label text-brand-300">
+            <p className="ksb-section-label text-brand-300">
               {t("routes.index.badge")}
             </p>
-            <h1 className="mt-3 ksb-text-balance font-display text-4xl font-extrabold leading-tight sm:text-5xl md:text-6xl">
+            <h1 className="mt-3 text-balance font-display text-4xl font-extrabold leading-tight sm:text-5xl md:text-6xl">
               {t("routes.index.hero_title")}
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-8 text-white/85 md:text-lg">
@@ -167,8 +169,8 @@ export default async function RoutesIndexPage({ params, searchParams }) {
 
       {quickSuggestions.length > 0 ? (
         <section className="ksb-trust-strip ksb-section-compact px-4 text-white">
-          <div className="container mx-auto max-w-7xl">
-            <div className="flex gap-2 overflow-x-auto pb-1">
+          <div className="ksb-container">
+            <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               <span className="mr-1 shrink-0 self-center text-sm font-semibold text-white/70">
                 {t("routes.index.popular_searches")}
               </span>
@@ -188,7 +190,7 @@ export default async function RoutesIndexPage({ params, searchParams }) {
       ) : null}
 
       <section className="ksb-section px-4">
-        <div className="container mx-auto max-w-7xl">
+        <div className="ksb-container">
           <div className="mb-8">
             <p className="ksb-section-label">
               {t("routes.index.popular_highlight")}
@@ -202,7 +204,7 @@ export default async function RoutesIndexPage({ params, searchParams }) {
           </div>
 
           {provincesWithRoutes.length > 0 ? (
-            <div className="mb-8 flex gap-2 overflow-x-auto pb-1">
+            <div className="-mx-4 mb-8 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               <ChipLink href={routesIndexHref} active={!selectedProvince}>
                 <Globe2 className="mr-1.5 inline h-3.5 w-3.5" aria-hidden="true" />
                 {t("routes.index.all_provinces")}
@@ -221,12 +223,13 @@ export default async function RoutesIndexPage({ params, searchParams }) {
 
           {popularRoutes.length > 0 ? (
             <div className="space-y-4">
-              {popularRoutes.map((route) => (
+              {popularRoutes.map((route, index) => (
                 <RouteCard
                   key={route.id}
                   route={route}
                   locale={locale}
                   t={t}
+                  isFirst={index === 0}
                   originName={provinceName(provinces, route.province_start_id)}
                   destinationName={provinceName(
                     provinces,

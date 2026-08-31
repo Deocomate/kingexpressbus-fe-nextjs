@@ -1,6 +1,7 @@
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import "react-day-picker/style.css";
 import { routing } from "@/i18n/routing";
 import { getMenus, getWebProfile } from "@/services/client-api";
 import { NavBar } from "@/components/client/nav-bar";
@@ -79,9 +80,9 @@ export default async function ClientLocaleLayout({ children, params }) {
     getTranslations({ locale, namespace: "client.menu" }),
   ]);
   const mainMenu = buildMainMenu(menus, tMenu);
-  const brandTitle = webProfile.title ?? "King Express Bus";
+  const brandTitle = webProfile.title || "King Express Bus";
   const brandLogo =
-    webProfile.logo_url ?? "/assets/client/images/web-information/logo.jpg";
+    webProfile.logo_url || "/assets/client/images/web-information/logo.jpg";
   const orgJsonLd = buildOrganizationWebsiteJsonLd(webProfile, locale);
   return (
     <NextIntlClientProvider messages={messages}>

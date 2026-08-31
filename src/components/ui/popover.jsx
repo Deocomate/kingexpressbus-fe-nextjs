@@ -16,7 +16,7 @@ const PopoverContent = React.forwardRef(
         align={align}
         sideOffset={sideOffset}
         className={cn(
-          "z-[var(--z-admin-popover)] w-auto rounded-admin-md border border-admin-border bg-admin-surface p-3 text-admin-ink shadow-md outline-none",
+          "z-popover w-auto rounded-admin-md border border-admin-border bg-admin-surface p-3 text-admin-ink shadow-md outline-none",
           "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
           className,
         )}

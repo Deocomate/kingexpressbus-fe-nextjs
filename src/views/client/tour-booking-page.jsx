@@ -42,10 +42,10 @@ export default async function TourBookingPage({ params, searchParams }) {
   }
 
   return (
-    <main className="bg-page text-ink">
+    <main className="ksb-page-has-action-bar bg-page text-ink">
       <section className="booking-hero ksb-section-hero px-4 text-white">
-        <div className="container mx-auto max-w-7xl py-4 md:py-6">
-          <p className="kx-section-label text-brand-300">{t("eyebrow")}</p>
+        <div className="ksb-container py-4 md:py-6">
+          <p className="ksb-section-label text-brand-300">{t("eyebrow")}</p>
           <h1 className="mt-2 font-display text-3xl font-extrabold md:text-4xl">
             {t("title")}
           </h1>

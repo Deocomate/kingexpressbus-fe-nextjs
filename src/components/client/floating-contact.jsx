@@ -22,13 +22,13 @@ export async function FloatingContact({ locale, webProfile }) {
     ? webProfile.hotline.replace(/[ .]/g, "")
     : "";
   return (
-    <div className="kx-floating-contact fixed bottom-6 right-4 hidden flex-col gap-3 md:right-6 md:flex">
+    <div className="ksb-floating-contact fixed bottom-6 right-4 hidden flex-col gap-3 md:right-6 md:flex">
       {messengerId !== "" && (
         <a
           href={`https://m.me/${messengerId}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="kx-floating-btn"
+          className="ksb-floating-btn"
           aria-label="Messenger"
         >
           <MessengerIcon className="h-5 w-5" />
@@ -39,7 +39,7 @@ export async function FloatingContact({ locale, webProfile }) {
           href={webProfile.zalo_url}
           target="_blank"
           rel="noopener noreferrer"
-          className="kx-floating-btn"
+          className="ksb-floating-btn"
           aria-label="Zalo"
         >
           <span className="text-xs font-extrabold tracking-tight">Za</span>
@@ -48,7 +48,7 @@ export async function FloatingContact({ locale, webProfile }) {
       {webProfile.hotline && (
         <a
           href={`tel:${hotlineTel}`}
-          className="kx-floating-btn kx-floating-btn--primary"
+          className="ksb-floating-btn ksb-floating-btn--primary"
           aria-label={t("hotline")}
         >
           <Phone className="h-4 w-4" aria-hidden="true" />

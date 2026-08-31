@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 
 /**
@@ -60,12 +61,12 @@ export async function DestinationMosaic({ href }) {
           href={href}
           className={`ksb-destination-tile ksb-destination-tile--${destination.layout}`}
         >
-          <img
+          <Image
             src={destination.image}
             alt={t(`cities.${destination.key}`)}
             width={480}
             height={360}
-            loading="lazy"
+            sizes="(min-width: 768px) 40vw, 50vw"
             className="h-full w-full object-cover"
           />
           <span className="ksb-destination-tile-overlay" aria-hidden="true" />

@@ -1,7 +1,5 @@
 import { useTranslations } from "next-intl";
-function formatMoney(amount, locale) {
-  return `${amount.toLocaleString(locale === "vi" ? "vi-VN" : "en-US")}đ`;
-}
+import { formatMoney } from "@/utils/client-format";
 export function PriceSummary({
   baseUnitPrice,
   globalSurchargeUnit,

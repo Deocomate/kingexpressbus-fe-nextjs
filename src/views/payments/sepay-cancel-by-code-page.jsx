@@ -8,8 +8,8 @@ const t = messagesVi.client.booking.sepay;
 export default async function SepayCancelledReturnPage({ params }) {
   const { code } = await params;
   return (
-    <main className="flex min-h-screen items-center justify-center bg-page px-6 py-12 font-sans">
-      <div className="kx-panel-strong max-w-[420px] p-8 text-center">
+    <main className="flex min-h-[100dvh] items-center justify-center bg-page px-6 py-12 font-sans">
+      <div className="ksb-panel-strong max-w-[420px] p-8 text-center">
         <h1 className="font-display text-xl font-extrabold text-ink">
           {t.payment_cancelled}
         </h1>
@@ -19,7 +19,7 @@ export default async function SepayCancelledReturnPage({ params }) {
         </p>
         <Link
           href={`${localePath("vi", CLIENT_ROUTES.paymentStatus)}/${code}`}
-          className="kx-btn-primary mt-6 inline-flex px-5 py-2.5 text-sm"
+          className="ksb-btn-primary mt-6 inline-flex px-5 py-2.5 text-sm"
         >
           Xem trạng thái thanh toán
         </Link>

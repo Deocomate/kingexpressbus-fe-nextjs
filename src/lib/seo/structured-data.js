@@ -9,7 +9,6 @@ import { SITE_NAME } from "@/lib/seo/build-page-metadata";
  */
 export function buildOrganizationWebsiteJsonLd(webProfile, locale) {
   const siteUrl = getSiteUrl();
-  const homeUrl = `${siteUrl}${localePath(locale, CLIENT_ROUTES.home)}`;
   const name = webProfile?.title || SITE_NAME;
   const logo = toAbsoluteUrl(
     webProfile?.logo_url || "/assets/client/images/web-information/logo.jpg",

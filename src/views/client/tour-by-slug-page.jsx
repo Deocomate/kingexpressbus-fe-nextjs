@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -70,19 +71,21 @@ export default async function TourDetailPage({ params }) {
         ]}
       />
       <section className="relative min-h-[48vh] overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image
           src={
             tour.thumbnail_url ||
             gallery[0] ||
             "/assets/client/images/city_imgs/sapa.jpg"
           }
           alt={tour.name}
-          className="absolute inset-0 h-full w-full object-cover"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
         />
         <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/35 to-black/20" />
-        <div className="relative container mx-auto flex min-h-[48vh] max-w-7xl flex-col justify-end px-4 pb-10 pt-24 text-white">
-          <p className="kx-section-label text-brand-300">{t("detail.eyebrow")}</p>
+        <div className="ksb-container relative flex min-h-[48vh] flex-col justify-end pb-10 pt-24 text-white">
+          <p className="ksb-section-label text-brand-300">{t("detail.eyebrow")}</p>
           <h1 className="mt-2 max-w-4xl font-display text-4xl font-extrabold md:text-6xl">
             {tour.name}
           </h1>
@@ -90,7 +93,7 @@ export default async function TourDetailPage({ params }) {
             {tour.short_description}
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-4">
-            <span className="kx-price text-2xl font-extrabold">
+            <span className="ksb-price text-2xl font-extrabold">
               {formatMoney(tour.base_price, locale)}
             </span>
             <span className="text-sm text-white/80">
@@ -98,7 +101,7 @@ export default async function TourDetailPage({ params }) {
             </span>
             <Link
               href={`${localePath(locale, CLIENT_ROUTES.tourBooking)}?tour=${tour.slug}`}
-              className="kx-btn-primary px-5 text-sm"
+              className="ksb-btn-primary px-5 text-sm"
             >
               {t("detail.book")}
             </Link>

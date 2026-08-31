@@ -28,9 +28,9 @@ export function MobileStickyBookingBar({ lowestPrice, locale }) {
   return (
     <div
       ref={ref}
-      className={`ksb-alert ksb-mobile-action-bar fixed bottom-0 left-0 right-0 transform border-t border-line bg-surface shadow-card transition-transform duration-300 lg:hidden ${visible ? "translate-y-0" : "translate-y-full"}`}
+      className={`z-action-bar ksb-mobile-action-bar fixed bottom-0 left-0 right-0 transform border-t border-line bg-surface shadow-card transition-transform duration-300 lg:hidden ${visible ? "translate-y-0" : "translate-y-full"}`}
     >
-      <div className="container mx-auto px-4 py-3">
+      <div className="ksb-container py-3">
         <div className="flex items-center justify-between gap-4">
           <div>
             <p className="text-xs text-muted">{t("mobile_bar.from")}</p>

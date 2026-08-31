@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Clock, Route as RouteIcon } from "lucide-react";
 import { CLIENT_ROUTES, localePath } from "@/services/client-routes";
@@ -12,13 +13,13 @@ export function AboutPopularRoutesSection({ t, routes, locale }) {
   const routesIndexHref = localePath(locale, CLIENT_ROUTES.routesIndex);
   return (
     <section className="ksb-section bg-white px-4">
-      <div className="container mx-auto max-w-7xl">
+      <div className="ksb-container">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="ksb-section-label">
               {t("about_page.popular_routes.label")}
             </p>
-            <h2 className="ksb-text-balance mt-2 font-display text-3xl font-extrabold text-slate-950 md:text-4xl">
+            <h2 className="text-balance mt-2 font-display text-3xl font-extrabold text-slate-950 md:text-4xl">
               {t("about_page.popular_routes.title")}
             </h2>
           </div>
@@ -40,12 +41,7 @@ export function AboutPopularRoutesSection({ t, routes, locale }) {
               >
                 <div className="relative min-h-40 overflow-hidden">
                   {" "}
-                  <img
-                    src={route.thumbnail_url || FALLBACK_THUMBNAIL}
-                    alt={route.name}
-                    loading="lazy"
-                    className="h-full w-full object-cover"
-                  />
+                  <Image src={route.thumbnail_url || FALLBACK_THUMBNAIL} alt={route.name} fill sizes="(min-width: 1024px) 20vw, (min-width: 640px) 164px, 100vw" className="h-full w-full object-cover" />
                 </div>
                 <div className="grid gap-4 p-5 md:grid-cols-[1fr_auto] md:items-center">
                   <div className="min-w-0">

@@ -25,15 +25,13 @@ import {
   FeedbackLoading,
 } from "@/components/client/feedback-state";
 import { CLIENT_ROUTES, localePath } from "@/services/client-routes";
+import { formatMoney } from "@/utils/client-format";
 
 function tripKey(tripId, bookingDate) {
   return `${tripId}::${bookingDate}`;
 }
 function isUpcoming(booking, today) {
   return new Date(booking.booking_date) >= today;
-}
-function formatMoney(amount) {
-  return `${amount.toLocaleString("vi-VN")}`;
 }
 
 export function ProfileBookings({ locale }) {
@@ -220,7 +218,7 @@ export function ProfileBookings({ locale }) {
             action={
               <button
                 type="button"
-                className="kx-btn-primary px-6 py-3 text-sm"
+                className="ksb-btn-primary px-6 py-3 text-sm"
                 onClick={() => window.location.reload()}
               >
                 {t("load_error.retry")}
@@ -281,7 +279,7 @@ export function ProfileBookings({ locale }) {
               type="button"
               onClick={handleLogout}
               disabled={loggingOut}
-              className="kx-btn-secondary inline-flex shrink-0 items-center justify-center gap-2 px-5 py-2.5 text-sm disabled:opacity-60"
+              className="ksb-btn-secondary inline-flex shrink-0 items-center justify-center gap-2 px-5 py-2.5 text-sm disabled:opacity-60"
             >
               <LogOut className="h-4 w-4" aria-hidden="true" />
               <span>{tNav("logout")}</span>
@@ -318,7 +316,7 @@ export function ProfileBookings({ locale }) {
               icon={<Wallet className="h-5 w-5" aria-hidden="true" />}
               iconClass="bg-slate-100 text-slate-700"
               label={t("stats.spending")}
-              value={`${formatMoney(stats.totalSpent)}đ`}
+              value={formatMoney(stats.totalSpent, locale)}
               hint={t("stats.spending_desc")}
             />
           </div>
@@ -352,7 +350,7 @@ export function ProfileBookings({ locale }) {
                       action={
                         <Link
                           href={localePath(locale, CLIENT_ROUTES.routesIndex)}
-                          className="kx-btn-primary inline-flex px-6 py-3"
+                          className="ksb-btn-primary inline-flex px-6 py-3"
                         >
                           <Search className="h-4 w-4" aria-hidden="true" />
                           {t("empty_upcoming.cta")}

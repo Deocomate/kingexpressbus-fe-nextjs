@@ -42,8 +42,8 @@ export function ForgotPasswordForm({ locale }) {
     setSubmitting(false);
   }
   return (
-    <section className="flex min-h-screen items-center justify-center bg-page px-4 py-12 sm:px-6 lg:px-8">
-      <div className="kx-panel-strong relative w-full max-w-md overflow-hidden p-8 md:p-10">
+    <section className="flex min-h-[calc(100dvh-4rem)] items-center justify-center bg-page px-4 py-12 sm:px-6 lg:px-8">
+      <div className="ksb-panel-strong relative w-full max-w-md overflow-hidden p-8 md:p-10">
         <div className="absolute left-0 top-0 h-0.5 w-full bg-brand-600" />
         <div className="mb-8 text-center">
           <h2 className="text-2xl font-semibold tracking-tight text-neutral-800">
@@ -76,7 +76,7 @@ export function ForgotPasswordForm({ locale }) {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="kx-form-control w-full py-3.5 pl-11 pr-4 font-medium placeholder:text-neutral-400"
+                  className="ksb-form-control w-full py-3.5 pl-11 pr-4 font-medium placeholder:text-neutral-400"
                   placeholder="email@example.com"
                   autoComplete="email"
                   autoFocus
@@ -92,7 +92,7 @@ export function ForgotPasswordForm({ locale }) {
             <button
               type="submit"
               disabled={submitting}
-              className="kx-btn-primary w-full py-3.5 disabled:opacity-60"
+              className="ksb-btn-primary w-full py-3.5 disabled:opacity-60"
             >
               {t("submit")}
             </button>

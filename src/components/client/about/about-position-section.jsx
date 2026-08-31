@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Gem, Headset, ShieldCheck, Star } from "lucide-react";
 const WHY_CHOOSE_ICONS = [Star, ShieldCheck, Headset, Gem];
 
@@ -26,13 +27,13 @@ export function AboutPositionSection({ t }) {
   ];
   return (
     <section className="ksb-section px-4">
-      <div className="container mx-auto max-w-7xl">
+      <div className="ksb-container">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-7">
             <p className="ksb-section-label">
               {t("about_page.position.label")}
             </p>
-            <h2 className="ksb-text-balance mt-3 font-display text-3xl font-extrabold leading-tight text-slate-950 md:text-5xl">
+            <h2 className="text-balance mt-3 font-display text-3xl font-extrabold leading-tight text-slate-950 md:text-5xl">
               {t("about.position.title")}
             </h2>
             <div className="mt-6 max-w-3xl space-y-5 text-base leading-8 text-slate-600 md:text-lg">
@@ -65,30 +66,15 @@ export function AboutPositionSection({ t }) {
             <div className="grid grid-cols-2 gap-3">
               <div className="about-image-mask col-span-2">
                 {" "}
-                <img
-                  src="/assets/client/images/kingexpressbus/cabin/3.jpg"
-                  alt={t("about.hero.image_alt")}
-                  loading="lazy"
-                  className="aspect-[16/10] w-full object-cover"
-                />
+                <Image src="/assets/client/images/kingexpressbus/cabin/3.jpg" alt={t("about.hero.image_alt")} width={600} height={375} sizes="(min-width: 1024px) 40vw, 100vw" className="aspect-[16/10] w-full object-cover" />
               </div>
               <div className="about-image-mask">
                 {" "}
-                <img
-                  src="/assets/client/images/kingexpressbus/cabin_double/1.jpg"
-                  alt={t("about_page.fleet_cards.cabin.name")}
-                  loading="lazy"
-                  className="aspect-[4/3] w-full object-cover"
-                />
+                <Image src="/assets/client/images/kingexpressbus/cabin_double/1.jpg" alt={t("about_page.fleet_cards.cabin.name")} width={300} height={225} sizes="(min-width: 1024px) 20vw, 50vw" className="aspect-[4/3] w-full object-cover" />
               </div>
               <div className="about-image-mask">
                 {" "}
-                <img
-                  src="/assets/client/images/kingexpressbus/limousine/2.png"
-                  alt={t("about_page.fleet_cards.limousine.name")}
-                  loading="lazy"
-                  className="aspect-[4/3] w-full object-cover"
-                />
+                <Image src="/assets/client/images/kingexpressbus/limousine/2.png" alt={t("about_page.fleet_cards.limousine.name")} width={300} height={225} sizes="(min-width: 1024px) 20vw, 50vw" className="aspect-[4/3] w-full object-cover" />
               </div>
             </div>
             <div className="about-timeline mt-8 space-y-8 pl-6">

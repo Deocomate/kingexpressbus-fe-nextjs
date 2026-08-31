@@ -1,4 +1,4 @@
-/* Client design tokens + kx-/ksb- components (Tailwind v4). */
+/* Client design tokens + ksb- components (Tailwind v4). */
 @import "@fontsource/be-vietnam-pro/400.css";
 @import "@fontsource/be-vietnam-pro/500.css";
 @import "@fontsource/be-vietnam-pro/600.css";
@@ -62,12 +62,11 @@
   --z-index-search: 20;
   --z-index-header: 40;
   --z-index-header-menu: 45;
+  --z-index-action-bar: 55;
   --z-index-drawer: 60;
   --z-index-modal: 70;
+  --z-index-popover: 75;
   --z-index-alert: 80;
-  /* Shared Dialog/Sheet/Popover (admin UI primitives used on client too) */
-  --z-admin-overlay: 70;
-  --z-admin-popover: 110;
   --animate-reveal-up: reveal-up 200ms ease-out both;
 }
 
@@ -165,132 +164,72 @@ html {
 }
 
 @layer components {
-    .text-balance {
-        text-wrap: balance;
-    }
-
-    .kx-btn-primary,
-    .kx-btn-secondary,
-    .kx-btn-ghost {
-        @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-control font-bold transition duration-[250ms] ease-[cubic-bezier(0.2,0.8,0.2,1)];
-    }
-
-    .kx-btn-primary {
-        @apply bg-brand-500 text-ink hover:bg-brand-600 active:translate-y-px;
-    }
-
-    .kx-btn-primary-sm {
+    .ksb-btn-primary-sm {
         @apply inline-flex h-7 items-center justify-center gap-1.5 rounded-control bg-brand-500 px-2.5 text-xs font-bold text-ink transition duration-[250ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:bg-brand-600 active:translate-y-px;
     }
 
-    .kx-btn-secondary {
-        @apply border border-brand-600/30 bg-surface text-brand-800 hover:border-brand-600 hover:bg-brand-50 active:translate-y-px active:scale-[0.99];
-    }
-
-    .kx-btn-ghost {
-        @apply border border-white/25 bg-white/10 text-white hover:bg-white/20 active:translate-y-px active:scale-[0.99];
-    }
-
-    .kx-panel {
-        @apply rounded-panel border border-line bg-surface;
-    }
-
-    .kx-panel-strong {
-        @apply rounded-panel border border-line-strong bg-surface shadow-card;
-    }
-
-    .kx-card {
+    .ksb-card {
         @apply rounded-panel border border-line bg-surface transition duration-[250ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:border-brand-600/50;
     }
 
-    .kx-chip {
-        @apply rounded-sm border border-line bg-panel text-muted;
-    }
-
-    .kx-chip-active {
-        @apply border-brand-600 bg-brand-600 text-white;
-    }
-
-    .kx-section-label {
-        @apply text-[0.78rem] font-extrabold tracking-wide text-brand-800;
-    }
-
-    .kx-price {
-        @apply text-brand-700;
-        font-variant-numeric: tabular-nums;
-    }
-
-    .kx-form-control {
-        @apply min-h-[46px] rounded-control border border-line-strong bg-panel text-ink transition duration-[150ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] focus:border-brand-600 focus:bg-surface focus:shadow-[0_0_0_3px_rgba(255,155,0,0.24)] focus:outline-none;
-    }
-
-    .kx-surface {
-        @apply w-full max-w-full rounded-panel border border-line-strong bg-surface;
-    }
-
-    .kx-badge {
+    .ksb-badge {
         @apply inline-flex items-center gap-1.5 rounded-sm border border-line bg-panel px-2.5 py-1 text-xs font-semibold text-muted;
     }
 
-    .ksb-header,
-    .kx-header {
+    .ksb-header {
         z-index: var(--z-index-header);
         @apply font-header;
     }
 
-    .kx-header-top {
+    .ksb-header-top {
         @apply bg-white;
     }
 
-    .kx-nav-link {
+    .ksb-nav-link {
         @apply shrink-0 whitespace-nowrap rounded-sm px-2.5 py-2 text-sm font-semibold tracking-tight text-ink/80 transition-colors duration-[150ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:bg-brand-50 hover:text-ink;
     }
 
-    .kx-nav-link--active {
+    .ksb-nav-link--active {
         @apply bg-brand-100 text-ink;
     }
 
-    .kx-header-utility {
+    .ksb-header-utility {
         @apply text-xs font-semibold tracking-tight text-ink/70 transition-colors duration-[150ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:bg-brand-50 hover:text-ink;
     }
 
-    .kx-footer {
+    .ksb-footer {
         @apply bg-contrast-900 font-header text-white;
     }
 
-    .kx-footer-heading {
+    .ksb-footer-heading {
         @apply mb-4 text-base font-bold tracking-tight text-white;
     }
 
-    .kx-footer-link {
+    .ksb-footer-link {
         @apply text-sm text-white/70 transition-colors duration-[150ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:text-brand-500;
     }
 
-    .kx-footer-text {
+    .ksb-footer-text {
         @apply text-sm leading-relaxed text-white/65;
     }
 
-    .kx-footer-social {
+    .ksb-footer-social {
         @apply inline-flex h-10 w-10 items-center justify-center rounded-sm border border-white/15 bg-white/5 text-white transition duration-[150ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:border-brand-500 hover:bg-brand-500 hover:text-ink;
     }
 
-    .kx-footer-contact-icon {
+    .ksb-footer-contact-icon {
         @apply mt-0.5 w-4 shrink-0 text-center text-sm text-white/45;
     }
 
-    .kx-footer-hotline {
+    .ksb-footer-hotline {
         @apply font-bold text-brand-500 transition-colors duration-[150ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:text-white;
     }
 
-    .kx-floating-contact {
-        z-index: var(--z-index-alert);
-    }
-
-    .kx-floating-btn {
+    .ksb-floating-btn {
         @apply inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-ink text-white shadow-[0_8px_24px_-8px_rgba(4,17,31,0.55)] transition duration-[250ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:scale-[1.04] hover:border-brand-500 hover:bg-brand-500 hover:text-ink;
     }
 
-    .kx-floating-btn--primary {
+    .ksb-floating-btn--primary {
         @apply border-brand-600/40 bg-brand-500 text-ink hover:scale-[1.04] hover:border-brand-600 hover:bg-brand-600 hover:text-ink;
     }
 
@@ -303,16 +242,16 @@ html {
         z-index: var(--z-index-elevated);
     }
 
-    .kx-search-bar {
+    .ksb-search-bar {
         @apply relative;
     }
 
-    .kx-search-bar__field--open {
+    .ksb-search-bar__field--open {
         @apply relative;
         z-index: var(--z-index-search);
     }
 
-    .kx-search-bar__menu {
+    .ksb-search-bar__menu {
         @apply absolute left-0 right-0 top-[calc(100%+8px)];
         z-index: var(--z-index-search);
     }
@@ -326,9 +265,12 @@ html {
         z-index: var(--z-index-modal);
     }
 
-    .ksb-alert,
-    .ksb-floating-contact {
+    .ksb-alert {
         z-index: var(--z-index-alert);
+    }
+
+    .ksb-floating-contact {
+        z-index: var(--z-index-action-bar);
     }
 
     .ksb-page-band,
@@ -576,8 +518,16 @@ html {
         @apply overflow-hidden rounded-panel border border-line bg-surface;
     }
 
+    .ksb-safe-bottom {
+        padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+    }
+
     .ksb-mobile-action-bar {
         padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+    }
+
+    .ksb-page-has-action-bar {
+        padding-bottom: 6.5rem;
     }
 
     .ksb-booking-step {
@@ -623,10 +573,6 @@ html {
         @apply text-[0.78rem] font-extrabold tracking-wide text-brand-800;
     }
 
-    .ksb-text-balance {
-        text-wrap: balance;
-    }
-
     .ksb-price {
         @apply text-brand-700;
         font-variant-numeric: tabular-nums;
@@ -636,55 +582,55 @@ html {
         animation: ksb-slide-fade 220ms ease-out;
     }
 
-    .kx-prose {
+    .ksb-prose {
         @apply text-base leading-8 text-slate-700;
     }
 
-    .kx-prose :where(h2, h3, h4) {
+    .ksb-prose :where(h2, h3, h4) {
         @apply scroll-mt-28 font-display font-extrabold leading-tight text-ink;
     }
 
-    .kx-prose :where(h2) {
+    .ksb-prose :where(h2) {
         @apply mt-8 text-2xl md:text-3xl;
     }
 
-    .kx-prose :where(h3) {
+    .ksb-prose :where(h3) {
         @apply mt-7 text-xl md:text-2xl;
     }
 
-    .kx-prose :where(p, ul, ol, blockquote, table, img) {
+    .ksb-prose :where(p, ul, ol, blockquote, table, img) {
         @apply my-4;
     }
 
-    .kx-prose :where(ul, ol) {
+    .ksb-prose :where(ul, ol) {
         @apply pl-6;
     }
 
-    .kx-prose :where(ul) {
+    .ksb-prose :where(ul) {
         @apply list-disc;
     }
 
-    .kx-prose :where(ol) {
+    .ksb-prose :where(ol) {
         @apply list-decimal;
     }
 
-    .kx-prose :where(a) {
+    .ksb-prose :where(a) {
         @apply font-bold text-brand-700 no-underline transition hover:text-brand-600;
     }
 
-    .kx-prose :where(img) {
+    .ksb-prose :where(img) {
         @apply max-w-full rounded-sm border border-line;
     }
 
-    .kx-prose :where(table) {
+    .ksb-prose :where(table) {
         @apply w-full overflow-hidden rounded-sm border border-line text-sm;
     }
 
-    .kx-prose :where(th) {
+    .ksb-prose :where(th) {
         @apply bg-brand-50 px-4 py-3 text-left font-extrabold text-ink;
     }
 
-    .kx-prose :where(td) {
+    .ksb-prose :where(td) {
         @apply border-t border-line px-4 py-3;
     }
 
@@ -707,26 +653,6 @@ html {
             transform: none;
             animation: none !important;
         }
-    }
-
-    .flatpickr-calendar.open {
-        z-index: var(--z-index-search);
-    }
-
-    .flatpickr-day.selected,
-    .flatpickr-day.startRange,
-    .flatpickr-day.endRange {
-        border-color: var(--color-brand-600);
-        background: var(--color-brand-600);
-    }
-
-    .flatpickr-day.today {
-        border-color: var(--color-brand-500);
-    }
-
-    .flatpickr-day:hover {
-        border-color: var(--color-brand-100);
-        background: var(--color-brand-100);
     }
 }
 
@@ -1077,9 +1003,15 @@ html {
   }
 
   .z-elevated { z-index: var(--z-index-elevated); }
+  .z-search { z-index: var(--z-index-search); }
+  .z-header { z-index: var(--z-index-header); }
   .z-header-menu { z-index: var(--z-index-header-menu); }
+  .z-action-bar { z-index: var(--z-index-action-bar); }
+  .z-drawer { z-index: var(--z-index-drawer); }
   .z-modal { z-index: var(--z-index-modal); }
-  .kx-header--scrolled {
+  .z-popover { z-index: var(--z-index-popover); }
+  .z-alert { z-index: var(--z-index-alert); }
+  .ksb-header--scrolled {
     box-shadow: 0 8px 24px -16px rgba(4, 17, 31, 0.35);
   }
 }

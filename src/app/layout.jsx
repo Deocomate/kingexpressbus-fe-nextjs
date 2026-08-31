@@ -39,6 +39,13 @@ export const metadata = {
   },
 };
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#FFC900",
+};
+
 export default async function RootLayout({ children }) {
   // Set by middleware.ts (x-app-locale) since this root layout is outside
   // the [locale] segment and can't read the route param directly.

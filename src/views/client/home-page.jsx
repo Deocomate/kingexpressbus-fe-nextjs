@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Bus, Clock, Headset, Ticket } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -7,6 +8,7 @@ import { SearchBar } from "@/components/client/search-bar";
 import { DestinationMosaic } from "@/components/client/destination-mosaic";
 import { CLIENT_ROUTES, localePath } from "@/services/client-routes";
 import { buildPageMetadata } from "@/lib/seo";
+import { formatMoney } from "@/utils/client-format";
 
 const POPULAR_ROUTES_LIMIT = 8;
 const FALLBACK_THUMBNAIL = "/assets/client/images/city_imgs/ha-noi.jpg";
@@ -25,23 +27,18 @@ export async function generateMetadata({ params }) {
     images: webProfile.logo_url || undefined,
   });
 }
-function formatMoney(amount, locale) {
-  return `${amount.toLocaleString(locale === "vi" ? "vi-VN" : "en-US")}đ`;
-}
 function PopularRouteCard({ route, locale, t }) {
   return (
     <Link
       href={`${localePath(locale, CLIENT_ROUTES.routesIndex)}/${route.slug}`}
-      className="kx-card group grid overflow-hidden sm:grid-cols-[180px_1fr]"
+      className="ksb-card group grid overflow-hidden sm:grid-cols-[180px_1fr]"
     >
       <div className="relative min-h-40 overflow-hidden">
-        {" "}
-        <img
+        <Image
           src={route.thumbnail_url || FALLBACK_THUMBNAIL}
           alt={route.name}
-          width={360}
-          height={288}
-          loading="lazy"
+          fill
+          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 180px, 100vw"
           className="h-full w-full object-cover"
         />
       </div>
@@ -70,7 +67,7 @@ function PopularRouteCard({ route, locale, t }) {
           <span className="text-sm text-muted">
             {t("home_page.popular_routes.price_from")}
           </span>
-          <span className="kx-price text-xl font-extrabold">
+          <span className="ksb-price text-xl font-extrabold">
             {route.price_default > 0
               ? formatMoney(route.price_default, locale)
               : t("common.contact")}
@@ -107,7 +104,7 @@ export default async function ClientHomePage({ params }) {
         <div className="ksb-home-hero-body">
           <div className="ksb-home-hero-main">
             <div className="max-w-2xl text-white">
-              <h1 className="ksb-text-balance font-display text-3xl font-extrabold leading-tight sm:text-4xl md:text-5xl">
+              <h1 className="text-balance font-display text-3xl font-extrabold leading-tight sm:text-4xl md:text-5xl">
                 {t("home_page.hero.title_line_1")}
                 <span className="block text-brand-400">
                   {t("home_page.hero.title_line_2")}
@@ -157,10 +154,10 @@ export default async function ClientHomePage({ params }) {
         </div>
       </section>{" "}
       <section className="ksb-section px-4">
-        <div className="container mx-auto max-w-7xl">
+        <div className="ksb-container">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="kx-section-label">
+              <p className="ksb-section-label">
                 {t("home_page.popular_routes.label")}
               </p>
               <h2 className="text-balance mt-1 font-display text-2xl font-extrabold text-ink md:text-3xl">
@@ -169,7 +166,7 @@ export default async function ClientHomePage({ params }) {
             </div>
             <Link
               href={routesIndexHref}
-              className="kx-btn-secondary px-4 text-sm"
+              className="ksb-btn-secondary px-4 text-sm"
             >
               {t("home_page.popular_routes.view_all")}
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -194,10 +191,10 @@ export default async function ClientHomePage({ params }) {
         </div>
       </section>{" "}
       <section className="ksb-section bg-white px-4">
-        <div className="container mx-auto max-w-7xl">
+        <div className="ksb-container">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-2xl">
-              <p className="kx-section-label">
+              <p className="ksb-section-label">
                 {t("home_page.destinations.label")}
               </p>
               <h2 className="text-balance mt-1 font-display text-2xl font-extrabold text-ink md:text-3xl">
@@ -209,7 +206,7 @@ export default async function ClientHomePage({ params }) {
             </div>
             <Link
               href={routesIndexHref}
-              className="kx-btn-secondary shrink-0 px-4 text-sm"
+              className="ksb-btn-secondary shrink-0 px-4 text-sm"
             >
               {t("home_page.destinations.view_all")}
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -219,7 +216,7 @@ export default async function ClientHomePage({ params }) {
         </div>
       </section>
       <section className="ksb-section-cta px-4">
-        <div className="container mx-auto max-w-7xl">
+        <div className="ksb-container">
           <div className="overflow-hidden rounded-sm border border-line bg-contrast-900 p-5 text-white md:p-8">
             <div className="grid items-center gap-5 lg:grid-cols-[1.15fr_0.85fr]">
               <div>
@@ -233,12 +230,12 @@ export default async function ClientHomePage({ params }) {
               <div className="flex flex-wrap gap-2 lg:justify-end">
                 <Link
                   href={routesIndexHref}
-                  className="kx-btn-primary px-5 text-sm"
+                  className="ksb-btn-primary px-5 text-sm"
                 >
                   <Ticket className="h-4 w-4" aria-hidden="true" />
                   {t("home_page.cta.primary_button")}
                 </Link>
-                <Link href={contactHref} className="kx-btn-ghost px-5 text-sm">
+                <Link href={contactHref} className="ksb-btn-ghost px-5 text-sm">
                   <Headset className="h-4 w-4" aria-hidden="true" />
                   {t("home_page.cta.secondary_button")}
                 </Link>

@@ -5,7 +5,7 @@ export function ContactFaqMapSection({ t, mapEmbedSrc }) {
   const faqItems = t.raw("faq_items");
   return (
     <section className="ksb-section bg-white px-4">
-      <div className="container mx-auto grid max-w-7xl grid-cols-1 gap-6 lg:grid-cols-12">
+      <div className="ksb-container grid grid-cols-1 gap-6 lg:grid-cols-12">
         <article className="rounded-sm border border-amber-100 bg-[#fffdf8] p-5 md:p-7 lg:col-span-6">
           <p className="text-xs font-bold uppercase tracking-wider text-primary-600">
             {t("faq_badge")}

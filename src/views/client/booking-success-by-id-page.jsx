@@ -12,10 +12,8 @@ import {
 } from "@/components/client/payment-status-poller";
 import { BookingSuccessAccountCta } from "@/components/client/booking-success-account-cta";
 import { buildPageMetadata } from "@/lib/seo";
+import { formatMoney } from "@/utils/client-format";
 
-function formatMoney(amount, locale) {
-  return `${amount.toLocaleString(locale === "vi" ? "vi-VN" : "en-US")}đ`;
-}
 function formatDate(iso) {
   const [y, m, d] = iso.split("-");
   return `${d}/${m}/${y}`;

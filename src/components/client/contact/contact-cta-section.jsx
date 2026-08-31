@@ -5,7 +5,7 @@ import { CLIENT_ROUTES, localePath } from "@/services/client-routes";
 export function ContactCtaSection({ t, locale, hotline }) {
   return (
     <section className="ksb-section-cta px-4">
-      <div className="container mx-auto max-w-7xl">
+      <div className="ksb-container">
         <div className="relative overflow-hidden rounded-sm border border-slate-800 bg-slate-900">
           <div className="pointer-events-none absolute inset-0 bg-contrast-900/90" />
           <div className="relative grid items-center gap-6 p-6 text-white md:p-12 lg:grid-cols-[1.15fr_0.85fr]">

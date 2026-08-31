@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -20,7 +21,11 @@ export async function generateMetadata({ params }) {
     hotel = await getHotelBySlug(slug);
   } catch (err) {
     if (err instanceof ApiError && err.status === 404) {
-      return { title: t("index.meta_title") };
+      return buildPageMetadata({
+        title: t("index.meta_title"),
+        locale,
+        path: `${CLIENT_ROUTES.hotels}/${slug}`,
+      });
     }
     throw err;
   }
@@ -75,19 +80,21 @@ export default async function HotelDetailPage({ params, searchParams }) {
         ]}
       />
       <section className="relative min-h-[52vh] overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image
           src={
             hotel.thumbnail_url ||
             gallery[0] ||
             "/assets/client/images/city_imgs/sapa.jpg"
           }
           alt={hotel.name}
-          className="absolute inset-0 h-full w-full object-cover"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
         />
         <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/35 to-black/20" />
-        <div className="relative container mx-auto flex min-h-[52vh] max-w-7xl flex-col justify-end px-4 pb-10 pt-24 text-white">
-          <p className="kx-section-label text-brand-300">{t("detail.eyebrow")}</p>
+        <div className="ksb-container relative flex min-h-[52vh] flex-col justify-end pb-10 pt-24 text-white">
+          <p className="ksb-section-label text-brand-300">{t("detail.eyebrow")}</p>
           <h1 className="mt-2 max-w-4xl font-display text-4xl font-extrabold md:text-6xl">
             {hotel.name}
           </h1>
@@ -101,13 +108,18 @@ export default async function HotelDetailPage({ params, searchParams }) {
         {gallery.length > 1 ? (
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
             {gallery.slice(0, 8).map((src) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
+              <div
                 key={src}
-                src={src}
-                alt=""
-                className="h-36 w-full object-cover md:h-44"
-              />
+                className="relative h-36 w-full overflow-hidden rounded-sm border border-line md:h-44"
+              >
+                <Image
+                  src={src}
+                  alt=""
+                  fill
+                  sizes="(min-width: 768px) 25vw, 50vw"
+                  className="object-cover"
+                />
+              </div>
             ))}
           </div>
         ) : null}
@@ -154,17 +166,20 @@ export default async function HotelDetailPage({ params, searchParams }) {
                   key={room.id}
                   className="grid gap-4 border border-line bg-white p-4 md:grid-cols-[180px_1fr_auto] md:p-5"
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={
-                      room.thumbnail_url ||
-                      normalizeImageList(room.image_list_url)[0] ||
-                      hotel.thumbnail_url ||
-                      "/assets/client/images/city_imgs/sapa.jpg"
-                    }
-                    alt={room.name}
-                    className="h-40 w-full object-cover md:h-full"
-                  />
+                  <div className="relative h-40 w-full min-h-[160px] overflow-hidden rounded-sm border border-line md:h-full">
+                    <Image
+                      src={
+                        room.thumbnail_url ||
+                        normalizeImageList(room.image_list_url)[0] ||
+                        hotel.thumbnail_url ||
+                        "/assets/client/images/city_imgs/sapa.jpg"
+                      }
+                      alt={room.name}
+                      fill
+                      sizes="(min-width: 768px) 180px, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
                   <div>
                     <h3 className="font-display text-xl font-extrabold">{room.name}</h3>
                     <p className="mt-1 text-sm text-muted">
@@ -189,13 +204,13 @@ export default async function HotelDetailPage({ params, searchParams }) {
                         {formatMoney(room.base_price, locale)}
                       </p>
                     ) : null}
-                    <p className="kx-price text-2xl font-extrabold">
+                    <p className="ksb-price text-2xl font-extrabold text-brand-600">
                       {formatMoney(room.sale_price, locale)}
                     </p>
                     <p className="text-xs text-muted">{t("detail.per_night")}</p>
                     <Link
                       href={`${bookingBase}?${qs.toString()}`}
-                      className="kx-btn-primary px-4 text-sm"
+                      className="ksb-btn-primary px-5 text-sm"
                     >
                       {t("detail.book_room")}
                     </Link>

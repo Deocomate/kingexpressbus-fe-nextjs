@@ -76,6 +76,7 @@ npm install
 | `npm run start` | Chạy ứng dụng đã được build |
 | `npm run lint` | Kiểm tra cú pháp & quy chuẩn code bằng ESLint |
 | `npm run check:i18n` | Kiểm tra đồng bộ key giữa các ngôn ngữ (`en.json` vs `vi.json`) |
+| `npm run test:e2e` | Chạy bộ kiểm thử E2E Playwright đa thiết bị & responsive smoke |
 
 ---
 

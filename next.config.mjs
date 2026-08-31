@@ -21,9 +21,43 @@ const ADMIN_CSP = [
   "object-src 'none'",
 ].join("; ");
 
+let parsedApiUrl;
+try {
+  parsedApiUrl = new URL(apiOrigin);
+} catch {
+  parsedApiUrl = new URL("http://localhost:8000");
+}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "standalone",
+  images: {
+    formats: ["image/avif", "image/webp"],
+    deviceSizes: [360, 390, 414, 640, 768, 1024, 1280, 1536, 1920],
+    remotePatterns: [
+      {
+        protocol: parsedApiUrl.protocol.replace(":", "") || "http",
+        hostname: parsedApiUrl.hostname || "localhost",
+        port: parsedApiUrl.port || undefined,
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "**.kingexpressbus.com",
+        pathname: "/**",
+      },
+      {
+        protocol: "http",
+        hostname: "localhost",
+        pathname: "/**",
+      },
+      {
+        protocol: "http",
+        hostname: "127.0.0.1",
+        pathname: "/**",
+      },
+    ],
+  },
   async headers() {
     const adminCspHeader = {
       key: "Content-Security-Policy",

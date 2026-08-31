@@ -59,7 +59,7 @@ export function BookingSuccessAccountCta({
           </p>
           <Link
             href={registerHref}
-            className="kx-btn-primary mt-4 inline-flex items-center gap-2 px-4 py-2.5 text-sm"
+            className="ksb-btn-primary mt-4 inline-flex items-center gap-2 px-4 py-2.5 text-sm"
           >
             <span>{t("account_cta_button")}</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

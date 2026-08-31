@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Clock3 } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -26,8 +27,8 @@ export default async function ToursIndexPage({ params }) {
   return (
     <main className="bg-page text-ink">
       <section className="booking-hero ksb-section-hero px-4 text-white">
-        <div className="container mx-auto max-w-7xl py-6 md:py-10">
-          <p className="kx-section-label text-brand-300">{t("index.eyebrow")}</p>
+        <div className="ksb-container py-6 md:py-10">
+          <p className="ksb-section-label text-brand-300">{t("index.eyebrow")}</p>
           <h1 className="mt-2 max-w-3xl font-display text-3xl font-extrabold md:text-5xl">
             {t("index.title")}
           </h1>
@@ -46,15 +47,18 @@ export default async function ToursIndexPage({ params }) {
                 href={`${localePath(locale, CLIENT_ROUTES.tours)}/${tour.slug}`}
                 className="group overflow-hidden border border-line bg-white transition hover:border-brand-400"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={
-                    tour.thumbnail_url ||
-                    "/assets/client/images/city_imgs/sapa.jpg"
-                  }
-                  alt={tour.name}
-                  className="h-52 w-full object-cover transition duration-500 group-hover:scale-105"
-                />
+                <div className="relative h-52 w-full overflow-hidden">
+                  <Image
+                    src={
+                      tour.thumbnail_url ||
+                      "/assets/client/images/city_imgs/sapa.jpg"
+                    }
+                    alt={tour.name}
+                    fill
+                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                    className="object-cover transition duration-500 group-hover:scale-105"
+                  />
+                </div>
                 <div className="space-y-2 p-5">
                   <h2 className="font-display text-xl font-extrabold group-hover:text-brand-700">
                     {tour.name}
@@ -69,7 +73,7 @@ export default async function ToursIndexPage({ params }) {
                       <Clock3 className="h-3.5 w-3.5 text-brand-600" />
                       {tour.duration_label || t("index.duration_tba")}
                     </span>
-                    <span className="kx-price font-extrabold">
+                    <span className="ksb-price font-extrabold">
                       {formatMoney(tour.base_price, locale)}
                     </span>
                   </div>

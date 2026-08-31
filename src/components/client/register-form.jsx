@@ -182,8 +182,8 @@ export function RegisterForm({
   }
 
   return (
-    <section className="relative flex min-h-[calc(100vh-4rem)] items-center justify-center overflow-hidden bg-page px-4 py-10 sm:px-6 lg:px-8">
-      <div className="relative z-10 grid w-full max-w-6xl grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-14">
+    <section className="relative flex min-h-[calc(100dvh-4rem)] items-center justify-center overflow-hidden bg-page px-4 py-10 sm:px-6 lg:px-8">
+      <div className="relative z-elevated grid w-full max-w-6xl grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-14">
         <div className="hidden space-y-8 pr-6 text-ink lg:block">
           <div>
             <span className="inline-flex items-center rounded-sm bg-brand-600 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">
@@ -199,7 +199,7 @@ export function RegisterForm({
             </p>
           </div>
           <div className="grid gap-4">
-            <div className="kx-panel flex items-start gap-4 p-4">
+            <div className="ksb-panel flex items-start gap-4 p-4">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm bg-accent-500 text-white">
                 <Coins className="h-5 w-5" aria-hidden="true" />
               </div>
@@ -212,7 +212,7 @@ export function RegisterForm({
                 </p>
               </div>
             </div>
-            <div className="kx-panel flex items-start gap-4 p-4">
+            <div className="ksb-panel flex items-start gap-4 p-4">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm bg-brand-600 text-white">
                 <Tag className="h-5 w-5" aria-hidden="true" />
               </div>
@@ -228,7 +228,7 @@ export function RegisterForm({
           </div>
         </div>
 
-        <div className="kx-panel-strong relative mx-auto w-full max-w-lg overflow-hidden p-7 sm:p-9 lg:ml-auto">
+        <div className="ksb-panel-strong relative mx-auto w-full max-w-lg overflow-hidden p-7 sm:p-9 lg:ml-auto">
           <div className="absolute left-0 top-0 h-0.5 w-full bg-accent-500" />
           {step === "register" ? (
             <>
@@ -258,7 +258,7 @@ export function RegisterForm({
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="kx-form-control w-full py-3.5 pl-11 pr-4 font-medium placeholder:text-neutral-400"
+                      className="ksb-form-control w-full py-3.5 pl-11 pr-4 font-medium placeholder:text-neutral-400"
                       placeholder="Nguyễn Văn A"
                       autoComplete="name"
                       autoFocus={!initialName}
@@ -289,7 +289,7 @@ export function RegisterForm({
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="kx-form-control w-full py-3.5 pl-11 pr-4 font-medium placeholder:text-neutral-400"
+                      className="ksb-form-control w-full py-3.5 pl-11 pr-4 font-medium placeholder:text-neutral-400"
                       placeholder="email@example.com"
                       autoComplete="email"
                     />
@@ -323,7 +323,7 @@ export function RegisterForm({
                       type="tel"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="kx-form-control w-full py-3.5 pl-11 pr-4 font-medium placeholder:text-neutral-400"
+                      className="ksb-form-control w-full py-3.5 pl-11 pr-4 font-medium placeholder:text-neutral-400"
                       placeholder="0912 345 678"
                       autoComplete="tel"
                     />
@@ -354,7 +354,7 @@ export function RegisterForm({
                         type="password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
-                        className="kx-form-control w-full py-3.5 pl-11 pr-4 font-medium placeholder:text-neutral-400"
+                        className="ksb-form-control w-full py-3.5 pl-11 pr-4 font-medium placeholder:text-neutral-400"
                         placeholder="••••••••"
                         autoComplete="new-password"
                       />
@@ -392,7 +392,7 @@ export function RegisterForm({
                         onChange={(e) =>
                           setPasswordConfirmation(e.target.value)
                         }
-                        className="kx-form-control w-full py-3.5 pl-11 pr-4 font-medium placeholder:text-neutral-400"
+                        className="ksb-form-control w-full py-3.5 pl-11 pr-4 font-medium placeholder:text-neutral-400"
                         placeholder="••••••••"
                         autoComplete="new-password"
                       />
@@ -404,7 +404,7 @@ export function RegisterForm({
                   type="submit"
                   disabled={submitting}
                   aria-busy={submitting}
-                  className="kx-btn-primary mt-1 w-full py-3.5 disabled:opacity-60"
+                  className="ksb-btn-primary mt-1 w-full py-3.5 disabled:opacity-60"
                 >
                   <span className="flex items-center justify-center gap-2">
                     <UserPlus className="h-4 w-4" aria-hidden="true" />
@@ -464,7 +464,7 @@ export function RegisterForm({
                         onChange={(e) => setDigitAt(index, e.target.value)}
                         onKeyDown={(e) => onDigitKeyDown(index, e)}
                         onPaste={onDigitPaste}
-                        className="kx-form-control h-14 w-full max-w-16 text-center text-2xl font-bold tracking-widest"
+                        className="ksb-form-control h-14 w-full max-w-16 text-center text-2xl font-bold tracking-widest"
                         aria-label={tVerify("digit_aria", { n: index + 1 })}
                         autoFocus={index === 0}
                       />
@@ -482,7 +482,7 @@ export function RegisterForm({
                   type="submit"
                   disabled={submitting}
                   aria-busy={submitting}
-                  className="kx-btn-primary w-full py-3.5 disabled:opacity-60"
+                  className="ksb-btn-primary w-full py-3.5 disabled:opacity-60"
                 >
                   <span className="flex items-center justify-center gap-2">
                     <span>

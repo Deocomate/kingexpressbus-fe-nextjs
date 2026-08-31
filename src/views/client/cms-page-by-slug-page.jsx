@@ -74,7 +74,7 @@ export default async function CmsPage({ params }) {
         updatedAtDisplay={updatedAtDisplay}
       />
       <section className="ksb-section px-4">
-        <div className="container mx-auto grid max-w-7xl grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
+        <div className="ksb-container grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
           <article className="space-y-5 rounded-sm border border-amber-100 bg-white p-5 md:p-7 lg:col-span-8">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-amber-100 pb-4">
               <div>
@@ -94,7 +94,7 @@ export default async function CmsPage({ params }) {
             </div>
 
             <div
-              className="page-content-prose kx-prose max-w-none"
+              className="page-content-prose ksb-prose max-w-none"
               dangerouslySetInnerHTML={{
                 __html: content,
               }}

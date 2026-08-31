@@ -13,7 +13,7 @@ export function ContactHeroSection({
 }) {
   return (
     <section className="contact-hero-bg ksb-section-hero relative z-elevated overflow-visible px-4">
-      <div className="container mx-auto max-w-7xl">
+      <div className="ksb-container">
         <div className="max-w-3xl">
           <span className="mb-4 inline-flex items-center gap-2 rounded-sm border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-white">
             <PhoneCall className="h-3.5 w-3.5" aria-hidden="true" />

@@ -60,10 +60,10 @@ export default async function BookingCreatePage({ params, searchParams }) {
   const webProfile = await getWebProfile();
 
   return (
-    <main className="bg-page text-ink">
+    <main className="bg-page text-ink ksb-page-has-action-bar">
       <section className="booking-hero ksb-section-hero px-4 text-white">
-        <div className="container mx-auto max-w-7xl py-2 md:py-4">
-          <p className="kx-section-label text-brand-300">
+        <div className="ksb-container py-2 md:py-4">
+          <p className="ksb-section-label text-brand-300">
             {t("header_subtitle")}
           </p>
           <h1 className="mt-2 max-w-3xl text-balance font-display text-3xl font-extrabold leading-tight md:text-5xl">

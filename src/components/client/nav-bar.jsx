@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { ChevronDown, Menu, Phone, Ticket, X } from "lucide-react";
+import { useBodyScrollLock } from "@/hooks/use-body-scroll-lock";
 import { AUTH_CHANGED_EVENT, getMe, logout } from "@/services/client-auth";
 import {
   CLIENT_ROUTES,
@@ -31,6 +32,23 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, mainMenu }) {
   const [authUser, setAuthUser] = useState(null);
   const languageMenuRef = useRef(null);
   const accountMenuRef = useRef(null);
+  const mobileTriggerRef = useRef(null);
+  const mobileCloseRef = useRef(null);
+
+  useBodyScrollLock(mobileOpen);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    mobileCloseRef.current?.focus();
+    function handleKeyDown(e) {
+      if (e.key === "Escape") {
+        setMobileOpen(false);
+        mobileTriggerRef.current?.focus();
+      }
+    }
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [mobileOpen]);
 
   // usePathname (not useSearchParams) so this header stays statically
   // prerenderable; the query string is read from window at click time.
@@ -149,16 +167,16 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, mainMenu }) {
   }
   return (
     <header
-      className={`kx-header sticky top-0 border-b border-line-strong bg-white ${scrolled ? "kx-header--scrolled" : ""}`}
+      className={`ksb-header sticky top-0 border-b border-line-strong bg-white ${scrolled ? "ksb-header--scrolled" : ""}`}
     >
       {" "}
-      <div className="kx-header-top hidden border-b border-line-strong lg:block">
+      <div className="ksb-header-top hidden border-b border-line-strong lg:block">
         <div className="mx-auto flex h-9 max-w-7xl items-center justify-end gap-2 px-4">
           {hotline && (
             <>
               <a
                 href={`tel:${hotlineTel}`}
-                className="kx-header-utility inline-flex max-w-[10rem] items-center gap-1.5 truncate rounded-sm px-2 py-1"
+                className="ksb-header-utility inline-flex max-w-[10rem] items-center gap-1.5 truncate rounded-sm px-2 py-1"
               >
                 <Phone
                   className="h-2.5 w-2.5 shrink-0 text-ink/50"
@@ -175,7 +193,7 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, mainMenu }) {
               onClick={() => setLanguageOpen((v) => !v)}
               aria-expanded={languageOpen}
               aria-haspopup="listbox"
-              className="kx-header-utility inline-flex h-7 items-center gap-1 rounded-sm px-2"
+              className="ksb-header-utility inline-flex h-7 items-center gap-1 rounded-sm px-2"
             >
               <Image
                 src={currentLanguage.flag}
@@ -227,7 +245,7 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, mainMenu }) {
                 onClick={() => setAccountOpen((v) => !v)}
                 aria-expanded={accountOpen}
                 aria-haspopup="menu"
-                className="kx-header-utility inline-flex h-7 max-w-[9rem] items-center gap-1.5 rounded-sm px-2"
+                className="ksb-header-utility inline-flex h-7 max-w-[9rem] items-center gap-1.5 rounded-sm px-2"
               >
                 <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-sm bg-ink text-[9px] font-bold text-white">
                   {authUser.name.slice(0, 1).toUpperCase()}
@@ -281,13 +299,13 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, mainMenu }) {
             <>
               <Link
                 href={localePath(locale, CLIENT_ROUTES.login)}
-                className="kx-header-utility rounded-sm px-2 py-1"
+                className="ksb-header-utility rounded-sm px-2 py-1"
               >
                 {t("login")}
               </Link>
               <Link
                 href={localePath(locale, CLIENT_ROUTES.register)}
-                className="kx-btn-primary-sm"
+                className="ksb-btn-primary-sm"
               >
                 {t("register")}
               </Link>
@@ -324,7 +342,7 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, mainMenu }) {
                 <Link
                   key={item.id}
                   href={localizeMenuUrl(locale, item.url)}
-                  className={`kx-nav-link ${isActive ? "kx-nav-link--active" : ""}`}
+                  className={`ksb-nav-link ${isActive ? "ksb-nav-link--active" : ""}`}
                 >
                   {item.name}
                 </Link>
@@ -343,7 +361,7 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, mainMenu }) {
                     href={localizeMenuUrl(locale, item.url)}
                     aria-expanded={openDropdownId === item.id}
                     aria-haspopup="menu"
-                    className={`kx-nav-link inline-flex items-center gap-1 ${isActive || item.children.some((c) => isMenuItemActive(c.url)) ? "kx-nav-link--active" : ""}`}
+                    className={`ksb-nav-link inline-flex items-center gap-1 ${isActive || item.children.some((c) => isMenuItemActive(c.url)) ? "ksb-nav-link--active" : ""}`}
                   >
                     {item.name}
                     <ChevronDown
@@ -377,21 +395,22 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, mainMenu }) {
           <div className="ml-auto flex shrink-0 items-center gap-2">
             <Link
               href={localePath(locale, CLIENT_ROUTES.routesIndex)}
-              className="kx-btn-primary hidden rounded-sm px-4 py-2 text-sm sm:inline-flex"
+              className="ksb-btn-primary hidden rounded-sm px-4 py-2 text-sm sm:inline-flex"
             >
               <Ticket className="h-4 w-4" aria-hidden="true" />
               <span className="hidden md:inline">{tRoutes("cta_button")}</span>
               <span className="md:hidden">{t("search_bus")}</span>
             </Link>
             <button
+              ref={mobileTriggerRef}
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-expanded={mobileOpen}
               aria-controls="client-mobile-nav"
               aria-label={t("open_menu")}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-line-strong bg-white text-ink hover:bg-brand-50 xl:hidden"
+              className="inline-flex size-11 items-center justify-center rounded-sm border border-line-strong bg-white text-ink hover:bg-brand-50 xl:hidden"
             >
-              <Menu className="h-4 w-4" aria-hidden="true" />
+              <Menu className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -399,7 +418,10 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, mainMenu }) {
       {mobileOpen && (
         <div
           className="fixed inset-0 z-drawer min-h-dvh bg-ink/50 xl:hidden"
-          onClick={() => setMobileOpen(false)}
+          onClick={() => {
+            setMobileOpen(false);
+            mobileTriggerRef.current?.focus();
+          }}
           aria-hidden="true"
         />
       )}
@@ -408,6 +430,8 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, mainMenu }) {
         role="dialog"
         aria-modal="true"
         aria-label={t("aria_mobile")}
+        aria-hidden={!mobileOpen}
+        inert={!mobileOpen}
         className={`fixed right-0 top-0 z-modal flex min-h-dvh w-[88vw] max-w-sm flex-col overflow-y-auto border-l border-line-strong bg-white shadow-card transition-transform duration-300 xl:hidden ${mobileOpen ? "translate-x-0" : "translate-x-full"}`}
       >
         <div className="flex items-center justify-between border-b border-line-strong px-4 py-3">
@@ -425,12 +449,16 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, mainMenu }) {
             </p>
           </div>
           <button
+            ref={mobileCloseRef}
             type="button"
-            onClick={() => setMobileOpen(false)}
+            onClick={() => {
+              setMobileOpen(false);
+              mobileTriggerRef.current?.focus();
+            }}
             aria-label={t("close_menu")}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-line-strong text-ink/60 hover:bg-brand-50 hover:text-ink"
+            className="inline-flex size-11 shrink-0 items-center justify-center rounded-sm border border-line-strong text-ink/60 hover:bg-brand-50 hover:text-ink"
           >
-            <X className="h-3.5 w-3.5" aria-hidden="true" />
+            <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
         <div className="flex-1 overflow-y-auto px-3 py-3">
@@ -486,7 +514,7 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, mainMenu }) {
             <Link
               href={localePath(locale, CLIENT_ROUTES.routesIndex)}
               onClick={() => setMobileOpen(false)}
-              className="kx-btn-primary flex w-full items-center justify-center gap-2 rounded-sm py-3 text-sm"
+              className="ksb-btn-primary flex w-full items-center justify-center gap-2 rounded-sm py-3 text-sm"
             >
               <Ticket className="h-4 w-4" aria-hidden="true" />
               {tRoutes("cta_button")}
@@ -502,7 +530,7 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, mainMenu }) {
               </Link>
               <Link
                 href={localePath(locale, CLIENT_ROUTES.register)}
-                className="kx-btn-primary rounded-sm py-2.5 text-center text-sm"
+                className="ksb-btn-primary rounded-sm py-2.5 text-center text-sm"
               >
                 {t("register")}
               </Link>

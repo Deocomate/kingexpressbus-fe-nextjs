@@ -5,13 +5,13 @@ import { CLIENT_ROUTES, localePath } from "@/services/client-routes";
 export function AboutCtaSection({ t, locale }) {
   return (
     <section className="about-cta-band px-4 py-14 md:py-16">
-      <div className="container mx-auto max-w-7xl">
+      <div className="ksb-container">
         <div className="grid items-center gap-8 text-white lg:grid-cols-[1.15fr_0.85fr]">
           <div>
             <p className="inline-flex border-l-2 border-accent pl-3 text-xs font-extrabold uppercase tracking-[0.04em] text-accent">
               {t("about_page.cta.label")}
             </p>
-            <h2 className="ksb-text-balance mt-4 font-display text-3xl font-extrabold leading-tight md:text-5xl">
+            <h2 className="text-balance mt-4 font-display text-3xl font-extrabold leading-tight md:text-5xl">
               {t("about_page.cta.title")}
             </h2>
             <p className="mt-4 max-w-2xl text-base leading-8 text-slate-300">

@@ -92,7 +92,7 @@ export function ContactSupportSection({
 
   return (
     <section className="ksb-section px-4">
-      <div className="container mx-auto grid max-w-7xl grid-cols-1 gap-6 lg:grid-cols-12">
+      <div className="ksb-container grid grid-cols-1 gap-6 lg:grid-cols-12">
         <article className="rounded-sm border border-amber-100 bg-white p-5 md:p-7 lg:col-span-7">
           <p className="text-xs font-bold uppercase tracking-wider text-primary-600">
             {t("headings.support_channels")}

@@ -1,3 +1,6 @@
+import { format as formatFns } from "date-fns";
+import { enUS, vi } from "date-fns/locale";
+
 /** Shared display helpers for client booking/route surfaces. */
 
 const FALLBACK_BUS_IMAGE = "/assets/client/images/kingexpressbus/sleeper/1.jpg";
@@ -6,6 +9,58 @@ const FALLBACK_CITY_IMAGE = "/assets/client/images/city_imgs/ha-noi.jpg";
 export function formatMoney(amount, locale) {
   const n = Number(amount) || 0;
   return `${n.toLocaleString(locale === "vi" ? "vi-VN" : "en-US")}đ`;
+}
+
+export function toIsoDate(date) {
+  if (!date) return "";
+  const d = date instanceof Date ? date : new Date(date);
+  if (Number.isNaN(d.getTime())) return "";
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+/** IANA zone the business operates in. */
+const BUSINESS_TIME_ZONE = "Asia/Ho_Chi_Minh";
+
+const businessDateFormatter = new Intl.DateTimeFormat("en-CA", {
+  timeZone: BUSINESS_TIME_ZONE,
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
+/**
+ * Today's date in the business timezone as YYYY-MM-DD.
+ * Independent of the host timezone, so server render and hydration agree.
+ */
+export function todayIso(now = new Date()) {
+  const parts = businessDateFormatter.formatToParts(now);
+  const part = (type) => parts.find((item) => item.type === type)?.value ?? "";
+  return `${part("year")}-${part("month")}-${part("day")}`;
+}
+
+export function parseIsoDate(iso) {
+  if (!iso || typeof iso !== "string") return undefined;
+  const parts = iso.split("-").map(Number);
+  if (parts.length !== 3 || parts.some(Number.isNaN)) return undefined;
+  const [year, month, day] = parts;
+  const date = new Date(year, month - 1, day, 0, 0, 0, 0);
+  return Number.isNaN(date.getTime()) ? undefined : date;
+}
+
+export function dateFnsLocaleFor(locale) {
+  return locale === "en" ? enUS : vi;
+}
+
+export function formatDisplayDate(iso, locale = "vi") {
+  const date = parseIsoDate(iso);
+  if (!date) return "";
+  if (locale === "en") {
+    return formatFns(date, "dd MMM yyyy", { locale: enUS });
+  }
+  return formatFns(date, "dd/MM/yyyy", { locale: vi });
 }
 
 export function formatIsoDate(iso) {

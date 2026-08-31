@@ -58,7 +58,7 @@ export function RouteFilterFields({
             }
             min={0}
             inputMode="numeric"
-            className="kx-form-control w-full px-4 py-2.5 text-sm"
+            className="ksb-form-control w-full px-4 py-2.5 text-sm"
           />
           <span className="text-line-strong">-</span>
           <input
@@ -70,7 +70,7 @@ export function RouteFilterFields({
             }
             min={0}
             inputMode="numeric"
-            className="kx-form-control w-full px-4 py-2.5 text-sm"
+            className="ksb-form-control w-full px-4 py-2.5 text-sm"
           />
         </div>
       </div>

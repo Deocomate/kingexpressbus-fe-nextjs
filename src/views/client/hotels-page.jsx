@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { MapPinned } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -26,8 +27,8 @@ export default async function HotelsIndexPage({ params }) {
   return (
     <main className="bg-page text-ink">
       <section className="booking-hero ksb-section-hero px-4 text-white">
-        <div className="container mx-auto max-w-7xl py-6 md:py-10">
-          <p className="kx-section-label text-brand-300">{t("index.eyebrow")}</p>
+        <div className="ksb-container py-6 md:py-10">
+          <p className="ksb-section-label text-brand-300">{t("index.eyebrow")}</p>
           <h1 className="mt-2 max-w-3xl font-display text-3xl font-extrabold md:text-5xl">
             {t("index.title")}
           </h1>
@@ -51,12 +52,15 @@ export default async function HotelsIndexPage({ params }) {
                   href={`${localePath(locale, CLIENT_ROUTES.hotels)}/${hotel.slug}`}
                   className="group overflow-hidden border border-line bg-white transition hover:border-brand-400"
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={thumb}
-                    alt={hotel.name}
-                    className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105"
-                  />
+                  <div className="relative aspect-[4/3] w-full overflow-hidden">
+                    <Image
+                      src={thumb}
+                      alt={hotel.name}
+                      fill
+                      sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                      className="object-cover transition duration-500 group-hover:scale-105"
+                    />
+                  </div>
                   <div className="space-y-2 p-4">
                     <h2 className="font-display text-xl font-extrabold text-ink group-hover:text-brand-700">
                       {hotel.name}
