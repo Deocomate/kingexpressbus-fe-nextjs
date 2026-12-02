@@ -45,7 +45,19 @@ File compose này thiết lập:
 ```bash
 docker-compose -f docker-compose.production.yml up --build -d
 ```
-Môi trường production bật chế độ tự động khôi phục (`restart: always`) và kết nối trực tiếp vào Docker network nội bộ chung với FastAPI backend container.
+Service `web` chỉ dùng `expose: 3000` (không publish port ra host → không trùng port với app khác), `restart: unless-stopped`, healthcheck kiểm tra Next.js server có phản hồi HTTP.
+
+### 2.4. Triển khai trên Coolify
+
+1. **New Resource → Docker Compose**, chọn repo `kingexpressbus-fe-nextjs`, branch `main`, Docker Compose Location: `/docker-compose.production.yml`.
+2. **Environment Variables** (đã có giá trị mặc định, chỉ sửa khi khác):
+   - `NEXT_PUBLIC_API_URL` — URL public của backend (mặc định `https://api.kingexpressbus.com`).
+   - `NEXT_PUBLIC_SITE_URL` — domain frontend (mặc định `https://kingexpressbus.com`).
+   - `API_INTERNAL_URL` — URL backend cho SSR (mặc định giống `NEXT_PUBLIC_API_URL`).
+3. **Domains** của service `web`: `https://kingexpressbus.com:3000` (thêm `https://www.kingexpressbus.com:3000` nếu dùng www).
+4. Deploy. `NEXT_PUBLIC_*` được build vào bundle → đổi giá trị thì phải redeploy.
+
+Backend phải cho phép origin của frontend trong `CORS_ORIGINS`.
 
 ---
 

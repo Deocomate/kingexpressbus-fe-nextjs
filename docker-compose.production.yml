@@ -1,19 +1,31 @@
 # Frontend — Coolify / production
-# Domain: https://kingexpressbus.com
-# Usage: point Coolify at this file (compose root = this repo folder).
+# Coolify: Docker Compose build pack, compose file = /docker-compose.production.yml
+# Domain: set on service `web` → https://kingexpressbus.com:3000 (port 3000 inside the container).
+# `expose` only — no host port is published, so nothing clashes on the server.
+#
+# ${VAR} values appear in Coolify → Environment Variables (defaults below).
+# NEXT_PUBLIC_* are baked into the browser bundle at build time → redeploy after changing.
 services:
   web:
     build:
       context: .
       dockerfile: Dockerfile
       args:
-        NEXT_PUBLIC_API_URL: https://api.kingexpressbus.com
-        NEXT_PUBLIC_SITE_URL: https://kingexpressbus.com
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-https://api.kingexpressbus.com}
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://kingexpressbus.com}
     expose:
       - "3000"
     environment:
-      NEXT_PUBLIC_API_URL: https://api.kingexpressbus.com
-      NEXT_PUBLIC_SITE_URL: https://kingexpressbus.com
-      # Separate BE app — public API URL (or Coolify internal URL if linked)
-      API_INTERNAL_URL: https://api.kingexpressbus.com
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-https://api.kingexpressbus.com}
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://kingexpressbus.com}
+      # Server-side rendering → API. Backend is deployed separately, so use its public URL
+      # (or a Coolify internal URL if both apps share a network).
+      API_INTERNAL_URL: ${API_INTERNAL_URL:-https://api.kingexpressbus.com}
+    healthcheck:
+      # Healthy = Next.js server answers HTTP (any status), independent of API availability.
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(()=>process.exit(0)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
     restart: unless-stopped

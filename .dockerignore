@@ -5,4 +5,11 @@ node_modules
 plans
 docs
 *.md
-.env*.local
+# Never ship local env files into the image (values come from build args / Coolify)
+.env
+.env.*
+!.env.example
+*.pem
+playwright-report
+test-results
+e2e
