@@ -239,8 +239,10 @@
     },
     "route_show": {
       "meta_title": "Route Information",
-      "meta_title_dynamic": ":name Bus Tickets",
-      "meta_description_dynamic": "Book tickets for the :name route with King Express Bus.",
+      "meta_title_dynamic": "{name} Sleeper Bus - Limousine & VIP Cabin | King Express Bus",
+      "meta_description_dynamic": "Book sleeper bus, limousine and VIP cabin tickets for {name} with King Express Bus.",
+      "meta_description_price": " Fares from {price}.",
+      "meta_description_duration": " Travel time about {duration}.",
       "hero_brand": "King Express Bus Route",
       "hero_origin": "Origin",
       "hero_destination": "Destination",
@@ -941,7 +943,7 @@
       },
       "verify": {
         "title": "Verify your email",
-        "subtitle": "Enter the 4-digit code sent to {email}.",
+        "subtitle": "Enter the 6-digit code sent to {email}.",
         "code_label": "Verification code",
         "digit_aria": "Digit {n}",
         "submit": "Confirm and sign in",

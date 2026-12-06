@@ -7,6 +7,7 @@ import { getMenus, getWebProfile } from "@/services/client-api";
 import { NavBar } from "@/components/client/nav-bar";
 import { Footer } from "@/components/client/footer";
 import { FloatingContact } from "@/components/client/floating-contact";
+import { RootDocument, rootMetadata, rootViewport } from "@/components/root-document";
 import {
   JsonLd,
   SITE_NAME,
@@ -39,6 +40,8 @@ function buildMainMenu(dynamicItems, t) {
   return [...staticPrefix, ...dynamicItems, ...staticSuffix];
 }
 
+export const viewport = rootViewport;
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
@@ -54,15 +57,17 @@ export async function generateMetadata({ params }) {
   const t = await getTranslations({ locale, namespace: "client.home" });
   // Defaults only — page-level generateMetadata owns canonical / hreflang.
   return {
+    ...rootMetadata,
     title: webProfile.title || t("meta.title_default") || SITE_NAME,
     description:
       webProfile.description || t("meta.description_default") || undefined,
     openGraph: {
+      ...rootMetadata.openGraph,
       siteName: SITE_NAME,
       locale: locale === "en" ? "en_US" : "vi_VN",
       images: webProfile.logo_url
         ? [{ url: webProfile.logo_url }]
-        : undefined,
+        : rootMetadata.openGraph.images,
     },
   };
 }
@@ -75,8 +80,9 @@ export default async function ClientLocaleLayout({ children, params }) {
   setRequestLocale(locale);
   const [messages, webProfile, menus, tMenu] = await Promise.all([
     getMessages(),
-    getWebProfile(),
-    getMenus(),
+    // Chrome data must never take the whole site down when the API blips.
+    getWebProfile().catch(() => ({})),
+    getMenus().catch(() => []),
     getTranslations({ locale, namespace: "client.menu" }),
   ]);
   const mainMenu = buildMainMenu(menus, tMenu);
@@ -85,6 +91,7 @@ export default async function ClientLocaleLayout({ children, params }) {
     webProfile.logo_url || "/assets/client/images/web-information/logo.jpg";
   const orgJsonLd = buildOrganizationWebsiteJsonLd(webProfile, locale);
   return (
+    <RootDocument lang={locale}>
     <NextIntlClientProvider messages={messages}>
       <JsonLd data={orgJsonLd} />
       <div className="flex min-h-screen flex-col bg-page text-ink">
@@ -100,5 +107,6 @@ export default async function ClientLocaleLayout({ children, params }) {
         <FloatingContact locale={locale} webProfile={webProfile} />
       </div>
     </NextIntlClientProvider>
+    </RootDocument>
   );
 }

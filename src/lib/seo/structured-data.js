@@ -138,5 +138,15 @@ export function buildRouteJsonLd(route, locale, path) {
       name: SITE_NAME,
       url: siteUrl,
     },
+    offers:
+      route.price_default > 0
+        ? {
+            "@type": "Offer",
+            price: route.price_default,
+            priceCurrency: "VND",
+            availability: "https://schema.org/InStock",
+            url: `${siteUrl}${localePath(locale, path)}`,
+          }
+        : undefined,
   };
 }

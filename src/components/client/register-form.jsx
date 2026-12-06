@@ -25,7 +25,9 @@ import {
 } from "@/services/client-auth";
 import { CLIENT_ROUTES, localePath } from "@/services/client-routes";
 
-/** Register form with 4-digit email verification step. */
+/** Register form with 6-digit email verification step. */
+const CODE_LENGTH = 6;
+const emptyCode = () => Array(CODE_LENGTH).fill("");
 export function RegisterForm({
   locale,
   redirectTo,
@@ -46,7 +48,7 @@ export function RegisterForm({
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
   const [passwordConfirmation, setPasswordConfirmation] = useState("");
-  const [codeDigits, setCodeDigits] = useState(["", "", "", ""]);
+  const [codeDigits, setCodeDigits] = useState(emptyCode);
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [resending, setResending] = useState(false);
@@ -99,7 +101,7 @@ export function RegisterForm({
         phone: phone.trim() || undefined,
       });
       setStep("verify");
-      setCodeDigits(["", "", "", ""]);
+      setCodeDigits(emptyCode());
       setResendNote("");
     } catch (err) {
       if (err instanceof ApiError) {
@@ -123,7 +125,7 @@ export function RegisterForm({
     const next = [...codeDigits];
     next[index] = digit;
     setCodeDigits(next);
-    if (digit && index < 3) {
+    if (digit && index < CODE_LENGTH - 1) {
       codeRefs.current[index + 1]?.focus();
     }
   }
@@ -139,18 +141,18 @@ export function RegisterForm({
     const pasted = event.clipboardData
       .getData("text")
       .replace(/\D/g, "")
-      .slice(0, 4);
+      .slice(0, CODE_LENGTH);
     if (!pasted) return;
-    const next = ["", "", "", ""];
+    const next = emptyCode();
     for (let i = 0; i < pasted.length; i += 1) next[i] = pasted[i];
     setCodeDigits(next);
-    codeRefs.current[Math.min(pasted.length, 3)]?.focus();
+    codeRefs.current[Math.min(pasted.length, CODE_LENGTH - 1)]?.focus();
   }
 
   async function handleVerify(e) {
     e.preventDefault();
     const code = codeDigits.join("");
-    if (!/^\d{4}$/.test(code)) {
+    if (code.length !== CODE_LENGTH || !/^\d+$/.test(code)) {
       setErrors({ code: tVerify("code_invalid") });
       return;
     }
@@ -449,7 +451,7 @@ export function RegisterForm({
                   <label className="mb-3 block text-sm font-semibold text-neutral-700">
                     {tVerify("code_label")}
                   </label>
-                  <div className="flex justify-between gap-2 sm:gap-3">
+                  <div className="flex justify-between gap-1.5 sm:gap-3">
                     {codeDigits.map((digit, index) => (
                       <input
                         key={index}
@@ -464,7 +466,7 @@ export function RegisterForm({
                         onChange={(e) => setDigitAt(index, e.target.value)}
                         onKeyDown={(e) => onDigitKeyDown(index, e)}
                         onPaste={onDigitPaste}
-                        className="ksb-form-control h-14 w-full max-w-16 text-center text-2xl font-bold tracking-widest"
+                        className="ksb-form-control h-12 w-full min-w-0 max-w-14 px-0 text-center text-xl sm:h-14 sm:text-2xl font-bold tracking-widest"
                         aria-label={tVerify("digit_aria", { n: index + 1 })}
                         autoFocus={index === 0}
                       />

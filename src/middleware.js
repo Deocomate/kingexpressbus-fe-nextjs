@@ -21,18 +21,7 @@ export default function middleware(request) {
     return NextResponse.next();
   }
 
-  const response = intlMiddleware(request);
-
-  // app/layout.tsx's <html> lives outside the [locale] segment (shared with
-  // unprefixed /quan-tri), so it can't read the locale param directly.
-  // Forward it as a response header instead; the root layout reads it via
-  // next/headers to set <html lang> server-side, not just after hydration.
-  const firstSegment = pathname.split("/")[1];
-  const resolvedLocale = routing.locales.includes(firstSegment)
-    ? firstSegment
-    : routing.defaultLocale;
-  response.headers.set("x-app-locale", resolvedLocale);
-  return response;
+  return intlMiddleware(request);
 }
 
 export const config = {

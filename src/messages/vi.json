@@ -239,8 +239,10 @@
     },
     "route_show": {
       "meta_title": "Thông tin tuyến xe",
-      "meta_title_dynamic": "Vé xe :name",
-      "meta_description_dynamic": "Đặt vé tuyến :name của King Express Bus.",
+      "meta_title_dynamic": "Xe giường nằm {name} - Limousine, cabin VIP | King Express Bus",
+      "meta_description_dynamic": "Đặt vé xe giường nằm, limousine, cabin VIP tuyến {name} với King Express Bus.",
+      "meta_description_price": " Giá vé từ {price}.",
+      "meta_description_duration": " Thời gian di chuyển khoảng {duration}.",
       "hero_brand": "Tuyến xe King Express Bus",
       "hero_origin": "Điểm xuất phát",
       "hero_destination": "Điểm đến",
@@ -941,7 +943,7 @@
       },
       "verify": {
         "title": "Xác thực email",
-        "subtitle": "Nhập mã 4 số đã gửi tới {email}.",
+        "subtitle": "Nhập mã 6 số đã gửi tới {email}.",
         "code_label": "Mã xác thực",
         "digit_aria": "Chữ số {n}",
         "submit": "Xác nhận và đăng nhập",

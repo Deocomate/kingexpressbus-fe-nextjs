@@ -143,12 +143,12 @@ export function getPaymentStatus(code) {
   return apiFetch(`/payments/status/${encodeURIComponent(code)}`);
 }
 /** @param {string} code @returns {Promise<SepayCheckoutOut | SepayAlreadyPaid>} */
-export function getSepayCheckout(code) {
-  return apiFetch(`/payments/sepay/checkout/${encodeURIComponent(code)}`);
+export function getSepayCheckout(code, init) {
+  return apiFetch(`/payments/sepay/checkout/${encodeURIComponent(code)}`, init);
 }
 /** @param {string} code @returns {Promise<SepayReturnOut>} */
-export function getSepayReturn(code) {
-  return apiFetch(`/payments/sepay/return/${encodeURIComponent(code)}`);
+export function getSepayReturn(code, init) {
+  return apiFetch(`/payments/sepay/return/${encodeURIComponent(code)}`, init);
 }
 export function listMyBookings() {
   return apiFetch("/bookings/mine", {

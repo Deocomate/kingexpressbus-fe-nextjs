@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { ApiError } from "@/services/api-base";
 import { getSepayCheckout } from "@/services/booking-api";
+import { forwardedClientHeaders } from "@/services/forwarded-client-headers";
 import { SepayAutoSubmitForm } from "@/components/client/sepay-auto-submit-form";
 import { localePath, CLIENT_ROUTES } from "@/services/client-routes";
 import messagesVi from "@/messages/vi.json";
@@ -12,7 +13,9 @@ export default async function SepayRedirectPage({ params }) {
   const { code } = await params;
   let result;
   try {
-    result = await getSepayCheckout(code);
+    result = await getSepayCheckout(code, {
+      headers: await forwardedClientHeaders(),
+    });
   } catch (err) {
     const message =
       err instanceof ApiError &&

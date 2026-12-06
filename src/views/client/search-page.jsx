@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { listRoutes } from "@/services/booking-api";
 import { CLIENT_ROUTES, localePath } from "@/services/client-routes";
 import { buildPageMetadata } from "@/lib/seo";
+import { todayIso } from "@/utils/client-format";
 
 /**
  * `/tim-kiem` search redirect: given origin/destination province ids and a
@@ -32,7 +33,7 @@ export default async function SearchRedirectPage({ params, searchParams }) {
   const originId = sp.origin_id ? Number(sp.origin_id) : null;
   const destinationId = sp.destination_id ? Number(sp.destination_id) : null;
   const date =
-    sp.date ?? sp.departure_date ?? new Date().toISOString().slice(0, 10);
+    sp.date ?? sp.departure_date ?? todayIso();
   if (originId && destinationId) {
     const routes = await listRoutes({
       originProvinceId: originId,

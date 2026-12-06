@@ -1,19 +1,23 @@
-import { headers } from "next/headers";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import {
   DEFAULT_OG_IMAGE,
   SITE_NAME,
   getSiteUrl,
   toAbsoluteUrl,
 } from "@/lib/seo";
-import "./globals.css";
+import "@/app/globals.css";
+
+/*
+ * The app has several root layouts (client [locale], admin, bare SePay
+ * pages) instead of one app/layout. Each renders <RootDocument> with a
+ * static `lang`, so no layout needs request headers and pages can be
+ * statically rendered / ISR-cached.
+ */
 
 const siteUrl = getSiteUrl();
 const defaultDescription =
   "King Express Bus — premium intercity coach, hotel, and Sa Pa tours.";
 
-export const metadata = {
+export const rootMetadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: SITE_NAME,
@@ -39,26 +43,21 @@ export const metadata = {
   },
 };
 
-export const viewport = {
+export const rootViewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
   themeColor: "#FFC900",
 };
 
-export default async function RootLayout({ children }) {
-  // Set by middleware.ts (x-app-locale) since this root layout is outside
-  // the [locale] segment and can't read the route param directly.
-  const locale = (await headers()).get("x-app-locale") ?? "vi";
+export function RootDocument({ lang, children }) {
   return (
-    <html lang={locale} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang={lang} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body
         className="antialiased bg-page text-ink font-sans"
         suppressHydrationWarning
       >
         {children}
-        <Analytics />
-        <SpeedInsights />
       </body>
     </html>
   );

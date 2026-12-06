@@ -21,6 +21,9 @@ services:
       # Server-side rendering → API. Backend is deployed separately, so use its public URL
       # (or a Coolify internal URL if both apps share a network).
       API_INTERNAL_URL: ${API_INTERNAL_URL:-https://api.kingexpressbus.com}
+      # Same value as the API's INTERNAL_API_TOKEN: SSR payment calls then get
+      # rate-limited per customer IP instead of sharing this server's IP.
+      INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:-}
     healthcheck:
       # Healthy = Next.js server answers HTTP (any status), independent of API availability.
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(()=>process.exit(0)).catch(()=>process.exit(1))"]

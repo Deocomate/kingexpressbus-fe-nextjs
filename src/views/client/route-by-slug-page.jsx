@@ -17,7 +17,12 @@ import {
 import { RouteMobileFilterDrawer } from "@/components/client/route-mobile-filter-drawer";
 import { TripRowCard } from "@/components/client/trip-row-card";
 import { MobileStickyBookingBar } from "@/components/client/mobile-sticky-booking-bar";
-import { formatIsoDate, formatMoney, routeThumbnail } from "@/utils/client-format";
+import {
+  formatIsoDate,
+  formatMoney,
+  routeThumbnail,
+  todayIso,
+} from "@/utils/client-format";
 import {
   JsonLd,
   buildBreadcrumbJsonLd,
@@ -45,8 +50,16 @@ export async function generateMetadata({ params }) {
     }
     throw err;
   }
-  const title = t("meta_title_dynamic").replace(":name", route.name);
-  const description = t("meta_description_dynamic").replace(":name", route.name);
+  const title = t("meta_title_dynamic", { name: route.name });
+  let description = t("meta_description_dynamic", { name: route.name });
+  if (route.price_default > 0) {
+    description += t("meta_description_price", {
+      price: formatMoney(route.price_default, locale),
+    });
+  }
+  if (route.duration) {
+    description += t("meta_description_duration", { duration: route.duration });
+  }
   return buildPageMetadata({
     title,
     description,
@@ -54,10 +67,6 @@ export async function generateMetadata({ params }) {
     path: `${CLIENT_ROUTES.routesIndex}/${slug}`,
     images: route.thumbnail_url || undefined,
   });
-}
-
-function todayIso() {
-  return new Date().toISOString().slice(0, 10);
 }
 
 function toArray(value) {

@@ -8,7 +8,11 @@ export function JsonLd({ data }) {
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{
-        __html: JSON.stringify(payload.length === 1 ? payload[0] : payload),
+        // Escape "<" so CMS text containing "</script>" cannot break out.
+        __html: JSON.stringify(payload.length === 1 ? payload[0] : payload).replace(
+          /</g,
+          "\\u003c",
+        ),
       }}
     />
   );
