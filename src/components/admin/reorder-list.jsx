@@ -192,7 +192,7 @@ function ReorderRow({ id, index, isActive, children }) {
       )}
     >
       <span
-        className="flex size-6 shrink-0 items-center justify-center rounded-admin-sm bg-slate-100 text-[0.65rem] font-semibold tabular-nums text-admin-muted"
+        className="flex size-6 shrink-0 items-center justify-center rounded-admin-sm bg-admin-surface-hover text-[0.65rem] font-semibold tabular-nums text-admin-muted"
         aria-hidden="true"
       >
         {index + 1}

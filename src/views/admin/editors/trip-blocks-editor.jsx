@@ -118,7 +118,7 @@ export function TripBlocksEditor({ tripId, open, onOpenChange }) {
               </div>
             </div>
             <Select value={blockType} onValueChange={setBlockType}>
-              <SelectTrigger className="h-8">
+              <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

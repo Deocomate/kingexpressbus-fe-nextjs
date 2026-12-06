@@ -345,7 +345,7 @@ function MenuFormSheet({
                       field.onChange(v === "root" ? null : Number(v))
                     }
                   >
-                    <SelectTrigger className="h-8">
+                    <SelectTrigger>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>

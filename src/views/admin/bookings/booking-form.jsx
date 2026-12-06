@@ -398,7 +398,7 @@ export function BookingFormDialog({
                             onValueChange={(v) => field.onChange(Number(v))}
                             disabled={availableStops.length === 0}
                           >
-                            <SelectTrigger className="h-8">
+                            <SelectTrigger>
                               <SelectValue placeholder="Chọn điểm đón" />
                             </SelectTrigger>
                             <SelectContent>
@@ -435,7 +435,7 @@ export function BookingFormDialog({
                           onValueChange={(v) => field.onChange(Number(v))}
                           disabled={availableStops.length === 0}
                         >
-                          <SelectTrigger className="h-8">
+                          <SelectTrigger>
                             <SelectValue placeholder="Chọn điểm trả" />
                           </SelectTrigger>
                           <SelectContent>
@@ -470,7 +470,7 @@ export function BookingFormDialog({
                           value={field.value}
                           onValueChange={field.onChange}
                         >
-                          <SelectTrigger className="h-8">
+                          <SelectTrigger>
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>

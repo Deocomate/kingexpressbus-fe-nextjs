@@ -18,6 +18,7 @@ import {
   BedDouble,
   Map,
   Compass,
+  ExternalLink,
 } from "lucide-react";
 import { cn } from "@/utils/cn";
 import { ADMIN_ROUTES } from "@/services/admin-routes";
@@ -28,58 +29,165 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 
-const NAV_ITEMS = [
-  { label: "Tổng quan", href: ADMIN_ROUTES.dashboard, icon: LayoutDashboard },
-  { label: "Đặt vé", href: ADMIN_ROUTES.bookings, icon: Ticket },
-  { label: "Đặt phòng", href: ADMIN_ROUTES.hotelBookings, icon: BedDouble },
-  { label: "Đặt tour", href: ADMIN_ROUTES.tourBookings, icon: Compass },
-  { label: "Địa điểm", href: ADMIN_ROUTES.locations, icon: MapPin },
-  { label: "Đội xe", href: ADMIN_ROUTES.buses, icon: Truck },
-  { label: "Tuyến đường", href: ADMIN_ROUTES.routes, icon: RouteIcon },
-  { label: "Chuyến xe", href: ADMIN_ROUTES.trips, icon: Bus },
-  { label: "Khách sạn", href: ADMIN_ROUTES.hotels, icon: Hotel },
-  { label: "Tour", href: ADMIN_ROUTES.tours, icon: Map },
-  { label: "Phụ thu", href: ADMIN_ROUTES.surcharges, icon: CircleDollarSign },
-  { label: "Cấu hình website", href: ADMIN_ROUTES.website, icon: Settings },
+const NAV_GROUPS = [
+  {
+    label: "Vận hành",
+    items: [
+      {
+        label: "Tổng quan",
+        href: ADMIN_ROUTES.dashboard,
+        icon: LayoutDashboard,
+      },
+      { label: "Đặt vé", href: ADMIN_ROUTES.bookings, icon: Ticket },
+      { label: "Đặt phòng", href: ADMIN_ROUTES.hotelBookings, icon: BedDouble },
+      { label: "Đặt tour", href: ADMIN_ROUTES.tourBookings, icon: Compass },
+    ],
+  },
+  {
+    label: "Danh mục",
+    items: [
+      { label: "Tuyến đường", href: ADMIN_ROUTES.routes, icon: RouteIcon },
+      { label: "Chuyến xe", href: ADMIN_ROUTES.trips, icon: Bus },
+      { label: "Đội xe", href: ADMIN_ROUTES.buses, icon: Truck },
+      { label: "Địa điểm", href: ADMIN_ROUTES.locations, icon: MapPin },
+      { label: "Khách sạn", href: ADMIN_ROUTES.hotels, icon: Hotel },
+      { label: "Tour", href: ADMIN_ROUTES.tours, icon: Map },
+      {
+        label: "Phụ thu",
+        href: ADMIN_ROUTES.surcharges,
+        icon: CircleDollarSign,
+      },
+    ],
+  },
+  {
+    label: "Hệ thống",
+    items: [
+      { label: "Cấu hình website", href: ADMIN_ROUTES.website, icon: Settings },
+    ],
+  },
 ];
 
 const STORAGE_KEY = "admin-sidebar-collapsed";
+const LOGO_SRC = "/assets/client/images/web-information/logo.jpg";
+
+function isActive(pathname, href) {
+  return href === ADMIN_ROUTES.dashboard
+    ? pathname === href
+    : pathname.startsWith(href);
+}
+
+function SidebarBrand({ collapsed }) {
+  return (
+    <Link
+      href={ADMIN_ROUTES.dashboard}
+      className={cn(
+        "flex min-w-0 items-center gap-3",
+        collapsed && "justify-center",
+      )}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element -- tiny static logo */}
+      <img
+        src={LOGO_SRC}
+        alt=""
+        className="size-9 shrink-0 rounded-admin-sm object-cover ring-2 ring-admin-brand/70"
+      />
+      {!collapsed ? (
+        <span className="min-w-0">
+          <span className="block truncate text-sm font-extrabold text-white">
+            King Express Bus
+          </span>
+          <span className="block text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-admin-brand">
+            Quản trị
+          </span>
+        </span>
+      ) : null}
+    </Link>
+  );
+}
 
 function NavLinks({ collapsed, onNavigate }) {
   const pathname = usePathname();
 
   return (
     <nav
-      className="flex-1 space-y-0.5 overflow-y-auto p-2"
+      className="flex-1 space-y-5 overflow-y-auto px-3 py-4"
       aria-label="Điều hướng quản trị"
     >
-      {NAV_ITEMS.map((item) => {
-        const active =
-          item.href === ADMIN_ROUTES.dashboard
-            ? pathname === item.href
-            : pathname.startsWith(item.href);
-        const Icon = item.icon;
-        return (
-          <Link
-            key={item.href}
-            href={item.href}
-            onClick={onNavigate}
-            title={collapsed ? item.label : undefined}
-            aria-current={active ? "page" : undefined}
-            className={cn(
-              "flex items-center gap-2.5 rounded-admin-sm px-2.5 py-2 text-sm font-medium transition-colors",
-              active
-                ? "border-l-[3px] border-admin-sidebar-active bg-white/10 text-white"
-                : "border-l-[3px] border-transparent text-admin-sidebar-text hover:bg-admin-sidebar-hover hover:text-white",
-              collapsed && "justify-center px-2",
-            )}
-          >
-            <Icon className="size-4 shrink-0" aria-hidden="true" />
-            {!collapsed ? <span className="truncate">{item.label}</span> : null}
-          </Link>
-        );
-      })}
+      {NAV_GROUPS.map((group) => (
+        <div key={group.label}>
+          {collapsed ? (
+            <div
+              className="mx-auto mb-2 h-px w-6 bg-white/10"
+              aria-hidden="true"
+            />
+          ) : (
+            <p className="mb-1.5 px-3 text-[0.65rem] font-bold uppercase tracking-[0.16em] text-admin-sidebar-text/60">
+              {group.label}
+            </p>
+          )}
+          <ul className="space-y-0.5">
+            {group.items.map((item) => {
+              const active = isActive(pathname, item.href);
+              const Icon = item.icon;
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    onClick={onNavigate}
+                    title={collapsed ? item.label : undefined}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      "group relative flex h-10 items-center gap-3 rounded-admin-sm px-3 text-sm font-medium transition-colors",
+                      active
+                        ? "bg-white/10 text-white"
+                        : "text-admin-sidebar-text hover:bg-admin-sidebar-hover hover:text-white",
+                      collapsed && "justify-center px-0",
+                    )}
+                  >
+                    {active ? (
+                      <span
+                        className="absolute inset-y-2 left-0 w-1 rounded-r-full bg-admin-sidebar-active"
+                        aria-hidden="true"
+                      />
+                    ) : null}
+                    <Icon
+                      className={cn(
+                        "size-[1.125rem] shrink-0",
+                        active ? "text-admin-brand" : "text-current",
+                      )}
+                      aria-hidden="true"
+                    />
+                    {!collapsed ? (
+                      <span className="truncate">{item.label}</span>
+                    ) : null}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
     </nav>
+  );
+}
+
+function SidebarFooter({ collapsed }) {
+  return (
+    <div className="shrink-0 border-t border-white/10 p-3">
+      <a
+        href="/"
+        target="_blank"
+        rel="noreferrer"
+        title={collapsed ? "Xem website" : undefined}
+        className={cn(
+          "flex h-10 items-center gap-3 rounded-admin-sm px-3 text-sm font-medium text-admin-sidebar-text transition-colors hover:bg-admin-sidebar-hover hover:text-white",
+          collapsed && "justify-center px-0",
+        )}
+      >
+        <ExternalLink className="size-[1.125rem] shrink-0" aria-hidden="true" />
+        {!collapsed ? <span>Xem website</span> : null}
+      </a>
+    </div>
   );
 }
 
@@ -111,41 +219,49 @@ export function AdminSidebar({
       <aside
         className={cn(
           "hidden h-full shrink-0 flex-col bg-admin-sidebar transition-[width] duration-200 md:flex",
-          collapsed ? "w-14" : "w-56",
+          collapsed ? "w-[4.5rem]" : "w-64",
         )}
       >
         <div
           className={cn(
-            "flex h-12 shrink-0 items-center border-b border-black/20 px-3",
-            collapsed ? "justify-center" : "justify-between",
+            "flex h-16 shrink-0 items-center gap-2 border-b border-white/10 px-4",
+            collapsed ? "flex-col justify-center px-2" : "justify-between",
           )}
         >
-          {!collapsed ? (
-            <span className="truncate text-xs font-bold uppercase tracking-wide text-white">
-              King Express
-            </span>
-          ) : null}
-          <SidebarToggle
-            collapsed={collapsed}
-            onCollapsedChange={onCollapsedChange}
-          />
+          {collapsed ? (
+            <SidebarToggle
+              collapsed={collapsed}
+              onCollapsedChange={onCollapsedChange}
+            />
+          ) : (
+            <>
+              <SidebarBrand collapsed={false} />
+              <SidebarToggle
+                collapsed={collapsed}
+                onCollapsedChange={onCollapsedChange}
+              />
+            </>
+          )}
         </div>
         <NavLinks collapsed={collapsed} />
+        <SidebarFooter collapsed={collapsed} />
       </aside>
 
       <Sheet open={mobileOpen} onOpenChange={onMobileOpenChange}>
         <SheetContent
           side="left"
           size="sm"
-          className="border-0 bg-admin-sidebar p-0 md:hidden [&_button]:text-white [&_button]:hover:bg-white/20"
+          className="max-w-[18rem] border-0 bg-admin-sidebar p-0 md:hidden [&>button:last-child]:text-white [&>button:last-child]:hover:bg-white/10"
         >
-          <SheetHeader className="border-b border-black/20 bg-admin-sidebar">
-            <SheetTitle className="text-white">King Express Bus</SheetTitle>
+          <SheetHeader className="flex h-16 items-center border-b border-white/10 px-4 py-0">
+            <SheetTitle className="sr-only">Điều hướng quản trị</SheetTitle>
+            <SidebarBrand collapsed={false} />
           </SheetHeader>
           <NavLinks
             collapsed={false}
             onNavigate={() => onMobileOpenChange(false)}
           />
+          <SidebarFooter collapsed={false} />
         </SheetContent>
       </Sheet>
     </>

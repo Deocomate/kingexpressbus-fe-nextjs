@@ -165,7 +165,7 @@ export function TripsSection() {
       {!corridorReady ? (
         <AdminCard>
           <div className="flex flex-col items-center justify-center gap-3 py-12 text-center">
-            <div className="flex size-12 items-center justify-center rounded-full bg-slate-100 text-admin-muted">
+            <div className="flex size-12 items-center justify-center rounded-full bg-admin-surface-hover text-admin-muted">
               <MapPinned className="size-5" />
             </div>
             <div className="space-y-1">

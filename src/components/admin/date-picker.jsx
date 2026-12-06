@@ -39,7 +39,7 @@ export function DatePicker({
           variant="outline"
           disabled={disabled}
           className={cn(
-            "h-8 w-full justify-start px-2.5 text-left font-normal",
+            "h-10 w-full justify-start px-3 text-left font-normal",
             !value && "text-admin-muted-fg",
             className,
           )}

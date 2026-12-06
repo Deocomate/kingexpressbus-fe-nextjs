@@ -140,7 +140,7 @@ export function BookingsSection() {
         }
         filters={
           <Tabs value={tab} onValueChange={setTab}>
-            <TabsList className="h-auto flex-wrap">
+            <TabsList>
               {TABS.map((t) => (
                 <TabsTrigger key={t.value} value={t.value}>
                   {t.label}

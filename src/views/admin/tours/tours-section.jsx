@@ -196,7 +196,7 @@ export function ToursSection() {
                   <FormLabel>Hiển thị</FormLabel>
                   <FormControl>
                     <select
-                      className="w-full rounded-md border px-3 py-2 text-sm"
+                      className="flex h-10 w-full rounded-admin-md border border-admin-border-strong bg-admin-surface px-3 text-sm text-admin-ink shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-admin-ring"
                       value={field.value ? "1" : "0"}
                       onChange={(e) => field.onChange(e.target.value === "1")}
                     >

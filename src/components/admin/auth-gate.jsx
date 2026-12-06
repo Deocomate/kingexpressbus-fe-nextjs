@@ -45,7 +45,11 @@ export function AuthGate({ children }) {
 
   if (status !== "ready" || !user) {
     return (
-      <div className="flex min-h-screen items-center justify-center text-sm text-admin-muted">
+      <div className="flex min-h-screen items-center justify-center gap-3 text-sm text-admin-muted">
+        <span
+          className="size-5 animate-spin rounded-full border-2 border-admin-border border-t-admin-primary"
+          aria-hidden="true"
+        />
         Đang kiểm tra đăng nhập…
       </div>
     );

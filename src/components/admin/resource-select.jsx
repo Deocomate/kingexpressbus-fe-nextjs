@@ -47,7 +47,7 @@ export function ResourceSelect({
         onChange(v ? Number(v) : null);
       }}
     >
-      <SelectTrigger className="h-8">
+      <SelectTrigger>
         <SelectValue placeholder={isLoading ? "Đang tải…" : placeholder} />
       </SelectTrigger>
       <SelectContent>

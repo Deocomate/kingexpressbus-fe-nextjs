@@ -15,7 +15,7 @@ export default function AdminLocationsPage() {
         description="Quản lý tỉnh, quận/huyện và điểm đón trả"
       />
       <Tabs defaultValue="provinces">
-        <TabsList className="h-auto flex-wrap">
+        <TabsList>
           <TabsTrigger value="provinces">Tỉnh/Thành phố</TabsTrigger>
           <TabsTrigger value="district-types">Loại khu vực</TabsTrigger>
           <TabsTrigger value="districts">Quận/Huyện</TabsTrigger>

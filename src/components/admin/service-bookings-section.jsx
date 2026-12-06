@@ -123,7 +123,7 @@ export function ServiceBookingsSection({
           ))}
         </TabsList>
       </Tabs>
-      <AdminCard>
+      <AdminCard bodyClassName="p-0">
         <DataTable
           resourcePath={resourcePath}
           columns={columns}

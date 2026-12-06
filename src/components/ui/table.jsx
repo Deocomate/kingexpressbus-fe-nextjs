@@ -15,7 +15,7 @@ Table.displayName = "Table";
 const TableHeader = React.forwardRef(({ className, ...props }, ref) => (
   <thead
     ref={ref}
-    className={cn("sticky top-0 z-10 bg-slate-100", className)}
+    className={cn("sticky top-0 z-10 bg-admin-bg", className)}
     {...props}
   />
 ));
@@ -34,7 +34,7 @@ const TableRow = React.forwardRef(({ className, ...props }, ref) => (
   <tr
     ref={ref}
     className={cn(
-      "transition-colors hover:bg-slate-50 data-[state=selected]:bg-admin-primary-soft/50",
+      "transition-colors hover:bg-admin-surface-hover/70 data-[state=selected]:bg-admin-brand-soft/60",
       className,
     )}
     {...props}
@@ -46,7 +46,7 @@ const TableHead = React.forwardRef(({ className, ...props }, ref) => (
   <th
     ref={ref}
     className={cn(
-      "h-10 px-4 text-left align-middle text-[0.65rem] font-semibold uppercase tracking-wide text-admin-muted first:pl-5 last:pr-5",
+      "h-10 px-4 text-left align-middle text-[0.65rem] font-semibold uppercase tracking-wide text-admin-muted first:pl-5 last:pr-5 max-md:whitespace-nowrap",
       className,
     )}
     {...props}
@@ -58,7 +58,7 @@ const TableCell = React.forwardRef(({ className, ...props }, ref) => (
   <td
     ref={ref}
     className={cn(
-      "px-4 py-2.5 align-middle text-admin-ink first:pl-5 last:pr-5",
+      "px-4 py-2.5 align-middle text-admin-ink first:pl-5 last:pr-5 max-md:whitespace-nowrap",
       className,
     )}
     {...props}

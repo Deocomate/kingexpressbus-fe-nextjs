@@ -177,7 +177,7 @@ export function HotelRoomsEditor({ hotelId, hotelName, open, onOpenChange }) {
             ) : items.length === 0 ? (
               <p className="text-sm text-admin-muted">Chưa có phòng.</p>
             ) : (
-              <ul className="divide-y rounded-md border">
+              <ul className="divide-y divide-admin-border rounded-admin-md border border-admin-border">
                 {items.map((item) => (
                   <li
                     key={item.id}

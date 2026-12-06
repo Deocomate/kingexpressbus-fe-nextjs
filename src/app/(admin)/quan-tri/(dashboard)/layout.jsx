@@ -26,8 +26,10 @@ export default function AdminDashboardLayout({ children }) {
             />
             <div className="flex min-w-0 flex-1 flex-col">
               <AdminTopbar onMenuClick={() => setMobileOpen(true)} />
-              <main className="min-h-0 flex-1 overflow-y-auto p-3 md:p-4">
-                {children}
+              <main className="min-h-0 flex-1 overflow-y-auto">
+                <div className="mx-auto w-full max-w-[1600px] p-4 md:p-6 lg:p-8">
+                  {children}
+                </div>
               </main>
             </div>
           </div>

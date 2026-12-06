@@ -2,12 +2,12 @@ import * as React from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { cva } from "class-variance-authority";
 import { cn } from "@/utils/cn";
-const buttonVariants = cva("inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-admin-md text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-admin-ring", {
+const buttonVariants = cva("inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-admin-md text-sm font-semibold transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-admin-ring", {
   variants: {
     variant: {
-      default: "bg-admin-accent text-admin-accent-fg hover:bg-admin-accent-hover",
+      default: "bg-admin-accent text-admin-accent-fg shadow-xs hover:bg-admin-accent-hover",
       destructive: "bg-admin-danger text-white hover:bg-admin-danger/90",
-      outline: "border border-admin-border-strong bg-admin-surface text-admin-ink hover:bg-admin-surface-hover",
+      outline: "border border-admin-border-strong bg-admin-surface text-admin-ink shadow-xs hover:bg-admin-surface-hover",
       secondary: "bg-admin-surface-hover text-admin-ink hover:bg-admin-border",
       ghost: "text-admin-ink hover:bg-admin-surface-hover",
       link: "text-admin-accent underline-offset-4 hover:underline"

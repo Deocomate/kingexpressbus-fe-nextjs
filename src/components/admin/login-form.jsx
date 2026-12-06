@@ -42,5 +42,5 @@ export function AdminLoginForm() {
         field
       }) => <FormItem><FormLabel>Email</FormLabel><FormControl><Input {...field} type="email" autoComplete="username" /></FormControl><FormMessage /></FormItem>} /><FormField control={form.control} name="password" render={({
         field
-      }) => <FormItem><FormLabel>Mật khẩu</FormLabel><FormControl><Input {...field} type="password" autoComplete="current-password" /></FormControl><FormMessage /></FormItem>} />{formError ? <p role="alert" className="text-sm font-medium text-admin-danger">{formError}</p> : null}<Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>{form.formState.isSubmitting ? "Đang đăng nhập…" : "Đăng nhập"}</Button></form></Form>;
+      }) => <FormItem><FormLabel>Mật khẩu</FormLabel><FormControl><Input {...field} type="password" autoComplete="current-password" /></FormControl><FormMessage /></FormItem>} />{formError ? <p role="alert" className="text-sm font-medium text-admin-danger">{formError}</p> : null}<Button type="submit" className="h-11 w-full" disabled={form.formState.isSubmitting}>{form.formState.isSubmitting ? "Đang đăng nhập…" : "Đăng nhập"}</Button></form></Form>;
 }

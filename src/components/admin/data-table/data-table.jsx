@@ -135,7 +135,7 @@ export function DataTable({
               <TableRow>
                 <TableCell
                   colSpan={allColumns.length}
-                  className="py-8 text-center text-admin-danger"
+                  className="py-8 text-center text-admin-danger max-md:text-left"
                 >
                   Không tải được dữ liệu. Vui lòng thử lại.
                 </TableCell>
@@ -144,7 +144,7 @@ export function DataTable({
               <TableRow>
                 <TableCell
                   colSpan={allColumns.length}
-                  className="py-8 text-center text-admin-muted"
+                  className="py-8 text-center text-admin-muted max-md:text-left"
                 >
                   {emptyMessage}
                 </TableCell>

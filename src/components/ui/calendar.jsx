@@ -11,9 +11,9 @@ const ADMIN_CLASSNAMES = {
   month: "space-y-2 w-full",
   nav: "flex items-center justify-between absolute top-0 inset-x-0 h-8 px-1 pointer-events-none z-10",
   button_previous:
-    "pointer-events-auto inline-flex items-center justify-center size-7 rounded-sm border border-line bg-white text-admin-ink/70 hover:text-admin-ink hover:bg-admin-accent-soft shadow-xs transition active:scale-95 disabled:opacity-30 disabled:pointer-events-none cursor-pointer",
+    "pointer-events-auto inline-flex items-center justify-center size-7 rounded-admin-sm border border-line bg-white text-admin-ink/70 hover:text-admin-ink hover:bg-admin-accent-soft shadow-xs transition active:scale-95 disabled:opacity-30 disabled:pointer-events-none cursor-pointer",
   button_next:
-    "pointer-events-auto inline-flex items-center justify-center size-7 rounded-sm border border-line bg-white text-admin-ink/70 hover:text-admin-ink hover:bg-admin-accent-soft shadow-xs transition active:scale-95 disabled:opacity-30 disabled:pointer-events-none cursor-pointer",
+    "pointer-events-auto inline-flex items-center justify-center size-7 rounded-admin-sm border border-line bg-white text-admin-ink/70 hover:text-admin-ink hover:bg-admin-accent-soft shadow-xs transition active:scale-95 disabled:opacity-30 disabled:pointer-events-none cursor-pointer",
   month_caption: "flex items-center justify-center h-8 px-8 relative select-none",
   caption_label: "text-xs font-bold text-admin-ink tracking-wide capitalize select-none",
   month_grid: "w-full border-collapse",
@@ -24,7 +24,7 @@ const ADMIN_CLASSNAMES = {
   week: "grid grid-cols-7 text-center",
   day: "relative p-0 flex items-center justify-center text-xs",
   day_button:
-    "size-7 rounded-sm font-normal text-admin-ink transition-colors flex items-center justify-center hover:bg-admin-accent-soft hover:text-admin-accent focus:bg-admin-accent-soft aria-selected:opacity-100 cursor-pointer disabled:cursor-not-allowed",
+    "size-7 rounded-admin-sm font-normal text-admin-ink transition-colors flex items-center justify-center hover:bg-admin-accent-soft hover:text-admin-accent focus:bg-admin-accent-soft aria-selected:opacity-100 cursor-pointer disabled:cursor-not-allowed",
   selected:
     "[&>button]:bg-admin-accent [&>button]:text-admin-accent-fg [&>button]:hover:bg-admin-accent [&>button]:hover:text-admin-accent-fg [&>button]:focus:bg-admin-accent [&>button]:font-bold",
   today:

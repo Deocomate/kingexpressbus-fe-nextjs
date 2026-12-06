@@ -61,7 +61,7 @@ export function OptionsCombobox({
           type="button"
           disabled={disabled}
           className={cn(
-            "flex h-9 w-full items-center justify-between rounded-admin-md border border-admin-border-strong bg-admin-surface px-3 text-sm text-admin-ink shadow-sm disabled:cursor-not-allowed disabled:opacity-50",
+            "flex h-10 w-full items-center justify-between rounded-admin-md border border-admin-border-strong bg-admin-surface px-3 text-sm text-admin-ink shadow-sm disabled:cursor-not-allowed disabled:opacity-50",
           )}
           aria-expanded={open}
         >

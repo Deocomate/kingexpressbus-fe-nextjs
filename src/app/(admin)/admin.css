@@ -1,71 +1,85 @@
 /*
- * AdminLTE-inspired tokens. Must be imported from globals.css (after
- * @import "tailwindcss") so Tailwind v4 registers the utilities.
+ * Admin tokens — same visual language as the client (navy + brand yellow,
+ * cool neutral page, 8/12/16px radii) at a denser control size. Must be
+ * imported from globals.css (after @import "tailwindcss") so Tailwind v4
+ * registers the utilities.
+ *
+ * `primary` / `accent` are ACTION colours (filled with white text), so they
+ * are navy. Brand yellow lives in `brand` and is only used for highlights
+ * (active nav marker, chart bars, avatar), never behind white text.
  */
 
 @theme inline {
-  --color-admin-bg: #f0f2f5;
+  --color-admin-bg: #f5f7fa;
   --color-admin-surface: #ffffff;
-  --color-admin-surface-hover: #f4f4f5;
-  --color-admin-border: #dee2e6;
-  --color-admin-border-strong: #ced4da;
-  --color-admin-ink: #212529;
-  --color-admin-muted: #6c757d;
-  --color-admin-muted-fg: #adb5bd;
+  --color-admin-surface-hover: #f1f4f8;
+  --color-admin-border: #e4e8ee;
+  --color-admin-border-strong: #d3d9e2;
+  --color-admin-ink: #0b1526;
+  --color-admin-muted: #5a6578;
+  --color-admin-muted-fg: #8a94a6;
 
-  --color-admin-primary: #3b82f6;
+  --color-admin-primary: #0c2240;
   --color-admin-primary-fg: #ffffff;
-  --color-admin-primary-hover: #2563eb;
-  --color-admin-primary-soft: #eff6ff;
+  --color-admin-primary-hover: #13305a;
+  --color-admin-primary-soft: #eef2f8;
 
-  --color-admin-accent: #3b82f6;
+  --color-admin-accent: #0c2240;
   --color-admin-accent-fg: #ffffff;
-  --color-admin-accent-hover: #2563eb;
-  --color-admin-accent-soft: #eff6ff;
+  --color-admin-accent-hover: #13305a;
+  --color-admin-accent-soft: #eef2f8;
 
-  --color-admin-sidebar: #1e282c;
-  --color-admin-sidebar-hover: #2c3b41;
-  --color-admin-sidebar-text: #b8c7ce;
-  --color-admin-sidebar-active: #3b82f6;
+  --color-admin-brand: #ffc900;
+  --color-admin-brand-hover: #f5a300;
+  --color-admin-brand-soft: #fff6d1;
+  --color-admin-brand-ink: #7a4a00;
 
-  --color-admin-danger: #dc3545;
-  --color-admin-danger-soft: #f8d7da;
-  --color-admin-success: #28a745;
-  --color-admin-success-soft: #d4edda;
-  --color-admin-warn: #ffc107;
-  --color-admin-warn-soft: #fff3cd;
-  --color-admin-info: #17a2b8;
-  --color-admin-info-soft: #d1ecf1;
+  --color-admin-sidebar: #07162b;
+  --color-admin-sidebar-hover: #0f2442;
+  --color-admin-sidebar-text: #a9b4c7;
+  --color-admin-sidebar-active: #ffc900;
 
-  --color-admin-ring: #93c5fd;
+  --color-admin-danger: #dc2626;
+  --color-admin-danger-soft: #fee2e2;
+  --color-admin-success: #15803d;
+  --color-admin-success-soft: #dcfce7;
+  --color-admin-warn: #b45309;
+  --color-admin-warn-soft: #fef3c7;
+  --color-admin-info: #1d4ed8;
+  --color-admin-info-soft: #dbeafe;
 
-  --radius-admin-sm: 0.25rem;
-  --radius-admin-md: 0.375rem;
-  --radius-admin-lg: 0.5rem;
+  --color-admin-ring: #ffd84d;
+
+  --radius-admin-sm: 0.5rem;
+  --radius-admin-md: 0.75rem;
+  --radius-admin-lg: 1rem;
 }
 
-/* Runtime CSS vars for non-utility consumers (charts, focus, etc.) */
+/* Runtime CSS vars for non-utility consumers (charts, focus, etc.).
+   Keep in sync with the @theme block above. */
 .admin-shell {
-  --color-admin-bg: #f0f2f5;
+  --color-admin-bg: #f5f7fa;
   --color-admin-surface: #ffffff;
-  --color-admin-surface-hover: #f4f4f5;
-  --color-admin-border: #dee2e6;
-  --color-admin-border-strong: #ced4da;
-  --color-admin-ink: #212529;
-  --color-admin-muted: #6c757d;
-  --color-admin-primary: #3b82f6;
-  --color-admin-primary-hover: #2563eb;
-  --color-admin-primary-soft: #eff6ff;
-  --color-admin-accent: #3b82f6;
-  --color-admin-sidebar: #1e282c;
-  --color-admin-sidebar-hover: #2c3b41;
-  --color-admin-sidebar-text: #b8c7ce;
-  --color-admin-sidebar-active: #3b82f6;
-  --color-admin-danger: #dc3545;
-  --color-admin-success: #28a745;
-  --color-admin-warn: #ffc107;
-  --color-admin-info: #17a2b8;
-  --color-admin-ring: #93c5fd;
+  --color-admin-surface-hover: #f1f4f8;
+  --color-admin-border: #e4e8ee;
+  --color-admin-border-strong: #d3d9e2;
+  --color-admin-ink: #0b1526;
+  --color-admin-muted: #5a6578;
+  --color-admin-primary: #0c2240;
+  --color-admin-primary-hover: #13305a;
+  --color-admin-primary-soft: #eef2f8;
+  --color-admin-accent: #0c2240;
+  --color-admin-brand: #ffc900;
+  --color-admin-brand-soft: #fff6d1;
+  --color-admin-sidebar: #07162b;
+  --color-admin-sidebar-hover: #0f2442;
+  --color-admin-sidebar-text: #a9b4c7;
+  --color-admin-sidebar-active: #ffc900;
+  --color-admin-danger: #dc2626;
+  --color-admin-success: #15803d;
+  --color-admin-warn: #b45309;
+  --color-admin-info: #1d4ed8;
+  --color-admin-ring: #ffd84d;
 
   background: var(--color-admin-bg);
   color: var(--color-admin-ink);
@@ -81,6 +95,6 @@
 }
 
 .admin-shell ::selection {
-  background: var(--color-admin-primary-soft);
+  background: var(--color-admin-brand-soft);
   color: var(--color-admin-ink);
 }

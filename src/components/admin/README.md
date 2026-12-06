@@ -7,7 +7,7 @@ stay in `src/components/admin/`.
 
 ## Layout
 
-- `app/(admin)/quan-tri/layout.jsx` — shell root (`admin.css` + Toaster)
+- `app/(admin)/quan-tri/layout.jsx` — shell root (`admin.css` + Toaster). Token rules: `docs/design-guidelines.md` §6.1
 - `app/(admin)/quan-tri/(dashboard)/layout.jsx` — sidebar + topbar + `AuthGate` + Query provider
 - `app/(admin)/quan-tri/dang-nhap/` — guest login (outside dashboard group)
 - Screen bodies: `src/views/admin/*`

@@ -63,7 +63,7 @@ function StopColumn({
   }
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-4 rounded-admin-md border border-admin-border bg-slate-50 p-4">
+    <div className="flex min-h-0 flex-1 flex-col gap-4 rounded-admin-md border border-admin-border bg-admin-bg p-4">
       <div className="space-y-1">
         <h3 className="text-sm font-semibold text-admin-ink">{title}</h3>
         <p className="text-xs text-admin-muted">

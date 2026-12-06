@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { ChevronDown, LogOut, Menu } from "lucide-react";
+import { ChevronDown, ExternalLink, LogOut, Menu } from "lucide-react";
 import { toast } from "sonner";
 import { logout } from "@/services/admin-auth";
 import { ADMIN_ROUTES } from "@/services/admin-routes";
@@ -34,52 +34,90 @@ export function AdminTopbar({ onMenuClick }) {
     }
   }
 
+  const initials = (user.name || user.email || "A")
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(-2)
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase();
+
   return (
-    <header className="flex h-12 shrink-0 items-center justify-between gap-3 border-b border-admin-border bg-admin-surface px-3 shadow-sm md:px-4">
+    <header className="flex h-16 shrink-0 items-center justify-between gap-3 border-b border-admin-border bg-admin-surface/90 px-3 backdrop-blur md:px-6">
       <div className="flex min-w-0 items-center gap-2">
         <Button
           type="button"
           variant="ghost"
           size="icon"
-          className="size-8 md:hidden"
+          className="md:hidden"
           onClick={onMenuClick}
           aria-label="Mở menu"
         >
-          <Menu className="size-4" />
+          <Menu className="size-5" />
         </Button>
-        {title ? (
-          <h2 className="truncate text-sm font-semibold text-admin-ink">
-            {title}
-          </h2>
-        ) : (
-          <span className="text-sm font-semibold text-admin-muted">
+        <div className="min-w-0">
+          <p className="hidden text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-admin-muted-fg sm:block">
             Quản trị
-          </span>
-        )}
+          </p>
+          <h2 className="truncate text-sm font-bold text-admin-ink sm:text-base">
+            {title || "Bảng điều khiển"}
+          </h2>
+        </div>
       </div>
 
-      <DropdownMenu>
-        <DropdownMenuTrigger
-          className="flex max-w-[12rem] items-center gap-2 rounded-admin-md px-2 py-1.5 text-sm font-medium text-admin-ink hover:bg-admin-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-admin-ring"
-          aria-label="Tài khoản quản trị"
+      <div className="flex shrink-0 items-center gap-2">
+        <Button
+          asChild
+          variant="outline"
+          size="sm"
+          className="hidden sm:inline-flex"
         >
-          <span className="truncate">{user.name}</span>
-          <ChevronDown className="size-4 shrink-0 text-admin-muted" aria-hidden="true" />
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          <DropdownMenuItem
-            destructive
-            disabled={loggingOut}
-            onSelect={(e) => {
-              e.preventDefault();
-              handleLogout();
-            }}
+          <a href="/" target="_blank" rel="noreferrer">
+            <ExternalLink aria-hidden="true" />
+            Xem website
+          </a>
+        </Button>
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            className="flex max-w-[15rem] items-center gap-2.5 rounded-full py-1 pl-1 pr-2 text-left text-sm text-admin-ink transition-colors hover:bg-admin-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-admin-ring"
+            aria-label="Tài khoản quản trị"
           >
-            <LogOut className="size-4" aria-hidden="true" />
-            Đăng xuất
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+            <span
+              className="flex size-9 shrink-0 items-center justify-center rounded-full bg-admin-brand text-xs font-extrabold text-admin-ink"
+              aria-hidden="true"
+            >
+              {initials}
+            </span>
+            <span className="hidden min-w-0 md:block">
+              <span className="block truncate font-semibold leading-tight">
+                {user.name}
+              </span>
+              {user.email ? (
+                <span className="block truncate text-xs text-admin-muted">
+                  {user.email}
+                </span>
+              ) : null}
+            </span>
+            <ChevronDown
+              className="size-4 shrink-0 text-admin-muted"
+              aria-hidden="true"
+            />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuItem
+              destructive
+              disabled={loggingOut}
+              onSelect={(e) => {
+                e.preventDefault();
+                handleLogout();
+              }}
+            >
+              <LogOut className="size-4" aria-hidden="true" />
+              Đăng xuất
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
     </header>
   );
 }
