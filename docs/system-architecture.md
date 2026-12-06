@@ -99,5 +99,5 @@ sequenceDiagram
 
 | Môi trường | Biến môi trường | Mục đích |
 |---|---|---|
-| **Browser (Client-side)** | `NEXT_PUBLIC_API_URL` | URL công khai của Backend API (VD: `https://api.kingexpressbus.com` hoặc `http://localhost:8000`), được nhúng vào bundle JS khi build. |
+| **Browser (Client-side)** | `NEXT_PUBLIC_API_URL` | URL công khai của Backend API (VD: `https://api-kingexpressbus.minhlong03.site` hoặc `http://localhost:8000`), được nhúng vào bundle JS khi build. |
 | **Server (SSR / RSC)** | `API_INTERNAL_URL` | URL mạng nội bộ (VD: `http://api:8000` trong Docker network). Giúp Server Next.js gọi trực tiếp sang FastAPI mà không cần đi vòng qua Internet public IP. |

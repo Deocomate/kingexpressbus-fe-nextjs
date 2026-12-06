@@ -51,7 +51,7 @@ Service `web` chỉ dùng `expose: 3000` (không publish port ra host → không
 
 1. **New Resource → Docker Compose**, chọn repo `kingexpressbus-fe-nextjs`, branch `main`, Docker Compose Location: `/docker-compose.production.yml`.
 2. **Environment Variables** (đã có giá trị mặc định, chỉ sửa khi khác):
-   - `NEXT_PUBLIC_API_URL` — URL public của backend (mặc định `https://api.kingexpressbus.com`).
+   - `NEXT_PUBLIC_API_URL` — URL public của backend (mặc định `https://api-kingexpressbus.minhlong03.site`).
    - `NEXT_PUBLIC_SITE_URL` — domain frontend (mặc định `https://kingexpressbus.com`).
    - `API_INTERNAL_URL` — URL backend cho SSR (mặc định giống `NEXT_PUBLIC_API_URL`).
 3. **Domains** của service `web`: `https://kingexpressbus.com:3000` (thêm `https://www.kingexpressbus.com:3000` nếu dùng www).
@@ -68,7 +68,7 @@ Next.js 15 tương thích 100% với Vercel Platform:
 1. Import Repository `kingexpressbus-fe-nextjs` từ GitHub / GitLab vào Vercel Project.
 2. Cấu hình Framework Preset: **Next.js**.
 3. Khai báo **Environment Variables**:
-   - `NEXT_PUBLIC_API_URL`: URL chính thức của Backend API (VD: `https://api.kingexpressbus.com`).
+   - `NEXT_PUBLIC_API_URL`: URL chính thức của Backend API (VD: `https://api-kingexpressbus.minhlong03.site`).
 4. Nhấn **Deploy**. Vercel sẽ tự động build và phân phối static assets qua CDN toàn cầu.
 
 ---

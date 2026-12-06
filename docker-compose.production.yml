@@ -11,16 +11,16 @@ services:
       context: .
       dockerfile: Dockerfile
       args:
-        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-https://api.kingexpressbus.com}
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-https://api-kingexpressbus.minhlong03.site}
         NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://kingexpressbus.com}
     expose:
       - "3000"
     environment:
-      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-https://api.kingexpressbus.com}
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-https://api-kingexpressbus.minhlong03.site}
       NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://kingexpressbus.com}
       # Server-side rendering → API. Backend is deployed separately, so use its public URL
       # (or a Coolify internal URL if both apps share a network).
-      API_INTERNAL_URL: ${API_INTERNAL_URL:-https://api.kingexpressbus.com}
+      API_INTERNAL_URL: ${API_INTERNAL_URL:-https://api-kingexpressbus.minhlong03.site}
     healthcheck:
       # Healthy = Next.js server answers HTTP (any status), independent of API availability.
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(()=>process.exit(0)).catch(()=>process.exit(1))"]
