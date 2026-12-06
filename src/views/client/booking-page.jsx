@@ -3,7 +3,7 @@ import { Bus, CalendarDays, Clock3, ShieldCheck } from "lucide-react";
 import { ApiError } from "@/services/api-base";
 import { getTripDetail } from "@/services/booking-api";
 import { getWebProfile } from "@/services/client-api";
-import { BookingForm } from "@/components/client/booking-form";
+import { BookingForm } from "@/components/client/booking/booking-form";
 import { buildPageMetadata } from "@/lib/seo";
 import { CLIENT_ROUTES } from "@/services/client-routes";
 
@@ -85,7 +85,7 @@ export default async function BookingCreatePage({ params, searchParams }) {
               <Bus className="h-4 w-4 shrink-0 text-brand-400" aria-hidden="true" />
               <span className="truncate">{trip.bus_name}</span>
             </span>
-            <span className="inline-flex items-center gap-2 rounded-sm border border-white/20 bg-white/10 px-2.5 py-1 text-xs font-semibold">
+            <span className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/10 px-2.5 py-1 text-xs font-semibold">
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
               {t("insurance_badge")}
             </span>

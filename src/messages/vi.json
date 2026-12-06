@@ -1089,7 +1089,7 @@
         }
       },
       "popular_routes": {
-        "label": "Popular routes",
+        "label": "Tuyến phổ biến",
         "title": "Tuyến nổi bật trong tuần",
         "view_all": "Xem tất cả",
         "trips_per_day": ":count chuyến/ngày",
@@ -1097,7 +1097,7 @@
         "empty": "Chưa có tuyến nổi bật để hiển thị."
       },
       "destinations": {
-        "label": "Destinations",
+        "label": "Điểm đến",
         "title": "Điểm đến truyền cảm hứng",
         "description": "Mỗi chuyến đi là một hành trình trải nghiệm văn hóa, ẩm thực và thiên nhiên theo cách trẻ trung, linh hoạt.",
         "view_all": "Khám phá tuyến đường",
@@ -1125,7 +1125,7 @@
         }
       },
       "advantages": {
-        "label": "Travel confidence",
+        "label": "An tâm khi đi",
         "title": "Lý do khách trẻ chọn King Express",
         "item_1_title": "Đặt vé trong 60 giây",
         "item_1_desc": "Luồng thao tác ngắn gọn, không rối bước.",
@@ -1135,12 +1135,12 @@
         "item_3_desc": "Đội ngũ hỗ trợ phản hồi nhanh qua hotline và chat."
       },
       "fleet": {
-        "label": "Fleet",
+        "label": "Đội xe",
         "title": "Dòng xe nổi bật",
         "seats": "chỗ"
       },
       "social_proof": {
-        "label": "Social proof",
+        "label": "Khách hàng nói gì",
         "title": "\"Đặt vé mượt, giao diện rõ ràng, thao tác cực nhanh.\"",
         "description": "Hơn 10.000+ hành khách đánh giá trải nghiệm đặt vé tại King Express Bus nhanh, minh bạch và thân thiện với mobile.",
         "review_1_quote": "\"Xe sạch, nhân viên hỗ trợ nhanh, mình đặt lúc gấp vẫn kịp chuyến.\"",
@@ -1149,11 +1149,22 @@
         "review_2_author": "Minh Khôi · Tuyến Huế - Hội An"
       },
       "cta": {
-        "label": "Ready to go",
+        "label": "Sẵn sàng khởi hành",
         "title": "Lên lịch hành trình tiếp theo ngay hôm nay",
         "description": "Săn chỗ đẹp, chọn giờ đẹp, và hoàn tất đặt vé chỉ trong vài thao tác.",
         "primary_button": "Tìm chuyến ngay",
         "secondary_button": "Cần tư vấn"
+      },
+      "steps": {
+        "label": "Đặt vé dễ dàng",
+        "title": "Đặt vé chỉ với 3 bước",
+        "description": "Quy trình gọn nhẹ, minh bạch từ lúc tìm chuyến đến khi lên xe.",
+        "item_1_title": "Chọn tuyến & ngày đi",
+        "item_1_desc": "Chọn điểm đi, điểm đến và ngày khởi hành phù hợp với lịch trình của bạn.",
+        "item_2_title": "Chọn chuyến & điểm đón",
+        "item_2_desc": "So sánh giờ chạy, loại xe, giá vé và chọn điểm đón, trả thuận tiện.",
+        "item_3_title": "Thanh toán & nhận vé",
+        "item_3_desc": "Thanh toán an toàn, nhận xác nhận đặt vé và sẵn sàng lên đường."
       }
     },
     "about_page": {

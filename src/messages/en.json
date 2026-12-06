@@ -1154,6 +1154,17 @@
         "description": "Choose great seats, pick the right time, and complete booking in just a few steps.",
         "primary_button": "Find trips now",
         "secondary_button": "Need consultation"
+      },
+      "steps": {
+        "label": "Easy booking",
+        "title": "Book your ticket in 3 steps",
+        "description": "A short, transparent flow from searching a trip to boarding the bus.",
+        "item_1_title": "Pick a route & date",
+        "item_1_desc": "Choose your origin, destination and the departure date that fits your plan.",
+        "item_2_title": "Pick a trip & pickup point",
+        "item_2_desc": "Compare departure times, bus types and fares, then choose pickup and drop-off.",
+        "item_3_title": "Pay & get your ticket",
+        "item_3_desc": "Pay securely, receive your booking confirmation and get ready to go."
       }
     },
     "about_page": {

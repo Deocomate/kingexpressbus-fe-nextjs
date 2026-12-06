@@ -1,5 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ProfileBookings } from "@/components/client/profile-bookings";
+import { ProfileBookings } from "@/components/client/account/profile-bookings";
 import { buildPageMetadata } from "@/lib/seo";
 import { CLIENT_ROUTES } from "@/services/client-routes";
 

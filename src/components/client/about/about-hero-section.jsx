@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ShieldCheck, Info, Ticket } from "lucide-react";
-import { SearchBar } from "@/components/client/search-bar";
+import { SearchBar } from "@/components/client/search/search-bar";
 import { CLIENT_ROUTES, localePath } from "@/services/client-routes";
 
 /**
@@ -14,14 +14,14 @@ export function AboutHeroSection({ locale, provinces, t }) {
       <div className="ksb-container relative z-elevated">
         <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(380px,0.78fr)] lg:gap-14">
           <div className="max-w-3xl text-white">
-            <p className="inline-flex items-center gap-2 border-l-2 border-accent pl-3 text-xs font-extrabold uppercase tracking-[0.04em] text-accent">
+            <p className="inline-flex items-center gap-2 border-l-2 border-accent pl-3 text-xs font-extrabold uppercase tracking-[0.04em] text-brand-400">
               <ShieldCheck className="h-4 w-4" aria-hidden="true" />
               {t("about.hero.tagline")}
             </p>
             <h1 className="text-balance mt-5 font-display text-4xl font-extrabold leading-tight sm:text-5xl lg:text-7xl">
               {t("about.hero.title")}
             </h1>
-            <p className="mt-5 max-w-2xl text-lg font-semibold leading-8 text-accent md:text-2xl">
+            <p className="mt-5 max-w-2xl text-lg font-semibold leading-8 text-brand-400 md:text-2xl">
               {t("about.hero.subtitle")}
             </p>
             <p className="mt-4 max-w-2xl text-base leading-8 text-slate-100/88 md:text-lg">
@@ -80,7 +80,7 @@ export function AboutHeroSection({ locale, provinces, t }) {
                 <p className="text-xs font-semibold uppercase tracking-[0.04em] text-white/58">
                   {t("about_page.hero.rating_label")}
                 </p>
-                <p className="mt-1 font-display text-3xl font-extrabold text-accent">
+                <p className="mt-1 font-display text-3xl font-extrabold text-brand-400">
                   4.9/5
                 </p>
               </div>
@@ -88,7 +88,7 @@ export function AboutHeroSection({ locale, provinces, t }) {
                 <p className="text-xs font-semibold uppercase tracking-[0.04em] text-white/58">
                   {t("about_page.hero.return_rate_label")}
                 </p>
-                <p className="mt-1 font-display text-3xl font-extrabold text-accent">
+                <p className="mt-1 font-display text-3xl font-extrabold text-brand-400">
                   92%
                 </p>
               </div>

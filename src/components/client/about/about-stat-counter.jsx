@@ -60,13 +60,13 @@ export function AboutStatCounter({ target, step, speed, format, label }) {
   return (
     <div
       ref={ref}
-      className="px-2 text-center sm:px-6 lg:border-l lg:border-slate-200/80 first:lg:border-l-0"
+      className="px-2 text-center sm:px-6 lg:border-l lg:border-line/80 first:lg:border-l-0"
     >
-      <p className="font-display text-4xl font-extrabold tabular-nums text-slate-950 md:text-5xl">
+      <p className="font-display text-4xl font-extrabold tabular-nums text-ink md:text-5xl">
         <span>{displayCount}</span>
         <span className="text-primary-600">+</span>
       </p>
-      <p className="mt-2 text-xs font-extrabold uppercase tracking-[0.04em] text-slate-500">
+      <p className="mt-2 text-xs font-extrabold uppercase tracking-[0.04em] text-muted">
         {label}
       </p>
     </div>

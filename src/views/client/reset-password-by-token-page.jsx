@@ -1,5 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ResetPasswordForm } from "@/components/client/reset-password-form";
+import { ResetPasswordForm } from "@/components/client/auth/reset-password-form";
 import { buildPageMetadata } from "@/lib/seo";
 import { CLIENT_ROUTES } from "@/services/client-routes";
 

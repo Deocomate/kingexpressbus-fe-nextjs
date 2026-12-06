@@ -4,6 +4,7 @@ import { listRoutes } from "@/services/booking-api";
 import { CLIENT_ROUTES, localePath } from "@/services/client-routes";
 import { buildPageMetadata } from "@/lib/seo";
 import { todayIso } from "@/utils/client-format";
+import { FeedbackEmpty } from "@/components/client/ui/feedback-state";
 
 /**
  * `/tim-kiem` search redirect: given origin/destination province ids and a
@@ -51,17 +52,19 @@ export default async function SearchRedirectPage({ params, searchParams }) {
     getTranslations("client.routes.index"),
   ]);
   return (
-    <main className="ksb-section ksb-section-band">
-      <div className="mx-auto max-w-lg px-4 py-16 text-center">
-        <h1 className="mb-3 font-display text-2xl font-extrabold text-ink">
-          {t("no_route_found")}
-        </h1>
-        <a
-          href={localePath(locale, CLIENT_ROUTES.routesIndex)}
-          className="ksb-btn-primary mt-4 inline-flex px-6 text-sm"
-        >
-          {tRoutes("view_all_routes")}
-        </a>
+    <main className="ksb-section">
+      <div className="mx-auto max-w-xl px-4">
+        <FeedbackEmpty
+          title={t("no_route_found")}
+          action={
+            <a
+              href={localePath(locale, CLIENT_ROUTES.routesIndex)}
+              className="ksb-btn-primary px-6 text-sm"
+            >
+              {tRoutes("view_all_routes")}
+            </a>
+          }
+        />
       </div>
     </main>
   );

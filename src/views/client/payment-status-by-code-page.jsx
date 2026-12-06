@@ -1,5 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { PaymentStatusPoller } from "@/components/client/payment-status-poller";
+import { PaymentStatusPoller } from "@/components/client/booking/payment-status-poller";
 import { buildPageMetadata } from "@/lib/seo";
 import { CLIENT_ROUTES } from "@/services/client-routes";
 

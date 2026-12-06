@@ -12,7 +12,7 @@ export function ContactFaqAccordion({ items }) {
       {items.map((faq, index) => {
         const isOpen = openIndex === index;
         return (
-          <div key={faq.question ?? index} className="rounded-sm border border-amber-100 bg-white">
+          <div key={faq.question ?? index} className="rounded-lg border border-line bg-white">
             <button
               type="button"
               onClick={() => setOpenIndex(isOpen ? -1 : index)}
@@ -21,11 +21,11 @@ export function ContactFaqAccordion({ items }) {
               aria-controls={`contact-faq-panel-${index}`}
               className="flex w-full items-center justify-between gap-3 p-4 text-left"
             >
-              <span className="text-sm font-bold text-slate-800 md:text-base">
+              <span className="text-sm font-bold text-ink md:text-base">
                 {faq.question}
               </span>
               <span
-                className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-primary-50 text-primary-700 transition ${isOpen ? "rotate-180" : ""}`}
+                className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-700 transition ${isOpen ? "rotate-180" : ""}`}
               >
                 <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
               </span>
@@ -35,7 +35,7 @@ export function ContactFaqAccordion({ items }) {
                 id={`contact-faq-panel-${index}`}
                 role="region"
                 aria-labelledby={`contact-faq-trigger-${index}`}
-                className="border-t border-amber-100 px-4 pb-4 pt-3 text-sm leading-relaxed text-slate-600 md:text-base"
+                className="border-t border-line px-4 pb-4 pt-3 text-sm leading-relaxed text-ink/75 md:text-base"
               >
                 {faq.answer}
               </div>

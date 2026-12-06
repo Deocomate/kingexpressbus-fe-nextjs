@@ -5,9 +5,8 @@ import { ContactPageStyles } from "@/components/client/contact/contact-page-styl
 import { ContactHeroSection } from "@/components/client/contact/contact-hero-section";
 import { ContactSupportSection } from "@/components/client/contact/contact-support-section";
 import { ContactFaqMapSection } from "@/components/client/contact/contact-faq-map-section";
-import { ContactCtaSection } from "@/components/client/contact/contact-cta-section";
 import { buildPageMetadata } from "@/lib/seo";
-import { CLIENT_ROUTES } from "@/services/client-routes";
+import { CLIENT_ROUTES, localePath } from "@/services/client-routes";
 
 // `bus_count`/`trip_count` stats have no public-API source (only
 // route_count is derivable from `/public/routes`) — see contact-hero-section
@@ -42,8 +41,9 @@ export async function generateMetadata({ params }) {
 export default async function ContactPage({ params }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, webProfile, provinces, routes, officeGroups] = await Promise.all([
+  const [t, tNav, webProfile, provinces, routes, officeGroups] = await Promise.all([
     getTranslations("client.contact"),
+    getTranslations("client.nav"),
     getWebProfile(),
     listProvinces(),
     listRoutes(),
@@ -61,6 +61,10 @@ export default async function ContactPage({ params }) {
         provinces={provinces}
         webProfile={webProfile}
         zaloUrl={zaloUrl}
+        breadcrumbs={[
+          { label: tNav("home"), href: localePath(locale, CLIENT_ROUTES.home) },
+          { label: tNav("contact") },
+        ]}
         stats={{
           routeCount: routes.length,
           busCount: FALLBACK_BUS_COUNT,
@@ -75,7 +79,6 @@ export default async function ContactPage({ params }) {
         officeGroups={Array.isArray(officeGroups) ? officeGroups : []}
       />
       <ContactFaqMapSection t={t} mapEmbedSrc={mapEmbedSrc} />
-      <ContactCtaSection t={t} locale={locale} hotline={webProfile.hotline} />
     </main>
   );
 }

@@ -19,7 +19,7 @@ export function AboutPopularRoutesSection({ t, routes, locale }) {
             <p className="ksb-section-label">
               {t("about_page.popular_routes.label")}
             </p>
-            <h2 className="text-balance mt-2 font-display text-3xl font-extrabold text-slate-950 md:text-4xl">
+            <h2 className="text-balance mt-2 font-display text-3xl font-extrabold text-ink md:text-4xl">
               {t("about_page.popular_routes.title")}
             </h2>
           </div>
@@ -45,10 +45,10 @@ export function AboutPopularRoutesSection({ t, routes, locale }) {
                 </div>
                 <div className="grid gap-4 p-5 md:grid-cols-[1fr_auto] md:items-center">
                   <div className="min-w-0">
-                    <h3 className="line-clamp-2 text-lg font-extrabold text-slate-950">
+                    <h3 className="line-clamp-2 text-lg font-extrabold text-ink">
                       {route.name}
                     </h3>
-                    <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm text-slate-500">
+                    <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm text-muted">
                       <span className="inline-flex items-center gap-2">
                         <Clock
                           className="h-4 w-4 text-primary-600"
@@ -67,8 +67,8 @@ export function AboutPopularRoutesSection({ t, routes, locale }) {
                       ) : null}
                     </div>
                   </div>
-                  <div className="border-t border-slate-100 pt-4 md:border-l md:border-t-0 md:pl-5 md:pt-0">
-                    <p className="text-xs font-semibold uppercase tracking-[0.04em] text-slate-400">
+                  <div className="border-t border-line pt-4 md:border-l md:border-t-0 md:pl-5 md:pt-0">
+                    <p className="text-xs font-semibold uppercase tracking-[0.04em] text-muted">
                       {t("about_page.popular_routes.price_from")}
                     </p>
                     <p className="mt-1 whitespace-nowrap font-display text-xl font-extrabold text-primary-700">
@@ -81,7 +81,7 @@ export function AboutPopularRoutesSection({ t, routes, locale }) {
               </Link>
             ))
           ) : (
-            <p className="col-span-full rounded-sm border border-dashed border-slate-300 bg-white p-8 text-center text-slate-500">
+            <p className="col-span-full rounded-lg border border-dashed border-line-strong bg-white p-8 text-center text-muted">
               {t("about_page.popular_routes.empty")}
             </p>
           )}

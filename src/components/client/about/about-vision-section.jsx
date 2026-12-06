@@ -13,12 +13,12 @@ export function AboutVisionSection({ t }) {
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="ksb-section-label">{t("about.vision.title")}</p>
-            <h2 className="text-balance mt-3 font-display text-3xl font-extrabold leading-tight text-slate-950 md:text-5xl">
+            <h2 className="text-balance mt-3 font-display text-3xl font-extrabold leading-tight text-ink md:text-5xl">
               {t("about.vision.badge")}
             </h2>
           </div>
           <div className="lg:col-span-7">
-            <p className="max-w-3xl text-lg font-semibold leading-9 text-slate-700 md:text-2xl">
+            <p className="max-w-3xl text-lg font-semibold leading-9 text-ink/75 md:text-2xl">
               {t("about.vision.description")}
             </p>
           </div>
@@ -33,39 +33,39 @@ export function AboutVisionSection({ t }) {
             <Image src="/assets/client/images/kingexpressbus/sleeper/2.jpg" alt={t("about_page.fleet_cards.sleeper.name")} width={350} height={306} sizes="(min-width: 768px) 33vw, 100vw" className="aspect-[16/7] w-full object-cover md:aspect-auto md:h-full" />
           </div>
         </div>
-        <div className="mt-12 grid gap-8 border-t border-slate-200 pt-10 lg:grid-cols-2">
+        <div className="mt-12 grid gap-8 border-t border-line pt-10 lg:grid-cols-2">
           <article>
-            <p className="inline-flex h-11 w-11 items-center justify-center rounded-sm bg-primary-50 text-primary-700">
+            <p className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-primary-50 text-primary-700">
               <Heart className="h-5 w-5" aria-hidden="true" />
             </p>
-            <h3 className="mt-5 font-display text-2xl font-extrabold text-slate-950">
+            <h3 className="mt-5 font-display text-2xl font-extrabold text-ink">
               {t("about.mission.with_customers.title")}
             </h3>
-            <p className="mt-3 text-base leading-8 text-slate-600">
+            <p className="mt-3 text-base leading-8 text-ink/75">
               {t("about.mission.with_customers.content")}
             </p>
           </article>
           <article>
-            <p className="inline-flex h-11 w-11 items-center justify-center rounded-sm bg-primary-50 text-primary-700">
+            <p className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-primary-50 text-primary-700">
               <Earth className="h-5 w-5" aria-hidden="true" />
             </p>
-            <h3 className="mt-5 font-display text-2xl font-extrabold text-slate-950">
+            <h3 className="mt-5 font-display text-2xl font-extrabold text-ink">
               {t("about.mission.with_society.title")}
             </h3>
-            <p className="mt-3 text-base leading-8 text-slate-600">
+            <p className="mt-3 text-base leading-8 text-ink/75">
               {t("about.mission.with_society.content")}
             </p>
           </article>
         </div>
-        <div className="mt-12 grid gap-8 border-t border-slate-200 pt-10 lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="mt-12 grid gap-8 border-t border-line pt-10 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
             <p className="ksb-section-label">
               {t("about_page.core_values.label")}
             </p>
-            <h2 className="mt-3 font-display text-3xl font-extrabold text-slate-950">
+            <h2 className="mt-3 font-display text-3xl font-extrabold text-ink">
               {t("about.core_values.title")}
             </h2>
-            <p className="mt-4 leading-7 text-slate-600">
+            <p className="mt-4 leading-7 text-ink/75">
               {t("about.core_values.description")}
             </p>
           </div>
@@ -74,14 +74,14 @@ export function AboutVisionSection({ t }) {
               const Icon = CORE_VALUE_ICONS[index % CORE_VALUE_ICONS.length];
               return (
                 <article key={item.title} className="about-value-row grid gap-4 py-5 md:grid-cols-[48px_1fr]">
-                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-sm bg-white text-primary-700">
+                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-lg bg-white text-primary-700">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div>
-                    <h3 className="text-base font-extrabold text-slate-950">
+                    <h3 className="text-base font-extrabold text-ink">
                       {item.title}
                     </h3>
-                    <p className="mt-1 text-sm leading-6 text-slate-500">
+                    <p className="mt-1 text-sm leading-6 text-muted">
                       {item.description}
                     </p>
                   </div>

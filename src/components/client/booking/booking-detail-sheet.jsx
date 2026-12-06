@@ -41,12 +41,12 @@ export function BookingDetailSheet({
         aria-label={title}
       >
         <div className="max-h-[80dvh] overflow-y-auto rounded-t-2xl bg-surface p-5 shadow-card ksb-safe-bottom">
-          <div className="mx-auto mb-3 h-1.5 w-12 rounded-sm bg-line-strong" />
+          <div className="mx-auto mb-3 h-1.5 w-12 rounded-lg bg-line-strong" />
           <div className="mb-3 flex items-center justify-between">
             <h3 className="font-display font-bold text-ink">{title}</h3>
             <button
               type="button"
-              className="flex size-11 items-center justify-center rounded-sm bg-panel text-muted hover:text-ink"
+              className="flex size-11 items-center justify-center rounded-lg bg-panel text-muted hover:text-ink"
               aria-label={closeLabel}
               onClick={onClose}
             >

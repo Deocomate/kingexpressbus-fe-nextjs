@@ -3,7 +3,7 @@ import { use, useEffect, useState } from "react";
 import Link from "next/link";
 import { ApiError } from "@/services/api-base";
 import { getSepayCheckout } from "@/services/booking-api";
-import { SepayAutoSubmitForm } from "@/components/client/sepay-auto-submit-form";
+import { SepayAutoSubmitForm } from "@/components/client/booking/sepay-auto-submit-form";
 import { localePath, CLIENT_ROUTES } from "@/services/client-routes";
 import messagesVi from "@/messages/vi.json";
 

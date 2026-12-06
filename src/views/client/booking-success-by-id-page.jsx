@@ -9,8 +9,8 @@ import {
   PaymentHeroBanner,
   PaymentSidebarNote,
   PaymentStatusBadge,
-} from "@/components/client/payment-status-poller";
-import { BookingSuccessAccountCta } from "@/components/client/booking-success-account-cta";
+} from "@/components/client/booking/payment-status-poller";
+import { BookingSuccessAccountCta } from "@/components/client/booking/booking-success-account-cta";
 import { buildPageMetadata } from "@/lib/seo";
 import { formatMoney } from "@/utils/client-format";
 
@@ -95,11 +95,11 @@ export default async function BookingSuccessPage({ params, searchParams }) {
       pollingEnabled={isAwaitingPaymentRequest}
     >
       <main className="bg-page">
-        <section className="ksb-section-hero border-b border-amber-100 bg-linear-to-b from-amber-50 to-page px-4 pb-10 pt-8 sm:pt-12">
+        <section className="ksb-section-hero border-b border-line bg-linear-to-b from-brand-50 to-page px-4 pb-10 pt-8 sm:pt-12">
           <div className="mx-auto max-w-7xl">
             <div className="mx-auto max-w-2xl text-center">
               <div
-                className="mx-auto flex h-16 w-16 items-center justify-center rounded-sm bg-green-600 text-white shadow-sm"
+                className="mx-auto flex h-16 w-16 items-center justify-center rounded-lg bg-green-600 text-white shadow-sm"
                 aria-hidden="true"
               >
                 <svg
@@ -135,7 +135,7 @@ export default async function BookingSuccessPage({ params, searchParams }) {
               />
             </div>
 
-            <div className="mx-auto mt-8 max-w-xl border border-amber-200/80 bg-white px-5 py-5 sm:px-6">
+            <div className="mx-auto mt-8 max-w-xl border border-brand-200/80 bg-white px-5 py-5 sm:px-6">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
@@ -154,11 +154,11 @@ export default async function BookingSuccessPage({ params, searchParams }) {
         <section className="ksb-section ksb-section-band px-4">
           <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-8">
             <article className="space-y-5 lg:col-span-2">
-              <section className="border border-amber-100 bg-white p-5 sm:p-6">
+              <section className="border border-line bg-white p-5 sm:p-6">
                 <h2 className="mb-5 font-display text-lg font-bold text-ink">
                   {t("trip_info_title")}
                 </h2>
-                <div className="mb-5 bg-amber-50/70 px-4 py-4 sm:px-5">
+                <div className="mb-5 bg-brand-50/70 px-4 py-4 sm:px-5">
                   <div className="flex items-center gap-3 sm:gap-4">
                     <div className="min-w-[72px] text-center">
                       <p className="text-2xl font-extrabold text-ink">
@@ -199,7 +199,7 @@ export default async function BookingSuccessPage({ params, searchParams }) {
                 </div>
               </section>
 
-              <section className="border border-amber-100 bg-white p-5 sm:p-6">
+              <section className="border border-line bg-white p-5 sm:p-6">
                 <h2 className="mb-4 font-display text-lg font-bold text-ink">
                   {t("locations_title")}
                 </h2>
@@ -229,7 +229,7 @@ export default async function BookingSuccessPage({ params, searchParams }) {
                 </div>
               </section>
 
-              <section className="border border-amber-100 bg-white p-5 sm:p-6">
+              <section className="border border-line bg-white p-5 sm:p-6">
                 <h2 className="mb-4 font-display text-lg font-bold text-ink">
                   {t("passenger_info_title")}
                 </h2>
@@ -250,7 +250,7 @@ export default async function BookingSuccessPage({ params, searchParams }) {
                 </div>
               </section>
 
-              <section className="border border-amber-100 bg-white p-5 sm:p-6">
+              <section className="border border-line bg-white p-5 sm:p-6">
                 <h2 className="mb-4 font-display text-lg font-bold text-ink">
                   {t("next_steps_title")}
                 </h2>
@@ -293,7 +293,7 @@ export default async function BookingSuccessPage({ params, searchParams }) {
             </article>
 
             <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
-              <section className="border border-amber-100 bg-white p-5 sm:p-6">
+              <section className="border border-line bg-white p-5 sm:p-6">
                 <h2 className="mb-4 font-display text-lg font-bold text-ink">
                   {t("payment_info_title")}
                 </h2>
@@ -333,7 +333,7 @@ export default async function BookingSuccessPage({ params, searchParams }) {
                 name={booking.customer_name}
               />
 
-              <section className="bg-slate-900 p-5 text-white sm:p-6">
+              <section className="bg-contrast-900 p-5 text-white sm:p-6">
                 <h3 className="font-display text-lg font-bold">
                   {t("support_title")}
                 </h3>
@@ -342,7 +342,7 @@ export default async function BookingSuccessPage({ params, searchParams }) {
                 </p>
                 <a
                   href={`tel:${hotlineTel}`}
-                  className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-sm bg-primary-600 px-4 py-3 font-semibold text-white transition-colors duration-200 hover:bg-primary-700"
+                  className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary-600 px-4 py-3 font-semibold text-white transition-colors duration-200 hover:bg-primary-700"
                 >
                   {t("call_button")}
                 </a>
@@ -350,7 +350,7 @@ export default async function BookingSuccessPage({ params, searchParams }) {
 
               <a
                 href={localePath(locale, CLIENT_ROUTES.routesIndex)}
-                className="block border border-amber-100 bg-white px-5 py-4 text-sm font-medium text-primary-700 transition-colors duration-200 hover:border-primary-200 hover:text-primary-800"
+                className="block border border-line bg-white px-5 py-4 text-sm font-medium text-primary-700 transition-colors duration-200 hover:border-primary-200 hover:text-primary-800"
               >
                 {t("other_routes_title")} →
               </a>
@@ -380,7 +380,7 @@ function InfoCell({ label, value, breakAll }) {
 function NextStep({ n, title, desc, descHtml }) {
   return (
     <div className="flex items-start gap-3">
-      <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-primary-600 text-sm font-bold text-white">
+      <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary-600 text-sm font-bold text-white">
         {n}
       </span>
       <div className="min-w-0">

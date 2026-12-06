@@ -40,7 +40,7 @@ export function AboutPageStyles() {
       .about-image-mask,
       .about-destination-tile {
         overflow: hidden;
-        border-radius: 2px;
+        border-radius: 16px;
         background: #e2e8f0;
       }
 
@@ -97,7 +97,7 @@ export function AboutPageStyles() {
 
       .about-route-row {
         border: 1px solid rgba(226, 232, 240, 0.95);
-        border-radius: 2px;
+        border-radius: 16px;
         background: rgba(255, 255, 255, 0.92);
         transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
       }
@@ -106,9 +106,6 @@ export function AboutPageStyles() {
         border-color: rgba(4, 17, 31, 0.22);
       }
 
-      .about-cta-band {
-        background: #04111f;
-      }
 
       @keyframes about-hero-drift {
         from {

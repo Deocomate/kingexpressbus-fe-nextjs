@@ -4,9 +4,9 @@ import { notFound } from "next/navigation";
 import "react-day-picker/style.css";
 import { routing } from "@/i18n/routing";
 import { getMenus, getWebProfile } from "@/services/client-api";
-import { NavBar } from "@/components/client/nav-bar";
-import { Footer } from "@/components/client/footer";
-import { FloatingContact } from "@/components/client/floating-contact";
+import { NavBar } from "@/components/client/layout/nav-bar";
+import { Footer } from "@/components/client/layout/footer";
+import { FloatingContact } from "@/components/client/layout/floating-contact";
 import { RootDocument, rootMetadata, rootViewport } from "@/components/root-document";
 import {
   JsonLd,

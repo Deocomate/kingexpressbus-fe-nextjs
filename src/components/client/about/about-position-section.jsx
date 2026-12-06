@@ -33,28 +33,28 @@ export function AboutPositionSection({ t }) {
             <p className="ksb-section-label">
               {t("about_page.position.label")}
             </p>
-            <h2 className="text-balance mt-3 font-display text-3xl font-extrabold leading-tight text-slate-950 md:text-5xl">
+            <h2 className="text-balance mt-3 font-display text-3xl font-extrabold leading-tight text-ink md:text-5xl">
               {t("about.position.title")}
             </h2>
-            <div className="mt-6 max-w-3xl space-y-5 text-base leading-8 text-slate-600 md:text-lg">
+            <div className="mt-6 max-w-3xl space-y-5 text-base leading-8 text-ink/75 md:text-lg">
               <p>{t("about.position.paragraph1")}</p>
               <p>{t("about.position.paragraph2")}</p>
-              <p className="font-semibold text-slate-800">
+              <p className="font-semibold text-ink">
                 {t("about.position.paragraph3")}
               </p>
             </div>
-            <div className="mt-8 grid gap-4 border-t border-slate-200 pt-6 md:grid-cols-3">
+            <div className="mt-8 grid gap-4 border-t border-line pt-6 md:grid-cols-3">
               {whyChooseItems.map((item, index) => {
                 const Icon = WHY_CHOOSE_ICONS[index % WHY_CHOOSE_ICONS.length];
                 return (
                   <div key={item.title} className="group">
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-sm bg-primary-50 text-primary-700 transition group-hover:bg-primary-600 group-hover:text-white">
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-primary-50 text-primary-700 transition group-hover:bg-primary-600 group-hover:text-white">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
-                    <h3 className="mt-4 text-base font-extrabold text-slate-950">
+                    <h3 className="mt-4 text-base font-extrabold text-ink">
                       {item.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-6 text-slate-500">
+                    <p className="mt-2 text-sm leading-6 text-muted">
                       {item.description}
                     </p>
                   </div>
@@ -80,14 +80,14 @@ export function AboutPositionSection({ t }) {
             <div className="about-timeline mt-8 space-y-8 pl-6">
               {timelineItems.map((item) => (
                 <article key={item.year} className="relative">
-                  <span className="about-timeline-dot absolute -left-[31px] top-1 inline-flex h-3 w-3 rounded-sm bg-primary-600" />
-                  <p className="font-display text-2xl font-extrabold text-slate-950">
+                  <span className="about-timeline-dot absolute -left-[31px] top-1 inline-flex h-3 w-3 rounded-lg bg-primary-600" />
+                  <p className="font-display text-2xl font-extrabold text-ink">
                     {item.year}
                   </p>
                   <h3 className="mt-1 text-sm font-extrabold uppercase tracking-[0.04em] text-primary-700">
                     {item.title}
                   </h3>
-                  <p className="mt-2 line-clamp-3 text-sm leading-6 text-slate-500">
+                  <p className="mt-2 line-clamp-3 text-sm leading-6 text-muted">
                     {item.description}
                   </p>
                 </article>

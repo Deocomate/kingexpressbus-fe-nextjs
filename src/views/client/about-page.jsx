@@ -8,7 +8,6 @@ import { AboutVisionSection } from "@/components/client/about/about-vision-secti
 import { AboutFleetSection } from "@/components/client/about/about-fleet-section";
 import { AboutPopularRoutesSection } from "@/components/client/about/about-popular-routes-section";
 import { AboutDestinationsSection } from "@/components/client/about/about-destinations-section";
-import { AboutCtaSection } from "@/components/client/about/about-cta-section";
 import { buildPageMetadata } from "@/lib/seo";
 import { CLIENT_ROUTES } from "@/services/client-routes";
 
@@ -53,7 +52,6 @@ export default async function AboutPage({ params }) {
       <AboutFleetSection t={t} />
       <AboutPopularRoutesSection t={t} routes={routes} locale={locale} />
       <AboutDestinationsSection t={t} locale={locale} />
-      <AboutCtaSection t={t} locale={locale} />
     </main>
   );
 }

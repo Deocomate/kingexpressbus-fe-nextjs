@@ -3,7 +3,6 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getWebProfile, resolveCmsPageContent } from "@/services/client-api";
 import { listProvinces } from "@/services/booking-api";
 import { CLIENT_ROUTES, localePath } from "@/services/client-routes";
-import { CmsPageStyles } from "@/components/client/cms-page/cms-page-styles";
 import { CmsPageHero } from "@/components/client/cms-page/cms-page-hero";
 import { CmsPageSidebar } from "@/components/client/cms-page/cms-page-sidebar";
 import { buildPageMetadata } from "@/lib/seo";
@@ -51,11 +50,12 @@ export default async function CmsPage({ params }) {
   setRequestLocale(locale);
   const meta = await resolvePageMeta(locale, slug);
   if (!meta) notFound();
-  const [t, webProfile, provinces] = await Promise.all([
+  const [t, tNav, webProfile, provinces] = await Promise.all([
     getTranslations({
       locale,
       namespace: "client.page_view",
     }),
+    getTranslations({ locale, namespace: "client.nav" }),
     getWebProfile(),
     listProvinces(),
   ]);
@@ -65,36 +65,39 @@ export default async function CmsPage({ params }) {
 
   return (
     <main>
-      <CmsPageStyles />
       <CmsPageHero
         t={t}
         locale={locale}
         provinces={provinces}
         title={meta.title}
         updatedAtDisplay={updatedAtDisplay}
+        breadcrumbs={[
+          { label: tNav("home"), href: localePath(locale, CLIENT_ROUTES.home) },
+          { label: meta.title },
+        ]}
       />
-      <section className="ksb-section px-4">
+      <section className="ksb-section">
         <div className="ksb-container grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
-          <article className="space-y-5 rounded-sm border border-amber-100 bg-white p-5 md:p-7 lg:col-span-8">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-amber-100 pb-4">
+          <article className="ksb-panel space-y-6 p-6 md:p-10 lg:col-span-8">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-6">
               <div>
-                <p className="text-xs font-bold uppercase tracking-widest text-primary-600">
+                <p className="ksb-eyebrow">
                   {t("content.label")}
                 </p>
-                <h2 className="mt-1 text-xl font-extrabold text-slate-800 md:text-2xl">
+                <h2 className="ksb-heading-md mt-2 text-ink">
                   {meta.title}
                 </h2>
               </div>
               <a
                 href={localePath(locale, CLIENT_ROUTES.routesIndex)}
-                className="inline-flex items-center gap-2 rounded-sm border border-primary-600/25 bg-primary-50 px-4 py-2 text-sm font-bold text-primary-700 transition-all duration-300 hover:bg-primary-600 hover:text-white"
+                className="ksb-btn-primary px-5 text-sm"
               >
                 {t("content.cta_book_now")}
               </a>
             </div>
 
             <div
-              className="page-content-prose ksb-prose max-w-none"
+              className="ksb-prose max-w-none"
               dangerouslySetInnerHTML={{
                 __html: content,
               }}

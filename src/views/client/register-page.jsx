@@ -1,5 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { RegisterForm } from "@/components/client/register-form";
+import { RegisterForm } from "@/components/client/auth/register-form";
 import { buildPageMetadata } from "@/lib/seo";
 import { CLIENT_ROUTES } from "@/services/client-routes";
 

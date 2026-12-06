@@ -14,7 +14,7 @@ export default async function SepayFailedReturnPage({ params }) {
     <main className="flex min-h-[100dvh] items-center justify-center bg-page px-6 py-12 font-sans">
       <div className="ksb-panel-strong max-w-[420px] p-8 text-center">
         <div
-          className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-sm bg-rose-50 text-lg font-extrabold text-dropoff"
+          className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-rose-50 text-lg font-extrabold text-dropoff"
           aria-hidden="true"
         >
           !

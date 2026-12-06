@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ApiError } from "@/services/api-base";
 import { getHotelBySlug, listHotels } from "@/services/hotel-api";
-import { HotelBookingForm } from "@/components/client/hotel-booking-form";
+import { HotelBookingForm } from "@/components/client/hotel/hotel-booking-form";
 import { buildPageMetadata } from "@/lib/seo";
 import { CLIENT_ROUTES } from "@/services/client-routes";
 

@@ -35,11 +35,11 @@ export function AboutDestinationsSection({ t, locale }) {
             <p className="ksb-section-label">
               {t("about_page.destinations.label")}
             </p>
-            <h2 className="text-balance mt-2 font-display text-3xl font-extrabold text-slate-950 md:text-4xl">
+            <h2 className="text-balance mt-2 font-display text-3xl font-extrabold text-ink md:text-4xl">
               {t("about_page.destinations.title")}
             </h2>
           </div>
-          <p className="max-w-2xl text-base leading-7 text-slate-600 md:justify-self-end">
+          <p className="max-w-2xl text-base leading-7 text-ink/75 md:justify-self-end">
             {t("about_page.destinations.description")}
           </p>
         </div>
