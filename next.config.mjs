@@ -33,6 +33,9 @@ const nextConfig = {
   output: "standalone",
   images: {
     formats: ["image/avif", "image/webp"],
+    // Optimized variants are keyed by source URL; uploads get new URLs, so a
+    // week of browser/server caching is safe and spares the resize CPU.
+    minimumCacheTTL: 604800,
     deviceSizes: [360, 390, 414, 640, 768, 1024, 1280, 1536, 1920],
     remotePatterns: [
       {
@@ -64,6 +67,17 @@ const nextConfig = {
       value: ADMIN_CSP,
     };
     return [
+      // Files in public/assets have no build hash: cache for a day at the
+      // browser and Cloudflare edge, then revalidate in the background.
+      {
+        source: "/assets/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, stale-while-revalidate=604800",
+          },
+        ],
+      },
       { source: "/quan-tri", headers: [adminCspHeader] },
       { source: "/quan-tri/:path*", headers: [adminCspHeader] },
     ];
