@@ -13,11 +13,9 @@ export async function forwardedClientHeaders() {
   const token = process.env.INTERNAL_API_TOKEN;
   if (!token) return {};
   const h = await headers();
-  // Traefik overwrites X-Real-Ip with the peer address; the right-most
-  // X-Forwarded-For entry is the one our proxy appended.
-  const ip =
-    h.get("x-real-ip") ||
-    (h.get("x-forwarded-for") || "").split(",").pop().trim();
+  // The site is proxied by Cloudflare, which sets CF-Connecting-IP to the
+  // real client; fall back to Traefik's X-Real-Ip when not behind it.
+  const ip = h.get("cf-connecting-ip") || h.get("x-real-ip") || "";
   return ip
     ? { "X-Internal-Token": token, "X-Client-IP": ip }
     : { "X-Internal-Token": token };
