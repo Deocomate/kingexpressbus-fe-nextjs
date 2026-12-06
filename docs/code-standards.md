@@ -24,7 +24,7 @@ Quy chuẩn lập trình và nguyên tắc kiến trúc áp dụng cho **kingexp
 1. React & framework core — `react`, `next/link`, `next/navigation`, `next/image`, `next-intl`.
 2. Thư viện bên thứ ba — `@tanstack/react-query`, `lucide-react`, `zod`.
 3. Services & utilities nội bộ — `@/services/api-base`, `@/utils/client-format`, `@/utils/cn`.
-4. Components & views — `@/components/ui/button`, `@/components/client/form/field`.
+4. Components & views — `@/components/ui/button`, `@/components/client/forms/field`.
 5. Styles & assets — `import "./admin.css"`.
 
 ---
@@ -56,12 +56,34 @@ mismatch. Dùng `todayIso()` (`@/utils/client-format`), hàm này chốt theo m�
 
 ---
 
-## 3. Client Forms, Inputs & Date Pickers
+## 3. Client Component Folders
+
+`src/components/client/` chỉ chứa thư mục con theo domain — **không đặt file
+component ở gốc thư mục này**.
+
+| Thư mục | Nội dung |
+|---|---|
+| `ui/` | Primitive trình bày dùng chung: `PageHero`, `Breadcrumbs`, `SectionHeader`, `IconFeature`, `MediaCard`, `feedback-state`, `Reveal` |
+| `layout/` | Khung trang: `nav-bar`, `footer`, `floating-contact`, `mobile-sticky-booking-bar` |
+| `forms/` | Control form và date picker (xem mục 4) |
+| `search/` | Form tìm chuyến (`search-bar`, `location-field`), `date-strip`, bộ lọc tuyến |
+| `route/` | `RouteTile`, `RouteListCard` |
+| `trip/` | `trip-row-card`, `trip-detail-modal` |
+| `booking/` | Form đặt vé, tóm tắt giá, thanh toán, khung booking dùng chung |
+| `auth/`, `account/`, `hotel/`, `tour/`, `home/`, `about/`, `contact/`, `cms-page/` | Component riêng của từng trang/domain |
+
+Quy tắc đặt chỗ: component dùng ở ≥ 2 domain → `ui/` (hoặc `forms/` nếu là
+control); chỉ một domain dùng → thư mục của domain đó. View trang nằm ở
+`src/views/client/*` và chỉ ghép các component trên.
+
+---
+
+## 4. Client Forms, Inputs & Date Pickers
 
 - **Form controls**
-  - Form phía client bắt buộc dùng bộ primitive tại `src/components/client/form/`:
+  - Form phía client bắt buộc dùng bộ primitive tại `src/components/client/forms/`:
     `Field`, `TextInput`, `SelectInput`, `TextareaInput`.
-  - Mỗi input kế thừa `.ksb-form-control` (chiều cao 46px, touch target ≥ 44px).
+  - Mỗi input kế thừa `.ksb-form-control` (chiều cao 48px, touch target ≥ 44px).
   - `<Field>` gắn nhãn, chỉ báo bắt buộc `*` và thông báo lỗi kèm `role="alert"`.
     **Mọi control sinh lỗi validation đều phải nằm trong `Field`** — kể cả
     `NumberStepper`. Gán `errors.x` cho control không nằm trong `Field` nghĩa là
@@ -71,7 +93,7 @@ mismatch. Dùng `todayIso()` (`@/utils/client-format`), hàm này chốt theo m�
 - **Date picker**
   - Không dùng `<input type="date">` thô hay flatpickr.
   - Dùng `<ClientDatePicker>` / `<ClientDateRangePicker>` từ
-    `@/components/client/date-picker` — tự render Popover trên desktop và bottom
+    `@/components/client/forms/date-picker` — tự render Popover trên desktop và bottom
     sheet trên mobile.
   - Component được truyền vào `PopoverTrigger asChild` phải là `forwardRef` **và**
     spread props còn lại xuống element DOM thật. Bỏ qua ref khiến Radix mất anchor
@@ -85,7 +107,7 @@ mismatch. Dùng `todayIso()` (`@/utils/client-format`), hàm này chốt theo m�
 
 ---
 
-## 4. Mobile Contract & Interaction Standards
+## 5. Mobile Contract & Interaction Standards
 
 - **Z-index**: chỉ dùng utility sinh từ token trong `globals.css` —
   `z-elevated` (10), `z-search` (20), `z-header` (40), `z-header-menu` (45),
@@ -101,7 +123,7 @@ mismatch. Dùng `todayIso()` (`@/utils/client-format`), hàm này chốt theo m�
 
 ---
 
-## 5. Multi-language (i18n)
+## 6. Multi-language (i18n)
 
 1. **Không hardcode chuỗi hiển thị.** Mọi nhãn, văn bản, thông báo lỗi phía client
    đi qua `useTranslations()` của `next-intl`.
@@ -117,7 +139,7 @@ mismatch. Dùng `todayIso()` (`@/utils/client-format`), hàm này chốt theo m�
 
 ---
 
-## 6. Error Handling & API Contracts
+## 7. Error Handling & API Contracts
 
 - **Không nuốt lỗi.** Không dùng `catch {}` rỗng hay bắt mọi lỗi rồi trả về
   fallback. Chỉ bắt đúng trường hợp đã lường trước (ví dụ `ApiError` với
@@ -129,7 +151,7 @@ mismatch. Dùng `todayIso()` (`@/utils/client-format`), hàm này chốt theo m�
 
 ---
 
-## 7. Lint & Encoding
+## 8. Lint & Encoding
 
 - `npm run lint` phải thực sự lint file. Nếu ESLint in
   `File ignored because no matching configuration was supplied`, config đang hỏng —

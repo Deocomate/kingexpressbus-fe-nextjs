@@ -18,9 +18,14 @@ src/
 │
 ├── components/           # Reusable UI & Logical Components
 │   ├── admin/            # Shared Admin components (Sidebar, Tables, Header, Forms)
-│   ├── client/           # Client components (Navbar, Footer, SearchBar, DatePicker, Stepper)
-│   │   ├── booking/      # Shared booking chrome (Layout, SummaryCard, ActionBar, DetailSheet)
-│   │   └── form/         # Form primitives (Field, TextInput, SelectInput, TextareaInput)
+│   ├── client/           # Client components, grouped by domain (no files at this root)
+│   │   ├── ui/           # Shared presentational primitives (PageHero, SectionHeader, MediaCard...)
+│   │   ├── layout/       # Navbar, Footer, floating contact, mobile sticky booking bar
+│   │   ├── forms/        # Field, inputs, NumberStepper, phone input, date pickers
+│   │   ├── search/       # SearchBar, LocationField, DateStrip, route filters
+│   │   ├── route/ trip/  # Route cards; trip row card and detail modal
+│   │   ├── booking/      # Booking forms, price summary, payment, shared booking chrome
+│   │   └── auth/ account/ hotel/ tour/ home/ about/ contact/ cms-page/  # Page-specific parts
 │   └── ui/               # Primitive radix UI elements (Button, Calendar, Dialog, Popover, Sheet)
 │
 ├── hooks/                # Custom React Hooks
