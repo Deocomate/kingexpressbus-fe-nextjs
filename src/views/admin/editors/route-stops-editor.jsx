@@ -20,6 +20,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { ResourceSelect } from "@/components/admin/resource-select";
 import { ReorderList } from "@/components/admin/reorder-list";
 import { useConfirmDialog } from "@/components/admin/confirm-dialog";
 
@@ -61,9 +62,101 @@ async function fetchCandidateStops(provinceIds) {
   return all;
 }
 
-function StopPicker({ candidates, onPick, onClose }) {
+function NewStopForm({ defaultName, defaultProvinceId, onCreate, onCancel }) {
+  const [name, setName] = useState(defaultName);
+  const [address, setAddress] = useState("");
+  const [provinceId, setProvinceId] = useState(defaultProvinceId ?? null);
+  const [districtId, setDistrictId] = useState(null);
+  const [saving, setSaving] = useState(false);
+
+  async function submit(e) {
+    e.preventDefault();
+    if (!name.trim() || !districtId) return;
+    setSaving(true);
+    try {
+      await onCreate({
+        district_id: districtId,
+        name: name.trim(),
+        address: address.trim() || name.trim(),
+      });
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <form
+      onSubmit={submit}
+      className="space-y-2 rounded-admin-md border border-admin-border-strong bg-admin-surface p-3 shadow-sm"
+    >
+      <div className="flex items-center justify-between">
+        <p className="text-sm font-semibold text-admin-ink">Tạo điểm dừng mới</p>
+        <button
+          type="button"
+          onClick={onCancel}
+          aria-label="Đóng"
+          className="text-admin-muted-fg hover:text-admin-ink"
+        >
+          <X className="size-4" />
+        </button>
+      </div>
+      <Input
+        autoFocus
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+        placeholder="Tên điểm dừng"
+        className="h-9"
+      />
+      <Input
+        value={address}
+        onChange={(e) => setAddress(e.target.value)}
+        placeholder="Địa chỉ (bỏ trống = giống tên)"
+        className="h-9"
+      />
+      <div className="grid grid-cols-2 gap-2">
+        <ResourceSelect
+          resourcePath="/admin/provinces"
+          labelKey="name"
+          value={provinceId}
+          onChange={(value) => {
+            setProvinceId(value);
+            setDistrictId(null);
+          }}
+          placeholder="Tỉnh/Thành"
+        />
+        <ResourceSelect
+          resourcePath="/admin/districts"
+          labelKey="name"
+          value={districtId}
+          onChange={setDistrictId}
+          placeholder="Quận/Huyện"
+          disabled={!provinceId}
+          extraParams={provinceId ? { province_id: provinceId } : undefined}
+        />
+      </div>
+      <Button
+        type="submit"
+        size="sm"
+        className="w-full"
+        disabled={saving || !name.trim() || !districtId}
+      >
+        <Plus className="size-3.5" />
+        Tạo và thêm vào tuyến
+      </Button>
+    </form>
+  );
+}
+
+function StopPicker({
+  candidates,
+  defaultProvinceId,
+  onPick,
+  onCreate,
+  onClose,
+}) {
   const [query, setQuery] = useState("");
   const [pendingId, setPendingId] = useState(null);
+  const [creating, setCreating] = useState(false);
 
   const filtered = useMemo(() => {
     const needle = normalize(query.trim());
@@ -80,6 +173,17 @@ function StopPicker({ candidates, onPick, onClose }) {
     } finally {
       setPendingId(null);
     }
+  }
+
+  if (creating) {
+    return (
+      <NewStopForm
+        defaultName={query.trim()}
+        defaultProvinceId={defaultProvinceId}
+        onCreate={onCreate}
+        onCancel={() => setCreating(false)}
+      />
+    );
   }
 
   return (
@@ -102,6 +206,18 @@ function StopPicker({ candidates, onPick, onClose }) {
           <X className="size-4" />
         </button>
       </div>
+      <button
+        type="button"
+        onClick={() => setCreating(true)}
+        className="mt-2 flex w-full items-center gap-2 rounded-admin-sm border border-dashed border-admin-primary px-2 py-1.5 text-left text-sm font-medium text-admin-primary hover:bg-admin-primary-soft"
+      >
+        <Plus className="size-4 shrink-0" />
+        <span className="truncate">
+          {query.trim()
+            ? `Tạo điểm mới “${query.trim()}”`
+            : "Tạo điểm dừng mới"}
+        </span>
+      </button>
       <ul className="mt-2 max-h-60 space-y-0.5 overflow-y-auto">
         {filtered.length === 0 ? (
           <li className="px-2 py-3 text-center text-sm text-admin-muted">
@@ -149,7 +265,9 @@ function StopColumn({
   items,
   routeId,
   candidates,
+  defaultProvinceId,
   onAdded,
+  onStopCreated,
   onRemove,
   onReorder,
 }) {
@@ -159,6 +277,16 @@ function StopColumn({
     const inColumn = new Set(items.map((item) => item.stop_id));
     return candidates.filter((stop) => !inColumn.has(stop.id));
   }, [candidates, items]);
+
+  async function handleCreate(body) {
+    try {
+      const stop = await adminCreate("/admin/stops", body);
+      onStopCreated(stop);
+      await handleAdd(stop);
+    } catch (err) {
+      toast.error(getErrorMessage(err, "Không thể tạo điểm dừng."));
+    }
+  }
 
   async function handleAdd(stop) {
     try {
@@ -198,7 +326,9 @@ function StopColumn({
       {picking ? (
         <StopPicker
           candidates={available}
+          defaultProvinceId={defaultProvinceId}
           onPick={handleAdd}
+          onCreate={handleCreate}
           onClose={() => setPicking(false)}
         />
       ) : null}
@@ -291,6 +421,10 @@ export function RouteStopsEditor({
     [items],
   );
 
+  function handleStopCreated(stop) {
+    setCandidates((prev) => [...prev, stop]);
+  }
+
   function handleRemove(item) {
     confirm({
       title: "Xóa điểm dừng khỏi tuyến?",
@@ -342,6 +476,8 @@ export function RouteStopsEditor({
                 items={pickupItems}
                 routeId={routeId}
                 candidates={candidates}
+                defaultProvinceId={provinceIds[0]}
+                onStopCreated={handleStopCreated}
                 onAdded={reload}
                 onRemove={handleRemove}
                 onReorder={(ids) => handleReorderColumn("pickup", ids)}
@@ -352,6 +488,8 @@ export function RouteStopsEditor({
                 items={dropoffItems}
                 routeId={routeId}
                 candidates={candidates}
+                defaultProvinceId={provinceIds[0]}
+                onStopCreated={handleStopCreated}
                 onAdded={reload}
                 onRemove={handleRemove}
                 onReorder={(ids) => handleReorderColumn("dropoff", ids)}
