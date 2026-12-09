@@ -351,6 +351,10 @@ export function RoutesSection() {
             <RouteStopsEditor
               routeId={stopsEditorRoute.id}
               routeName={stopsEditorRoute.name}
+              provinceIds={[
+                stopsEditorRoute.province_start_id,
+                stopsEditorRoute.province_end_id,
+              ]}
               open={!!stopsEditorRoute}
               onOpenChange={(open) => !open && setStopsEditorRoute(null)}
             />

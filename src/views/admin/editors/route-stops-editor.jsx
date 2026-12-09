@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Plus, Trash2 } from "lucide-react";
+import { Plus, Search, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 import {
   adminCreate,
   adminDelete,
   adminGet,
   adminReorder,
+  fetchPaginated,
   getErrorMessage,
 } from "@/services/admin-api";
 import { Button } from "@/components/ui/button";
@@ -18,7 +19,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { OptionsCombobox } from "@/components/admin/options-combobox";
+import { Input } from "@/components/ui/input";
 import { ReorderList } from "@/components/admin/reorder-list";
 import { useConfirmDialog } from "@/components/admin/confirm-dialog";
 
@@ -33,30 +34,140 @@ function stopLabel(item) {
   return item.stop_name?.trim() || `#${item.stop_id}`;
 }
 
+function normalize(text) {
+  return String(text ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .toLowerCase();
+}
+
+/** Every stop in the given provinces (the API caps page size at 100). */
+async function fetchCandidateStops(provinceIds) {
+  const all = [];
+  for (const provinceId of provinceIds) {
+    let page = 1;
+    for (;;) {
+      const res = await fetchPaginated("/admin/stops", {
+        page,
+        page_size: 100,
+        extra: { province_id: provinceId },
+      });
+      all.push(...res.items);
+      if (all.length === 0 || page * 100 >= res.total) break;
+      page += 1;
+    }
+  }
+  return all;
+}
+
+function StopPicker({ candidates, onPick, onClose }) {
+  const [query, setQuery] = useState("");
+  const [pendingId, setPendingId] = useState(null);
+
+  const filtered = useMemo(() => {
+    const needle = normalize(query.trim());
+    if (!needle) return candidates;
+    return candidates.filter((stop) =>
+      normalize(`${stop.name} ${stop.address ?? ""}`).includes(needle),
+    );
+  }, [candidates, query]);
+
+  async function pick(stop) {
+    setPendingId(stop.id);
+    try {
+      await onPick(stop);
+    } finally {
+      setPendingId(null);
+    }
+  }
+
+  return (
+    <div className="rounded-admin-md border border-admin-border-strong bg-admin-surface p-2 shadow-sm">
+      <div className="relative">
+        <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-admin-muted-fg" />
+        <Input
+          autoFocus
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Tìm điểm dừng…"
+          className="h-9 pl-8 pr-8"
+        />
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Đóng"
+          className="absolute right-2 top-1/2 -translate-y-1/2 text-admin-muted-fg hover:text-admin-ink"
+        >
+          <X className="size-4" />
+        </button>
+      </div>
+      <ul className="mt-2 max-h-60 space-y-0.5 overflow-y-auto">
+        {filtered.length === 0 ? (
+          <li className="px-2 py-3 text-center text-sm text-admin-muted">
+            {candidates.length === 0
+              ? "Đã thêm hết điểm dừng của 2 tỉnh."
+              : "Không tìm thấy điểm nào."}
+          </li>
+        ) : (
+          filtered.map((stop) => (
+            <li key={stop.id}>
+              <button
+                type="button"
+                disabled={pendingId !== null}
+                onClick={() => pick(stop)}
+                className="flex w-full items-center gap-2 rounded-admin-sm px-2 py-1.5 text-left hover:bg-admin-surface-hover disabled:opacity-60"
+              >
+                <Plus className="size-4 shrink-0 text-admin-primary" />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-sm font-medium text-admin-ink">
+                    {stop.name}
+                  </span>
+                  {stop.address && stop.address !== stop.name ? (
+                    <span className="block truncate text-xs text-admin-muted">
+                      {stop.address}
+                    </span>
+                  ) : null}
+                </span>
+                {stop.district_name ? (
+                  <span className="shrink-0 text-xs text-admin-muted-fg">
+                    {stop.district_name}
+                  </span>
+                ) : null}
+              </button>
+            </li>
+          ))
+        )}
+      </ul>
+    </div>
+  );
+}
+
 function StopColumn({
   title,
   stopType,
   items,
   routeId,
-  usedStopIds,
+  candidates,
   onAdded,
   onRemove,
   onReorder,
 }) {
-  const [newStop, setNewStop] = useState(null);
+  const [picking, setPicking] = useState(false);
 
-  async function handleAdd() {
-    if (!newStop) return;
+  const available = useMemo(() => {
+    const inColumn = new Set(items.map((item) => item.stop_id));
+    return candidates.filter((stop) => !inColumn.has(stop.id));
+  }, [candidates, items]);
+
+  async function handleAdd(stop) {
     try {
       await adminCreate(`/admin/routes/${routeId}/stops`, {
-        stop_id: newStop.id,
+        stop_id: stop.id,
         stop_type: stopType,
       });
-      setNewStop(null);
-      toast.success(
-        stopType === "pickup" ? "Đã thêm điểm đón" : "Đã thêm điểm trả",
-      );
-      onAdded();
+      toast.success(`Đã thêm ${stop.name}`);
+      await onAdded();
     } catch (err) {
       toast.error(getErrorMessage(err, "Không thể thêm điểm dừng."));
     }
@@ -64,34 +175,33 @@ function StopColumn({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-4 rounded-admin-md border border-admin-border bg-admin-bg p-4">
-      <div className="space-y-1">
-        <h3 className="text-sm font-semibold text-admin-ink">{title}</h3>
-        <p className="text-xs text-admin-muted">
-          Chọn điểm dừng thuộc 2 tỉnh của tuyến
-        </p>
+      <div className="flex items-center justify-between gap-2">
+        <div className="space-y-0.5">
+          <h3 className="text-sm font-semibold text-admin-ink">
+            {title}{" "}
+            <span className="font-normal text-admin-muted">
+              ({items.length})
+            </span>
+          </h3>
+          <p className="text-xs text-admin-muted">
+            Điểm dừng thuộc 2 tỉnh của tuyến
+          </p>
+        </div>
+        {picking ? null : (
+          <Button type="button" size="sm" onClick={() => setPicking(true)}>
+            <Plus className="size-3.5" />
+            Thêm điểm
+          </Button>
+        )}
       </div>
 
-      <div className="flex flex-wrap items-end gap-2">
-        <div className="min-w-40 flex-1">
-          <OptionsCombobox
-            resource="stops"
-            value={newStop}
-            onChange={setNewStop}
-            placeholder="Chọn điểm dừng…"
-            extraParams={{ route_id: routeId }}
-            allowEmptyQuery
-          />
-        </div>
-        <Button
-          type="button"
-          size="sm"
-          disabled={!newStop || usedStopIds.has(newStop.id)}
-          onClick={handleAdd}
-        >
-          <Plus className="size-3.5" />
-          Thêm
-        </Button>
-      </div>
+      {picking ? (
+        <StopPicker
+          candidates={available}
+          onPick={handleAdd}
+          onClose={() => setPicking(false)}
+        />
+      ) : null}
 
       {items.length === 0 ? (
         <p className="rounded-admin-md border border-dashed border-admin-border bg-admin-surface px-3 py-4 text-sm text-admin-muted">
@@ -138,25 +248,37 @@ function StopColumn({
 export function RouteStopsEditor({
   routeId,
   routeName,
+  provinceIds,
   open,
   onOpenChange,
 }) {
   const [items, setItems] = useState([]);
+  const [candidates, setCandidates] = useState([]);
   const [loading, setLoading] = useState(false);
   const { confirm, dialog } = useConfirmDialog();
 
   async function reload() {
-    setLoading(true);
-    try {
-      const rows = await adminGet(`/admin/routes/${routeId}/stops`);
-      setItems(rows);
-    } finally {
-      setLoading(false);
-    }
+    setItems(await adminGet(`/admin/routes/${routeId}/stops`));
   }
 
   useEffect(() => {
-    if (open) reload();
+    if (!open) return;
+    let cancelled = false;
+    setLoading(true);
+    Promise.all([
+      adminGet(`/admin/routes/${routeId}/stops`),
+      fetchCandidateStops([...new Set(provinceIds)]),
+    ])
+      .then(([rows, stops]) => {
+        if (cancelled) return;
+        setItems(rows);
+        setCandidates(stops);
+      })
+      .catch(() => toast.error("Không tải được điểm dừng."))
+      .finally(() => !cancelled && setLoading(false));
+    return () => {
+      cancelled = true;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, routeId]);
 
@@ -166,10 +288,6 @@ export function RouteStopsEditor({
   );
   const dropoffItems = useMemo(
     () => items.filter((item) => matchesColumn(item, "dropoff")),
-    [items],
-  );
-  const usedStopIds = useMemo(
-    () => new Set(items.map((item) => item.stop_id)),
     [items],
   );
 
@@ -223,7 +341,7 @@ export function RouteStopsEditor({
                 stopType="pickup"
                 items={pickupItems}
                 routeId={routeId}
-                usedStopIds={usedStopIds}
+                candidates={candidates}
                 onAdded={reload}
                 onRemove={handleRemove}
                 onReorder={(ids) => handleReorderColumn("pickup", ids)}
@@ -233,7 +351,7 @@ export function RouteStopsEditor({
                 stopType="dropoff"
                 items={dropoffItems}
                 routeId={routeId}
-                usedStopIds={usedStopIds}
+                candidates={candidates}
                 onAdded={reload}
                 onRemove={handleRemove}
                 onReorder={(ids) => handleReorderColumn("dropoff", ids)}

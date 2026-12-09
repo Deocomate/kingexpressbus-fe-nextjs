@@ -39,11 +39,17 @@ function DateText({ date, weekday = true }) {
 }
 
 /** "YYYY-MM-DD" → dd/MM/yyyy (+ weekday). */
-export function DateCell({ value, showWeekday = true }) {
+export function DateCell({ value, time, showWeekday = true }) {
   if (!value) return <Empty />;
   const date = parseIsoDate(typeof value === "string" ? value.slice(0, 10) : value);
   if (!date) return <span>{String(value)}</span>;
-  return <DateText date={date} weekday={showWeekday} />;
+  if (!time) return <DateText date={date} weekday={showWeekday} />;
+  return (
+    <div className="flex items-center gap-3 whitespace-nowrap">
+      <TimeChip>{String(time).slice(0, 5)}</TimeChip>
+      <DateText date={date} weekday={showWeekday} />
+    </div>
+  );
 }
 
 /** "HH:MM[:SS]" → 24h chip. */

@@ -6,13 +6,17 @@ import { Eye, Pencil, Plus } from "lucide-react";
 import { getBookingCounts } from "@/services/admin-bookings";
 import { PageHeader } from "@/components/admin/page-header";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DataTable } from "@/components/admin/data-table/data-table";
 import {
   DateCell,
   DateTimeCell,
 } from "@/components/admin/data-table/date-time-cells";
+import {
+  BookingCodeCell,
+  CopyableText,
+  BookingStatusCell,
+} from "@/views/admin/bookings/booking-table-cells";
 import { AdminCard } from "@/components/admin/admin-card";
 import { BookingDetailDialog } from "@/views/admin/bookings/booking-detail-sheet";
 import { BookingFormDialog } from "@/views/admin/bookings/booking-form";
@@ -24,20 +28,6 @@ const TABS = [
   { value: "completed", label: "Hoàn thành" },
   { value: "cancelled", label: "Đã hủy" },
 ];
-
-const STATUS_VARIANT = {
-  pending: "warning",
-  confirmed: "default",
-  completed: "success",
-  cancelled: "destructive",
-};
-
-const STATUS_LABEL = {
-  pending: "Chờ xác nhận",
-  confirmed: "Đã xác nhận",
-  completed: "Hoàn thành",
-  cancelled: "Đã hủy",
-};
 
 const currency = new Intl.NumberFormat("vi-VN");
 
@@ -59,9 +49,17 @@ export function BookingsSection() {
   }
 
   const columns = [
-    { accessorKey: "booking_code", header: "Mã vé" },
+    {
+      accessorKey: "booking_code",
+      header: "Mã vé",
+      cell: ({ getValue }) => <BookingCodeCell code={getValue()} />,
+    },
     { accessorKey: "customer_name", header: "Khách hàng" },
-    { accessorKey: "customer_phone", header: "Điện thoại" },
+    {
+      accessorKey: "customer_phone",
+      header: "Điện thoại",
+      cell: ({ getValue }) => <CopyableText value={getValue()} />,
+    },
     {
       accessorKey: "created_at",
       header: "Ngày đặt",
@@ -70,7 +68,12 @@ export function BookingsSection() {
     {
       accessorKey: "booking_date",
       header: "Ngày đi",
-      cell: ({ getValue }) => <DateCell value={getValue()} />,
+      cell: ({ row }) => (
+        <DateCell
+          value={row.original.booking_date}
+          time={row.original.trip_start_time}
+        />
+      ),
     },
     { accessorKey: "quantity", header: "SL" },
     {
@@ -81,14 +84,13 @@ export function BookingsSection() {
     {
       accessorKey: "status",
       header: "Trạng thái",
-      cell: ({ getValue }) => {
-        const status = getValue();
-        return (
-          <Badge variant={STATUS_VARIANT[status]}>
-            {STATUS_LABEL[status] ?? status}
-          </Badge>
-        );
-      },
+      cell: ({ row }) => (
+        <BookingStatusCell
+          booking={row.original}
+          onChanged={refreshAll}
+          onView={() => setViewing(row.original)}
+        />
+      ),
     },
     {
       id: "actions",
