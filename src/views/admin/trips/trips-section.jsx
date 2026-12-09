@@ -9,6 +9,7 @@ import { ResourceSelect } from "@/components/admin/resource-select";
 import { FilterBar, FilterField } from "@/components/admin/filter-bar";
 import { FormSection } from "@/components/admin/form-section";
 import { TimeInput } from "@/components/admin/time-input";
+import { TimeCell } from "@/components/admin/data-table/date-time-cells";
 import { TripBlocksEditor } from "@/views/admin/editors/trip-blocks-editor";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -60,8 +61,16 @@ export function TripsSection() {
   const columns = [
     { accessorKey: "route_name", header: "Tuyến" },
     { accessorKey: "bus_name", header: "Xe" },
-    { accessorKey: "start_time", header: "Giờ đi" },
-    { accessorKey: "end_time", header: "Giờ đến" },
+    {
+      accessorKey: "start_time",
+      header: "Giờ đi",
+      cell: ({ getValue }) => <TimeCell value={getValue()} />,
+    },
+    {
+      accessorKey: "end_time",
+      header: "Giờ đến",
+      cell: ({ getValue }) => <TimeCell value={getValue()} />,
+    },
     {
       accessorKey: "price",
       header: "Giá chuyến",

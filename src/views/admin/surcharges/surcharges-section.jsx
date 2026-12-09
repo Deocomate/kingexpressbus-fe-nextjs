@@ -3,6 +3,7 @@
 import { z } from "zod";
 import { CrudSection } from "@/components/admin/crud-section";
 import { DatePicker } from "@/components/admin/date-picker";
+import { DateCell } from "@/components/admin/data-table/date-time-cells";
 import { FormSection } from "@/components/admin/form-section";
 import { RouteAmountsField } from "@/views/admin/editors/route-amounts-field";
 import { Input } from "@/components/ui/input";
@@ -45,8 +46,16 @@ const empty = {
 
 const columns = [
   { accessorKey: "name", header: "Tên" },
-  { accessorKey: "start_date", header: "Từ ngày" },
-  { accessorKey: "end_date", header: "Đến ngày" },
+  {
+    accessorKey: "start_date",
+    header: "Từ ngày",
+    cell: ({ getValue }) => <DateCell value={getValue()} showWeekday={false} />,
+  },
+  {
+    accessorKey: "end_date",
+    header: "Đến ngày",
+    cell: ({ getValue }) => <DateCell value={getValue()} showWeekday={false} />,
+  },
   {
     accessorKey: "global_surcharge_amount",
     header: "Phụ thu chung",

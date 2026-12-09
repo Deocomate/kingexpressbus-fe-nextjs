@@ -1,6 +1,7 @@
 "use client";
 
 import { ServiceBookingsSection } from "@/components/admin/service-bookings-section";
+import { DateCell } from "@/components/admin/data-table/date-time-cells";
 
 const currency = new Intl.NumberFormat("vi-VN");
 
@@ -9,8 +10,16 @@ const columns = [
   { accessorKey: "customer_name", header: "Khách" },
   { accessorKey: "hotel_name_snapshot", header: "Khách sạn" },
   { accessorKey: "room_name_snapshot", header: "Phòng" },
-  { accessorKey: "check_in", header: "Nhận" },
-  { accessorKey: "check_out", header: "Trả" },
+  {
+    accessorKey: "check_in",
+    header: "Nhận",
+    cell: ({ getValue }) => <DateCell value={getValue()} />,
+  },
+  {
+    accessorKey: "check_out",
+    header: "Trả",
+    cell: ({ getValue }) => <DateCell value={getValue()} />,
+  },
   {
     accessorKey: "total_price",
     header: "Tổng",

@@ -9,6 +9,10 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DataTable } from "@/components/admin/data-table/data-table";
+import {
+  DateCell,
+  DateTimeCell,
+} from "@/components/admin/data-table/date-time-cells";
 import { AdminCard } from "@/components/admin/admin-card";
 import { BookingDetailDialog } from "@/views/admin/bookings/booking-detail-sheet";
 import { BookingFormDialog } from "@/views/admin/bookings/booking-form";
@@ -61,21 +65,13 @@ export function BookingsSection() {
     {
       accessorKey: "created_at",
       header: "Ngày đặt",
-      cell: ({ getValue }) => {
-        const value = getValue();
-        if (!value) return "—";
-        const d = new Date(value);
-        if (Number.isNaN(d.getTime())) return String(value);
-        return d.toLocaleString("vi-VN", {
-          day: "2-digit",
-          month: "2-digit",
-          year: "numeric",
-          hour: "2-digit",
-          minute: "2-digit",
-        });
-      },
+      cell: ({ getValue }) => <DateTimeCell value={getValue()} />,
     },
-    { accessorKey: "booking_date", header: "Ngày đi" },
+    {
+      accessorKey: "booking_date",
+      header: "Ngày đi",
+      cell: ({ getValue }) => <DateCell value={getValue()} />,
+    },
     { accessorKey: "quantity", header: "SL" },
     {
       accessorKey: "total_price",

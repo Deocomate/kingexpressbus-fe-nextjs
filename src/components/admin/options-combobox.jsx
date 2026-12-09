@@ -22,15 +22,17 @@ export function OptionsCombobox({
   onChange,
   placeholder = "Tìm kiếm…",
   extraParams,
+  allowEmptyQuery = false,
   disabled,
 }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [results, setResults] = useState([]);
   const [loading, setLoading] = useState(false);
+  const queryTooShort = query.trim().length < 2 && !allowEmptyQuery;
 
   useEffect(() => {
-    if (!open || query.trim().length < 2) {
+    if (!open || queryTooShort) {
       setResults([]);
       return;
     }
@@ -52,7 +54,7 @@ export function OptionsCombobox({
     }, 300);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [query, open, resource]);
+  }, [query, open, resource, queryTooShort]);
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -80,7 +82,9 @@ export function OptionsCombobox({
           autoFocus
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Gõ ít nhất 2 ký tự…"
+          placeholder={
+            allowEmptyQuery ? "Gõ để lọc điểm dừng…" : "Gõ ít nhất 2 ký tự…"
+          }
         />
         <ul className="mt-2 max-h-56 overflow-y-auto">
           {loading ? (
@@ -89,7 +93,7 @@ export function OptionsCombobox({
             </li>
           ) : results.length === 0 ? (
             <li className="px-2 py-1.5 text-sm text-admin-muted">
-              {query.trim().length < 2
+              {queryTooShort
                 ? "Nhập để tìm kiếm"
                 : "Không có kết quả"}
             </li>
