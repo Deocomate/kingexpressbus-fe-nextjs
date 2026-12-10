@@ -11,6 +11,9 @@ import {
 } from "lucide-react";
 import { FooterCtaGate } from "@/components/client/layout/footer-cta-gate";
 import { CLIENT_ROUTES, localePath } from "@/services/client-routes";
+import { googleMapsSearchUrl } from "@/lib/seo/route-seo";
+
+const FOOTER_POPULAR_ROUTES = 6;
 
 function digits(value, keepPlus = true) {
   if (!value) return "";
@@ -18,10 +21,11 @@ function digits(value, keepPlus = true) {
 }
 
 /** Site footer: booking CTA band, brand + link columns, legal row. */
-export async function Footer({ locale, webProfile }) {
-  const [t, tCta] = await Promise.all([
+export async function Footer({ locale, webProfile, routes = [] }) {
+  const [t, tCta, tRoute] = await Promise.all([
     getTranslations({ locale, namespace: "client.footer" }),
     getTranslations({ locale, namespace: "client.home_page.cta" }),
+    getTranslations({ locale, namespace: "client.route_show" }),
   ]);
   const brandTitle = webProfile.title || "King Express Bus";
   const brandLogo =
@@ -32,6 +36,12 @@ export async function Footer({ locale, webProfile }) {
   const routesHref = localePath(locale, CLIENT_ROUTES.routesIndex);
   const contactHref = localePath(locale, CLIENT_ROUTES.contact);
   const aboutHref = localePath(locale, CLIENT_ROUTES.about);
+
+  const popularRoutes = [...routes]
+    .filter((route) => route.slug)
+    .sort((a, b) => b.priority - a.priority)
+    .slice(0, FOOTER_POPULAR_ROUTES);
+  const addressMapUrl = googleMapsSearchUrl(brandTitle, webProfile.address);
 
   const columns = [
     {
@@ -50,7 +60,14 @@ export async function Footer({ locale, webProfile }) {
         { label: t("support_links.privacy"), href: aboutHref },
       ],
     },
-  ];
+    popularRoutes.length > 0 && {
+      heading: t("popular_routes"),
+      links: popularRoutes.map((route) => ({
+        label: tRoute("h1", { name: route.name }),
+        href: `${routesHref}/${route.slug}`,
+      })),
+    },
+  ].filter(Boolean);
 
   const socials = [
     webProfile.facebook_url && {
@@ -126,7 +143,7 @@ export async function Footer({ locale, webProfile }) {
       </FooterCtaGate>
 
       <div className="ksb-container py-12 md:py-14">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_0.8fr_1.2fr]">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_0.8fr_1.1fr_1.2fr]">
           <div>
             <Link
               href={localePath(locale, CLIENT_ROUTES.home)}
@@ -236,7 +253,18 @@ export async function Footer({ locale, webProfile }) {
                     className="ksb-footer-contact-icon"
                     aria-hidden="true"
                   />
-                  <span className="leading-relaxed">{webProfile.address}</span>
+                  {addressMapUrl ? (
+                    <a
+                      href={addressMapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="leading-relaxed transition-colors hover:text-white"
+                    >
+                      {webProfile.address}
+                    </a>
+                  ) : (
+                    <span className="leading-relaxed">{webProfile.address}</span>
+                  )}
                 </li>
               ) : null}
             </ul>

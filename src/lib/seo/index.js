@@ -11,4 +11,14 @@ export {
   buildHotelJsonLd,
   buildTourJsonLd,
   buildRouteJsonLd,
+  buildFaqJsonLd,
 } from "@/lib/seo/structured-data";
+export {
+  formatRouteDuration,
+  googleMapsSearchUrl,
+  groupRoutesByOrigin,
+  relatedRoutes,
+  shortTime,
+  splitRouteStops,
+  summarizeTrips,
+} from "@/lib/seo/route-seo";

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Clock3, MapPinned, Route as RouteIcon } from "lucide-react";
+import { formatRouteDuration } from "@/lib/seo/route-seo";
 import { formatMoney, routeThumbnail } from "@/utils/client-format";
 
 function priceText(route, locale, contactLabel) {
@@ -50,7 +51,7 @@ export function RouteTile({ route, href, locale, labels, priority = false }) {
         <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-muted">
           <span className="inline-flex items-center gap-1.5">
             <Clock3 className="h-4 w-4 text-brand-600" aria-hidden="true" />
-            {route.duration || labels.updating}
+            {formatRouteDuration(route.duration) || labels.updating}
           </span>
           {route.distance_km ? (
             <span className="inline-flex items-center gap-1.5">
@@ -111,7 +112,7 @@ export function RouteListCard({
         <div className="flex flex-wrap gap-2 text-sm">
           <span className="ksb-badge">
             <Clock3 className="h-3.5 w-3.5 text-brand-600" aria-hidden="true" />
-            {route.duration || labels.notAvailable}
+            {formatRouteDuration(route.duration) || labels.notAvailable}
           </span>
           {route.distance_km ? (
             <span className="ksb-badge">

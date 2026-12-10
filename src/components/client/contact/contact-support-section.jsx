@@ -1,4 +1,5 @@
 import { Headset, Info, Mail, MapPin, MessageCircle, PhoneCall } from "lucide-react";
+import { googleMapsSearchUrl } from "@/lib/seo/route-seo";
 
 /**
  * Support channels, working hours, and offices section.
@@ -196,6 +197,18 @@ export function ContactSupportSection({
                               <p className="mt-0.5 text-xs leading-relaxed text-ink/75">
                                 {office.address || office.district_name}
                               </p>
+                              <a
+                                href={googleMapsSearchUrl(
+                                  office.name,
+                                  office.address || office.district_name,
+                                  group.province_name,
+                                )}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="mt-1 inline-block text-xs font-semibold text-brand-700 hover:underline"
+                              >
+                                {t("view_map")}
+                              </a>
                             </div>
                           </div>
                         </li>

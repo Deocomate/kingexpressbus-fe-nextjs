@@ -18,6 +18,7 @@ import { RichTextEditor } from "@/components/admin/rich-text-editor";
 import { Uploader } from "@/components/admin/uploader";
 import {
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -294,6 +295,10 @@ export function RoutesSection() {
                         <FormControl>
                           <Input {...field} value={field.value ?? ""} />
                         </FormControl>
+                        <FormDescription>
+                          Lưu nội bộ. Tiêu đề và mô tả trên Google được tạo tự động
+                          (&quot;Xe giường nằm A - B giá từ …&quot;) từ giá, giờ chạy và điểm đón.
+                        </FormDescription>
                       </FormItem>
                     )}
                   />
@@ -340,6 +345,11 @@ export function RoutesSection() {
                             onChange={field.onChange}
                           />
                         </FormControl>
+                        <FormDescription>
+                          Hiển thị trên trang tuyến. Nên viết riêng cho từng tuyến (lịch
+                          trình, điểm dừng, kinh nghiệm đi xe) để tăng thứ hạng Google;
+                          tránh sao chép giữa các tuyến.
+                        </FormDescription>
                       </FormItem>
                     )}
                   />

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Clock, Route as RouteIcon } from "lucide-react";
 import { CLIENT_ROUTES, localePath } from "@/services/client-routes";
+import { formatRouteDuration } from "@/lib/seo/route-seo";
 const FALLBACK_THUMBNAIL = "/assets/client/images/city_imgs/sapa.jpg";
 const POPULAR_ROUTES_LIMIT = 4;
 
@@ -54,7 +55,7 @@ export function AboutPopularRoutesSection({ t, routes, locale }) {
                           className="h-4 w-4 text-primary-600"
                           aria-hidden="true"
                         />
-                        {route.duration || t("booking.common.updating")}
+                        {formatRouteDuration(route.duration) || t("booking.common.updating")}
                       </span>
                       {route.distance_km ? (
                         <span className="inline-flex items-center gap-2">

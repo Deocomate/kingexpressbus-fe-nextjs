@@ -83,7 +83,8 @@
       },
       "contact": "Liên hệ",
       "hotline_label": "Hotline",
-      "rights": "Đã đăng ký bản quyền."
+      "rights": "Đã đăng ký bản quyền.",
+      "popular_routes": "Tuyến xe phổ biến"
     },
     "search": {
       "origin_icon_alt": "Điểm xuất phát",
@@ -118,7 +119,7 @@
         "title_default": "King Express Bus - Hành trình an toàn, trải nghiệm đẳng cấp",
         "description_default": "Dịch vụ xe khách chất lượng cao với limousine thương gia, giường nằm cao cấp và hệ sinh thái đối tác toàn quốc."
       },
-      "meta_title": "Trang chủ - King Express Bus",
+      "meta_title": "King Express Bus - Xe giường nằm, limousine Hà Nội - Sapa",
       "popular_routes_title": "Tuyến đường phổ biến",
       "hero": {
         "brand_promo": "King Express Bus",
@@ -205,10 +206,10 @@
     },
     "routes": {
       "index": {
-        "meta_title": "Tất cả tuyến xe - King Express Bus",
-        "meta_description": "Khám phá hơn 100+ tuyến xe chất lượng cao. Đặt vé xe khách trực tuyến dễ dàng, tiện lợi với King Express Bus.",
+        "meta_title": "Tuyến xe giường nằm, limousine giá tốt | King Express Bus",
+        "meta_description": "{count} tuyến xe giường nằm, limousine, cabin VIP: {examples}... Đặt vé xe khách trực tuyến dễ dàng với King Express Bus.",
         "badge": "TÌM TUYẾN XE",
-        "hero_title": "Tìm và đặt vé xe khách",
+        "hero_title": "Tìm và đặt vé xe giường nằm, xe khách",
         "hero_subtitle": "Hơn 100 tuyến đường trên toàn quốc, đặt vé trực tuyến nhanh chóng và an toàn",
         "popular_searches": "Phổ biến:",
         "scroll_hint": "Cuộn xuống",
@@ -234,13 +235,16 @@
         "typing_1": "Tìm và đặt vé xe khách",
         "typing_2": "Hà Nội - Sa Pa",
         "typing_3": "Hơn 100 tuyến đường",
-        "typing_4": "Xe chất lượng cao"
+        "typing_4": "Xe chất lượng cao",
+        "all_routes_title": "Tất cả tuyến xe giường nằm",
+        "all_routes_subtitle": "Chọn tuyến để xem giờ chạy, giá vé và điểm đón trả.",
+        "from_province": "Xe giường nằm từ {province}"
       }
     },
     "route_show": {
       "meta_title": "Thông tin tuyến xe",
       "meta_title_dynamic": "Xe giường nằm {name} - Limousine, cabin VIP | King Express Bus",
-      "meta_description_dynamic": "Đặt vé xe giường nằm, limousine, cabin VIP tuyến {name} với King Express Bus.",
+      "meta_description_dynamic": "Đặt vé xe giường nằm {name} online, xe {origin} đi {destination} cabin VIP, limousine chất lượng cao.",
       "meta_description_price": " Giá vé từ {price}.",
       "meta_description_duration": " Thời gian di chuyển khoảng {duration}.",
       "hero_brand": "Tuyến xe King Express Bus",
@@ -406,6 +410,46 @@
         "invalid_location": "Địa điểm khởi hành hoặc điểm đến không hợp lệ.",
         "no_route_found": "Không tìm thấy tuyến đường phù hợp.",
         "system_error": "Hệ thống đang quá tải, vui lòng thử lại sau."
+      },
+      "h1": "Xe giường nằm {name}",
+      "meta_title_price": "Xe giường nằm {name} giá từ {price} | King Express Bus",
+      "meta_description_trips": " {count} chuyến mỗi ngày.",
+      "meta_description_hotel_pickup": " Có đón tại khách sạn.",
+      "seo": {
+        "overview_title": "Thông tin xe giường nằm {name}",
+        "overview_intro": "King Express Bus khai thác tuyến xe giường nằm {name}, giúp bạn đặt vé xe {origin} đi {destination} trực tuyến chỉ trong vài bước. Thông tin dưới đây tóm tắt quãng đường, thời gian di chuyển, giá vé, giờ xuất phát và điểm đón trả của tuyến.",
+        "fact_distance": "Quãng đường",
+        "fact_distance_value": "Khoảng {km} km",
+        "fact_duration": "Thời gian di chuyển",
+        "fact_price": "Giá vé",
+        "fact_price_value": "Từ {price}",
+        "fact_departures": "Số chuyến ngày {date}",
+        "fact_departures_value": "{count} chuyến",
+        "fact_times": "Giờ xuất phát",
+        "fact_buses": "Loại xe",
+        "fact_hotel_pickup": "Đón tại khách sạn",
+        "fact_hotel_pickup_value": "Có hỗ trợ",
+        "stops_title": "Điểm đón, trả khách xe {name}",
+        "stops_hint": "Nhấn “Xem bản đồ” để mở Google Maps và chỉ đường tới điểm đón, trả.",
+        "pickups_title": "Điểm đón",
+        "dropoffs_title": "Điểm trả",
+        "map_link": "Xem bản đồ",
+        "faq_title": "Câu hỏi thường gặp về xe {name}",
+        "faq_price_q": "Giá vé xe giường nằm {name} bao nhiêu?",
+        "faq_price_a": "Giá vé xe {name} tại King Express Bus từ {price} mỗi khách, tùy loại xe và ngày đi (dịp lễ có thể phụ thu). Giá chính xác hiển thị khi bạn chọn chuyến.",
+        "faq_duration_q": "Xe {origin} đi {destination} mất bao lâu?",
+        "faq_duration_a": "Xe giường nằm {name} di chuyển khoảng {duration}.",
+        "faq_distance_a": " Quãng đường khoảng {km} km.",
+        "faq_times_q": "Xe {name} có những chuyến mấy giờ?",
+        "faq_times_a": "Ngày {date} có {count} chuyến xe {name}, khởi hành lúc {times}. Chọn ngày khác ở thanh lịch phía trên để xem lịch chạy các ngày tiếp theo.",
+        "faq_pickup_q": "Xe {name} đón khách ở đâu?",
+        "faq_pickup_a": "Xe đón khách tại: {places}.",
+        "faq_hotel_pickup_a": " Tuyến này có hỗ trợ đón tại khách sạn.",
+        "faq_booking_q": "Đặt vé xe {name} như thế nào?",
+        "faq_booking_a": "Chọn ngày đi, chọn chuyến phù hợp rồi điền thông tin hành khách để đặt vé xe {name} trực tuyến.",
+        "faq_booking_hotline_a": " Bạn cũng có thể gọi hotline {hotline} để được hỗ trợ đặt vé.",
+        "related_title": "Tuyến xe liên quan",
+        "related_subtitle": "Xem thêm giờ chạy và giá vé các tuyến xe giường nằm khác."
       }
     },
     "booking": {
@@ -680,7 +724,8 @@
         "a2": "Tổng đài hỗ trợ khách hàng từ 07:00 đến 22:00 mỗi ngày, kể cả cuối tuần và ngày lễ.",
         "q3": "Có thể đổi lịch khởi hành không?",
         "a3": "Bạn có thể liên hệ tổng đài trước giờ khởi hành 12 giờ để được tư vấn đổi lịch hoặc hủy vé theo quy định."
-      }
+      },
+      "view_map": "Xem bản đồ"
     },
     "menu": {
       "home": "Trang chủ",

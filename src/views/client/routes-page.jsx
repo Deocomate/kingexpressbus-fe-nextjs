@@ -7,14 +7,24 @@ import { CLIENT_ROUTES, localePath } from "@/services/client-routes";
 import { RouteListCard } from "@/components/client/route/route-card";
 import { PageHero } from "@/components/client/ui/page-hero";
 import { SectionHeader } from "@/components/client/ui/section-header";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, groupRoutesByOrigin } from "@/lib/seo";
+
+const META_EXAMPLE_ROUTES = 4;
 
 export async function generateMetadata({ params }) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "client.routes.index" });
+  const [t, routes] = await Promise.all([
+    getTranslations({ locale, namespace: "client.routes.index" }),
+    listRoutes().catch(() => []),
+  ]);
+  const examples = [...routes]
+    .sort((a, b) => b.priority - a.priority)
+    .slice(0, META_EXAMPLE_ROUTES)
+    .map((route) => route.name)
+    .join(", ");
   return buildPageMetadata({
     title: t("meta_title"),
-    description: t("meta_description"),
+    description: t("meta_description", { count: routes.length, examples }),
     locale,
     path: CLIENT_ROUTES.routesIndex,
   });
@@ -64,6 +74,9 @@ export default async function RoutesIndexPage({ params, searchParams }) {
     .sort((a, b) => b.priority - a.priority)
     .slice(0, 6);
   const routesIndexHref = localePath(locale, CLIENT_ROUTES.routesIndex);
+  // Plain-link directory of every route: keeps each route page one click
+  // from this hub for both visitors and crawlers.
+  const routeGroups = groupRoutesByOrigin(routes, provinces);
 
   const routeLabels = {
     from: t("routes.index.from"),
@@ -154,6 +167,38 @@ export default async function RoutesIndexPage({ params, searchParams }) {
           )}
         </div>
       </section>
+
+      {routeGroups.length > 0 ? (
+        <section className="ksb-section border-t border-line bg-surface">
+          <div className="ksb-container">
+            <SectionHeader
+              title={t("routes.index.all_routes_title")}
+              description={t("routes.index.all_routes_subtitle")}
+            />
+            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+              {routeGroups.map(({ province, routes: groupRoutes }) => (
+                <div key={province.id}>
+                  <h3 className="text-lg font-extrabold text-ink">
+                    {t("routes.index.from_province", { province: province.name })}
+                  </h3>
+                  <ul className="mt-3 space-y-2">
+                    {groupRoutes.map((route) => (
+                      <li key={route.id}>
+                        <Link
+                          href={`${routesIndexHref}/${route.slug}`}
+                          className="text-sm font-medium text-slate-700 hover:text-brand-700 hover:underline"
+                        >
+                          {t("route_show.h1", { name: route.name })}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
     </main>
   );
 }

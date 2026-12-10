@@ -46,7 +46,7 @@ export function buildPageMetadata({
   )}`;
 
   const imageList = normalizeImages(images);
-  const ogImages = imageList.map((url) => ({ url }));
+  const ogImages = imageList.map((url) => ({ url, alt: title }));
 
   return {
     metadataBase: new URL(siteUrl),

@@ -3,7 +3,8 @@
  * @param {{ data: object | object[] }} props
  */
 export function JsonLd({ data }) {
-  const payload = Array.isArray(data) ? data : [data];
+  const payload = (Array.isArray(data) ? data : [data]).filter(Boolean);
+  if (!payload.length) return null;
   return (
     <script
       type="application/ld+json"

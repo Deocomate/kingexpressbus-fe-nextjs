@@ -6,8 +6,10 @@ import { ApiError } from "@/services/api-base";
 import {
   getRouteBySlug,
   listProvinces,
+  listRoutes,
   searchTrips,
 } from "@/services/booking-api";
+import { getWebProfile } from "@/services/client-api";
 import { CLIENT_ROUTES, localePath } from "@/services/client-routes";
 import { SearchBar } from "@/components/client/search/search-bar";
 import {
@@ -27,10 +29,22 @@ import {
   todayIso,
 } from "@/utils/client-format";
 import {
+  RelatedRoutesSection,
+  RouteFaqSection,
+  RouteOverviewSection,
+  RouteStopsSection,
+  buildRouteFaq,
+} from "@/components/client/route/route-seo-sections";
+import {
   JsonLd,
   buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
   buildPageMetadata,
   buildRouteJsonLd,
+  formatRouteDuration,
+  relatedRoutes,
+  splitRouteStops,
+  summarizeTrips,
 } from "@/lib/seo";
 
 const TIME_RANGE_KEYS = [
@@ -53,15 +67,35 @@ export async function generateMetadata({ params }) {
     }
     throw err;
   }
-  const title = t("meta_title_dynamic", { name: route.name });
-  let description = t("meta_description_dynamic", { name: route.name });
-  if (route.price_default > 0) {
-    description += t("meta_description_price", {
-      price: formatMoney(route.price_default, locale),
-    });
+  const [provinces, todayTrips] = await Promise.all([
+    listProvinces().catch(() => []),
+    searchTrips({
+      originProvinceId: route.province_start_id,
+      destinationProvinceId: route.province_end_id,
+      date: todayIso(),
+    }).catch(() => []),
+  ]);
+  const { origin, destination } = routeEndNames(route, provinces);
+  const price = routeMinPrice(route, summarizeTrips(todayTrips));
+  // Generated from live data on purpose: the admin route title/description
+  // fields hold one seeded template ("Vé xe A - B") for every route, which
+  // would make titles weaker and descriptions near-duplicates.
+  const title = price
+    ? t("meta_title_price", { name: route.name, price: formatMoney(price, locale) })
+    : t("meta_title_dynamic", { name: route.name });
+  let description = t("meta_description_dynamic", { name: route.name, origin, destination });
+  if (price) {
+    description += t("meta_description_price", { price: formatMoney(price, locale) });
   }
-  if (route.duration) {
-    description += t("meta_description_duration", { duration: route.duration });
+  if (todayTrips.length) {
+    description += t("meta_description_trips", { count: todayTrips.length });
+  }
+  const duration = formatRouteDuration(route.duration);
+  if (duration) {
+    description += t("meta_description_duration", { duration });
+  }
+  if (route.available_hotel_pickup) {
+    description += t("meta_description_hotel_pickup");
   }
   return buildPageMetadata({
     title,
@@ -70,6 +104,21 @@ export async function generateMetadata({ params }) {
     path: `${CLIENT_ROUTES.routesIndex}/${slug}`,
     images: route.thumbnail_url || undefined,
   });
+}
+
+/** Origin / destination display names, falling back to the "A - B" route name. */
+function routeEndNames(route, provinces) {
+  const byId = (id) => provinces.find((p) => p.id === id)?.name;
+  const [nameStart, nameEnd] = String(route.name).split(/\s+-\s+/);
+  return {
+    origin: byId(route.province_start_id) || nameStart || route.name,
+    destination: byId(route.province_end_id) || nameEnd || route.name,
+  };
+}
+
+/** Lowest fare to advertise: the day's cheapest trip, else the route default. */
+function routeMinPrice(route, tripSummary) {
+  return tripSummary.lowPrice || (route.price_default > 0 ? route.price_default : 0);
 }
 
 function toArray(value) {
@@ -98,14 +147,17 @@ export default async function RouteShowPage({ params, searchParams }) {
   }
   const date = sp.date ?? todayIso();
   const returnDate = typeof sp.return_date === "string" ? sp.return_date : "";
-  const [t, provinces, allTrips] = await Promise.all([
+  const [t, tSeo, provinces, allTrips, allRoutes, webProfile] = await Promise.all([
     getTranslations("client.route_show"),
+    getTranslations("client.route_show.seo"),
     listProvinces(),
     searchTrips({
       originProvinceId: route.province_start_id,
       destinationProvinceId: route.province_end_id,
       date,
     }),
+    listRoutes().catch(() => []),
+    getWebProfile().catch(() => ({})),
   ]);
 
   // --- Filter state from URL (mirrors TripController::show()'s $filterState) ---
@@ -252,8 +304,56 @@ export default async function RouteShowPage({ params, searchParams }) {
     apply_button: t("filters.apply_button"),
     close: t("details_modal.close"),
   };
-  const tNav = await getTranslations("client.nav");
+  const [tNav, tCommon] = await Promise.all([
+    getTranslations("client.nav"),
+    getTranslations("client.common"),
+  ]);
   const routesIndexHref = localePath(locale, CLIENT_ROUTES.routesIndex);
+
+  // --- SEO content (facts, stops, FAQ) built from the same live data ---
+  const routePath = `${CLIENT_ROUTES.routesIndex}/${slug}`;
+  const keywordName = t("h1", { name: route.name });
+  const { origin, destination } = routeEndNames(route, provinces);
+  const tripSummary = summarizeTrips(allTrips);
+  const minPrice = routeMinPrice(route, tripSummary);
+  const priceText = minPrice ? formatMoney(minPrice, locale) : "";
+  const durationText = formatRouteDuration(route.duration);
+  const { pickups, dropoffs } = splitRouteStops(route.stops);
+  const overviewFacts = [
+    route.distance_km
+      ? { label: tSeo("fact_distance"), value: tSeo("fact_distance_value", { km: route.distance_km }) }
+      : null,
+    durationText ? { label: tSeo("fact_duration"), value: durationText } : null,
+    priceText
+      ? { label: tSeo("fact_price"), value: tSeo("fact_price_value", { price: priceText }) }
+      : null,
+    {
+      label: tSeo("fact_departures", { date: dateLabel }),
+      value: tSeo("fact_departures_value", { count: tripSummary.count }),
+    },
+    tripSummary.times.length
+      ? { label: tSeo("fact_times"), value: tripSummary.times.join(", ") }
+      : null,
+    tripSummary.busNames.length
+      ? { label: tSeo("fact_buses"), value: tripSummary.busNames.join(", ") }
+      : null,
+    route.available_hotel_pickup
+      ? { label: tSeo("fact_hotel_pickup"), value: tSeo("fact_hotel_pickup_value") }
+      : null,
+  ].filter(Boolean);
+  const faqItems = buildRouteFaq(tSeo, {
+    name: route.name,
+    origin,
+    destination,
+    route,
+    duration: durationText,
+    price: priceText,
+    dateLabel,
+    trips: tripSummary,
+    pickups,
+    hotline: webProfile.hotline,
+  });
+  const seoDescription = tSeo("overview_intro", { name: route.name, origin, destination });
   const chipClass = (active) =>
     `inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-2 text-xs font-semibold transition ${
       active
@@ -264,30 +364,38 @@ export default async function RouteShowPage({ params, searchParams }) {
     <main className="ksb-page-has-action-bar">
       <JsonLd
         data={[
-          buildRouteJsonLd(route, locale, `${CLIENT_ROUTES.routesIndex}/${slug}`),
+          buildRouteJsonLd({
+            route,
+            locale,
+            path: routePath,
+            name: keywordName,
+            description: seoDescription,
+            originName: origin,
+            destinationName: destination,
+            stops: { pickups, dropoffs },
+            tripSummary,
+          }),
           buildBreadcrumbJsonLd({
-            name: route.name,
+            name: keywordName,
             locale,
             items: [
-              { name: "Home", path: CLIENT_ROUTES.home },
-              { name: "Routes", path: CLIENT_ROUTES.routesIndex },
-              {
-                name: route.name,
-                path: `${CLIENT_ROUTES.routesIndex}/${slug}`,
-              },
+              { name: tNav("home"), path: CLIENT_ROUTES.home },
+              { name: tNav("routes"), path: CLIENT_ROUTES.routesIndex },
+              { name: keywordName, path: routePath },
             ],
           }),
+          buildFaqJsonLd(faqItems),
         ]}
       />
       <div id="search-section">
         <PageHero
           image={routeThumbnail(route)}
           eyebrow={t("hero_brand")}
-          title={route.name}
+          title={keywordName}
           breadcrumbs={[
             { label: tNav("home"), href: localePath(locale, CLIENT_ROUTES.home) },
             { label: tNav("routes"), href: routesIndexHref },
-            { label: route.name },
+            { label: keywordName },
           ]}
           meta={
             <>
@@ -295,8 +403,8 @@ export default async function RouteShowPage({ params, searchParams }) {
                 {allTrips.length} {t("hero_trips")}
               </HeroChip>
               <HeroChip icon={Tag}>{priceDisplay}</HeroChip>
-              {route.duration ? (
-                <HeroChip icon={Clock3}>{route.duration}</HeroChip>
+              {durationText ? (
+                <HeroChip icon={Clock3}>{durationText}</HeroChip>
               ) : null}
               {route.distance_km ? (
                 <HeroChip icon={MapPinned}>{route.distance_km} km</HeroChip>
@@ -472,6 +580,28 @@ export default async function RouteShowPage({ params, searchParams }) {
           </div>
         </section>
       )}
+      <RouteOverviewSection
+        t={tSeo}
+        routeName={route.name}
+        intro={seoDescription}
+        facts={overviewFacts}
+        contentHtml={route.content}
+      />
+      <RouteStopsSection
+        t={tSeo}
+        routeName={route.name}
+        pickups={pickups}
+        dropoffs={dropoffs}
+      />
+      <RouteFaqSection t={tSeo} routeName={route.name} items={faqItems} />
+      <RelatedRoutesSection
+        t={tSeo}
+        tRoute={t}
+        routes={relatedRoutes(route, allRoutes)}
+        routesIndexHref={routesIndexHref}
+        locale={locale}
+        contactLabel={tCommon("contact_price")}
+      />
       {trips.length > 0 ? (
         <MobileStickyBookingBar lowestPrice={lowestPrice} locale={locale} />
       ) : null}

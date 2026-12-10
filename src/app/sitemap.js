@@ -3,7 +3,7 @@ import { CLIENT_ROUTES, localePath } from "@/services/client-routes";
 import { listRoutes } from "@/services/booking-api";
 import { listHotels } from "@/services/hotel-api";
 import { listTours } from "@/services/tour-api";
-import { getSiteUrl } from "@/lib/seo";
+import { getSiteUrl, toAbsoluteUrl } from "@/lib/seo";
 import { CMS_PAGE_SLUGS } from "@/services/client-api";
 
 const STATIC_PATHS = [
@@ -20,7 +20,7 @@ const STATIC_PATHS = [
   })),
 ];
 
-function entry(locale, path, { changeFrequency, priority, lastModified } = {}) {
+function entry(locale, path, { changeFrequency, priority, lastModified, image } = {}) {
   const siteUrl = getSiteUrl();
   const url = `${siteUrl}${localePath(locale, path)}`;
   return {
@@ -28,6 +28,7 @@ function entry(locale, path, { changeFrequency, priority, lastModified } = {}) {
     lastModified: lastModified || new Date(),
     changeFrequency: changeFrequency || "weekly",
     priority: priority ?? 0.6,
+    ...(image ? { images: [image] } : {}),
     alternates: {
       languages: Object.fromEntries(
         routing.locales.map((loc) => [
@@ -58,6 +59,7 @@ export default async function sitemap() {
         entry(locale, `${CLIENT_ROUTES.routesIndex}/${route.slug}`, {
           changeFrequency: "daily",
           priority: 0.8,
+          image: toAbsoluteUrl(route.thumbnail_url),
         }),
       );
     }

@@ -83,7 +83,8 @@
       },
       "contact": "Contact",
       "hotline_label": "Hotline",
-      "rights": "All rights reserved."
+      "rights": "All rights reserved.",
+      "popular_routes": "Popular routes"
     },
     "search": {
       "origin_icon_alt": "Departure point",
@@ -118,7 +119,7 @@
         "title_default": "King Express Bus - Safe journeys, premium experience",
         "description_default": "Premium intercity coach service featuring business-class limousines, deluxe sleepers, and a nationwide partner ecosystem."
       },
-      "meta_title": "Home - King Express Bus",
+      "meta_title": "King Express Bus - Hanoi Sapa Sleeper Bus & Limousine",
       "popular_routes_title": "Popular Routes",
       "hero": {
         "brand_promo": "King Express Bus",
@@ -205,10 +206,10 @@
     },
     "routes": {
       "index": {
-        "meta_title": "All Routes - King Express Bus",
-        "meta_description": "Explore over 100+ premium bus routes. Book bus tickets online easily and conveniently with King Express Bus.",
+        "meta_title": "Sleeper Bus & Limousine Routes | King Express Bus",
+        "meta_description": "{count} sleeper bus, limousine and VIP cabin routes: {examples}... Book bus tickets online easily with King Express Bus.",
         "badge": "FIND ROUTES",
-        "hero_title": "Find and book bus tickets",
+        "hero_title": "Find and book sleeper and coach buses",
         "hero_subtitle": "Over 100 routes nationwide — book online quickly and securely",
         "popular_searches": "Popular:",
         "scroll_hint": "Scroll down",
@@ -234,13 +235,16 @@
         "typing_1": "Find and book bus tickets",
         "typing_2": "Hanoi - Sapa",
         "typing_3": "100+ routes",
-        "typing_4": "Quality coaches"
+        "typing_4": "Quality coaches",
+        "all_routes_title": "All sleeper bus routes",
+        "all_routes_subtitle": "Pick a route to see schedules, fares and pickup points.",
+        "from_province": "Sleeper buses from {province}"
       }
     },
     "route_show": {
       "meta_title": "Route Information",
       "meta_title_dynamic": "{name} Sleeper Bus - Limousine & VIP Cabin | King Express Bus",
-      "meta_description_dynamic": "Book sleeper bus, limousine and VIP cabin tickets for {name} with King Express Bus.",
+      "meta_description_dynamic": "Book {name} sleeper bus tickets online: {origin} to {destination} VIP cabin and limousine buses.",
       "meta_description_price": " Fares from {price}.",
       "meta_description_duration": " Travel time about {duration}.",
       "hero_brand": "King Express Bus Route",
@@ -406,6 +410,46 @@
         "invalid_location": "Invalid origin or destination.",
         "no_route_found": "No suitable route found.",
         "system_error": "The system is overloaded, please try again later."
+      },
+      "h1": "{name} sleeper bus",
+      "meta_title_price": "{name} Sleeper Bus from {price} | King Express Bus",
+      "meta_description_trips": " {count} departures daily.",
+      "meta_description_hotel_pickup": " Hotel pickup available.",
+      "seo": {
+        "overview_title": "{name} sleeper bus at a glance",
+        "overview_intro": "King Express Bus runs the {name} sleeper bus, so you can book your {origin} to {destination} bus online in a few steps. Below is a summary of the distance, travel time, fares, departure times and pickup and drop-off points for this route.",
+        "fact_distance": "Distance",
+        "fact_distance_value": "About {km} km",
+        "fact_duration": "Travel time",
+        "fact_price": "Fare",
+        "fact_price_value": "From {price}",
+        "fact_departures": "Departures on {date}",
+        "fact_departures_value": "{count} trips",
+        "fact_times": "Departure times",
+        "fact_buses": "Bus types",
+        "fact_hotel_pickup": "Hotel pickup",
+        "fact_hotel_pickup_value": "Available",
+        "stops_title": "{name} bus pickup and drop-off points",
+        "stops_hint": "Tap “View on map” to open Google Maps with directions to each point.",
+        "pickups_title": "Pickup points",
+        "dropoffs_title": "Drop-off points",
+        "map_link": "View on map",
+        "faq_title": "{name} bus FAQ",
+        "faq_price_q": "How much is the {name} sleeper bus ticket?",
+        "faq_price_a": "{name} tickets with King Express Bus start from {price} per passenger, depending on bus type and travel date (holiday surcharges may apply). The exact fare is shown when you select a trip.",
+        "faq_duration_q": "How long is the bus from {origin} to {destination}?",
+        "faq_duration_a": "The {name} sleeper bus takes about {duration}.",
+        "faq_distance_a": " The distance is about {km} km.",
+        "faq_times_q": "What time does the {name} bus depart?",
+        "faq_times_a": "On {date} there are {count} {name} departures at {times}. Pick another day in the date bar above to see later schedules.",
+        "faq_pickup_q": "Where does the {name} bus pick up passengers?",
+        "faq_pickup_a": "Pickup points: {places}.",
+        "faq_hotel_pickup_a": " Hotel pickup is available on this route.",
+        "faq_booking_q": "How do I book a {name} bus ticket?",
+        "faq_booking_a": "Choose your travel date, pick a trip and enter passenger details to book your {name} ticket online.",
+        "faq_booking_hotline_a": " You can also call the hotline {hotline} for help.",
+        "related_title": "Related routes",
+        "related_subtitle": "See schedules and fares for other sleeper bus routes."
       }
     },
     "booking": {
@@ -680,7 +724,8 @@
         "a2": "The call center supports customers from 07:00 to 22:00 every day, including weekends and holidays.",
         "q3": "Can I change my departure schedule?",
         "a3": "You can contact the call center 12 hours before departure to get advice on changing your schedule or canceling your ticket according to regulations."
-      }
+      },
+      "view_map": "View on map"
     },
     "menu": {
       "home": "Home",

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import "react-day-picker/style.css";
 import { routing } from "@/i18n/routing";
 import { getMenus, getWebProfile } from "@/services/client-api";
+import { listRoutes } from "@/services/booking-api";
 import { NavBar } from "@/components/client/layout/nav-bar";
 import { Footer } from "@/components/client/layout/footer";
 import { FloatingContact } from "@/components/client/layout/floating-contact";
@@ -78,12 +79,13 @@ export default async function ClientLocaleLayout({ children, params }) {
     notFound();
   }
   setRequestLocale(locale);
-  const [messages, webProfile, menus, tMenu] = await Promise.all([
+  const [messages, webProfile, menus, tMenu, routes] = await Promise.all([
     getMessages(),
     // Chrome data must never take the whole site down when the API blips.
     getWebProfile().catch(() => ({})),
     getMenus().catch(() => []),
     getTranslations({ locale, namespace: "client.menu" }),
+    listRoutes().catch(() => []),
   ]);
   const mainMenu = buildMainMenu(menus, tMenu);
   const brandTitle = webProfile.title || "King Express Bus";
@@ -103,7 +105,7 @@ export default async function ClientLocaleLayout({ children, params }) {
           mainMenu={mainMenu}
         />
         <div className="flex-1">{children}</div>
-        <Footer locale={locale} webProfile={webProfile} />
+        <Footer locale={locale} webProfile={webProfile} routes={routes} />
         <FloatingContact locale={locale} webProfile={webProfile} />
       </div>
     </NextIntlClientProvider>
