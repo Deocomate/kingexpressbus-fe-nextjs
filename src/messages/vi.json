@@ -473,8 +473,8 @@
         "payment_method_title": "Phương thức thanh toán",
         "payment_online_label": "Thanh toán chuyển khoản",
         "payment_online_desc": "Chuyển đến cổng thanh toán SePay an toàn sau khi đặt vé.",
-        "payment_cash_label": "Thanh toán tại văn phòng nhà xe",
-        "payment_cash_desc": "Thanh toán trực tiếp tại văn phòng nhà xe trước giờ khởi hành.",
+        "payment_cash_label": "Thanh toán tại nhà xe/chuyển khoản",
+        "payment_cash_desc": "Thanh toán tại văn phòng nhà xe hoặc chuyển khoản trước giờ khởi hành.",
         "terms_agreement": "Bằng cách tiếp tục, bạn đồng ý với <a href=\":link\" class=\"font-semibold text-blue-600 hover:underline\">chính sách</a> của chúng tôi.",
         "terms_link_text": "chính sách",
         "confirm_info_label": "Tôi xác nhận các thông tin đặt vé phía trên là chính xác.",
@@ -580,7 +580,7 @@
         "total_price": "Tổng tiền",
         "payment_method": "Phương thức",
         "payment_method_online": "Chuyển khoản",
-        "payment_method_cash": "Thanh toán tại văn phòng nhà xe",
+        "payment_method_cash": "Thanh toán tại nhà xe/chuyển khoản",
         "online_payment_note": "Yêu cầu đang được xử lý. Chúng tôi sẽ gửi email yêu cầu thanh toán sau khi xác nhận còn chỗ.",
         "online_payment_pending_message": "Yêu cầu đang được xử lý. Chúng tôi sẽ gửi email yêu cầu thanh toán sau khi xác nhận còn chỗ.",
         "online_payment_verifying_note": "Thanh toán đã được gửi về hệ thống. Trang này sẽ tự cập nhật khi SePay xác nhận giao dịch.",
@@ -661,7 +661,7 @@
         },
         {
           "question": "Phương thức thanh toán nào được hỗ trợ?",
-          "answer": "Chúng tôi hỗ trợ thanh toán chuyển khoản ngân hàng, ví điện tử (MoMo, ZaloPay, VNPay) và thanh toán trực tiếp tại văn phòng nhà xe."
+          "answer": "Chúng tôi hỗ trợ thanh toán tại văn phòng nhà xe hoặc chuyển khoản ngân hàng."
         }
       ],
       "no_offices": "Chưa có thông tin văn phòng.",

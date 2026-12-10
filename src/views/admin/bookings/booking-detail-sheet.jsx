@@ -107,7 +107,7 @@ export function BookingDetailDialog({
           />
           <Row
             label="Thanh toán"
-            value={`${booking.payment_method === "online_banking" ? "Chuyển khoản" : "Tiền mặt"} — ${booking.payment_status}`}
+            value={`${booking.payment_method === "online_banking" ? "Chuyển khoản" : "Thanh toán tại nhà xe/chuyển khoản"} — ${booking.payment_status}`}
           />
           {booking.surcharge_reason_snapshot ? (
             <Row

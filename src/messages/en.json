@@ -473,8 +473,8 @@
         "payment_method_title": "Payment Method",
         "payment_online_label": "Bank Transfer",
         "payment_online_desc": "You will be redirected to SePay secure checkout after booking.",
-        "payment_cash_label": "Pay at Bus Operator Office",
-        "payment_cash_desc": "Pay directly at the bus operator office before departure.",
+        "payment_cash_label": "Pay at Bus Office / Bank Transfer",
+        "payment_cash_desc": "Pay at the bus operator office or by bank transfer before departure.",
         "terms_agreement": "By continuing, you agree to our <a href=\":link\" class=\"font-semibold text-blue-600 hover:underline\">policy</a>.",
         "terms_link_text": "policy",
         "confirm_info_label": "I confirm the booking information above is correct.",
@@ -580,7 +580,7 @@
         "total_price": "Total Price",
         "payment_method": "Method",
         "payment_method_online": "Bank Transfer",
-        "payment_method_cash": "Pay at Bus Operator Office",
+        "payment_method_cash": "Pay at Bus Office / Bank Transfer",
         "online_payment_note": "Your request is being processed. We will send a payment request email after confirming seat availability.",
         "online_payment_pending_message": "Your request is being processed. We will send a payment request email after confirming seat availability.",
         "online_payment_verifying_note": "Your payment was returned to the system. This page will update automatically after SePay confirms the transaction.",
@@ -661,7 +661,7 @@
         },
         {
           "question": "What payment methods are supported?",
-          "answer": "We support bank transfer, e-wallets (MoMo, ZaloPay, VNPay), and direct payment at the bus operator office."
+          "answer": "We support payment at the bus operator office or by bank transfer."
         }
       ],
       "no_offices": "No office information available.",
