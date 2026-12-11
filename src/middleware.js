@@ -23,16 +23,14 @@ export default function middleware(request) {
     return legacyImageGone(request);
   }
 
-  // Admin + SePay merchant-return paths stay unprefixed (fixed URLs
-  // configured at the SePay integration/merchant level; only the redirect
-  // and gateway-return pages — not /dat-ve create/success/status).
+  // Admin + the SePay bank-transfer page stay unprefixed (fixed URL linked
+  // from payment-request emails; not /dat-ve create/success/status).
   if (
     pathname.startsWith("/quan-tri") ||
     pathname.startsWith("/api") ||
     pathname.startsWith("/_next") ||
     pathname.startsWith("/assets") ||
-    pathname.startsWith("/dat-ve/chuyen-huong-sepay") ||
-    pathname.startsWith("/dat-ve/sepay")
+    pathname.startsWith("/dat-ve/chuyen-huong-sepay")
   ) {
     return NextResponse.next();
   }

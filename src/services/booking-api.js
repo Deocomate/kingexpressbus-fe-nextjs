@@ -63,10 +63,15 @@ import { apiFetch } from "@/services/api-base";
  */
 
 /**
+ * Bank-transfer instructions (SePay VietQR) for a confirmed online booking.
  * @typedef {Object} SepayCheckoutOut
  * @property {string} booking_code
- * @property {string} payment_url
- * @property {Record<string, string>} form_fields
+ * @property {number} amount
+ * @property {string} bank_name
+ * @property {string} account_number
+ * @property {string|null} account_name
+ * @property {string} transfer_content
+ * @property {string} qr_url
  */
 
 /**

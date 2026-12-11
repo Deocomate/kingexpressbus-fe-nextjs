@@ -2,16 +2,38 @@
 import { use, useEffect, useState } from "react";
 import Link from "next/link";
 import { ApiError } from "@/services/api-base";
-import { getSepayCheckout } from "@/services/booking-api";
-import { SepayAutoSubmitForm } from "@/components/client/booking/sepay-auto-submit-form";
+import {
+  getPaymentStatus,
+  getSepayCheckout,
+  getSepayReturn,
+} from "@/services/booking-api";
 import { localePath, CLIENT_ROUTES } from "@/services/client-routes";
+import { formatMoney } from "@/utils/client-format";
 import messagesVi from "@/messages/vi.json";
 
 const t = messagesVi.client.booking.sepay;
+const POLL_MS = 4000;
 
-// Fetched from the customer's browser (not SSR) so the API rate-limits each
-// customer by their own IP instead of the web server's.
-export default function SepayRedirectPage({ params }) {
+const ERROR_MESSAGES = {
+  "Booking not found": t.booking_not_found,
+  "Booking cancelled": t.booking_cancelled,
+  "Booking not confirmed": t.booking_not_confirmed,
+  "Bank transfer payment is not configured": t.not_configured,
+  "Booking payment method must be online_banking": t.invalid_payment_method,
+};
+
+function errorMessage(err) {
+  const detail =
+    err instanceof ApiError && err.body && typeof err.body === "object"
+      ? err.body.detail
+      : null;
+  return ERROR_MESSAGES[detail] ?? t.payment_failed;
+}
+
+// Bank transfer via SePay (my.sepay.vn): show VietQR + bank details, then poll
+// the booking until SePay's webhook marks it paid. Runs in the customer's
+// browser (not SSR) so the API rate-limits each customer by their own IP.
+export default function SepayPaymentPage({ params }) {
   const { code } = use(params);
   const [state, setState] = useState({ status: "loading" });
 
@@ -24,63 +46,194 @@ export default function SepayRedirectPage({ params }) {
           window.location.replace(result.success_url);
           return;
         }
-        setState({ status: "ready", htmlForm: result.html_form });
+        setState({ status: "ready", info: result });
       })
       .catch((err) => {
-        if (cancelled) return;
-        const message =
-          err instanceof ApiError &&
-          typeof err.body === "object" &&
-          err.body &&
-          "detail" in err.body
-            ? String(err.body.detail)
-            : t.payment_failed;
-        setState({ status: "error", message });
+        if (!cancelled) setState({ status: "error", message: errorMessage(err) });
       });
     return () => {
       cancelled = true;
     };
   }, [code]);
 
+  // Keyed on having payment info (not on status) so flipping to "paid" does
+  // not cancel the in-flight redirect.
+  const hasInfo = Boolean(state.info);
+  useEffect(() => {
+    if (!hasInfo) return undefined;
+    let cancelled = false;
+    let timer;
+    async function poll() {
+      try {
+        const result = await getPaymentStatus(code);
+        if (cancelled) return;
+        if (result.payment_status === "paid") {
+          setState((prev) => ({ ...prev, status: "paid" }));
+          const { success_url: successUrl } = await getSepayReturn(code);
+          if (!cancelled) window.location.replace(successUrl);
+          return;
+        }
+      } catch {
+        // Transient network/rate-limit errors: keep polling.
+      }
+      if (!cancelled) timer = setTimeout(poll, POLL_MS);
+    }
+    timer = setTimeout(poll, POLL_MS);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [hasInfo, code]);
+
   if (state.status === "error") {
     return (
-      <main className="flex min-h-[100dvh] items-center justify-center bg-page px-6 py-12 font-sans">
+      <Shell>
         <div className="ksb-panel-strong max-w-[420px] p-8 text-center">
           <h1 className="font-display text-xl font-extrabold text-dropoff">
             {state.message}
           </h1>
           <p className="mt-3 text-sm text-muted">
-            Không thể chuyển sang cổng thanh toán cho mã{" "}
-            <span className="font-semibold text-ink">{code}</span>.
+            {t.booking_code_label}:{" "}
+            <span className="font-semibold text-ink">{code}</span>
           </p>
-          <Link
-            href={`${localePath("vi", CLIENT_ROUTES.paymentStatus)}/${code}`}
-            className="ksb-btn-primary mt-6 inline-flex px-5 py-2.5 text-sm"
-          >
-            Xem trạng thái thanh toán
-          </Link>
+          <StatusLink code={code} />
         </div>
-      </main>
+      </Shell>
     );
   }
 
+  if (state.status === "loading") {
+    return (
+      <Shell>
+        <div className="ksb-panel-strong max-w-[420px] p-8 text-center">
+          <Spinner label={t.loading} />
+          <p className="mt-4 text-sm text-muted">{t.loading}</p>
+        </div>
+      </Shell>
+    );
+  }
+
+  const { info } = state;
+  const paid = state.status === "paid";
   return (
-    <main className="flex min-h-[100dvh] items-center justify-center bg-page px-6 py-12 font-sans text-ink">
-      <div className="ksb-panel-strong max-w-[420px] p-8 text-center">
-        <div
-          className="mx-auto mb-6 h-12 w-12 animate-spin rounded-full border-4 border-brand-100 border-t-brand-600"
-          aria-hidden="true"
-        />
-        <h1 className="mb-3 font-display text-xl font-extrabold text-ink">
-          {t.redirect_heading}
+    <Shell>
+      <div className="ksb-panel-strong w-full max-w-[480px] p-6 sm:p-8">
+        <h1 className="text-center font-display text-xl font-extrabold text-ink sm:text-2xl">
+          {t.heading}
         </h1>
-        <p className="leading-relaxed text-muted" role="status" aria-live="polite">
-          {t.redirect_message.replace(":code", code)}
+        <p className="mt-2 text-center text-sm leading-relaxed text-muted">
+          {t.instructions}
         </p>
-        {state.status === "ready" ? (
-          <SepayAutoSubmitForm htmlForm={state.htmlForm} />
-        ) : null}
+
+        <div className="mt-5 flex justify-center">
+          {/* External VietQR image from SePay; next/image would need a remote pattern. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={info.qr_url}
+            alt={`VietQR ${info.transfer_content}`}
+            width={280}
+            height={280}
+            className="h-auto w-[280px] max-w-full rounded-lg border border-line bg-white"
+          />
+        </div>
+
+        <dl className="mt-5 divide-y divide-line border border-line bg-white text-sm">
+          <Row label={t.bank_label} value={info.bank_name} />
+          <Row label={t.account_label} value={info.account_number} copy />
+          {info.account_name ? (
+            <Row label={t.account_name_label} value={info.account_name} />
+          ) : null}
+          <Row
+            label={t.amount_label}
+            value={formatMoney(info.amount, "vi")}
+            copyValue={String(info.amount)}
+            emphasis
+          />
+          <Row label={t.content_label} value={info.transfer_content} copy emphasis />
+        </dl>
+        <p className="mt-3 text-xs leading-relaxed text-muted">{t.exact_note}</p>
+
+        <div
+          className={`mt-5 flex items-center justify-center gap-3 rounded-lg px-4 py-3 text-sm font-semibold ${paid ? "bg-green-50 text-green-700" : "bg-brand-50 text-ink"}`}
+          role="status"
+          aria-live="polite"
+        >
+          {paid ? null : <Spinner small label={t.waiting} />}
+          <span>{paid ? t.paid : t.waiting}</span>
+        </div>
+        <StatusLink code={code} subtle />
       </div>
+    </Shell>
+  );
+}
+
+function Shell({ children }) {
+  return (
+    <main className="flex min-h-[100dvh] items-center justify-center bg-page px-4 py-10 font-sans text-ink">
+      {children}
     </main>
+  );
+}
+
+function Spinner({ label, small }) {
+  const size = small ? "h-5 w-5 border-2" : "mx-auto h-12 w-12 border-4";
+  return (
+    <span
+      className={`${size} inline-block animate-spin rounded-full border-brand-100 border-t-brand-600`}
+      role="img"
+      aria-label={label}
+    />
+  );
+}
+
+function StatusLink({ code, subtle }) {
+  return (
+    <div className="mt-5 text-center">
+      <Link
+        href={`${localePath("vi", CLIENT_ROUTES.paymentStatus)}/${code}`}
+        className={
+          subtle
+            ? "text-sm font-medium text-primary-700 hover:underline"
+            : "ksb-btn-primary inline-flex px-5 py-2.5 text-sm"
+        }
+      >
+        {t.view_status}
+      </Link>
+    </div>
+  );
+}
+
+function Row({ label, value, copy, copyValue, emphasis }) {
+  const [copied, setCopied] = useState(false);
+  const canCopy = copy || copyValue !== undefined;
+  async function onCopy() {
+    try {
+      await navigator.clipboard.writeText(copyValue ?? value);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      // Clipboard blocked: the value stays visible for manual copy.
+    }
+  }
+  return (
+    <div className="flex flex-col gap-1 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+      <dt className="shrink-0 text-xs text-muted sm:text-sm">{label}</dt>
+      <dd className="flex min-w-0 items-center justify-between gap-2 sm:justify-end sm:text-right">
+        <span
+          className={`break-all ${emphasis ? "font-bold tracking-tight text-primary-700" : "font-semibold text-ink"}`}
+        >
+          {value}
+        </span>
+        {canCopy ? (
+          <button
+            type="button"
+            onClick={onCopy}
+            className="shrink-0 rounded-md border border-line px-2 py-1 text-xs font-medium text-muted transition-colors hover:border-primary-300 hover:text-primary-700"
+          >
+            {copied ? t.copied : t.copy}
+          </button>
+        ) : null}
+      </dd>
+    </div>
   );
 }

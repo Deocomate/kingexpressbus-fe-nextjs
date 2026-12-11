@@ -31,7 +31,7 @@ graph TD
     AB -->|HTTPS Request /quan-tri| MW
 
     MW -->|Locale routing /vi, /en| RSC
-    MW -->|Bypass intl for /quan-tri & /dat-ve/sepay| RCC
+    MW -->|Bypass intl for /quan-tri & /dat-ve/chuyen-huong-sepay| RCC
 
     RSC -->|Internal HTTP / API_INTERNAL_URL| BE_API
     RCC -->|Browser Fetch / NEXT_PUBLIC_API_URL| API_LAYER
@@ -53,7 +53,7 @@ Next.js Middleware (`src/middleware.js`) đóng vai trò điều hướng giao l
 ```mermaid
 flowchart LR
     A[Incoming Request Path] --> B{Path Check}
-    B -->|Is /quan-tri, /api, /_next, /dat-ve/sepay| C[Bypass next-intl Middleware]
+    B -->|Is /quan-tri, /api, /_next, /dat-ve/chuyen-huong-sepay| C[Bypass next-intl Middleware]
     B -->|Is Client Route /dat-ve, /tim-kiem, etc.| D[Process next-intl Routing]
     
     C --> E[NextResponse.next]
@@ -75,20 +75,24 @@ sequenceDiagram
     actor Customer as Khách hàng
     participant FE as Next.js Frontend
     participant BE as FastAPI Backend
-    participant SP as SePay Payment Gateway
+    participant SP as SePay (my.sepay.vn)
 
-    Customer->>FE: Chọn chuyến xe, vị trí ghế & nhập thông tin
-    FE->>BE: POST /api/v1/bookings (Tạo vé giữ chỗ)
-    BE-->>FE: Trả về mã vé (VD: KING123456) & số tiền
-    FE->>Customer: Hiển thị Mã QR VietQR SePay kèm Cú pháp chuyển khoản
-    Customer->>SP: Quét mã QR & chuyển khoản qua App Ngân hàng
-    SP->>BE: Webhook thông báo giao dịch thành công (Mã: KING123456)
-    BE->>BE: Cập nhật trạng thái vé -> PAID (Đã thanh toán)
-    loop Polling Status Check (mỗi 3 giây)
-        FE->>BE: GET /api/v1/payments/status/KING123456
-        BE-->>FE: Trạng thái: PAID
+    Customer->>FE: Chọn chuyến xe & nhập thông tin, chọn "Chuyển khoản"
+    FE->>BE: POST /api/v1/bookings (vé pending)
+    BE-->>Customer: Email tiếp nhận (admin nhận bản sao)
+    Note over BE: Admin xác nhận còn chỗ
+    BE-->>Customer: Email yêu cầu thanh toán (QR + link /dat-ve/chuyen-huong-sepay/CODE)
+    Customer->>FE: Mở link thanh toán
+    FE->>BE: GET /api/v1/payments/sepay/checkout/CODE
+    BE-->>FE: QR, số tài khoản, số tiền, nội dung KEB+CODE
+    Customer->>SP: Quét QR & chuyển khoản qua app ngân hàng
+    SP->>BE: POST /api/v1/payments/sepay/webhook (Apikey)
+    BE->>BE: payment_status = paid, email "Đặt vé thành công - đã giữ chỗ"
+    loop Polling mỗi 4 giây
+        FE->>BE: GET /api/v1/payments/status/CODE
+        BE-->>FE: paid
     end
-    FE->>Customer: Chuyển hướng sang màn hình Đặt vé thành công (Booking Success Page)
+    FE->>Customer: Chuyển sang trang Đặt vé thành công
 ```
 
 ---

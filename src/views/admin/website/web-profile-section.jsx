@@ -171,9 +171,15 @@ export function WebProfileSection() {
                         onCheckedChange={field.onChange}
                       />
                     </FormControl>
-                    <FormLabel className="!mt-0">
-                      Bật thanh toán online (SePay)
-                    </FormLabel>
+                    <div>
+                      <FormLabel className="!mt-0">
+                        Bật thanh toán chuyển khoản (SePay)
+                      </FormLabel>
+                      <p className="text-xs text-muted-foreground">
+                        Khách chỉ thấy lựa chọn này khi máy chủ đã cấu hình
+                        SEPAY_BANK_NAME, SEPAY_BANK_ACCOUNT và SEPAY_WEBHOOK_API_KEY.
+                      </p>
+                    </div>
                   </FormItem>
                 )}
               />

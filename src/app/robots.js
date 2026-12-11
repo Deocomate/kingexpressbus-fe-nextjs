@@ -4,7 +4,6 @@ import { routing } from "@/i18n/routing";
 const SHARED_DISALLOW = [
   "/quan-tri",
   "/dat-ve/chuyen-huong-sepay",
-  "/dat-ve/sepay",
 ];
 
 const LOCALE_SUFFIXES = [
