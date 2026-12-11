@@ -8,6 +8,7 @@ import {
   adminConfirmBooking,
 } from "@/services/admin-bookings";
 import { parseBookingNotes } from "@/utils/booking-notes";
+import { BookingPaymentCell } from "@/views/admin/bookings/booking-table-cells";
 import { getErrorMessage } from "@/services/admin-api";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -35,7 +36,7 @@ function Row({ label, value }) {
   return (
     <div className="flex justify-between gap-4 border-b border-admin-border py-2 text-sm last:border-0">
       <span className="shrink-0 text-admin-muted">{label}</span>
-      <span className="text-right text-admin-ink">{value}</span>
+      <div className="text-right text-admin-ink">{value}</div>
     </div>
   );
 }
@@ -107,7 +108,7 @@ export function BookingDetailDialog({
           />
           <Row
             label="Thanh toán"
-            value={`${booking.payment_method === "online_banking" ? "Chuyển khoản" : "Thanh toán tại nhà xe/chuyển khoản"} — ${booking.payment_status}`}
+            value={<BookingPaymentCell booking={booking} className="items-end" />}
           />
           {booking.surcharge_reason_snapshot ? (
             <Row

@@ -17,6 +17,7 @@ const POLL_MS = 4000;
 const ERROR_MESSAGES = {
   "Booking not found": t.booking_not_found,
   "Booking cancelled": t.booking_cancelled,
+  "Payment expired": t.payment_expired,
   "Booking not confirmed": t.booking_not_confirmed,
   "Bank transfer payment is not configured": t.not_configured,
   "Booking payment method must be online_banking": t.invalid_payment_method,
@@ -67,6 +68,15 @@ export default function SepayPaymentPage({ params }) {
       try {
         const result = await getPaymentStatus(code);
         if (cancelled) return;
+        if (result.status === "cancelled") {
+          setState({
+            status: "error",
+            message: result.payment_expired
+              ? t.payment_expired
+              : t.booking_cancelled,
+          });
+          return;
+        }
         if (result.payment_status === "paid") {
           setState((prev) => ({ ...prev, status: "paid" }));
           const { success_url: successUrl } = await getSepayReturn(code);
@@ -153,6 +163,15 @@ export default function SepayPaymentPage({ params }) {
         </dl>
         <p className="mt-3 text-xs leading-relaxed text-muted">{t.exact_note}</p>
 
+        {!paid && info.expires_at ? (
+          <Countdown
+            expiresAt={info.expires_at}
+            onExpired={() =>
+              setState({ status: "error", message: t.payment_expired })
+            }
+          />
+        ) : null}
+
         <div
           className={`mt-5 flex items-center justify-center gap-3 rounded-lg px-4 py-3 text-sm font-semibold ${paid ? "bg-green-50 text-green-700" : "bg-brand-50 text-ink"}`}
           role="status"
@@ -164,6 +183,38 @@ export default function SepayPaymentPage({ params }) {
         <StatusLink code={code} subtle />
       </div>
     </Shell>
+  );
+}
+
+// Time left until the server cancels the unpaid booking (expires_at is UTC).
+function Countdown({ expiresAt, onExpired }) {
+  const deadline = new Date(expiresAt).getTime();
+  const [now, setNow] = useState(() => Date.now());
+  const left = Math.max(0, deadline - now);
+
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    if (left === 0) onExpired();
+  }, [left, onExpired]);
+
+  const minutes = String(Math.floor(left / 60000)).padStart(2, "0");
+  const seconds = String(Math.floor((left % 60000) / 1000)).padStart(2, "0");
+  const urgent = left < 3 * 60 * 1000;
+  return (
+    <div
+      className={`mt-5 flex items-center justify-between rounded-lg border px-4 py-3 text-sm ${urgent ? "border-red-200 bg-red-50 text-red-700" : "border-line bg-white text-ink"}`}
+      role="timer"
+      aria-live="off"
+    >
+      <span className="font-medium">{t.time_left}</span>
+      <span className="font-display text-xl font-extrabold tabular-nums">
+        {minutes}:{seconds}
+      </span>
+    </div>
   );
 }
 

@@ -193,3 +193,81 @@ export function BookingStatusCell({ booking, onChanged, onView }) {
     </HoverPopover>
   );
 }
+
+const PAYMENT_METHOD_LABELS = {
+  online_banking: "Chuyển khoản",
+  cash_on_pickup: "Tại nhà xe",
+};
+
+const PAYMENT_STATE_META = {
+  paid: {
+    label: "Đã thanh toán",
+    pill: "bg-admin-success-soft text-admin-success",
+    dot: "bg-admin-success",
+  },
+  awaiting_transfer: {
+    label: "Chờ chuyển khoản",
+    pill: "bg-admin-warn-soft text-admin-warn",
+    dot: "bg-admin-warn",
+  },
+  expired: {
+    label: "Quá hạn thanh toán",
+    pill: "bg-admin-danger-soft text-admin-danger",
+    dot: "bg-admin-danger",
+  },
+  unpaid: {
+    label: "Chưa thanh toán",
+    pill: "bg-admin-surface-hover text-admin-muted",
+    dot: "bg-admin-muted",
+  },
+};
+
+function formatDeadline(value) {
+  if (!value) return "";
+  return new Date(value).toLocaleTimeString("vi-VN", {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
+/** Payment method + payment state of a booking, as shown to admins. */
+export function bookingPaymentInfo(booking) {
+  const stateKey =
+    booking.payment_status === "paid"
+      ? "paid"
+      : booking.payment_expired
+        ? "expired"
+        : booking.payment_expires_at
+          ? "awaiting_transfer"
+          : "unpaid";
+  return {
+    methodLabel:
+      PAYMENT_METHOD_LABELS[booking.payment_method] ?? booking.payment_method,
+    state: PAYMENT_STATE_META[stateKey],
+    deadline: stateKey === "awaiting_transfer"
+      ? formatDeadline(booking.payment_expires_at)
+      : "",
+  };
+}
+
+/** Payment state pill with the method (and transfer deadline) underneath. */
+export function BookingPaymentCell({ booking, className }) {
+  const { methodLabel, state, deadline } = bookingPaymentInfo(booking);
+  return (
+    <div className={cn("flex flex-col items-start gap-1", className)}>
+      <span
+        className={cn(
+          "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold",
+          state.pill,
+        )}
+      >
+        <span className={cn("size-1.5 rounded-full", state.dot)} />
+        {state.label}
+      </span>
+      <span className="whitespace-nowrap text-xs text-admin-muted">
+        {methodLabel}
+        {deadline ? ` · hạn ${deadline}` : ""}
+      </span>
+    </div>
+  );
+}

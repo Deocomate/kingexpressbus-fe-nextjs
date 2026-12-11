@@ -516,8 +516,8 @@
         "hotel_address_placeholder": "Nhập số nhà, tên đường, phường...",
         "payment_method_title": "Phương thức thanh toán",
         "payment_online_label": "Thanh toán chuyển khoản",
-        "payment_online_desc": "Nhà xe xác nhận chỗ rồi gửi email kèm mã QR chuyển khoản. Vé được giữ ngay khi bạn thanh toán.",
-        "payment_cash_label": "Thanh toán tại nhà xe/chuyển khoản",
+        "payment_online_desc": "Nhà xe xác nhận chỗ rồi gửi email kèm mã QR chuyển khoản. Vui lòng thanh toán trong 15 phút để giữ vé.",
+        "payment_cash_label": "Thanh toán tại nhà xe",
         "payment_cash_desc": "Sau khi nhà xe xác nhận, vui lòng thanh toán trong 24 giờ tại văn phòng hoặc qua Zalo nhà xe để giữ vé.",
         "terms_agreement": "Bằng cách tiếp tục, bạn đồng ý với <a href=\":link\" class=\"font-semibold text-blue-600 hover:underline\">chính sách</a> của chúng tôi.",
         "terms_link_text": "chính sách",
@@ -589,7 +589,9 @@
         "booking_cancelled": "Vé này đã bị hủy.",
         "booking_not_confirmed": "Vé của bạn chưa được nhà xe xác nhận. Vui lòng chờ email yêu cầu thanh toán.",
         "not_configured": "Thanh toán chuyển khoản tạm thời chưa khả dụng. Vui lòng liên hệ nhà xe.",
-        "invalid_payment_method": "Vé này không chọn hình thức thanh toán chuyển khoản."
+        "invalid_payment_method": "Vé này không chọn hình thức thanh toán chuyển khoản.",
+        "time_left": "Thời gian thanh toán còn lại",
+        "payment_expired": "Đã quá thời gian thanh toán nên vé đã tự động hủy. Vui lòng đặt vé mới hoặc liên hệ nhà xe nếu bạn đã chuyển khoản."
       },
       "success": {
         "meta_title": "Đặt vé thành công",
@@ -637,7 +639,7 @@
         "total_price": "Tổng tiền",
         "payment_method": "Phương thức",
         "payment_method_online": "Chuyển khoản",
-        "payment_method_cash": "Thanh toán tại nhà xe/chuyển khoản",
+        "payment_method_cash": "Thanh toán tại nhà xe",
         "online_payment_note": "Yêu cầu đang được xử lý. Chúng tôi sẽ gửi email yêu cầu thanh toán sau khi xác nhận còn chỗ.",
         "online_payment_pending_message": "Yêu cầu đang được xử lý. Chúng tôi sẽ gửi email yêu cầu thanh toán sau khi xác nhận còn chỗ.",
         "online_payment_verifying_note": "Trang này sẽ tự cập nhật khi hệ thống nhận được chuyển khoản.",

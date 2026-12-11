@@ -516,8 +516,8 @@
         "hotel_address_placeholder": "Enter street number, street name, ward...",
         "payment_method_title": "Payment Method",
         "payment_online_label": "Bank Transfer",
-        "payment_online_desc": "We confirm your seat, then email you a bank-transfer QR code. Your seat is held as soon as you pay.",
-        "payment_cash_label": "Pay at Bus Office / Bank Transfer",
+        "payment_online_desc": "We confirm your seat, then email you a bank-transfer QR code. Please pay within 15 minutes to keep your seat.",
+        "payment_cash_label": "Pay at Bus Office",
         "payment_cash_desc": "After we confirm, please pay within 24 hours at our office or via Zalo to keep your seat.",
         "terms_agreement": "By continuing, you agree to our <a href=\":link\" class=\"font-semibold text-blue-600 hover:underline\">policy</a>.",
         "terms_link_text": "policy",
@@ -589,7 +589,9 @@
         "booking_cancelled": "This booking has been cancelled.",
         "booking_not_confirmed": "Your booking has not been confirmed yet. Please wait for the payment request email.",
         "not_configured": "Bank transfer is temporarily unavailable. Please contact us.",
-        "invalid_payment_method": "This booking did not choose bank transfer payment."
+        "invalid_payment_method": "This booking did not choose bank transfer payment.",
+        "time_left": "Time left to pay",
+        "payment_expired": "The payment time has run out, so the booking was cancelled automatically. Please book again, or contact us if you already paid."
       },
       "success": {
         "meta_title": "Booking Successful",
@@ -637,7 +639,7 @@
         "total_price": "Total Price",
         "payment_method": "Method",
         "payment_method_online": "Bank Transfer",
-        "payment_method_cash": "Pay at Bus Office / Bank Transfer",
+        "payment_method_cash": "Pay at Bus Office",
         "online_payment_note": "Your request is being processed. We will send a payment request email after confirming seat availability.",
         "online_payment_pending_message": "Your request is being processed. We will send a payment request email after confirming seat availability.",
         "online_payment_verifying_note": "This page updates automatically when your transfer is received.",

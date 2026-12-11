@@ -15,6 +15,7 @@ import {
 import {
   BookingCodeCell,
   CopyableText,
+  BookingPaymentCell,
   BookingStatusCell,
 } from "@/views/admin/bookings/booking-table-cells";
 import { AdminCard } from "@/components/admin/admin-card";
@@ -91,6 +92,11 @@ export function BookingsSection() {
           onView={() => setViewing(row.original)}
         />
       ),
+    },
+    {
+      accessorKey: "payment_status",
+      header: "Thanh toán",
+      cell: ({ row }) => <BookingPaymentCell booking={row.original} />,
     },
     {
       id: "actions",

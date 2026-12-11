@@ -475,7 +475,7 @@ export function BookingFormDialog({
                           </SelectTrigger>
                           <SelectContent>
                             <SelectItem value="cash_on_pickup">
-                              Thanh toán tại nhà xe/chuyển khoản
+                              Thanh toán tại nhà xe
                             </SelectItem>
                             {onlinePaymentEnabled ? (
                               <SelectItem value="online_banking">
