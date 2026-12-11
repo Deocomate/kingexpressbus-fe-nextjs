@@ -8,10 +8,7 @@ import { PageHeader } from "@/components/admin/page-header";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DataTable } from "@/components/admin/data-table/data-table";
-import {
-  DateCell,
-  DateTimeCell,
-} from "@/components/admin/data-table/date-time-cells";
+import { DateCell } from "@/components/admin/data-table/date-time-cells";
 import {
   BookingCodeCell,
   CopyableText,
@@ -31,6 +28,25 @@ const TABS = [
 ];
 
 const currency = new Intl.NumberFormat("vi-VN");
+
+/** "Đặt lúc HH:mm dd/MM/yyyy" under the departure date. */
+function BookedAt({ value }) {
+  if (!value) return null;
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return null;
+  const text = d.toLocaleString("vi-VN", {
+    hour: "2-digit",
+    minute: "2-digit",
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  });
+  return (
+    <span className="whitespace-nowrap text-xs text-admin-muted">
+      Đặt lúc {text}
+    </span>
+  );
+}
 
 export function BookingsSection() {
   const [tab, setTab] = useState("all");
@@ -55,48 +71,60 @@ export function BookingsSection() {
       header: "Mã vé",
       cell: ({ getValue }) => <BookingCodeCell code={getValue()} />,
     },
-    { accessorKey: "customer_name", header: "Khách hàng" },
     {
-      accessorKey: "customer_phone",
-      header: "Điện thoại",
-      cell: ({ getValue }) => <CopyableText value={getValue()} />,
-    },
-    {
-      accessorKey: "created_at",
-      header: "Ngày đặt",
-      cell: ({ getValue }) => <DateTimeCell value={getValue()} />,
+      accessorKey: "customer_name",
+      header: "Khách hàng",
+      cell: ({ row }) => (
+        <div className="flex flex-col items-start gap-0.5">
+          <span className="font-medium text-admin-ink">
+            {row.original.customer_name}
+          </span>
+          <span className="-ml-1.5 text-xs text-admin-muted">
+            <CopyableText value={row.original.customer_phone} />
+          </span>
+        </div>
+      ),
     },
     {
       accessorKey: "booking_date",
-      header: "Ngày đi",
+      header: "Chuyến đi",
       cell: ({ row }) => (
-        <DateCell
-          value={row.original.booking_date}
-          time={row.original.trip_start_time}
-        />
+        <div className="flex flex-col items-start gap-1">
+          <DateCell
+            value={row.original.booking_date}
+            time={row.original.trip_start_time}
+          />
+          <BookedAt value={row.original.created_at} />
+        </div>
       ),
     },
-    { accessorKey: "quantity", header: "SL" },
     {
       accessorKey: "total_price",
       header: "Tổng tiền",
-      cell: ({ getValue }) => `${currency.format(getValue())}đ`,
+      cell: ({ row }) => (
+        <div className="flex flex-col gap-0.5 whitespace-nowrap">
+          <span className="font-semibold tabular-nums text-admin-ink">
+            {currency.format(row.original.total_price)}đ
+          </span>
+          <span className="text-xs text-admin-muted">
+            {row.original.quantity} vé
+          </span>
+        </div>
+      ),
     },
     {
       accessorKey: "status",
       header: "Trạng thái",
       cell: ({ row }) => (
-        <BookingStatusCell
-          booking={row.original}
-          onChanged={refreshAll}
-          onView={() => setViewing(row.original)}
-        />
+        <div className="flex flex-col items-start gap-1.5">
+          <BookingStatusCell
+            booking={row.original}
+            onChanged={refreshAll}
+            onView={() => setViewing(row.original)}
+          />
+          <BookingPaymentCell booking={row.original} />
+        </div>
       ),
-    },
-    {
-      accessorKey: "payment_status",
-      header: "Thanh toán",
-      cell: ({ row }) => <BookingPaymentCell booking={row.original} />,
     },
     {
       id: "actions",
