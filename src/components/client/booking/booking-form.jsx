@@ -30,10 +30,12 @@ import {
   formatBookingMoney as formatMoney,
   isDropoffStop,
   isPickupStop,
-  isValidEmail,
-  isValidPhone,
   toPriceBreakdown as toBreakdown,
 } from "@/components/client/booking/booking-form-helpers";
+import {
+  contactErrorFromApi,
+  validateContact,
+} from "@/components/client/forms/contact-validation";
 
 /**
  * Client booking create form — trip/date come from the server page;
@@ -43,6 +45,7 @@ export function BookingForm({ trip, date, locale, webProfile }) {
   const t = useTranslations("client.booking.create");
   const tStore = useTranslations("client.booking.store");
   const tPrice = useTranslations("client.booking.price_changed");
+  const tContact = useTranslations("client.contact_check");
   const router = useRouter();
 
   const availableSeats = Math.max(0, Number(trip.available_seats ?? 0));
@@ -99,10 +102,15 @@ export function BookingForm({ trip, date, locale, webProfile }) {
     t("not_selected");
 
   const step2Done = Boolean(pickupStopId) && Boolean(dropoffStopId);
+  const requireEmail = paymentMethod === "online_banking";
   const step3Done =
     Boolean(customerName.trim()) &&
-    Boolean(customerPhone) &&
-    Boolean(customerEmail.trim());
+    !validateContact({
+      email: customerEmail,
+      phone: customerPhone,
+      requireEmail,
+    });
+  const contactFieldId = { email: "customer_email", phone: "phone-input-wrapper" };
 
   const policyHref = `${localePath(locale, CLIENT_ROUTES.page)}/chinh-sach`;
   const termsHtml = t.raw("terms_agreement").replace(":link", policyHref);
@@ -129,21 +137,14 @@ export function BookingForm({ trip, date, locale, webProfile }) {
       flagFieldError("customer_name");
       return t("frontend_name_required");
     }
-    if (!customerPhone) {
-      flagFieldError("phone-input-wrapper");
-      return t("frontend_phone_required");
-    }
-    if (!isValidPhone(customerPhone)) {
-      flagFieldError("phone-input-wrapper");
-      return t("frontend_phone_invalid");
-    }
-    if (!customerEmail.trim()) {
-      flagFieldError("customer_email");
-      return t("frontend_email_required");
-    }
-    if (!isValidEmail(customerEmail.trim())) {
-      flagFieldError("customer_email");
-      return t("frontend_email_invalid");
+    const contactError = validateContact({
+      email: customerEmail,
+      phone: customerPhone,
+      requireEmail,
+    });
+    if (contactError) {
+      flagFieldError(contactFieldId[contactError.field]);
+      return tContact(contactError.code);
     }
     if (!confirmInfo) {
       return t("frontend_confirm_required");
@@ -169,8 +170,8 @@ export function BookingForm({ trip, date, locale, webProfile }) {
         booking_date: date,
         quantity,
         customer_name: customerName.trim(),
-        customer_phone: customerPhone,
-        customer_email: customerEmail.trim(),
+        customer_phone: customerPhone || null,
+        customer_email: customerEmail.trim() || null,
         dropoff_stop_id: Number(dropoffStopId),
         total_price: totalPrice,
         payment_method: paymentMethod,
@@ -201,6 +202,13 @@ export function BookingForm({ trip, date, locale, webProfile }) {
         setBreakdown(next);
         setPriceChanged(true);
         setFormError(tPrice("description"));
+        return;
+      }
+
+      const contactError = contactErrorFromApi(err);
+      if (contactError) {
+        flagFieldError(contactFieldId[contactError.field]);
+        setFormError(tContact(contactError.code));
         return;
       }
 
@@ -506,7 +514,12 @@ export function BookingForm({ trip, date, locale, webProfile }) {
                     htmlFor="phone-input-wrapper"
                     className="mb-2 block text-sm font-semibold text-ink"
                   >
-                    {t("phone_label")}
+                    {tContact("whatsapp_label")}
+                    {requireEmail && (
+                      <span className="ml-1 font-normal text-muted">
+                        {tContact("optional")}
+                      </span>
+                    )}
                   </label>
                   <PhoneCountryInput
                     id="phone-input-wrapper"
@@ -523,6 +536,11 @@ export function BookingForm({ trip, date, locale, webProfile }) {
                     className="mb-2 block text-sm font-semibold text-ink"
                   >
                     {t("email_label")}
+                    {!requireEmail && (
+                      <span className="ml-1 font-normal text-muted">
+                        {tContact("optional")}
+                      </span>
+                    )}
                   </label>
                   <input
                     id="customer_email"
@@ -534,8 +552,11 @@ export function BookingForm({ trip, date, locale, webProfile }) {
                     }}
                     placeholder={t("email_placeholder")}
                     className="ksb-form-control w-full px-3 py-3 text-base"
-                    required
+                    required={requireEmail}
                   />
+                  <p className="mt-1 text-xs text-muted">
+                    {requireEmail ? tContact("hint_online") : tContact("hint_cash")}
+                  </p>
                 </div>
                 <div>
                   <label

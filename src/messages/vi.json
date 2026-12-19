@@ -1435,6 +1435,17 @@
         "missing": "Không tải được chi tiết.",
         "back": "Về danh sách tour"
       }
+    },
+    "contact_check": {
+      "contact_required": "Vui lòng nhập email hoặc số WhatsApp để chúng tôi liên hệ gửi thông tin.",
+      "email_required_for_online": "Thanh toán chuyển khoản QR cần email nhận được thư để gửi thông tin thanh toán và vé.",
+      "email_invalid": "Email không đúng định dạng.",
+      "email_undeliverable": "Email này không nhận được thư (tên miền không tồn tại hoặc không nhận mail). Vui lòng kiểm tra lại.",
+      "phone_invalid": "Số điện thoại/WhatsApp không hợp lệ. Vui lòng chọn đúng mã quốc gia và nhập đủ số.",
+      "hint_cash": "Nhập ít nhất email hoặc số WhatsApp hợp lệ để nhận thông tin.",
+      "hint_online": "Bắt buộc email nhận được thư khi thanh toán chuyển khoản QR.",
+      "optional": "(không bắt buộc)",
+      "whatsapp_label": "Số điện thoại / WhatsApp"
     }
   }
 }

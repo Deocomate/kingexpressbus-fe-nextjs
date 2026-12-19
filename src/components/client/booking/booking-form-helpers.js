@@ -43,15 +43,6 @@ export function isDropoffStop(stop) {
   return stop.stop_type === "dropoff" || stop.stop_type === "both";
 }
 
-export function isValidEmail(value) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-}
-
-export function isValidPhone(value) {
-  const digits = value.replace(/\D/g, "");
-  return digits.length >= 8 && digits.length <= 15;
-}
-
 export function clearFieldError(id) {
   document.getElementById(id)?.classList.remove("field-error");
 }

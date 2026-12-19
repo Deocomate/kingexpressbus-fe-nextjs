@@ -1435,6 +1435,17 @@
         "missing": "Could not load details.",
         "back": "Back to tours"
       }
+    },
+    "contact_check": {
+      "contact_required": "Please enter an email or WhatsApp number so we can contact you.",
+      "email_required_for_online": "QR bank transfer needs an email that can receive mail for payment details and your ticket.",
+      "email_invalid": "Email format is invalid.",
+      "email_undeliverable": "This email cannot receive mail (the domain does not exist or does not accept email). Please check it.",
+      "phone_invalid": "Invalid phone/WhatsApp number. Please pick the right country code and enter the full number.",
+      "hint_cash": "Enter at least a valid email or WhatsApp number to receive your booking info.",
+      "hint_online": "An email that can receive mail is required for QR bank transfer.",
+      "optional": "(optional)",
+      "whatsapp_label": "Phone / WhatsApp"
     }
   }
 }

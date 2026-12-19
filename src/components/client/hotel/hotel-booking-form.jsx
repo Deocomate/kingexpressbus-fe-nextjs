@@ -14,6 +14,11 @@ import { Field } from "@/components/client/forms/field";
 import { TextInput } from "@/components/client/forms/text-input";
 import { SelectInput } from "@/components/client/forms/select-input";
 import { TextareaInput } from "@/components/client/forms/textarea";
+import { PhoneCountryInput } from "@/components/client/forms/phone-country-input";
+import {
+  contactErrorFromApi,
+  validateContact,
+} from "@/components/client/forms/contact-validation";
 import { ApiError } from "@/services/api-base";
 import { createHotelBooking } from "@/services/hotel-api";
 import { CLIENT_ROUTES, localePath } from "@/services/client-routes";
@@ -35,6 +40,7 @@ export function HotelBookingForm({
   initialCheckOut,
 }) {
   const t = useTranslations("client.hotels.booking");
+  const tContact = useTranslations("client.contact_check");
   const router = useRouter();
   const rooms = hotel.rooms || [];
   const [roomId, setRoomId] = useState(
@@ -81,6 +87,8 @@ export function HotelBookingForm({
       room.breakfast_price * breakfastCount * nights
     : 0;
 
+  const requireEmail = paymentMethod === "bank_transfer";
+
   function validate() {
     const nextErrors = {};
     if (!room) {
@@ -92,10 +100,13 @@ export function HotelBookingForm({
     if (!customerName.trim()) {
       nextErrors.name = t("errors.name_required");
     }
-    if (!customerEmail.trim()) {
-      nextErrors.email = t("errors.email_required");
-    } else if (!/^\S+@\S+\.\S+$/.test(customerEmail.trim())) {
-      nextErrors.email = t("errors.email_invalid");
+    const contactError = validateContact({
+      email: customerEmail,
+      phone: customerPhone,
+      requireEmail,
+    });
+    if (contactError) {
+      nextErrors[contactError.field] = tContact(contactError.code);
     }
     if (roomsCount < 1) {
       nextErrors.roomsCount = t("errors.rooms_min");
@@ -124,8 +135,8 @@ export function HotelBookingForm({
         children: Number(children),
         breakfast_count: Number(breakfastCount),
         customer_name: customerName.trim(),
-        customer_email: customerEmail.trim(),
-        customer_phone: customerPhone.trim() || null,
+        customer_email: customerEmail.trim() || null,
+        customer_phone: customerPhone || null,
         payment_method: paymentMethod,
         total_price: total,
         notes: notes.trim() || null,
@@ -136,6 +147,13 @@ export function HotelBookingForm({
       }
       router.push(localePath(locale, CLIENT_ROUTES.hotels));
     } catch (err) {
+      const contactError = contactErrorFromApi(err);
+      if (contactError) {
+        const message = tContact(contactError.code);
+        setErrors((prev) => ({ ...prev, [contactError.field]: message }));
+        setFormError(message);
+        return;
+      }
       const detail =
         err instanceof ApiError
           ? err.body?.detail || t("errors.generic")
@@ -303,7 +321,13 @@ export function HotelBookingForm({
                   required
                 />
               </Field>
-              <Field label={t("email")} htmlFor="customer_email" error={errors.email} required>
+              <Field
+                label={requireEmail ? t("email") : `${t("email")} ${tContact("optional")}`}
+                htmlFor="customer_email"
+                error={errors.email}
+                hint={requireEmail ? tContact("hint_online") : tContact("hint_cash")}
+                required={requireEmail}
+              >
                 <TextInput
                   id="customer_email"
                   type="email"
@@ -313,18 +337,21 @@ export function HotelBookingForm({
                     setErrors((prev) => ({ ...prev, email: undefined }));
                   }}
                   error={errors.email}
-                  required
+                  required={requireEmail}
                 />
               </Field>
-              <Field label={t("phone")} htmlFor="customer_phone" error={errors.phone}>
-                <TextInput
+              <Field
+                label={tContact("whatsapp_label")}
+                htmlFor="customer_phone"
+                error={errors.phone}
+              >
+                <PhoneCountryInput
                   id="customer_phone"
-                  value={customerPhone}
-                  onChange={(e) => {
-                    setCustomerPhone(e.target.value);
+                  hasError={Boolean(errors.phone)}
+                  onChange={(value) => {
+                    setCustomerPhone(value);
                     setErrors((prev) => ({ ...prev, phone: undefined }));
                   }}
-                  error={errors.phone}
                 />
               </Field>
             </div>

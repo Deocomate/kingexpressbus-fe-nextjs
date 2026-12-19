@@ -14,6 +14,11 @@ import { Field } from "@/components/client/forms/field";
 import { TextInput } from "@/components/client/forms/text-input";
 import { SelectInput } from "@/components/client/forms/select-input";
 import { TextareaInput } from "@/components/client/forms/textarea";
+import { PhoneCountryInput } from "@/components/client/forms/phone-country-input";
+import {
+  contactErrorFromApi,
+  validateContact,
+} from "@/components/client/forms/contact-validation";
 import { ApiError } from "@/services/api-base";
 import { createTourBooking } from "@/services/tour-api";
 import { CLIENT_ROUTES, localePath } from "@/services/client-routes";
@@ -21,6 +26,7 @@ import { formatMoney, todayIso } from "@/utils/client-format";
 
 export function TourBookingForm({ tour, locale }) {
   const t = useTranslations("client.tours.booking");
+  const tContact = useTranslations("client.contact_check");
   const router = useRouter();
   const [tourDate, setTourDate] = useState("");
   const [guests, setGuests] = useState(1);
@@ -39,6 +45,8 @@ export function TourBookingForm({ tour, locale }) {
     [tour.base_price, guests]
   );
 
+  const requireEmail = paymentMethod === "bank_transfer";
+
   function validate() {
     const nextErrors = {};
     if (!tourDate) {
@@ -52,10 +60,13 @@ export function TourBookingForm({ tour, locale }) {
     if (!customerName.trim()) {
       nextErrors.name = t("errors.name_required");
     }
-    if (!customerEmail.trim()) {
-      nextErrors.email = t("errors.email_required");
-    } else if (!/^\S+@\S+\.\S+$/.test(customerEmail.trim())) {
-      nextErrors.email = t("errors.email_invalid");
+    const contactError = validateContact({
+      email: customerEmail,
+      phone: customerPhone,
+      requireEmail,
+    });
+    if (contactError) {
+      nextErrors[contactError.field] = tContact(contactError.code);
     }
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
@@ -74,8 +85,8 @@ export function TourBookingForm({ tour, locale }) {
         tour_date: tourDate,
         guests: Number(guests),
         customer_name: customerName.trim(),
-        customer_email: customerEmail.trim(),
-        customer_phone: customerPhone.trim() || null,
+        customer_email: customerEmail.trim() || null,
+        customer_phone: customerPhone || null,
         payment_method: paymentMethod,
         total_price: total,
         notes: notes.trim() || null,
@@ -86,6 +97,13 @@ export function TourBookingForm({ tour, locale }) {
       }
       router.push(localePath(locale, CLIENT_ROUTES.tours));
     } catch (err) {
+      const contactError = contactErrorFromApi(err);
+      if (contactError) {
+        const message = tContact(contactError.code);
+        setErrors((prev) => ({ ...prev, [contactError.field]: message }));
+        setFormError(message);
+        return;
+      }
       const detail =
         err instanceof ApiError
           ? err.body?.detail || t("errors.generic")
@@ -184,7 +202,13 @@ export function TourBookingForm({ tour, locale }) {
                   required
                 />
               </Field>
-              <Field label={t("email")} htmlFor="tour_customer_email" error={errors.email} required>
+              <Field
+                label={requireEmail ? t("email") : `${t("email")} ${tContact("optional")}`}
+                htmlFor="tour_customer_email"
+                error={errors.email}
+                hint={requireEmail ? tContact("hint_online") : tContact("hint_cash")}
+                required={requireEmail}
+              >
                 <TextInput
                   id="tour_customer_email"
                   type="email"
@@ -194,18 +218,21 @@ export function TourBookingForm({ tour, locale }) {
                     setErrors((prev) => ({ ...prev, email: undefined }));
                   }}
                   error={errors.email}
-                  required
+                  required={requireEmail}
                 />
               </Field>
-              <Field label={t("phone")} htmlFor="tour_customer_phone" error={errors.phone}>
-                <TextInput
+              <Field
+                label={tContact("whatsapp_label")}
+                htmlFor="tour_customer_phone"
+                error={errors.phone}
+              >
+                <PhoneCountryInput
                   id="tour_customer_phone"
-                  value={customerPhone}
-                  onChange={(e) => {
-                    setCustomerPhone(e.target.value);
+                  hasError={Boolean(errors.phone)}
+                  onChange={(value) => {
+                    setCustomerPhone(value);
                     setErrors((prev) => ({ ...prev, phone: undefined }));
                   }}
-                  error={errors.phone}
                 />
               </Field>
             </div>
