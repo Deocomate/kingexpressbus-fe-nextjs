@@ -14,6 +14,7 @@ import {
 import { parseBookingNotes } from "@/utils/booking-notes";
 import { adminGet, getErrorMessage } from "@/services/admin-api";
 import { ApiError } from "@/services/api-base";
+import { contactErrorFromApi } from "@/components/client/forms/contact-validation";
 import { OptionsCombobox } from "@/components/admin/options-combobox";
 import { DatePicker } from "@/components/admin/date-picker";
 import { FormSection } from "@/components/admin/form-section";
@@ -45,6 +46,15 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 
+// Backend contact error codes (app/core/contact_validation.py) → admin text.
+const CONTACT_ERROR_TEXT = {
+  contact_required: "Cần ít nhất email hoặc số điện thoại/WhatsApp.",
+  email_required_for_online: "Thanh toán chuyển khoản cần email nhận được thư.",
+  email_invalid: "Email không đúng định dạng.",
+  email_undeliverable: "Email không nhận được thư (tên miền không tồn tại/không nhận mail).",
+  phone_invalid: "Số điện thoại không hợp lệ (nhập kèm mã quốc gia, vd +84…).",
+};
+
 const schema = z.object({
   trip: z
     .object({ id: z.number(), text: z.string() })
@@ -52,7 +62,7 @@ const schema = z.object({
   booking_date: z.string().min(1, "Bắt buộc"),
   quantity: z.number().min(1),
   customer_name: z.string().min(1, "Bắt buộc"),
-  customer_phone: z.string().min(1, "Bắt buộc"),
+  customer_phone: z.string().nullable(),
   customer_email: z.string().nullable(),
   is_hotel_pickup: z.boolean(),
   pickup_stop_id: z.number().nullable(),
@@ -60,7 +70,10 @@ const schema = z.object({
   dropoff_stop_id: z.number().nullable(),
   payment_method: z.enum(["cash_on_pickup", "online_banking"]),
   notes: z.string().nullable(),
-});
+}).refine(
+  (v) => Boolean(v.customer_phone?.trim() || v.customer_email?.trim()),
+  { path: ["customer_phone"], message: "Cần email hoặc số điện thoại" },
+);
 
 function emptyValues() {
   return {
@@ -111,8 +124,8 @@ export function BookingFormDialog({
               booking_date: editing.booking_date,
               quantity: editing.quantity,
               customer_name: editing.customer_name,
-              customer_phone: editing.customer_phone,
-              customer_email: editing.customer_email,
+              customer_phone: editing.customer_phone ?? "",
+              customer_email: editing.customer_email ?? "",
               is_hotel_pickup: editing.pickup_stop_id == null,
               pickup_stop_id: editing.pickup_stop_id,
               hotel_pickup_address: hotelPickupAddress,
@@ -164,8 +177,8 @@ export function BookingFormDialog({
         }
         await adminUpdateBooking(editing.id, {
           customer_name: values.customer_name,
-          customer_phone: values.customer_phone,
-          customer_email: values.customer_email,
+          customer_phone: values.customer_phone?.trim() || null,
+          customer_email: values.customer_email?.trim() || null,
           dropoff_stop_id: values.dropoff_stop_id,
           pickup_stop_id: values.is_hotel_pickup ? null : values.pickup_stop_id,
           quantity: values.quantity,
@@ -186,8 +199,8 @@ export function BookingFormDialog({
           booking_date: values.booking_date,
           quantity: values.quantity,
           customer_name: values.customer_name,
-          customer_phone: values.customer_phone,
-          customer_email: values.customer_email || "",
+          customer_phone: values.customer_phone?.trim() || null,
+          customer_email: values.customer_email?.trim() || null,
           dropoff_stop_id: values.dropoff_stop_id,
           total_price: totalPrice,
           payment_method: values.payment_method,
@@ -205,6 +218,13 @@ export function BookingFormDialog({
         toast.error(
           "Giá đã thay đổi — vui lòng thử lại để lấy giá mới nhất.",
         );
+        return;
+      }
+      const contactError = contactErrorFromApi(err);
+      if (contactError) {
+        const message = CONTACT_ERROR_TEXT[contactError.code];
+        form.setError(`customer_${contactError.field}`, { message });
+        toast.error(message);
         return;
       }
       if (err instanceof ApiError && err.status === 422) {
@@ -308,9 +328,13 @@ export function BookingFormDialog({
                   name="customer_phone"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Điện thoại</FormLabel>
+                      <FormLabel>Điện thoại / WhatsApp</FormLabel>
                       <FormControl>
-                        <Input {...field} />
+                        <Input
+                          {...field}
+                          value={field.value ?? ""}
+                          placeholder="+84912345678"
+                        />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -325,6 +349,7 @@ export function BookingFormDialog({
                       <FormControl>
                         <Input {...field} value={field.value ?? ""} />
                       </FormControl>
+                      <FormMessage />
                     </FormItem>
                   )}
                 />

@@ -13,6 +13,7 @@ import {
 import { BookingSuccessAccountCta } from "@/components/client/booking/booking-success-account-cta";
 import { buildPageMetadata } from "@/lib/seo";
 import { formatMoney } from "@/utils/client-format";
+import { escapeHtml } from "@/utils/escape-html";
 
 function formatDate(iso) {
   const [y, m, d] = iso.split("-");
@@ -124,7 +125,7 @@ export default async function BookingSuccessPage({ params, searchParams }) {
                     .raw("thank_you_message")
                     .replace(
                       ":email",
-                      booking.customer_email ?? t("your_email"),
+                      escapeHtml(booking.customer_email || t("your_email")),
                     ),
                 }}
               />
@@ -286,7 +287,7 @@ export default async function BookingSuccessPage({ params, searchParams }) {
                     title={t("next_step_3_title")}
                     descHtml={t
                       .raw("next_step_3_desc")
-                      .replace(":hotline", hotlineDisplay)}
+                      .replace(":hotline", escapeHtml(hotlineDisplay))}
                   />
                 </div>
               </section>

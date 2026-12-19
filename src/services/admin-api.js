@@ -47,6 +47,10 @@ export function getErrorMessage(err, fallback) {
     if (body?.detail && typeof body.detail === "object" && body.detail.message) {
       return body.detail.message;
     }
+    // FastAPI request-validation 422: detail is a list of {loc, msg}.
+    if (Array.isArray(body?.detail) && body.detail[0]?.msg) {
+      return String(body.detail[0].msg);
+    }
   }
   return fallback;
 }

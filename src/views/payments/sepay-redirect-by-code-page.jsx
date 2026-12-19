@@ -80,8 +80,10 @@ export default function SepayPaymentPage({ params }) {
         if (result.payment_status === "paid") {
           setState((prev) => ({ ...prev, status: "paid" }));
           const { success_url: successUrl } = await getSepayReturn(code);
-          if (!cancelled) window.location.replace(successUrl);
-          return;
+          if (!cancelled && successUrl) {
+            window.location.replace(successUrl);
+            return;
+          }
         }
       } catch {
         // Transient network/rate-limit errors: keep polling.

@@ -84,7 +84,7 @@ import { apiFetch } from "@/services/api-base";
  * @typedef {Object} SepayReturnOut
  * @property {string} booking_code
  * @property {string} payment_status
- * @property {string} success_url
+ * @property {string|null} success_url  null until the booking is paid
  */
 
 export function listProvinces() {
