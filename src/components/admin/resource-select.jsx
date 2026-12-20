@@ -38,7 +38,9 @@ export function ResourceSelect({
   return (
     <Select
       disabled={disabled || isLoading}
-      value={value != null ? String(value) : undefined}
+      // "" (not undefined) keeps Radix controlled, so clearing the value
+      // (e.g. a "Xóa lọc" button) shows the placeholder again.
+      value={value != null ? String(value) : ""}
       onValueChange={(v) => {
         if (v === CLEAR_VALUE) {
           onChange(null);

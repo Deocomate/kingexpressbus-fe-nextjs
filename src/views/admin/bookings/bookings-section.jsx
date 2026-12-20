@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Eye, Pencil, Plus } from "lucide-react";
+import { Eye, Pencil, Plus, X } from "lucide-react";
 import { getBookingCounts } from "@/services/admin-bookings";
 import { PageHeader } from "@/components/admin/page-header";
 import { Button } from "@/components/ui/button";
@@ -17,6 +17,9 @@ import {
   BookingStatusCell,
 } from "@/views/admin/bookings/booking-table-cells";
 import { AdminCard } from "@/components/admin/admin-card";
+import { FilterBar, FilterField } from "@/components/admin/filter-bar";
+import { ResourceSelect } from "@/components/admin/resource-select";
+import { DateRangePicker, toApiDate } from "@/components/admin/date-picker";
 import { BookingDetailDialog } from "@/views/admin/bookings/booking-detail-sheet";
 import { BookingFormDialog } from "@/views/admin/bookings/booking-form";
 import { BookingPaymentDialog } from "@/views/admin/bookings/booking-payment-dialog";
@@ -30,6 +33,17 @@ const TABS = [
 ];
 
 const currency = new Intl.NumberFormat("vi-VN");
+
+function dayFromToday(offset) {
+  const d = new Date();
+  d.setDate(d.getDate() + offset);
+  return toApiDate(d);
+}
+
+const QUICK_DAYS = [
+  { label: "Hôm nay", offset: 0 },
+  { label: "Ngày mai", offset: 1 },
+];
 
 /** "Đặt lúc HH:mm dd/MM/yyyy" under the departure date. */
 function BookedAt({ value }) {
@@ -56,12 +70,33 @@ export function BookingsSection() {
   const [editing, setEditing] = useState(null);
   const [creating, setCreating] = useState(false);
   const [collecting, setCollecting] = useState(null);
+  const [routeId, setRouteId] = useState(null);
+  const [dateFrom, setDateFrom] = useState("");
+  const [dateTo, setDateTo] = useState("");
   const tableHandle = useRef(null);
 
+  const tripFilters = {
+    route_id: routeId ?? undefined,
+    date_from: dateFrom || undefined,
+    date_to: dateTo || undefined,
+  };
+  const hasTripFilters = routeId != null || !!dateFrom || !!dateTo;
+
   const { data: counts, refetch: refetchCounts } = useQuery({
-    queryKey: ["admin-booking-counts"],
-    queryFn: getBookingCounts,
+    queryKey: ["admin-booking-counts", tripFilters],
+    queryFn: () => getBookingCounts(tripFilters),
   });
+
+  function setSingleDay(day) {
+    setDateFrom(day);
+    setDateTo(day);
+  }
+
+  function clearTripFilters() {
+    setRouteId(null);
+    setDateFrom("");
+    setDateTo("");
+  }
 
   function refreshAll() {
     tableHandle.current?.invalidate();
@@ -198,11 +233,65 @@ export function BookingsSection() {
       />
 
       <AdminCard title="Danh sách đặt vé" bodyClassName="p-0">
+        <FilterBar>
+          <FilterField label="Tuyến" className="max-w-xs">
+            <ResourceSelect
+              resourcePath="/admin/routes"
+              labelKey="name"
+              value={routeId}
+              onChange={setRouteId}
+              placeholder="Tất cả tuyến"
+              allowClear
+              clearLabel="Tất cả tuyến"
+            />
+          </FilterField>
+          <FilterField label="Ngày đi" className="min-w-[19rem] max-w-sm">
+            <DateRangePicker
+              startDate={dateFrom}
+              endDate={dateTo}
+              onStartChange={setDateFrom}
+              onEndChange={setDateTo}
+            />
+          </FilterField>
+          <div className="flex flex-wrap gap-1.5">
+            {QUICK_DAYS.map((d) => {
+              const day = dayFromToday(d.offset);
+              const active = dateFrom === day && dateTo === day;
+              return (
+                <Button
+                  key={d.label}
+                  type="button"
+                  size="sm"
+                  variant={active ? "default" : "outline"}
+                  className="h-10"
+                  onClick={() => setSingleDay(active ? "" : day)}
+                >
+                  {d.label}
+                </Button>
+              );
+            })}
+            {hasTripFilters ? (
+              <Button
+                type="button"
+                size="sm"
+                variant="ghost"
+                className="h-10"
+                onClick={clearTripFilters}
+              >
+                <X className="size-3.5" />
+                Xóa lọc
+              </Button>
+            ) : null}
+          </div>
+        </FilterBar>
         <DataTable
           resourcePath="/admin/bookings"
           columns={columns}
           enableSelection={false}
-          extraParams={{ status: tab === "all" ? undefined : tab }}
+          extraParams={{
+            status: tab === "all" ? undefined : tab,
+            ...tripFilters,
+          }}
           onReady={(h) => {
             tableHandle.current = h;
           }}

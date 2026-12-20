@@ -15,8 +15,16 @@ const JSON_HEADERS = {
   "Content-Type": "application/json",
 };
 
-export function getBookingCounts() {
-  return apiFetch("/admin/bookings/counts", {
+/** @param {{route_id?: number, date_from?: string, date_to?: string}} [filters] */
+export function getBookingCounts(filters = {}) {
+  const search = new URLSearchParams();
+  for (const [key, value] of Object.entries(filters)) {
+    if (value !== undefined && value !== null && value !== "") {
+      search.set(key, String(value));
+    }
+  }
+  const qs = search.toString();
+  return apiFetch(`/admin/bookings/counts${qs ? `?${qs}` : ""}`, {
     credentials: "include",
   });
 }

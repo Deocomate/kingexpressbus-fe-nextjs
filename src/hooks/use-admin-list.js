@@ -7,6 +7,12 @@ export function useAdminList(resourcePath, pageSize = 25, extraParams = {}) {
   const [q, setQ] = useState("");
   const queryClient = useQueryClient();
   const extraKey = JSON.stringify(extraParams);
+  // Changing a filter (tab, route, date…) restarts from page 1.
+  const [prevExtraKey, setPrevExtraKey] = useState(extraKey);
+  if (prevExtraKey !== extraKey) {
+    setPrevExtraKey(extraKey);
+    setPage(1);
+  }
   const query = useQuery({
     queryKey: ["admin-list", resourcePath, page, pageSize, q, extraKey],
     queryFn: () => fetchPaginated(resourcePath, {
