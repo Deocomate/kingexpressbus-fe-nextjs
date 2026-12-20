@@ -516,7 +516,7 @@
         "hotel_address_placeholder": "Nhập số nhà, tên đường, phường...",
         "payment_method_title": "Phương thức thanh toán",
         "payment_online_label": "Thanh toán chuyển khoản",
-        "payment_online_desc": "Nhà xe xác nhận chỗ rồi gửi email kèm mã QR chuyển khoản. Vui lòng thanh toán trong 15 phút để giữ vé.",
+        "payment_online_desc": "Nhà xe xác nhận chỗ rồi gửi email kèm mã QR chuyển khoản. Vui lòng thanh toán trong 6 giờ (2 giờ nếu chuyến khởi hành trong 24 giờ tới) để giữ vé.",
         "payment_cash_label": "Thanh toán tại nhà xe",
         "payment_cash_desc": "Sau khi nhà xe xác nhận, vui lòng thanh toán trong 24 giờ tại văn phòng hoặc qua Zalo nhà xe để giữ vé.",
         "terms_agreement": "Bằng cách tiếp tục, bạn đồng ý với <a href=\":link\" class=\"font-semibold text-blue-600 hover:underline\">chính sách</a> của chúng tôi.",
