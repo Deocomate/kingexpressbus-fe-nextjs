@@ -1,6 +1,7 @@
 // Admin booking helpers — shapes match `app/presentation/schemas/booking.py`
 // (BookingOut, BookingActionOut, BookingCancelIn, BookingAdminUpdateIn).
-// Named actions cover the UI; PATCH /admin/bookings/{id}/status exists on BE
+// Named actions cover the UI (+ PATCH /payment for cash collection); PATCH
+// /admin/bookings/{id}/status exists on BE
 // but is unused here (confirm/complete/cancel are enough).
 import { apiFetch } from "@/services/api-base";
 
@@ -63,5 +64,20 @@ export function adminCancelBooking(id, reason) {
     body: JSON.stringify({
       reason: reason || null,
     }),
+  });
+}
+
+/**
+ * Record payment collection (BookingPaymentUpdateIn).
+ * @param {number} id
+ * @param {{payment_status: "paid"|"unpaid", paid_amount?: number|null, paid_via?: "cash"|"bank_transfer"|null, payment_note?: string|null}} body
+ * @returns {Promise<BookingActionResult>}
+ */
+export function adminUpdateBookingPayment(id, body) {
+  return apiFetch(`/admin/bookings/${id}/payment`, {
+    method: "PATCH",
+    headers: JSON_HEADERS,
+    credentials: "include",
+    body: JSON.stringify(body),
   });
 }

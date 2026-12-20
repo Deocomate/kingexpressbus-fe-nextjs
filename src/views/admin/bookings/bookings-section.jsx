@@ -18,6 +18,7 @@ import {
 import { AdminCard } from "@/components/admin/admin-card";
 import { BookingDetailDialog } from "@/views/admin/bookings/booking-detail-sheet";
 import { BookingFormDialog } from "@/views/admin/bookings/booking-form";
+import { BookingPaymentDialog } from "@/views/admin/bookings/booking-payment-dialog";
 
 const TABS = [
   { value: "all", label: "Tất cả" },
@@ -53,6 +54,7 @@ export function BookingsSection() {
   const [viewing, setViewing] = useState(null);
   const [editing, setEditing] = useState(null);
   const [creating, setCreating] = useState(false);
+  const [collecting, setCollecting] = useState(null);
   const tableHandle = useRef(null);
 
   const { data: counts, refetch: refetchCounts } = useQuery({
@@ -106,6 +108,13 @@ export function BookingsSection() {
           <span className="font-semibold tabular-nums text-admin-ink">
             {currency.format(row.original.total_price)}đ
           </span>
+          {row.original.payment_status === "paid" &&
+          row.original.paid_amount != null &&
+          row.original.paid_amount !== row.original.total_price ? (
+            <span className="text-xs font-medium tabular-nums text-admin-success">
+              Thu {currency.format(row.original.paid_amount)}đ
+            </span>
+          ) : null}
           <span className="text-xs text-admin-muted">
             {row.original.quantity} vé
           </span>
@@ -122,7 +131,10 @@ export function BookingsSection() {
             onChanged={refreshAll}
             onView={() => setViewing(row.original)}
           />
-          <BookingPaymentCell booking={row.original} />
+          <BookingPaymentCell
+            booking={row.original}
+            onEdit={() => setCollecting(row.original)}
+          />
         </div>
       ),
     },
@@ -204,6 +216,16 @@ export function BookingsSection() {
           refreshAll();
           setViewing(null);
         }}
+        onEditPayment={() => {
+          setCollecting(viewing);
+          setViewing(null);
+        }}
+      />
+      <BookingPaymentDialog
+        booking={collecting}
+        open={!!collecting}
+        onOpenChange={(open) => !open && setCollecting(null)}
+        onSaved={refreshAll}
       />
       <BookingFormDialog
         open={!!editing}

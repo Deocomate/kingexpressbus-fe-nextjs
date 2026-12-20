@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, Eye } from "lucide-react";
+import { Check, Copy, Eye, Wallet } from "lucide-react";
 import { toast } from "sonner";
 import {
   adminCompleteBooking,
@@ -11,6 +11,7 @@ import { getErrorMessage } from "@/services/admin-api";
 import { Button } from "@/components/ui/button";
 import { HoverPopover } from "@/components/admin/hover-popover";
 import { cn } from "@/utils/cn";
+import { PAID_VIA_LABELS } from "@/views/admin/bookings/booking-payment-dialog";
 
 const STATUS_META = {
   pending: {
@@ -250,24 +251,116 @@ export function bookingPaymentInfo(booking) {
   };
 }
 
-/** Payment state pill with the method (and transfer deadline) underneath. */
-export function BookingPaymentCell({ booking, className }) {
+const vnd = new Intl.NumberFormat("vi-VN");
+
+function formatDateTime(value) {
+  if (!value) return "";
+  const d = new Date(value.endsWith?.("Z") ? value : `${value}Z`);
+  if (Number.isNaN(d.getTime())) return "";
+  return d.toLocaleString("vi-VN", {
+    hour: "2-digit",
+    minute: "2-digit",
+    day: "2-digit",
+    month: "2-digit",
+  });
+}
+
+/**
+ * Payment state pill with the method (and transfer deadline) underneath.
+ * With `onEdit`, hovering shows what was collected and a "Sửa thu tiền" button.
+ */
+export function BookingPaymentCell({ booking, className, onEdit }) {
   const { methodLabel, state, deadline } = bookingPaymentInfo(booking);
+  const paid = booking.payment_status === "paid";
+  const paidAmount = booking.paid_amount ?? (paid ? booking.total_price : null);
+  const discount =
+    paid && paidAmount != null ? booking.total_price - paidAmount : 0;
+  const viaLabel = PAID_VIA_LABELS[booking.paid_via];
+
+  const pill = (
+    <span
+      className={cn(
+        "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold",
+        state.pill,
+      )}
+    >
+      <span className={cn("size-1.5 rounded-full", state.dot)} />
+      {state.label}
+    </span>
+  );
+
+  const subline = (
+    <span className="whitespace-nowrap text-xs text-admin-muted">
+      {paid && viaLabel ? `${viaLabel}` : methodLabel}
+      {paid && booking.paid_via === "cash" && booking.payment_method === "online_banking"
+        ? " (đặt QR)"
+        : ""}
+      {deadline ? ` · hạn ${deadline}` : ""}
+      {discount > 0 ? (
+        <span className="text-admin-warn"> · giảm {vnd.format(discount)}đ</span>
+      ) : null}
+    </span>
+  );
+
   return (
     <div className={cn("flex flex-col items-start gap-1", className)}>
-      <span
-        className={cn(
-          "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold",
-          state.pill,
-        )}
-      >
-        <span className={cn("size-1.5 rounded-full", state.dot)} />
-        {state.label}
-      </span>
-      <span className="whitespace-nowrap text-xs text-admin-muted">
-        {methodLabel}
-        {deadline ? ` · hạn ${deadline}` : ""}
-      </span>
+      {onEdit ? (
+        <HoverPopover trigger={pill} className="w-64 space-y-2">
+          <div className="space-y-1 text-sm">
+            <div className="flex justify-between gap-3">
+              <span className="text-admin-muted">Khách chọn</span>
+              <span className="text-admin-ink">{methodLabel}</span>
+            </div>
+            <div className="flex justify-between gap-3">
+              <span className="text-admin-muted">Giá vé</span>
+              <span className="tabular-nums text-admin-ink">
+                {vnd.format(booking.total_price)}đ
+              </span>
+            </div>
+            {paid ? (
+              <>
+                <div className="flex justify-between gap-3">
+                  <span className="text-admin-muted">Thực thu</span>
+                  <span className="font-semibold tabular-nums text-admin-success">
+                    {vnd.format(paidAmount)}đ
+                  </span>
+                </div>
+                {viaLabel ? (
+                  <div className="flex justify-between gap-3">
+                    <span className="text-admin-muted">Thu bằng</span>
+                    <span className="text-admin-ink">{viaLabel}</span>
+                  </div>
+                ) : null}
+                {booking.paid_at ? (
+                  <div className="flex justify-between gap-3">
+                    <span className="text-admin-muted">Lúc</span>
+                    <span className="text-admin-ink">
+                      {formatDateTime(booking.paid_at)}
+                    </span>
+                  </div>
+                ) : null}
+              </>
+            ) : null}
+            {booking.payment_note ? (
+              <p className="rounded-admin-sm bg-admin-bg px-2 py-1 text-xs text-admin-muted">
+                {booking.payment_note}
+              </p>
+            ) : null}
+          </div>
+          <Button
+            type="button"
+            size="sm"
+            className="w-full"
+            onClick={onEdit}
+          >
+            <Wallet className="size-3.5" />
+            {paid ? "Sửa thu tiền" : "Ghi nhận đã thu tiền"}
+          </Button>
+        </HoverPopover>
+      ) : (
+        pill
+      )}
+      {subline}
     </div>
   );
 }

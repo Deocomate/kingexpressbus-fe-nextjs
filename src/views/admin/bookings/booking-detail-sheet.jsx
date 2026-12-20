@@ -46,6 +46,7 @@ export function BookingDetailDialog({
   open,
   onOpenChange,
   onChanged,
+  onEditPayment,
 }) {
   const [pending, setPending] = useState(false);
   const [cancelReason, setCancelReason] = useState("");
@@ -110,6 +111,15 @@ export function BookingDetailDialog({
             label="Thanh toán"
             value={<BookingPaymentCell booking={booking} className="items-end" />}
           />
+          {booking.payment_status === "paid" && booking.paid_amount != null ? (
+            <Row
+              label="Thực thu"
+              value={`${currency.format(booking.paid_amount)}đ`}
+            />
+          ) : null}
+          {booking.payment_note ? (
+            <Row label="Ghi chú thu tiền" value={booking.payment_note} />
+          ) : null}
           {booking.surcharge_reason_snapshot ? (
             <Row
               label="Lý do phụ thu"
@@ -122,6 +132,19 @@ export function BookingDetailDialog({
           {customerNotes ? <Row label="Ghi chú" value={customerNotes} /> : null}
         </DialogBody>
         <DialogFooter className="flex-col gap-2 sm:flex-col">
+          {onEditPayment ? (
+            <Button
+              type="button"
+              variant="outline"
+              className="w-full"
+              size="sm"
+              onClick={onEditPayment}
+            >
+              {booking.payment_status === "paid"
+                ? "Sửa thu tiền"
+                : "Ghi nhận đã thu tiền"}
+            </Button>
+          ) : null}
           {booking.status === "pending" ? (
             <Button
               type="button"
