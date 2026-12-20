@@ -280,6 +280,10 @@ export function RoutesSection() {
                         </FormControl>
                         <FormLabel className="!mt-0">
                           Hỗ trợ đón tại khách sạn
+                          <span className="ml-1 font-normal text-admin-muted">
+                            (chỉ tuyến xuất phát từ Hà Nội — tuyến khác sẽ tự
+                            tắt khi lưu)
+                          </span>
                         </FormLabel>
                       </FormItem>
                     )}

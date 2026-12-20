@@ -490,7 +490,7 @@
         "step_passenger": "Pickup/Dropoff",
         "step_confirm": "Passenger",
         "location_title": "Select Pickup & Drop-off",
-        "hotel_pickup_hanoi_only": "Only available for trips from/to Hanoi",
+        "hotel_pickup_hanoi_only": "Hotel pickup in Hanoi only (Old Quarter)",
         "not_selected": "Not selected",
         "departure_date_label": "Departure Date",
         "quantity_label": "Number of Tickets",

@@ -2,7 +2,15 @@
 
 import { useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { CalendarClock, Eye, Pencil, Plus, Trash2, X } from "lucide-react";
+import {
+  CalendarClock,
+  Eye,
+  Pencil,
+  Plus,
+  Ticket,
+  Trash2,
+  X,
+} from "lucide-react";
 import { toast } from "sonner";
 import {
   adminTrashBookings,
@@ -31,6 +39,7 @@ import { DateRangePicker, toApiDate } from "@/components/admin/date-picker";
 import { BookingDetailDialog } from "@/views/admin/bookings/booking-detail-sheet";
 import { BookingFormDialog } from "@/views/admin/bookings/booking-form";
 import { BookingPaymentDialog } from "@/views/admin/bookings/booking-payment-dialog";
+import { BookingTicketDialog } from "@/views/admin/bookings/booking-ticket-dialog";
 import {
   BookingContactCell,
   getContactName,
@@ -94,6 +103,7 @@ export function BookingsSection() {
   const [editing, setEditing] = useState(null);
   const [creating, setCreating] = useState(false);
   const [collecting, setCollecting] = useState(null);
+  const [ticketFor, setTicketFor] = useState(null);
   const [routeId, setRouteId] = useState(null);
   const [dateFrom, setDateFrom] = useState("");
   const [dateTo, setDateTo] = useState("");
@@ -257,6 +267,19 @@ export function BookingsSection() {
         cell: ({ row }) => (
           <div className="flex justify-end gap-0.5">
             <CopyBookingInfoButton booking={row.original} />
+            {!inTrash && row.original.status !== "cancelled" ? (
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                className="size-7"
+                aria-label="Xuất vé (ảnh)"
+                title="Xuất vé dạng ảnh gửi khách"
+                onClick={() => setTicketFor(row.original)}
+              >
+                <Ticket className="size-3.5" />
+              </Button>
+            ) : null}
             <Button
               type="button"
               variant="ghost"
@@ -431,6 +454,11 @@ export function BookingsSection() {
           setCollecting(viewing);
           setViewing(null);
         }}
+      />
+      <BookingTicketDialog
+        booking={ticketFor}
+        open={!!ticketFor}
+        onOpenChange={(open) => !open && setTicketFor(null)}
       />
       <BookingPaymentDialog
         booking={collecting}
