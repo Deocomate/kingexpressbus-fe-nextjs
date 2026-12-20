@@ -22,6 +22,7 @@ import {
   BookingRouteCell,
   BookingStatusCell,
   BookingTrashCell,
+  CopyBookingInfoButton,
 } from "@/views/admin/bookings/booking-table-cells";
 import { AdminCard } from "@/components/admin/admin-card";
 import { FilterBar, FilterField } from "@/components/admin/filter-bar";
@@ -255,6 +256,7 @@ export function BookingsSection() {
         header: "",
         cell: ({ row }) => (
           <div className="flex justify-end gap-0.5">
+            <CopyBookingInfoButton booking={row.original} />
             <Button
               type="button"
               variant="ghost"

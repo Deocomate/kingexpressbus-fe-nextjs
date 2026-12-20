@@ -1,7 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, BusFront, Check, Copy, Eye, Wallet } from "lucide-react";
+import {
+  ArrowRight,
+  BusFront,
+  Check,
+  ClipboardCopy,
+  Copy,
+  Eye,
+  Wallet,
+} from "lucide-react";
 import { toast } from "sonner";
 import {
   adminCompleteBooking,
@@ -557,11 +565,98 @@ const BUS_KINDS = [
 ];
 
 /** Bus the customer booked, colour-coded by kind (cabin đôi / đơn / giường). */
+/** "Cabin đôi · 22" from a bus name like "VIP 22 cabin double". */
+export function busTypeLabel(name, separator = " · ") {
+  if (!name) return "";
+  const kind = BUS_KINDS.find((k) => k.test.test(name));
+  const size = name.match(/\b(\d{2})\b/)?.[1];
+  return kind ? `${kind.label}${size ? `${separator}${size}` : ""}` : name;
+}
+
+/** Customer's own note, without system lines like "[PAYMENT_EXPIRED]: …". */
+function customerNoteText(notes) {
+  const { customerNotes } = parseBookingNotes(notes);
+  if (!customerNotes) return "";
+  return customerNotes
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => line && !/^\[[A-Z_]+\]:/.test(line))
+    .join(" ")
+    .replace(/^\[CUSTOMER_NOTE\]:\s*/, "");
+}
+
+/**
+ * Booking as a short message to paste into Zalo / send to the driver:
+ * name, phone, route - bus, time - date, pickup/dropoff/customer note.
+ */
+export function bookingSummaryText(booking) {
+  const route = bookingRouteLabel(booking);
+  const routeText = route ? (route.name ?? `${route.from} → ${route.to}`) : "";
+  const bus = busTypeLabel(booking.bus_name, " ");
+  const time = booking.trip_start_time
+    ? String(booking.trip_start_time).slice(0, 5)
+    : "";
+  const [y, m, d] = String(booking.booking_date ?? "").split("-");
+  const date = d ? `${d}/${m}/${y}` : "";
+  const { pickup, dropoff } = bookingStops(booking);
+  const note = customerNoteText(booking.notes);
+  const extras = [
+    pickup
+      ? pickup.startsWith("KS: ")
+        ? `Đón tại KS: ${pickup.slice(4)}`
+        : `Đón: ${pickup}`
+      : "",
+    dropoff ? `Trả: ${dropoff}` : "",
+    booking.quantity > 1 ? `${booking.quantity} vé` : "",
+    note ? `Ghi chú: ${note}` : "",
+  ].filter(Boolean);
+  return [
+    booking.customer_name,
+    booking.customer_phone,
+    [routeText, bus].filter(Boolean).join(" - "),
+    [time, date].filter(Boolean).join(" - "),
+    extras.join(" - "),
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
+
+/** One click: copy the booking summary text. */
+export function CopyBookingInfoButton({ booking }) {
+  const [copied, setCopied] = useState(false);
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(bookingSummaryText(booking));
+      setCopied(true);
+      toast.success("Đã copy thông tin vé");
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      toast.error("Không thể sao chép.");
+    }
+  }
+  return (
+    <Button
+      type="button"
+      variant="ghost"
+      size="icon"
+      className={cn("size-7", copied && "text-admin-success")}
+      aria-label="Copy thông tin vé"
+      title="Copy thông tin vé (tên, SĐT, tuyến, giờ, đón/trả)"
+      onClick={copy}
+    >
+      {copied ? (
+        <Check className="size-3.5" />
+      ) : (
+        <ClipboardCopy className="size-3.5" />
+      )}
+    </Button>
+  );
+}
+
 export function BusTypeBadge({ name }) {
   if (!name) return null;
   const kind = BUS_KINDS.find((k) => k.test.test(name));
-  const size = name.match(/\b(\d{2})\b/)?.[1];
-  const label = kind ? `${kind.label}${size ? ` · ${size}` : ""}` : name;
+  const label = busTypeLabel(name);
   return (
     <span
       title={name}
