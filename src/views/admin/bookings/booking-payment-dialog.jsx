@@ -79,7 +79,6 @@ export function BookingPaymentDialog({ booking, open, onOpenChange, onSaved }) {
 
   const total = booking.total_price;
   const discount = total - amount;
-  const tooHigh = status === "paid" && amount > total;
 
   async function handleSave() {
     setSaving(true);
@@ -175,13 +174,14 @@ export function BookingPaymentDialog({ booking, open, onOpenChange, onSaved }) {
                     </Button>
                   ))}
                 </div>
-                {tooHigh ? (
-                  <p className="text-xs text-admin-danger">
-                    Không được lớn hơn tổng tiền vé.
-                  </p>
-                ) : discount > 0 ? (
+                {discount > 0 ? (
                   <p className="text-xs text-admin-warn">
                     Giảm {currency.format(discount)}đ so với giá vé
+                  </p>
+                ) : discount < 0 ? (
+                  <p className="text-xs text-admin-success">
+                    Thu thêm {currency.format(-discount)}đ so với giá vé — ghi lý do
+                    vào ghi chú (VD: đổi 1 cabin đôi sang 2 cabin đơn)
                   </p>
                 ) : null}
               </div>
@@ -195,7 +195,7 @@ export function BookingPaymentDialog({ booking, open, onOpenChange, onSaved }) {
               maxLength={255}
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              placeholder="VD: khách quen giảm 50k, thu tại VP Hà Nội"
+              placeholder="VD: giảm 50k / đổi sang 2 cabin đơn, thu tại VP Hà Nội"
             />
           </div>
         </DialogBody>
@@ -211,7 +211,7 @@ export function BookingPaymentDialog({ booking, open, onOpenChange, onSaved }) {
           <Button
             type="button"
             size="sm"
-            disabled={saving || tooHigh}
+            disabled={saving}
             onClick={handleSave}
           >
             Lưu

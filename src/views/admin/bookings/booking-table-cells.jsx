@@ -299,6 +299,8 @@ export function BookingPaymentCell({ booking, className, onEdit }) {
       {deadline ? ` · hạn ${deadline}` : ""}
       {discount > 0 ? (
         <span className="text-admin-warn"> · giảm {vnd.format(discount)}đ</span>
+      ) : discount < 0 ? (
+        <span className="text-admin-success"> · thu thêm {vnd.format(-discount)}đ</span>
       ) : null}
     </span>
   );
