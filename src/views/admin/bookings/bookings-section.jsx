@@ -23,6 +23,7 @@ import { DateRangePicker, toApiDate } from "@/components/admin/date-picker";
 import { BookingDetailDialog } from "@/views/admin/bookings/booking-detail-sheet";
 import { BookingFormDialog } from "@/views/admin/bookings/booking-form";
 import { BookingPaymentDialog } from "@/views/admin/bookings/booking-payment-dialog";
+import { BookingContactCell } from "@/views/admin/bookings/booking-contact-cell";
 
 const TABS = [
   { value: "all", label: "Tất cả" },
@@ -120,6 +121,7 @@ export function BookingsSection() {
           <span className="-ml-1.5 text-xs text-admin-muted">
             <CopyableText value={row.original.customer_phone} />
           </span>
+          <BookingContactCell booking={row.original} onSaved={refreshAll} />
         </div>
       ),
     },

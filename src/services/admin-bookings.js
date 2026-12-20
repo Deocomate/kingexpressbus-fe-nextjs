@@ -89,3 +89,19 @@ export function adminUpdateBookingPayment(id, body) {
     body: JSON.stringify(body),
   });
 }
+
+/**
+ * Internal follow-up (BookingStaffNoteIn). Only the keys sent change:
+ * `contacted_by: "Long"` stamps "Long đã liên hệ" now, `null` clears it.
+ * @param {number} id
+ * @param {{staff_note?: string|null, contacted_by?: string|null}} body
+ * @returns {Promise<BookingActionResult>}
+ */
+export function adminUpdateBookingStaffNote(id, body) {
+  return apiFetch(`/admin/bookings/${id}/staff-note`, {
+    method: "PATCH",
+    headers: JSON_HEADERS,
+    credentials: "include",
+    body: JSON.stringify(body),
+  });
+}

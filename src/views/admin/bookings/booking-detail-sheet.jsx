@@ -149,6 +149,24 @@ export function BookingDetailDialog({
           {booking.payment_note ? (
             <Row label="Ghi chú thu tiền" value={booking.payment_note} />
           ) : null}
+          {booking.contacted_by ? (
+            <Row
+              label="Liên hệ"
+              value={`${booking.contacted_by} đã liên hệ${
+                booking.contacted_at
+                  ? ` · ${new Date(booking.contacted_at).toLocaleString("vi-VN", {
+                      hour: "2-digit",
+                      minute: "2-digit",
+                      day: "2-digit",
+                      month: "2-digit",
+                    })}`
+                  : ""
+              }`}
+            />
+          ) : null}
+          {booking.staff_note ? (
+            <Row label="Ghi chú nội bộ" value={booking.staff_note} />
+          ) : null}
           {booking.surcharge_reason_snapshot ? (
             <Row
               label="Lý do phụ thu"
