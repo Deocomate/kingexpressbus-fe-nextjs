@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Check, Copy, Eye, Wallet } from "lucide-react";
+import { ArrowRight, BusFront, Check, Copy, Eye, Wallet } from "lucide-react";
 import { toast } from "sonner";
 import {
   adminCompleteBooking,
   adminConfirmBooking,
   adminRestoreBooking,
+  adminUntrashBooking,
 } from "@/services/admin-bookings";
 import { getErrorMessage } from "@/services/admin-api";
 import { Button } from "@/components/ui/button";
@@ -190,6 +191,61 @@ function RestoreBookingPopover({ trigger, booking, onChanged }) {
         </label>
       ) : null}
     </HoverPopover>
+  );
+}
+
+function shortDateTime(value) {
+  if (!value) return "";
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return "";
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${pad(d.getHours())}:${pad(d.getMinutes())} ${pad(d.getDate())}/${pad(d.getMonth() + 1)}`;
+}
+
+/** Trash tab: who deleted it, when, the status it had, and "Khôi phục". */
+export function BookingTrashCell({ booking, onChanged }) {
+  const [busy, setBusy] = useState(false);
+  const before = STATUS_META[booking.deleted_from_status]?.label;
+
+  async function untrash() {
+    setBusy(true);
+    try {
+      await adminUntrashBooking(booking.id);
+      toast.success("Đã khôi phục vé từ thùng rác");
+      onChanged();
+    } catch (err) {
+      toast.error(getErrorMessage(err, "Không thể khôi phục vé."));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="flex flex-col items-start gap-1">
+      <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-admin-danger-soft px-3 py-1 text-xs font-semibold text-admin-danger">
+        <span className="size-1.5 rounded-full bg-admin-danger" />
+        Đã xóa
+      </span>
+      <span className="whitespace-nowrap text-xs text-admin-muted">
+        {booking.deleted_by ? `${booking.deleted_by} · ` : ""}
+        {shortDateTime(booking.deleted_at)}
+      </span>
+      {before ? (
+        <span className="whitespace-nowrap text-xs text-admin-muted">
+          Trước đó: {before}
+        </span>
+      ) : null}
+      <Button
+        type="button"
+        size="sm"
+        variant="outline"
+        className="mt-0.5 h-7"
+        disabled={busy}
+        onClick={untrash}
+      >
+        Khôi phục
+      </Button>
+    </div>
   );
 }
 
@@ -477,11 +533,55 @@ export function bookingStops(booking) {
 }
 
 /** Route "from → to" with pickup/dropoff stops underneath. */
+const BUS_KINDS = [
+  {
+    test: /cabin.*(double|đôi|doi)/i,
+    label: "Cabin đôi",
+    cls: "bg-violet-100 text-violet-800 ring-violet-200",
+  },
+  {
+    test: /cabin/i,
+    label: "Cabin đơn",
+    cls: "bg-sky-100 text-sky-800 ring-sky-200",
+  },
+  {
+    test: /sleeper|giường|giuong/i,
+    label: "Giường nằm",
+    cls: "bg-amber-100 text-amber-900 ring-amber-200",
+  },
+  {
+    test: /limousine|limo/i,
+    label: "Limousine",
+    cls: "bg-emerald-100 text-emerald-800 ring-emerald-200",
+  },
+];
+
+/** Bus the customer booked, colour-coded by kind (cabin đôi / đơn / giường). */
+export function BusTypeBadge({ name }) {
+  if (!name) return null;
+  const kind = BUS_KINDS.find((k) => k.test.test(name));
+  const size = name.match(/\b(\d{2})\b/)?.[1];
+  const label = kind ? `${kind.label}${size ? ` · ${size}` : ""}` : name;
+  return (
+    <span
+      title={name}
+      className={cn(
+        "inline-flex items-center gap-1 whitespace-nowrap rounded-md px-1.5 py-0.5 text-xs font-semibold ring-1 ring-inset",
+        kind?.cls ?? "bg-admin-bg text-admin-ink ring-admin-border",
+      )}
+    >
+      <BusFront className="size-3" />
+      {label}
+    </span>
+  );
+}
+
 export function BookingRouteCell({ booking, children }) {
   const route = bookingRouteLabel(booking);
   const { pickup, dropoff } = bookingStops(booking);
   return (
     <div className="flex w-60 flex-col items-start gap-1">
+      <BusTypeBadge name={booking.bus_name} />
       {route ? (
         <span
           className="flex flex-wrap items-center gap-x-1.5 font-semibold text-admin-ink"

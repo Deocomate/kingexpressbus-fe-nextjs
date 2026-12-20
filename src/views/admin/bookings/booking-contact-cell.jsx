@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MessageSquareText, PhoneCall, StickyNote } from "lucide-react";
 import { toast } from "sonner";
 import { adminUpdateBookingStaffNote } from "@/services/admin-bookings";
@@ -23,6 +23,15 @@ import { cn } from "@/utils/cn";
 const NAME_KEY = "keb-admin-contact-name";
 const NAMES_KEY = "keb-admin-contact-names";
 const NAME_EVENT = "keb-admin-contact-name-change";
+
+/** Name of the person using this browser (set the first time they mark a contact). */
+export function getContactName() {
+  try {
+    return localStorage.getItem(NAME_KEY) || "";
+  } catch {
+    return "";
+  }
+}
 
 function readNames() {
   try {
@@ -88,13 +97,18 @@ export function BookingContactCell({ booking, onSaved }) {
   // Opened from the "Đã liên hệ" button: pre-tick it.
   const [markOnOpen, setMarkOnOpen] = useState(false);
 
+  // Fill the editor once when it opens — never again while it is open, so a
+  // background refresh of the list cannot wipe what is being typed.
+  const wasOpen = useRef(false);
   useEffect(() => {
-    if (!open) return;
-    setDraftName(booking.contacted_by || name || fallback);
-    setContacted(!!booking.contacted_by || markOnOpen);
-    setNote(booking.staff_note ?? "");
+    if (open && !wasOpen.current) {
+      setDraftName(booking.contacted_by || name || fallback);
+      setContacted(!!booking.contacted_by || markOnOpen);
+      setNote(booking.staff_note ?? "");
+    }
+    wasOpen.current = open;
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only on open
-  }, [open, booking]);
+  }, [open]);
 
   function close() {
     setOpen(false);
@@ -102,9 +116,20 @@ export function BookingContactCell({ booking, onSaved }) {
   }
 
   async function save(body, message) {
+    if (saving) return;
     setSaving(true);
+    // Never fail silently: a request that hangs ends in an error toast.
+    const timeout = new Promise((_, reject) =>
+      setTimeout(
+        () => reject(new Error("Máy chủ không phản hồi, vui lòng thử lại.")),
+        15000,
+      ),
+    );
     try {
-      await adminUpdateBookingStaffNote(booking.id, body);
+      await Promise.race([
+        adminUpdateBookingStaffNote(booking.id, body),
+        timeout,
+      ]);
       toast.success(message);
       close();
       onSaved?.();
@@ -210,7 +235,7 @@ export function BookingContactCell({ booking, onSaved }) {
           Hủy
         </Button>
         <Button type="button" size="sm" disabled={saving} onClick={submit}>
-          Lưu
+          {saving ? "Đang lưu…" : "Lưu"}
         </Button>
       </div>
     </PopoverContent>
@@ -247,7 +272,7 @@ export function BookingContactCell({ booking, onSaved }) {
                 title={
                   name ? `Ghi "${name} đã liên hệ"` : "Đánh dấu đã liên hệ"
                 }
-                className="inline-flex items-center gap-1 rounded-full border border-dashed border-admin-border-strong px-2 py-0.5 text-xs text-admin-muted hover:border-admin-primary hover:text-admin-primary disabled:opacity-50"
+                className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-dashed border-admin-border-strong px-2 py-0.5 text-xs text-admin-muted hover:border-admin-primary hover:text-admin-primary disabled:opacity-50"
               >
                 <PhoneCall className="size-3" />
                 Đã liên hệ
@@ -256,7 +281,6 @@ export function BookingContactCell({ booking, onSaved }) {
                 <button
                   type="button"
                   onClick={() => setOpen(true)}
-                  title="Thêm ghi chú"
                   aria-label="Thêm ghi chú"
                   className="inline-flex size-6 items-center justify-center rounded-full text-admin-muted hover:bg-admin-bg hover:text-admin-ink"
                 >

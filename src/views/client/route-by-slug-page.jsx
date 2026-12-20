@@ -244,7 +244,10 @@ export default async function RouteShowPage({ params, searchParams }) {
       (a.effective_price ?? a.price) - (b.effective_price ?? b.price),
     price_high: (a, b) =>
       (b.effective_price ?? b.price) - (a.effective_price ?? a.price),
-    seats_available: (a, b) => b.available_seats - a.available_seats,
+    // Bookable trips first; never rank by the seat count itself.
+    seats_available: (a, b) =>
+      Number(b.available_seats > 0 && !b.is_blocked) -
+      Number(a.available_seats > 0 && !a.is_blocked),
   };
   if (sorters[filterState.sort]) {
     trips = [...trips].sort(sorters[filterState.sort]);

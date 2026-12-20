@@ -37,6 +37,9 @@ import {
   validateContact,
 } from "@/components/client/forms/contact-validation";
 
+// Customers only see "còn chỗ / hết chỗ", never the seat count.
+const MAX_TICKETS_PER_BOOKING = 10;
+
 /**
  * Client booking create form — trip/date come from the server page;
  * submits via POST /bookings and redirects to the signed success URL.
@@ -116,7 +119,9 @@ export function BookingForm({ trip, date, locale, webProfile }) {
   const termsHtml = t.raw("terms_agreement").replace(":link", policyHref);
 
   function changeQuantity(next) {
-    const max = Math.max(1, availableSeats || 1);
+    // Not capped at the real seats left: the count is never revealed to
+    // customers; the server rejects a quantity it cannot seat.
+    const max = MAX_TICKETS_PER_BOOKING;
     setQuantity(Math.min(max, Math.max(1, next)));
   }
 
@@ -348,13 +353,13 @@ export function BookingForm({ trip, date, locale, webProfile }) {
                         aria-label="+"
                         className="quantity-btn flex h-10 w-10 items-center justify-center rounded-lg bg-brand-600 text-white"
                         onClick={() => changeQuantity(quantity + 1)}
-                        disabled={availableSeats > 0 && quantity >= availableSeats}
+                        disabled={quantity >= MAX_TICKETS_PER_BOOKING}
                       >
                         <Plus className="h-4 w-4" />
                       </button>
                     </div>
                     <div className="inline-flex items-center gap-1.5 rounded-lg border border-green-100 bg-green-50 px-3 py-2 text-xs font-medium text-green-700">
-                      {t("seats_left", { count: availableSeats })}
+                      {availableSeats > 0 ? t("seats_available") : t("sold_out")}
                     </div>
                   </div>
                 </div>

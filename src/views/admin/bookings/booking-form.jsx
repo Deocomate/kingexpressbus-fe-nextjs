@@ -51,29 +51,30 @@ const CONTACT_ERROR_TEXT = {
   contact_required: "Cần ít nhất email hoặc số điện thoại/WhatsApp.",
   email_required_for_online: "Thanh toán chuyển khoản cần email nhận được thư.",
   email_invalid: "Email không đúng định dạng.",
-  email_undeliverable: "Email không nhận được thư (tên miền không tồn tại/không nhận mail).",
+  email_undeliverable:
+    "Email không nhận được thư (tên miền không tồn tại/không nhận mail).",
   phone_invalid: "Số điện thoại không hợp lệ (nhập kèm mã quốc gia, vd +84…).",
 };
 
-const schema = z.object({
-  trip: z
-    .object({ id: z.number(), text: z.string() })
-    .nullable(),
-  booking_date: z.string().min(1, "Bắt buộc"),
-  quantity: z.number().min(1),
-  customer_name: z.string().min(1, "Bắt buộc"),
-  customer_phone: z.string().nullable(),
-  customer_email: z.string().nullable(),
-  is_hotel_pickup: z.boolean(),
-  pickup_stop_id: z.number().nullable(),
-  hotel_pickup_address: z.string().nullable(),
-  dropoff_stop_id: z.number().nullable(),
-  payment_method: z.enum(["cash_on_pickup", "online_banking"]),
-  notes: z.string().nullable(),
-}).refine(
-  (v) => Boolean(v.customer_phone?.trim() || v.customer_email?.trim()),
-  { path: ["customer_phone"], message: "Cần email hoặc số điện thoại" },
-);
+const schema = z
+  .object({
+    trip: z.object({ id: z.number(), text: z.string() }).nullable(),
+    booking_date: z.string().min(1, "Bắt buộc"),
+    quantity: z.number().min(1),
+    customer_name: z.string().min(1, "Bắt buộc"),
+    customer_phone: z.string().nullable(),
+    customer_email: z.string().nullable(),
+    is_hotel_pickup: z.boolean(),
+    pickup_stop_id: z.number().nullable(),
+    hotel_pickup_address: z.string().nullable(),
+    dropoff_stop_id: z.number().nullable(),
+    payment_method: z.enum(["cash_on_pickup", "online_banking"]),
+    notes: z.string().nullable(),
+  })
+  .refine(
+    (v) => Boolean(v.customer_phone?.trim() || v.customer_email?.trim()),
+    { path: ["customer_phone"], message: "Cần email hoặc số điện thoại" },
+  );
 
 function emptyValues() {
   return {
@@ -92,12 +93,7 @@ function emptyValues() {
   };
 }
 
-export function BookingFormDialog({
-  open,
-  onOpenChange,
-  editing,
-  onSaved,
-}) {
+export function BookingFormDialog({ open, onOpenChange, editing, onSaved }) {
   const [tripDetail, setTripDetail] = useState(null);
   const [loadingTrip, setLoadingTrip] = useState(false);
 
@@ -108,8 +104,7 @@ export function BookingFormDialog({
   });
   const defaultProfile =
     (webProfiles ?? []).find((p) => p.is_default) ?? (webProfiles ?? [])[0];
-  const onlinePaymentEnabled =
-    defaultProfile?.online_payment_enabled !== false;
+  const onlinePaymentEnabled = defaultProfile?.online_payment_enabled !== false;
 
   const form = useForm({
     resolver: zodResolver(schema),
@@ -215,9 +210,7 @@ export function BookingFormDialog({
       onOpenChange(false);
     } catch (err) {
       if (err instanceof ApiError && err.status === 409) {
-        toast.error(
-          "Giá đã thay đổi — vui lòng thử lại để lấy giá mới nhất.",
-        );
+        toast.error("Giá đã thay đổi — vui lòng thử lại để lấy giá mới nhất.");
         return;
       }
       const contactError = contactErrorFromApi(err);
@@ -242,9 +235,7 @@ export function BookingFormDialog({
       <DialogContent size="lg">
         <DialogHeader>
           <DialogTitle>
-            {editing
-              ? `Sửa đặt vé ${editing.booking_code}`
-              : "Tạo đặt vé mới"}
+            {editing ? `Sửa đặt vé ${editing.booking_code}` : "Tạo đặt vé mới"}
           </DialogTitle>
         </DialogHeader>
         <Form {...form}>
@@ -296,8 +287,8 @@ export function BookingFormDialog({
                   ) : finalUnitPrice != null ? (
                     <p className="text-sm text-admin-ink sm:col-span-2">
                       Đơn giá:{" "}
-                      {new Intl.NumberFormat("vi-VN").format(finalUnitPrice)}đ
-                      × {quantity} ={" "}
+                      {new Intl.NumberFormat("vi-VN").format(finalUnitPrice)}đ ×{" "}
+                      {quantity} ={" "}
                       <strong>
                         {new Intl.NumberFormat("vi-VN").format(
                           finalUnitPrice * quantity,
@@ -387,9 +378,7 @@ export function BookingFormDialog({
                           onCheckedChange={field.onChange}
                         />
                       </FormControl>
-                      <FormLabel className="!mt-0">
-                        Đón tại khách sạn
-                      </FormLabel>
+                      <FormLabel className="!mt-0">Đón tại khách sạn</FormLabel>
                     </FormItem>
                   )}
                 />

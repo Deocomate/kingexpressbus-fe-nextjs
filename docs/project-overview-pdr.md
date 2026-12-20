@@ -20,7 +20,8 @@
 #### A. Tìm kiếm & Đặt vé Xe khách (`/tim-kiem`, `/dat-ve`)
 - **Bộ lọc tìm kiếm**: Điểm đi, điểm đến, ngày khởi hành, ngày về (khứ hồi), số lượng hành khách.
 - **Chi tiết chuyến xe**: Hiển thị giờ chạy, thời gian di chuyển, loại xe (Sleeper/Cabin/Seater), giá vé, vị trí đón/trả khả dụng.
-- **Sơ đồ chọn ghế động**: Hiển thị tầng dưới/tầng trên (nếu là xe giường nằm), màu trạng thái ghế (Đã đặt / Đang giữ / Còn trống).
+- **KHÔNG hiển thị số ghế trống cho khách (quy tắc kinh doanh bắt buộc)**: trên mọi trang khách (thẻ chuyến, popup chi tiết, form đặt vé, thông báo lỗi) chỉ hiện **"Còn chỗ" / "Hết chỗ"** (`trip_card.seats_available` / `trip_card.seats_full`, `booking.seats_available` / `booking.sold_out`). Không hiện "Còn X chỗ", không sắp xếp theo số ghế, không giới hạn nút +/− số vé theo số ghế thật (giới hạn cố định `MAX_TICKETS_PER_BOOKING = 10` trong `booking-form.jsx`; server tự từ chối nếu không đủ chỗ). `available_seats` trong API chỉ dùng để biết còn/hết. Số ghế cụ thể chỉ dành cho trang quản trị.
+- **Sơ đồ ghế**: hiện không dùng ở trang khách; nếu thêm lại thì không được để lộ số ghế trống (không tô ghế đã đặt).
 - **Quy trình Thanh toán**:
   1. Nhập thông tin hành khách (Họ tên, SĐT, Email, Ghi chú đón trả).
   2. Chọn phương thức thanh toán (Chuyển khoản VietQR SePay, Thanh toán tại văn phòng).

@@ -217,9 +217,6 @@ export function TripDetailModal({ trip, date, locale, hasSeats }) {
                 </div>
                 <p className="mt-3 text-xs text-muted">
                   {t("details_modal.status")} {seatLabel}
-                  {typeof view.available_seats === "number"
-                    ? ` · ${t("trip_card.seats_left", { count: view.available_seats })}`
-                    : null}
                 </p>
               </div>
 

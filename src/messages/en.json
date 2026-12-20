@@ -285,7 +285,7 @@
         "sort_latest": "Latest Departure",
         "sort_price_low": "Price: Low to High",
         "sort_price_high": "Price: High to Low",
-        "sort_seats": "Most Seats Available",
+        "sort_seats": "Available First",
         "price_title": "Ticket Price",
         "price_from": "From",
         "price_to": "To",
@@ -328,7 +328,6 @@
         "sold_out_button": "Sold Out",
         "off_day_button": "Not Running",
         "off_day_badge": "Not Running",
-        "seats_left": "{count} seats left",
         "details_button": "View Details"
       },
       "no_trips": {
@@ -496,7 +495,8 @@
         "departure_date_label": "Departure Date",
         "quantity_label": "Number of Tickets",
         "tickets_unit": "tickets",
-        "seats_left": "{count, plural, =0 {Sold out} one {{count} seat left} other {{count} seats left}}",
+        "seats_available": "Seats available",
+        "sold_out": "Sold out",
         "passenger_info_title": "Passenger Information",
         "name_label": "Full Name",
         "name_placeholder": "e.g., John Doe",
@@ -561,7 +561,7 @@
         "invalid_date": "Invalid departure date."
       },
       "store": {
-        "not_enough_seats": "The trip does not have enough :requested tickets. Only :available tickets left.",
+        "not_enough_seats": "The trip does not have enough seats for the selected tickets.",
         "invalid_pickup_stop": "The pickup point is not valid for this trip.",
         "invalid_dropoff_stop": "The drop-off point is not valid for this trip.",
         "hotel_pickup_not_available": "Hotel pickup is not available for this trip.",

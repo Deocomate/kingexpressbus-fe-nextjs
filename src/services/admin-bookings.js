@@ -120,3 +120,26 @@ export function adminRestoreBooking(id, body) {
     body: JSON.stringify(body),
   });
 }
+
+/**
+ * Move bookings (e.g. duplicates) to the trash — no email is sent.
+ * @param {number[]} ids
+ * @param {string|null} [deletedBy]
+ * @returns {Promise<{success: boolean, count: number}>}
+ */
+export function adminTrashBookings(ids, deletedBy = null) {
+  return apiFetch("/admin/bookings/trash", {
+    method: "POST",
+    headers: JSON_HEADERS,
+    credentials: "include",
+    body: JSON.stringify({ ids, deleted_by: deletedBy }),
+  });
+}
+
+/** Take a booking out of the trash. @param {number} id @returns {Promise<BookingActionResult>} */
+export function adminUntrashBooking(id) {
+  return apiFetch(`/admin/bookings/${id}/untrash`, {
+    method: "POST",
+    credentials: "include",
+  });
+}

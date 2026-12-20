@@ -103,7 +103,9 @@ export function BookingPaymentDialog({ booking, open, onOpenChange, onSaved }) {
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent size="sm">
         <DialogHeader>
-          <DialogTitle>Thu tiền · {booking.booking_code.slice(0, 4)}…</DialogTitle>
+          <DialogTitle>
+            Thu tiền · {booking.booking_code.slice(0, 4)}…
+          </DialogTitle>
         </DialogHeader>
         <DialogBody className="space-y-4">
           <p className="text-sm text-admin-muted">
@@ -180,8 +182,8 @@ export function BookingPaymentDialog({ booking, open, onOpenChange, onSaved }) {
                   </p>
                 ) : discount < 0 ? (
                   <p className="text-xs text-admin-success">
-                    Thu thêm {currency.format(-discount)}đ so với giá vé — ghi lý do
-                    vào ghi chú (VD: đổi 1 cabin đôi sang 2 cabin đơn)
+                    Thu thêm {currency.format(-discount)}đ so với giá vé — ghi
+                    lý do vào ghi chú (VD: đổi 1 cabin đôi sang 2 cabin đơn)
                   </p>
                 ) : null}
               </div>

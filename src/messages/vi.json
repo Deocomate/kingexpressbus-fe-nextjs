@@ -285,7 +285,7 @@
         "sort_latest": "Giờ khởi hành muộn nhất",
         "sort_price_low": "Giá thấp đến cao",
         "sort_price_high": "Giá cao đến thấp",
-        "sort_seats": "Nhiều ghế trống",
+        "sort_seats": "Còn chỗ trước",
         "price_title": "Giá vé",
         "price_from": "Từ",
         "price_to": "Đến",
@@ -328,7 +328,6 @@
         "sold_out_button": "Hết chỗ",
         "off_day_button": "Ngừng chạy",
         "off_day_badge": "Ngừng chạy",
-        "seats_left": "Còn {count} chỗ",
         "details_button": "Xem chi tiết"
       },
       "no_trips": {
@@ -496,7 +495,8 @@
         "departure_date_label": "Ngày đi",
         "quantity_label": "Số lượng vé",
         "tickets_unit": "vé",
-        "seats_left": "{count, plural, =0 {Hết vé} other {Còn {count} vé}}",
+        "seats_available": "Còn chỗ",
+        "sold_out": "Hết vé",
         "passenger_info_title": "Thông tin hành khách",
         "name_label": "Họ tên hành khách",
         "name_placeholder": "Ví dụ: Nguyễn Văn An",
@@ -561,7 +561,7 @@
         "invalid_date": "Ngày khởi hành không hợp lệ."
       },
       "store": {
-        "not_enough_seats": "Chuyến xe không còn đủ :requested vé. Chỉ còn lại :available vé.",
+        "not_enough_seats": "Chuyến xe không còn đủ chỗ cho số vé đã chọn.",
         "invalid_pickup_stop": "Điểm đón không hợp lệ cho chuyến xe này.",
         "invalid_dropoff_stop": "Điểm trả không hợp lệ cho chuyến xe này.",
         "hotel_pickup_not_available": "Chuyến xe này không hỗ trợ đón tại khách sạn.",

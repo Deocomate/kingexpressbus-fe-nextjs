@@ -38,7 +38,7 @@ function tripStatus(trip, t) {
     hasSeats,
     isOffDay,
     canBook: true,
-    badge: t("trip_card.seats_left", { count: trip.available_seats }),
+    badge: t("trip_card.seats_available"),
     bookLabel: t("trip_card.book_button"),
     badgeClass: "bg-emerald-500 text-white",
   };

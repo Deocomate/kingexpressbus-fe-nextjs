@@ -81,7 +81,9 @@ export function BookingDetailDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent size="md" headerVariant="primary">
         <DialogHeader variant="primary">
-          <DialogTitle variant="primary">Đặt vé {booking.booking_code}</DialogTitle>
+          <DialogTitle variant="primary">
+            Đặt vé {booking.booking_code}
+          </DialogTitle>
         </DialogHeader>
         <DialogBody>
           <Row
@@ -109,17 +111,15 @@ export function BookingDetailDialog({
           />
           <Row
             label="Tuyến"
-            value={
-              route
-                ? (route.name ?? `${route.from} → ${route.to}`)
-                : "—"
-            }
+            value={route ? (route.name ?? `${route.from} → ${route.to}`) : "—"}
           />
           {booking.pickup_stop_name ? (
             <Row label="Điểm đón" value={booking.pickup_stop_name} />
           ) : null}
           <Row label="Điểm trả" value={stops.dropoff ?? "—"} />
-          {booking.bus_name ? <Row label="Xe" value={booking.bus_name} /> : null}
+          {booking.bus_name ? (
+            <Row label="Xe" value={booking.bus_name} />
+          ) : null}
           <Row
             label="Ngày đi"
             value={[
@@ -138,7 +138,9 @@ export function BookingDetailDialog({
           />
           <Row
             label="Thanh toán"
-            value={<BookingPaymentCell booking={booking} className="items-end" />}
+            value={
+              <BookingPaymentCell booking={booking} className="items-end" />
+            }
           />
           {booking.payment_status === "paid" && booking.paid_amount != null ? (
             <Row
@@ -154,12 +156,15 @@ export function BookingDetailDialog({
               label="Liên hệ"
               value={`${booking.contacted_by} đã liên hệ${
                 booking.contacted_at
-                  ? ` · ${new Date(booking.contacted_at).toLocaleString("vi-VN", {
-                      hour: "2-digit",
-                      minute: "2-digit",
-                      day: "2-digit",
-                      month: "2-digit",
-                    })}`
+                  ? ` · ${new Date(booking.contacted_at).toLocaleString(
+                      "vi-VN",
+                      {
+                        hour: "2-digit",
+                        minute: "2-digit",
+                        day: "2-digit",
+                        month: "2-digit",
+                      },
+                    )}`
                   : ""
               }`}
             />
@@ -226,8 +231,7 @@ export function BookingDetailDialog({
               Hoàn thành
             </Button>
           ) : null}
-          {booking.status !== "cancelled" &&
-          booking.status !== "completed" ? (
+          {booking.status !== "cancelled" && booking.status !== "completed" ? (
             <div className="w-full space-y-2">
               <Textarea
                 value={cancelReason}
@@ -245,9 +249,7 @@ export function BookingDetailDialog({
                   confirm({
                     title: "Hủy đặt vé này?",
                     onConfirm: () =>
-                      run(() =>
-                        adminCancelBooking(booking.id, cancelReason),
-                      ),
+                      run(() => adminCancelBooking(booking.id, cancelReason)),
                   })
                 }
               >

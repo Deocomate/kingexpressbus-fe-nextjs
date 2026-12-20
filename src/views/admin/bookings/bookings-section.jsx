@@ -1,9 +1,15 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Eye, Pencil, Plus, X } from "lucide-react";
-import { getBookingCounts } from "@/services/admin-bookings";
+import { CalendarClock, Eye, Pencil, Plus, Trash2, X } from "lucide-react";
+import { toast } from "sonner";
+import {
+  adminTrashBookings,
+  adminUntrashBooking,
+  getBookingCounts,
+} from "@/services/admin-bookings";
+import { getErrorMessage } from "@/services/admin-api";
 import { PageHeader } from "@/components/admin/page-header";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -15,6 +21,7 @@ import {
   BookingPaymentCell,
   BookingRouteCell,
   BookingStatusCell,
+  BookingTrashCell,
 } from "@/views/admin/bookings/booking-table-cells";
 import { AdminCard } from "@/components/admin/admin-card";
 import { FilterBar, FilterField } from "@/components/admin/filter-bar";
@@ -23,7 +30,10 @@ import { DateRangePicker, toApiDate } from "@/components/admin/date-picker";
 import { BookingDetailDialog } from "@/views/admin/bookings/booking-detail-sheet";
 import { BookingFormDialog } from "@/views/admin/bookings/booking-form";
 import { BookingPaymentDialog } from "@/views/admin/bookings/booking-payment-dialog";
-import { BookingContactCell } from "@/views/admin/bookings/booking-contact-cell";
+import {
+  BookingContactCell,
+  getContactName,
+} from "@/views/admin/bookings/booking-contact-cell";
 
 const TABS = [
   { value: "all", label: "Tất cả" },
@@ -31,6 +41,7 @@ const TABS = [
   { value: "confirmed", label: "Đã xác nhận" },
   { value: "completed", label: "Hoàn thành" },
   { value: "cancelled", label: "Đã hủy" },
+  { value: "trash", label: "Thùng rác" },
 ];
 
 const currency = new Intl.NumberFormat("vi-VN");
@@ -46,21 +57,32 @@ const QUICK_DAYS = [
   { label: "Ngày mai", offset: 1 },
 ];
 
-/** "Đặt lúc HH:mm dd/MM/yyyy" under the departure date. */
+/** When the customer booked: "Hôm nay 19:12" / "Hôm qua 08:05" / "18/12 21:40". */
 function BookedAt({ value }) {
   if (!value) return null;
   const d = new Date(value);
   if (Number.isNaN(d.getTime())) return null;
-  const text = d.toLocaleString("vi-VN", {
-    hour: "2-digit",
-    minute: "2-digit",
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-  });
+  const pad = (n) => String(n).padStart(2, "0");
+  const time = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  const dayKey = toApiDate(d);
+  const today = dayFromToday(0);
+  const label =
+    dayKey === today
+      ? "Hôm nay"
+      : dayKey === dayFromToday(-1)
+        ? "Hôm qua"
+        : `${pad(d.getDate())}/${pad(d.getMonth() + 1)}${d.getFullYear() !== new Date().getFullYear() ? `/${d.getFullYear()}` : ""}`;
   return (
-    <span className="whitespace-nowrap text-xs text-admin-muted">
-      Đặt lúc {text}
+    <span
+      title={`Đặt lúc ${d.toLocaleString("vi-VN")}`}
+      className={
+        dayKey === today
+          ? "inline-flex items-center gap-1 whitespace-nowrap rounded-md bg-admin-primary-soft px-1.5 py-0.5 text-xs font-semibold text-admin-primary"
+          : "inline-flex items-center gap-1 whitespace-nowrap rounded-md bg-admin-bg px-1.5 py-0.5 text-xs font-medium text-admin-ink"
+      }
+    >
+      <CalendarClock className="size-3" />
+      Đặt {label} {time}
     </span>
   );
 }
@@ -74,14 +96,19 @@ export function BookingsSection() {
   const [routeId, setRouteId] = useState(null);
   const [dateFrom, setDateFrom] = useState("");
   const [dateTo, setDateTo] = useState("");
+  const [createdFrom, setCreatedFrom] = useState("");
+  const [createdTo, setCreatedTo] = useState("");
   const tableHandle = useRef(null);
 
   const tripFilters = {
     route_id: routeId ?? undefined,
     date_from: dateFrom || undefined,
     date_to: dateTo || undefined,
+    created_from: createdFrom || undefined,
+    created_to: createdTo || undefined,
   };
-  const hasTripFilters = routeId != null || !!dateFrom || !!dateTo;
+  const hasTripFilters =
+    routeId != null || !!dateFrom || !!dateTo || !!createdFrom || !!createdTo;
 
   const { data: counts, refetch: refetchCounts } = useQuery({
     queryKey: ["admin-booking-counts", tripFilters],
@@ -97,6 +124,8 @@ export function BookingsSection() {
     setRouteId(null);
     setDateFrom("");
     setDateTo("");
+    setCreatedFrom("");
+    setCreatedTo("");
   }
 
   function refreshAll() {
@@ -104,110 +133,170 @@ export function BookingsSection() {
     refetchCounts();
   }
 
-  const columns = [
-    {
-      accessorKey: "booking_code",
-      header: "Mã vé",
-      cell: ({ getValue }) => <BookingCodeCell code={getValue()} />,
-    },
-    {
-      accessorKey: "customer_name",
-      header: "Khách hàng",
-      cell: ({ row }) => (
-        <div className="flex flex-col items-start gap-0.5">
-          <span className="font-medium text-admin-ink">
-            {row.original.customer_name}
-          </span>
-          <span className="-ml-1.5 text-xs text-admin-muted">
-            <CopyableText value={row.original.customer_phone} />
-          </span>
-          <BookingContactCell booking={row.original} onSaved={refreshAll} />
-        </div>
-      ),
-    },
-    {
-      accessorKey: "booking_date",
-      header: "Chuyến đi",
-      cell: ({ row }) => (
-        <BookingRouteCell booking={row.original}>
-          <DateCell
-            value={row.original.booking_date}
-            time={row.original.trip_start_time}
-          />
-        </BookingRouteCell>
-      ),
-    },
-    {
-      accessorKey: "total_price",
-      header: "Tổng tiền",
-      cell: ({ row }) => (
-        <div className="flex flex-col gap-0.5 whitespace-nowrap">
-          <span className="font-semibold tabular-nums text-admin-ink">
-            {currency.format(row.original.total_price)}đ
-          </span>
-          {row.original.payment_status === "paid" &&
-          row.original.paid_amount != null &&
-          row.original.paid_amount !== row.original.total_price ? (
-            <span className="text-xs font-medium tabular-nums text-admin-success">
-              Thu {currency.format(row.original.paid_amount)}đ
+  const inTrash = tab === "trash";
+
+  /** Soft delete; the toast offers an undo (single booking). */
+  async function moveToTrash(ids) {
+    if (!ids.length) return;
+    try {
+      const res = await adminTrashBookings(ids, getContactName() || null);
+      refreshAll();
+      toast.success(`Đã chuyển ${res.count} vé vào thùng rác`, {
+        action:
+          ids.length === 1
+            ? {
+                label: "Hoàn tác",
+                onClick: async () => {
+                  try {
+                    await adminUntrashBooking(ids[0]);
+                    refreshAll();
+                  } catch (err) {
+                    toast.error(getErrorMessage(err, "Không thể hoàn tác."));
+                  }
+                },
+              }
+            : undefined,
+      });
+    } catch (err) {
+      toast.error(getErrorMessage(err, "Không thể xóa vé."));
+    }
+  }
+
+  // Cells read handlers through a ref so `columns` stays the same object
+  // between renders. New column objects make TanStack remount every cell,
+  // which closed/reset the note popover while someone was typing in it.
+  const handlers = useRef({});
+  handlers.current = { refreshAll, moveToTrash };
+
+  const columns = useMemo(() => {
+    const refreshAll = () => handlers.current.refreshAll();
+    const moveToTrash = (ids) => handlers.current.moveToTrash(ids);
+    return [
+      {
+        accessorKey: "booking_code",
+        header: "Mã vé",
+        cell: ({ row }) => (
+          <div className="flex flex-col items-start gap-1">
+            <BookingCodeCell code={row.original.booking_code} />
+            <BookedAt value={row.original.created_at} />
+          </div>
+        ),
+      },
+      {
+        accessorKey: "customer_name",
+        header: "Khách hàng",
+        cell: ({ row }) => (
+          <div className="flex flex-col items-start gap-0.5">
+            <span className="font-medium text-admin-ink">
+              {row.original.customer_name}
             </span>
-          ) : null}
-          <span className="text-xs text-admin-muted">
-            {row.original.quantity} vé
-          </span>
-          <BookedAt value={row.original.created_at} />
-        </div>
-      ),
-    },
-    {
-      accessorKey: "status",
-      header: "Trạng thái",
-      cell: ({ row }) => (
-        <div className="flex flex-col items-start gap-1.5">
-          <BookingStatusCell
-            booking={row.original}
-            onChanged={refreshAll}
-            onView={() => setViewing(row.original)}
-          />
-          <BookingPaymentCell
-            booking={row.original}
-            onEdit={() => setCollecting(row.original)}
-          />
-        </div>
-      ),
-    },
-    {
-      id: "actions",
-      header: "",
-      cell: ({ row }) => (
-        <div className="flex justify-end gap-0.5">
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            className="size-7"
-            aria-label="Xem"
-            onClick={() => setViewing(row.original)}
-          >
-            <Eye className="size-3.5" />
-          </Button>
-          {row.original.status !== "cancelled" &&
-          row.original.status !== "completed" ? (
+            <span className="-ml-1.5 text-xs text-admin-muted">
+              <CopyableText value={row.original.customer_phone} />
+            </span>
+            <BookingContactCell booking={row.original} onSaved={refreshAll} />
+          </div>
+        ),
+      },
+      {
+        accessorKey: "booking_date",
+        header: "Chuyến đi",
+        cell: ({ row }) => (
+          <BookingRouteCell booking={row.original}>
+            <DateCell
+              value={row.original.booking_date}
+              time={row.original.trip_start_time}
+            />
+          </BookingRouteCell>
+        ),
+      },
+      {
+        accessorKey: "total_price",
+        header: "Tổng tiền",
+        cell: ({ row }) => (
+          <div className="flex flex-col gap-0.5 whitespace-nowrap">
+            <span className="font-semibold tabular-nums text-admin-ink">
+              {currency.format(row.original.total_price)}đ
+            </span>
+            {row.original.payment_status === "paid" &&
+            row.original.paid_amount != null &&
+            row.original.paid_amount !== row.original.total_price ? (
+              <span className="text-xs font-medium tabular-nums text-admin-success">
+                Thu {currency.format(row.original.paid_amount)}đ
+              </span>
+            ) : null}
+            <span className="text-xs text-admin-muted">
+              {row.original.quantity} vé
+            </span>
+          </div>
+        ),
+      },
+      {
+        accessorKey: "status",
+        header: "Trạng thái",
+        cell: ({ row }) =>
+          inTrash ? (
+            <BookingTrashCell booking={row.original} onChanged={refreshAll} />
+          ) : (
+            <div className="flex flex-col items-start gap-1.5">
+              <BookingStatusCell
+                booking={row.original}
+                onChanged={refreshAll}
+                onView={() => setViewing(row.original)}
+              />
+              <BookingPaymentCell
+                booking={row.original}
+                onEdit={() => setCollecting(row.original)}
+              />
+            </div>
+          ),
+      },
+      {
+        id: "actions",
+        header: "",
+        cell: ({ row }) => (
+          <div className="flex justify-end gap-0.5">
             <Button
               type="button"
               variant="ghost"
               size="icon"
               className="size-7"
-              aria-label="Sửa"
-              onClick={() => setEditing(row.original)}
+              aria-label="Xem"
+              onClick={() => setViewing(row.original)}
             >
-              <Pencil className="size-3.5" />
+              <Eye className="size-3.5" />
             </Button>
-          ) : null}
-        </div>
-      ),
-    },
-  ];
+            {!inTrash &&
+            row.original.status !== "cancelled" &&
+            row.original.status !== "completed" ? (
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                className="size-7"
+                aria-label="Sửa"
+                onClick={() => setEditing(row.original)}
+              >
+                <Pencil className="size-3.5" />
+              </Button>
+            ) : null}
+            {!inTrash ? (
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                className="size-7 text-admin-muted hover:text-admin-danger"
+                aria-label="Xóa (chuyển vào thùng rác)"
+                title="Xóa (chuyển vào thùng rác)"
+                onClick={() => moveToTrash([row.original.id])}
+              >
+                <Trash2 className="size-3.5" />
+              </Button>
+            ) : null}
+          </div>
+        ),
+      },
+    ];
+  }, [inTrash]);
 
   return (
     <div className="space-y-4">
@@ -255,7 +344,33 @@ export function BookingsSection() {
               onEndChange={setDateTo}
             />
           </FilterField>
+          <FilterField label="Ngày đặt" className="min-w-[19rem] max-w-sm">
+            <DateRangePicker
+              startDate={createdFrom}
+              endDate={createdTo}
+              onStartChange={setCreatedFrom}
+              onEndChange={setCreatedTo}
+            />
+          </FilterField>
           <div className="flex flex-wrap gap-1.5">
+            {(() => {
+              const today = dayFromToday(0);
+              const active = createdFrom === today && createdTo === today;
+              return (
+                <Button
+                  type="button"
+                  size="sm"
+                  variant={active ? "default" : "outline"}
+                  className="h-10"
+                  onClick={() => {
+                    setCreatedFrom(active ? "" : today);
+                    setCreatedTo(active ? "" : today);
+                  }}
+                >
+                  Đặt hôm nay
+                </Button>
+              );
+            })()}
             {QUICK_DAYS.map((d) => {
               const day = dayFromToday(d.offset);
               const active = dateFrom === day && dateTo === day;
@@ -289,9 +404,11 @@ export function BookingsSection() {
         <DataTable
           resourcePath="/admin/bookings"
           columns={columns}
-          enableSelection={false}
+          enableSelection={!inTrash}
+          onBulkDelete={inTrash ? undefined : moveToTrash}
           extraParams={{
-            status: tab === "all" ? undefined : tab,
+            status: tab === "all" || inTrash ? undefined : tab,
+            trash: inTrash ? true : undefined,
             ...tripFilters,
           }}
           onReady={(h) => {
