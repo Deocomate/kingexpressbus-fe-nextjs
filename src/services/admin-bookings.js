@@ -105,3 +105,18 @@ export function adminUpdateBookingStaffNote(id, body) {
     body: JSON.stringify(body),
   });
 }
+
+/**
+ * Cancelled → held again (confirmed, unpaid).
+ * @param {number} id
+ * @param {{mode: "transfer"|"cash", send_email?: boolean}} body
+ * @returns {Promise<BookingActionResult>}
+ */
+export function adminRestoreBooking(id, body) {
+  return apiFetch(`/admin/bookings/${id}/restore`, {
+    method: "POST",
+    headers: JSON_HEADERS,
+    credentials: "include",
+    body: JSON.stringify(body),
+  });
+}

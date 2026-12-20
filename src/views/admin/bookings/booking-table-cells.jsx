@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import {
   adminCompleteBooking,
   adminConfirmBooking,
+  adminRestoreBooking,
 } from "@/services/admin-bookings";
 import { getErrorMessage } from "@/services/admin-api";
 import { Button } from "@/components/ui/button";
@@ -115,6 +116,83 @@ export function BookingCodeCell({ code }) {
 }
 
 /** Status pill; hover on pending/confirmed offers a one-click next step. */
+/**
+ * Cancelled → "đã giữ chỗ" again: wait for the transfer with a fresh
+ * deadline, or switch to paying at the office (no deadline).
+ */
+function RestoreBookingPopover({ trigger, booking, onChanged }) {
+  const [busy, setBusy] = useState(false);
+  const [sendEmail, setSendEmail] = useState(true);
+  const isTransfer = booking.payment_method === "online_banking";
+  const paid = booking.payment_status === "paid";
+
+  async function restore(mode) {
+    setBusy(true);
+    try {
+      await adminRestoreBooking(booking.id, {
+        mode,
+        send_email: !!booking.customer_email && sendEmail,
+      });
+      toast.success("Đã khôi phục vé — đang giữ chỗ");
+      onChanged();
+    } catch (err) {
+      toast.error(getErrorMessage(err, "Không thể khôi phục vé."));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <HoverPopover trigger={trigger} className="w-64 space-y-2.5">
+      <p className="text-sm font-medium text-admin-ink">
+        Khôi phục vé, giữ chỗ lại?
+      </p>
+      <p className="text-xs text-admin-muted">
+        {booking.customer_name} · {booking.quantity} vé · cần còn chỗ trên
+        chuyến
+      </p>
+      <div className="flex flex-col gap-1.5">
+        {isTransfer && !paid ? (
+          <Button
+            type="button"
+            size="sm"
+            disabled={busy}
+            onClick={() => restore("transfer")}
+          >
+            Giữ chỗ – chờ chuyển khoản
+          </Button>
+        ) : null}
+        <Button
+          type="button"
+          size="sm"
+          variant={isTransfer && !paid ? "outline" : "default"}
+          disabled={busy}
+          onClick={() => restore(paid ? "transfer" : "cash")}
+        >
+          {paid ? "Khôi phục vé (đã thanh toán)" : "Giữ chỗ – thu tại nhà xe"}
+        </Button>
+      </div>
+      {isTransfer && !paid ? (
+        <p className="text-xs text-admin-muted">
+          Chờ chuyển khoản: hạn mới 6 giờ (2 giờ nếu chuyến chạy trong 24 giờ).
+          Thu tại nhà xe: không tự hủy.
+        </p>
+      ) : null}
+      {booking.customer_email ? (
+        <label className="flex cursor-pointer items-center gap-2 text-xs text-admin-ink">
+          <input
+            type="checkbox"
+            className="size-3.5"
+            checked={sendEmail}
+            onChange={(e) => setSendEmail(e.target.checked)}
+          />
+          Gửi email cho khách
+        </label>
+      ) : null}
+    </HoverPopover>
+  );
+}
+
 export function BookingStatusCell({ booking, onChanged, onView }) {
   const [busy, setBusy] = useState(false);
   const meta = STATUS_META[booking.status] ?? {
@@ -149,6 +227,16 @@ export function BookingStatusCell({ booking, onChanged, onView }) {
       {meta.label}
     </span>
   );
+
+  if (booking.status === "cancelled") {
+    return (
+      <RestoreBookingPopover
+        trigger={pill}
+        booking={booking}
+        onChanged={onChanged}
+      />
+    );
+  }
 
   if (!nextAction) return pill;
 
@@ -246,9 +334,10 @@ export function bookingPaymentInfo(booking) {
     methodLabel:
       PAYMENT_METHOD_LABELS[booking.payment_method] ?? booking.payment_method,
     state: PAYMENT_STATE_META[stateKey],
-    deadline: stateKey === "awaiting_transfer"
-      ? formatDeadline(booking.payment_expires_at)
-      : "",
+    deadline:
+      stateKey === "awaiting_transfer"
+        ? formatDeadline(booking.payment_expires_at)
+        : "",
   };
 }
 
@@ -293,14 +382,19 @@ export function BookingPaymentCell({ booking, className, onEdit }) {
   const subline = (
     <span className="whitespace-nowrap text-xs text-admin-muted">
       {paid && viaLabel ? `${viaLabel}` : methodLabel}
-      {paid && booking.paid_via === "cash" && booking.payment_method === "online_banking"
+      {paid &&
+      booking.paid_via === "cash" &&
+      booking.payment_method === "online_banking"
         ? " (đặt QR)"
         : ""}
       {deadline ? ` · hạn ${deadline}` : ""}
       {discount > 0 ? (
         <span className="text-admin-warn"> · giảm {vnd.format(discount)}đ</span>
       ) : discount < 0 ? (
-        <span className="text-admin-success"> · thu thêm {vnd.format(-discount)}đ</span>
+        <span className="text-admin-success">
+          {" "}
+          · thu thêm {vnd.format(-discount)}đ
+        </span>
       ) : null}
     </span>
   );
@@ -350,12 +444,7 @@ export function BookingPaymentCell({ booking, className, onEdit }) {
               </p>
             ) : null}
           </div>
-          <Button
-            type="button"
-            size="sm"
-            className="w-full"
-            onClick={onEdit}
-          >
+          <Button type="button" size="sm" className="w-full" onClick={onEdit}>
             <Wallet className="size-3.5" />
             {paid ? "Sửa thu tiền" : "Ghi nhận đã thu tiền"}
           </Button>
@@ -380,7 +469,9 @@ export function bookingRouteLabel(booking) {
 export function bookingStops(booking) {
   const { hotelPickupAddress } = parseBookingNotes(booking.notes);
   return {
-    pickup: booking.pickup_stop_name ?? (hotelPickupAddress ? `KS: ${hotelPickupAddress}` : null),
+    pickup:
+      booking.pickup_stop_name ??
+      (hotelPickupAddress ? `KS: ${hotelPickupAddress}` : null),
     dropoff: booking.dropoff_stop_name,
   };
 }
