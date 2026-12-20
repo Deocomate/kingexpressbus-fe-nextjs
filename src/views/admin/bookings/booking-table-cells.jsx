@@ -607,7 +607,7 @@ export function bookingSummaryText(booking) {
         : `Đón: ${pickup}`
       : "",
     dropoff ? `Trả: ${dropoff}` : "",
-    booking.quantity > 1 ? `${booking.quantity} vé` : "",
+    `${booking.quantity} vé`,
     note ? `Ghi chú: ${note}` : "",
   ].filter(Boolean);
   return [
