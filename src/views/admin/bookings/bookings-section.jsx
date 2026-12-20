@@ -13,6 +13,7 @@ import {
   BookingCodeCell,
   CopyableText,
   BookingPaymentCell,
+  BookingRouteCell,
   BookingStatusCell,
 } from "@/views/admin/bookings/booking-table-cells";
 import { AdminCard } from "@/components/admin/admin-card";
@@ -91,13 +92,12 @@ export function BookingsSection() {
       accessorKey: "booking_date",
       header: "Chuyến đi",
       cell: ({ row }) => (
-        <div className="flex flex-col items-start gap-1">
+        <BookingRouteCell booking={row.original}>
           <DateCell
             value={row.original.booking_date}
             time={row.original.trip_start_time}
           />
-          <BookedAt value={row.original.created_at} />
-        </div>
+        </BookingRouteCell>
       ),
     },
     {
@@ -118,6 +118,7 @@ export function BookingsSection() {
           <span className="text-xs text-admin-muted">
             {row.original.quantity} vé
           </span>
+          <BookedAt value={row.original.created_at} />
         </div>
       ),
     },

@@ -8,7 +8,11 @@ import {
   adminConfirmBooking,
 } from "@/services/admin-bookings";
 import { parseBookingNotes } from "@/utils/booking-notes";
-import { BookingPaymentCell } from "@/views/admin/bookings/booking-table-cells";
+import {
+  BookingPaymentCell,
+  bookingRouteLabel,
+  bookingStops,
+} from "@/views/admin/bookings/booking-table-cells";
 import { getErrorMessage } from "@/services/admin-api";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -57,6 +61,8 @@ export function BookingDetailDialog({
   const { hotelPickupAddress, customerNotes } = parseBookingNotes(
     booking.notes,
   );
+  const route = bookingRouteLabel(booking);
+  const stops = bookingStops(booking);
 
   async function run(action) {
     setPending(true);
@@ -101,7 +107,30 @@ export function BookingDetailDialog({
                 : "—"
             }
           />
-          <Row label="Ngày đi" value={booking.booking_date} />
+          <Row
+            label="Tuyến"
+            value={
+              route
+                ? (route.name ?? `${route.from} → ${route.to}`)
+                : "—"
+            }
+          />
+          {booking.pickup_stop_name ? (
+            <Row label="Điểm đón" value={booking.pickup_stop_name} />
+          ) : null}
+          <Row label="Điểm trả" value={stops.dropoff ?? "—"} />
+          {booking.bus_name ? <Row label="Xe" value={booking.bus_name} /> : null}
+          <Row
+            label="Ngày đi"
+            value={[
+              booking.trip_start_time
+                ? String(booking.trip_start_time).slice(0, 5)
+                : null,
+              String(booking.booking_date).split("-").reverse().join("/"),
+            ]
+              .filter(Boolean)
+              .join(" · ")}
+          />
           <Row label="Số lượng" value={booking.quantity} />
           <Row
             label="Tổng tiền"

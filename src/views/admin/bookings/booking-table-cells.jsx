@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, Eye, Wallet } from "lucide-react";
+import { ArrowRight, Check, Copy, Eye, Wallet } from "lucide-react";
 import { toast } from "sonner";
 import {
   adminCompleteBooking,
@@ -11,6 +11,7 @@ import { getErrorMessage } from "@/services/admin-api";
 import { Button } from "@/components/ui/button";
 import { HoverPopover } from "@/components/admin/hover-popover";
 import { cn } from "@/utils/cn";
+import { parseBookingNotes } from "@/utils/booking-notes";
 import { PAID_VIA_LABELS } from "@/views/admin/bookings/booking-payment-dialog";
 
 const STATUS_META = {
@@ -361,6 +362,60 @@ export function BookingPaymentCell({ booking, className, onEdit }) {
         pill
       )}
       {subline}
+    </div>
+  );
+}
+
+/** "Hà Nội → Sa Pa" (province names), falling back to the route name. */
+export function bookingRouteLabel(booking) {
+  if (booking.route_from && booking.route_to) {
+    return { from: booking.route_from, to: booking.route_to };
+  }
+  return booking.route_name ? { name: booking.route_name } : null;
+}
+
+/** Pickup (stop or hotel address) and dropoff stop names. */
+export function bookingStops(booking) {
+  const { hotelPickupAddress } = parseBookingNotes(booking.notes);
+  return {
+    pickup: booking.pickup_stop_name ?? (hotelPickupAddress ? `KS: ${hotelPickupAddress}` : null),
+    dropoff: booking.dropoff_stop_name,
+  };
+}
+
+/** Route "from → to" with pickup/dropoff stops underneath. */
+export function BookingRouteCell({ booking, children }) {
+  const route = bookingRouteLabel(booking);
+  const { pickup, dropoff } = bookingStops(booking);
+  return (
+    <div className="flex w-60 flex-col items-start gap-1">
+      {route ? (
+        <span
+          className="flex flex-wrap items-center gap-x-1.5 font-semibold text-admin-ink"
+          title={booking.route_name ?? undefined}
+        >
+          {route.name ?? (
+            <>
+              <span>{route.from}</span>
+              <ArrowRight className="size-3.5 shrink-0 text-admin-muted" />
+              <span>{route.to}</span>
+            </>
+          )}
+        </span>
+      ) : null}
+      {children}
+      {pickup || dropoff ? (
+        <div className="grid w-full grid-cols-[auto_1fr] gap-x-1.5 text-xs">
+          <span className="text-admin-muted-fg">Đón</span>
+          <span className="truncate text-admin-muted" title={pickup ?? ""}>
+            {pickup ?? "—"}
+          </span>
+          <span className="text-admin-muted-fg">Trả</span>
+          <span className="truncate text-admin-muted" title={dropoff ?? ""}>
+            {dropoff ?? "—"}
+          </span>
+        </div>
+      ) : null}
     </div>
   );
 }
