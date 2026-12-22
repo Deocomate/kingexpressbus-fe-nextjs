@@ -9,16 +9,23 @@ import {
   MessageCircle,
   Phone,
 } from "lucide-react";
+import {
+  ContactNumberIcon,
+  ContactNumberLink,
+  WhatsAppIcon,
+  contactLinkProps,
+} from "@/components/client/ui/contact-number";
 import { FooterCtaGate } from "@/components/client/layout/footer-cta-gate";
 import { CLIENT_ROUTES, localePath } from "@/services/client-routes";
 import { googleMapsSearchUrl } from "@/lib/seo/route-seo";
+import {
+  getContactNumbers,
+  isSamePhone,
+  telHref,
+  whatsappHref,
+} from "@/utils/contact-numbers";
 
 const FOOTER_POPULAR_ROUTES = 6;
-
-function digits(value, keepPlus = true) {
-  if (!value) return "";
-  return value.replace(keepPlus ? /[^\d+]/g : /[^0-9]/g, "");
-}
 
 /** Site footer: booking CTA band, brand + link columns, legal row. */
 export async function Footer({ locale, webProfile, routes = [] }) {
@@ -30,9 +37,10 @@ export async function Footer({ locale, webProfile, routes = [] }) {
   const brandTitle = webProfile.title || "King Express Bus";
   const brandLogo =
     webProfile.logo_url || "/assets/client/images/web-information/logo.jpg";
-  const hotlineTel = digits(webProfile.hotline);
-  const phoneTel = digits(webProfile.phone);
-  const whatsappDigits = digits(webProfile.whatsapp, false);
+  const contactNumbers = getContactNumbers(webProfile);
+  const showPhone =
+    webProfile.phone &&
+    !contactNumbers.some((c) => isSamePhone(c.number, webProfile.phone));
   const routesHref = localePath(locale, CLIENT_ROUTES.routesIndex);
   const contactHref = localePath(locale, CLIENT_ROUTES.contact);
   const aboutHref = localePath(locale, CLIENT_ROUTES.about);
@@ -84,8 +92,8 @@ export async function Footer({ locale, webProfile, routes = [] }) {
     },
     webProfile.whatsapp && {
       label: "WhatsApp",
-      href: `https://wa.me/${whatsappDigits}`,
-      icon: <MessageCircle className="h-4 w-4" aria-hidden="true" />,
+      href: whatsappHref(webProfile.whatsapp),
+      icon: <WhatsAppIcon className="h-4 w-4" />,
       external: true,
     },
     webProfile.email && {
@@ -119,14 +127,14 @@ export async function Footer({ locale, webProfile, routes = [] }) {
                   {tCta("primary_button")}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
-                {webProfile.hotline ? (
-                  <a
-                    href={`tel:${hotlineTel}`}
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-control border border-ink/15 bg-white/60 px-5 text-sm font-bold text-ink transition hover:bg-white"
-                  >
-                    <Headset className="h-4 w-4" aria-hidden="true" />
-                    {webProfile.hotline}
-                  </a>
+                {contactNumbers.length > 0 ? (
+                  contactNumbers.map((contact) => (
+                    <ContactNumberLink
+                      key={contact.key}
+                      contact={contact}
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-control border border-ink/15 bg-white/60 px-5 text-sm font-medium text-ink transition hover:bg-white"
+                    />
+                  ))
                 ) : (
                   <Link
                     href={contactHref}
@@ -200,7 +208,26 @@ export async function Footer({ locale, webProfile, routes = [] }) {
           <div>
             <h3 className="ksb-footer-heading">{t("contact")}</h3>
             <ul className="space-y-3.5 text-sm text-white/70">
-              {webProfile.hotline ? (
+              {contactNumbers.map((contact) => (
+                <li key={contact.key} className="flex items-start gap-3">
+                  <ContactNumberIcon
+                    contact={contact}
+                    className="ksb-footer-contact-icon"
+                  />
+                  <span>
+                    <span className="block text-xs text-white/50">
+                      {contact.label}
+                    </span>
+                    <a
+                      {...contactLinkProps(contact)}
+                      className="ksb-footer-hotline text-lg"
+                    >
+                      {contact.number}
+                    </a>
+                  </span>
+                </li>
+              ))}
+              {showPhone ? (
                 <li className="flex items-start gap-3">
                   <Phone
                     className="ksb-footer-contact-icon"
@@ -208,29 +235,15 @@ export async function Footer({ locale, webProfile, routes = [] }) {
                   />
                   <span>
                     <span className="block text-xs text-white/50">
-                      {t("hotline_label")}
+                      {t("phone_label")}
                     </span>
                     <a
-                      href={`tel:${hotlineTel}`}
-                      className="ksb-footer-hotline text-lg"
+                      href={telHref(webProfile.phone)}
+                      className="transition-colors hover:text-white"
                     >
-                      {webProfile.hotline}
+                      {webProfile.phone}
                     </a>
                   </span>
-                </li>
-              ) : null}
-              {webProfile.phone ? (
-                <li className="flex items-center gap-3">
-                  <Phone
-                    className="ksb-footer-contact-icon"
-                    aria-hidden="true"
-                  />
-                  <a
-                    href={`tel:${phoneTel}`}
-                    className="transition-colors hover:text-white"
-                  >
-                    {webProfile.phone}
-                  </a>
                 </li>
               ) : null}
               {webProfile.email ? (

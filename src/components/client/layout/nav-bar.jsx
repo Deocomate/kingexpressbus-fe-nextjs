@@ -13,6 +13,7 @@ import {
   UserRound,
   X,
 } from "lucide-react";
+import { ContactNumberLink } from "@/components/client/ui/contact-number";
 import { useBodyScrollLock } from "@/hooks/use-body-scroll-lock";
 import { AUTH_CHANGED_EVENT, getMe, logout } from "@/services/client-auth";
 import {
@@ -22,6 +23,7 @@ import {
   switchLocaleInPath,
 } from "@/services/client-routes";
 import { cn } from "@/utils/cn";
+import { getContactNumbers } from "@/utils/contact-numbers";
 
 const LANGUAGE_FLAGS = {
   vi: "/assets/client/icons/vn-flag.svg",
@@ -33,10 +35,10 @@ function initialOf(name) {
 }
 
 /**
- * Client header: navy utility strip (hotline, language, account) above a
+ * Client header: navy utility strip (hotline / WhatsApp, language, account) above a
  * white main bar (logo, menu, booking CTA) and a slide-in mobile drawer.
  */
-export function NavBar({ locale, brandTitle, brandLogo, hotline, mainMenu }) {
+export function NavBar({ locale, brandTitle, brandLogo, hotline, whatsapp, mainMenu }) {
   const t = useTranslations("client.nav");
   const tLayout = useTranslations("client.layout");
   const tRoutes = useTranslations("client.routes.index");
@@ -150,6 +152,7 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, mainMenu }) {
   }));
   const currentLanguage =
     languageOptions.find((l) => l.code === locale) ?? languageOptions[0];
+  const contactNumbers = getContactNumbers({ hotline, whatsapp });
   const hotlineTel = hotline ? hotline.replace(/[^\d+]/g, "") : "";
   const isCustomer =
     authUser?.role === "customer" || authUser?.role === "admin";
@@ -194,21 +197,15 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, mainMenu }) {
         <div className="ksb-container flex h-9 items-center justify-between gap-4">
           <p className="truncate text-xs text-white/60">{brandTitle}</p>
           <div className="flex items-center gap-4">
-            {hotline ? (
-              <a
-                href={`tel:${hotlineTel}`}
+            {contactNumbers.map((contact) => (
+              <ContactNumberLink
+                key={contact.key}
+                contact={contact}
                 className="ksb-header-utility inline-flex items-center gap-1.5"
-              >
-                <Phone
-                  className="h-3.5 w-3.5 text-brand-400"
-                  aria-hidden="true"
-                />
-                <span>
-                  {t("hotline")}:{" "}
-                  <span className="font-bold text-white">{hotline}</span>
-                </span>
-              </a>
-            ) : null}
+                iconClassName="h-3.5 w-3.5 text-brand-400"
+                numberClassName="text-white"
+              />
+            ))}
             <span className="h-3 w-px bg-white/20" aria-hidden="true" />
             <div className="relative" ref={languageMenuRef}>
               <button
@@ -695,15 +692,14 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, mainMenu }) {
               <Ticket className="h-4 w-4" aria-hidden="true" />
               {tRoutes("cta_button")}
             </Link>
-            {hotline ? (
-              <a
-                href={`tel:${hotlineTel}`}
+            {contactNumbers.map((contact) => (
+              <ContactNumberLink
+                key={contact.key}
+                contact={contact}
                 className="ksb-btn-secondary w-full text-sm"
-              >
-                <Phone className="h-4 w-4 text-brand-700" aria-hidden="true" />
-                {hotline}
-              </a>
-            ) : null}
+                iconClassName="text-brand-700"
+              />
+            ))}
           </div>
         </aside>
       </div>

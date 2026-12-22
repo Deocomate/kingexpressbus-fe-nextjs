@@ -82,7 +82,7 @@
         "privacy": "Bảo mật thông tin"
       },
       "contact": "Liên hệ",
-      "hotline_label": "Hotline",
+      "phone_label": "Điện thoại",
       "rights": "Đã đăng ký bản quyền.",
       "popular_routes": "Tuyến xe phổ biến"
     },
@@ -698,7 +698,8 @@
         "messenger": "Messenger",
         "facebook": "Facebook Fanpage",
         "zalo": "Zalo Chat",
-        "whatsapp": "WhatsApp"
+        "whatsapp": "WhatsApp",
+        "hotline_whatsapp": "Hotline Đặt Vé / WhatsApp"
       },
       "support_title": "Kết nối nhanh với đội ngũ hỗ trợ",
       "working_hours_title": "Khung giờ hỗ trợ khách hàng",

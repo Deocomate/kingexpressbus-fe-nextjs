@@ -1,0 +1,64 @@
+/**
+ * Hotline and WhatsApp can be two different numbers. Every place that shows
+ * them goes through here so each number always carries its own label, and the
+ * two are merged into one entry only when they really are the same number.
+ */
+
+/** Digits in international form: "0924 300 366" and "+84 924300366" → "84924300366". */
+export function phoneDigits(raw) {
+  return String(raw ?? "")
+    .replace(/\D/g, "")
+    .replace(/^00/, "")
+    .replace(/^0/, "84")
+    .replace(/^840/, "84");
+}
+
+export function telHref(raw) {
+  return `tel:${String(raw ?? "").replace(/[^\d+]/g, "")}`;
+}
+
+export function whatsappHref(raw) {
+  return `https://wa.me/${phoneDigits(raw)}`;
+}
+
+export function isSamePhone(a, b) {
+  const digits = phoneDigits(a);
+  return digits !== "" && digits === phoneDigits(b);
+}
+
+/**
+ * @param {{hotline?: string|null, whatsapp?: string|null}|null|undefined} profile
+ * @returns {{key: "hotline"|"whatsapp"|"both", label: string, number: string,
+ *   href: string, external: boolean}[]}
+ */
+export function getContactNumbers(profile) {
+  const hotline = phoneDigits(profile?.hotline) ? profile.hotline : null;
+  const whatsapp = phoneDigits(profile?.whatsapp) ? profile.whatsapp : null;
+  if (hotline && isSamePhone(hotline, whatsapp)) {
+    return [
+      {
+        key: "both",
+        label: "Hotline / WhatsApp",
+        number: hotline,
+        href: telHref(hotline),
+        external: false,
+      },
+    ];
+  }
+  return [
+    hotline && {
+      key: "hotline",
+      label: "Hotline",
+      number: hotline,
+      href: telHref(hotline),
+      external: false,
+    },
+    whatsapp && {
+      key: "whatsapp",
+      label: "WhatsApp",
+      number: whatsapp,
+      href: whatsappHref(whatsapp),
+      external: true,
+    },
+  ].filter(Boolean);
+}

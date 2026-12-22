@@ -11,8 +11,10 @@ import {
   PaymentStatusBadge,
 } from "@/components/client/booking/payment-status-poller";
 import { BookingSuccessAccountCta } from "@/components/client/booking/booking-success-account-cta";
+import { ContactNumberLink } from "@/components/client/ui/contact-number";
 import { buildPageMetadata } from "@/lib/seo";
 import { formatMoney } from "@/utils/client-format";
+import { getContactNumbers } from "@/utils/contact-numbers";
 import { escapeHtml } from "@/utils/escape-html";
 
 function formatDate(iso) {
@@ -87,7 +89,10 @@ export default async function BookingSuccessPage({ params, searchParams }) {
   const pickupAddress = hotelPickupAddress ?? pickupStop?.address ?? "";
   const isVerifying = isAwaitingPaymentRequest && sepayReturned === "1";
   const hotlineDisplay = webProfile.hotline ?? "0865 095 066";
-  const hotlineTel = (webProfile.hotline ?? "0865095066").replace(/[^0-9+]/g, "");
+  const contactNumbers = getContactNumbers({
+    hotline: hotlineDisplay,
+    whatsapp: webProfile.whatsapp,
+  });
 
   return (
     <BookingPaymentStatusProvider
@@ -341,12 +346,19 @@ export default async function BookingSuccessPage({ params, searchParams }) {
                 <p className="mt-2 text-sm text-white/75">
                   {t("support_description")}
                 </p>
-                <a
-                  href={`tel:${hotlineTel}`}
-                  className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary-600 px-4 py-3 font-semibold text-white transition-colors duration-200 hover:bg-primary-700"
-                >
-                  {t("call_button")}
-                </a>
+                <div className="mt-4 grid gap-2">
+                  {contactNumbers.map((contact) => (
+                    <ContactNumberLink
+                      key={contact.key}
+                      contact={contact}
+                      className={`inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-3 font-medium text-white transition-colors duration-200 ${
+                        contact.key === "whatsapp"
+                          ? "border border-white/25 bg-white/10 hover:bg-white/20"
+                          : "bg-primary-600 hover:bg-primary-700"
+                      }`}
+                    />
+                  ))}
+                </div>
               </section>
 
               <a

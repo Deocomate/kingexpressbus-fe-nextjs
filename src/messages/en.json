@@ -82,7 +82,7 @@
         "privacy": "Privacy policy"
       },
       "contact": "Contact",
-      "hotline_label": "Hotline",
+      "phone_label": "Phone",
       "rights": "All rights reserved.",
       "popular_routes": "Popular routes"
     },
@@ -698,7 +698,8 @@
         "messenger": "Messenger",
         "facebook": "Facebook Fanpage",
         "zalo": "Zalo Chat",
-        "whatsapp": "WhatsApp"
+        "whatsapp": "WhatsApp",
+        "hotline_whatsapp": "Booking Hotline / WhatsApp"
       },
       "support_title": "Connect quickly with our support team",
       "working_hours_title": "Customer support hours",

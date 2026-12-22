@@ -1,5 +1,7 @@
 import { Headset, Info, Mail, MapPin, MessageCircle, PhoneCall } from "lucide-react";
+import { WhatsAppIcon } from "@/components/client/ui/contact-number";
 import { googleMapsSearchUrl } from "@/lib/seo/route-seo";
+import { getContactNumbers } from "@/utils/contact-numbers";
 
 /**
  * Support channels, working hours, and offices section.
@@ -24,18 +26,21 @@ export function ContactSupportSection({
   zaloUrl,
   officeGroups = [],
 }) {
+  // Hotline and WhatsApp side by side, or one card when it is the same number.
+  const numberChannels = getContactNumbers(webProfile).map((contact) => ({
+    key: contact.key,
+    value: contact.number,
+    label: t(`channels.${contact.key === "both" ? "hotline_whatsapp" : contact.key}`),
+    href: contact.href,
+    icon: contact.key === "whatsapp" ? WhatsAppIcon : PhoneCall,
+    tone:
+      contact.key === "whatsapp"
+        ? "bg-green-50 text-green-700 border-green-200"
+        : "bg-brand-50 text-amber-700 border-brand-200",
+    external: contact.external,
+  }));
   const channels = [
-    {
-      key: "hotline",
-      value: webProfile.hotline ?? "",
-      label: t("channels.hotline"),
-      href: webProfile.hotline
-        ? `tel:${webProfile.hotline.replace(/[^\d+]/g, "")}`
-        : null,
-      icon: PhoneCall,
-      tone: "bg-brand-50 text-amber-700 border-brand-200",
-      external: false,
-    },
+    ...numberChannels,
     {
       key: "care",
       value: webProfile.phone ?? "",
@@ -72,17 +77,6 @@ export function ContactSupportSection({
       href: zaloUrl,
       icon: MessageCircle,
       tone: "bg-indigo-50 text-indigo-700 border-indigo-200",
-      external: true,
-    },
-    {
-      key: "whatsapp",
-      value: webProfile.whatsapp ?? "",
-      label: t("channels.whatsapp"),
-      href: webProfile.whatsapp
-        ? `https://wa.me/${webProfile.whatsapp.replace(/\D/g, "")}`
-        : null,
-      icon: MessageCircle,
-      tone: "bg-green-50 text-green-700 border-green-200",
       external: true,
     },
   ].filter((channel) => channel.href);

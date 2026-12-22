@@ -1,10 +1,8 @@
-import { MessageCircle, PhoneCall } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import { SearchBar } from "@/components/client/search/search-bar";
+import { ContactNumberLink } from "@/components/client/ui/contact-number";
 import { PageHero } from "@/components/client/ui/page-hero";
-
-function telHref(raw) {
-  return `tel:${raw.replace(/[^\d+]/g, "")}`;
-}
+import { getContactNumbers } from "@/utils/contact-numbers";
 
 export function ContactHeroSection({
   t,
@@ -15,6 +13,7 @@ export function ContactHeroSection({
   stats,
   breadcrumbs,
 }) {
+  const contactNumbers = getContactNumbers(webProfile);
   const statItems = [
     { label: t("hero.stats.routes"), value: stats.routeCount },
     { label: t("hero.stats.fleet"), value: stats.busCount },
@@ -30,12 +29,13 @@ export function ContactHeroSection({
       breadcrumbs={breadcrumbs}
       meta={
         <>
-          {webProfile.hotline ? (
-            <a href={telHref(webProfile.hotline)} className="ksb-btn-primary px-5 text-sm">
-              <PhoneCall className="h-4 w-4" aria-hidden="true" />
-              {webProfile.hotline}
-            </a>
-          ) : null}
+          {contactNumbers.map((contact) => (
+            <ContactNumberLink
+              key={contact.key}
+              contact={contact}
+              className={`${contact.key === "whatsapp" ? "ksb-btn-ghost" : "ksb-btn-primary"} px-5 text-sm`}
+            />
+          ))}
           {zaloUrl ? (
             <a
               href={zaloUrl}

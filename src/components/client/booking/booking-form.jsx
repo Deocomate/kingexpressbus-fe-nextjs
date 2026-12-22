@@ -36,6 +36,8 @@ import {
   contactErrorFromApi,
   validateContact,
 } from "@/components/client/forms/contact-validation";
+import { ContactNumberLink } from "@/components/client/ui/contact-number";
+import { getContactNumbers } from "@/utils/contact-numbers";
 import { isHanoi } from "@/utils/hanoi";
 
 // Customers only see "còn chỗ / hết chỗ", never the seat count.
@@ -777,16 +779,14 @@ export function BookingForm({ trip, date, locale, webProfile }) {
                   {t("support_title")}
                 </h3>
                 <div className="space-y-2">
-                  {webProfile?.hotline && (
-                    <a
-                      href={`tel:${webProfile.hotline.replace(/[^\d+]/g, "")}`}
-                      className="flex items-center gap-2 rounded-lg bg-panel p-2.5 text-sm transition hover:bg-brand-50"
-                    >
-                      <span className="font-medium text-ink">
-                        {webProfile.hotline}
-                      </span>
-                    </a>
-                  )}
+                  {getContactNumbers(webProfile).map((contact) => (
+                    <ContactNumberLink
+                      key={contact.key}
+                      contact={contact}
+                      className="flex items-center gap-2 rounded-lg bg-panel p-2.5 text-sm text-ink transition hover:bg-brand-50"
+                      iconClassName="text-brand-700"
+                    />
+                  ))}
                   {webProfile?.zalo_url && (
                     <a
                       href={webProfile.zalo_url}

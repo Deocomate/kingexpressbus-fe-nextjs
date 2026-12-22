@@ -7,10 +7,13 @@
  * round-trip ticket. Every field is prefilled and editable before export.
  */
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { toPng } from "html-to-image";
 import { ClipboardCopy, Download } from "lucide-react";
 import { toast } from "sonner";
 import { fetchPaginated } from "@/services/admin-api";
+import { apiFetch } from "@/services/api-base";
+import { phoneDigits } from "@/utils/contact-numbers";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -29,8 +32,29 @@ const COMPANY = {
     "Office in Ha Noi: 19 Hang Thiec - Hoan Kiem",
     "Office in Sapa: 458 Dien Bien Phu - Sapa",
   ],
-  hotline: "Hotline/ Zalo/ WhatsApp: +84 924 300 366",
 };
+
+/**
+ * Contact lines from the website profile, one per distinct number:
+ * "Hotline/ Zalo/ WhatsApp: X" when they match, separate lines when not.
+ */
+function contactLinesFrom(profile) {
+  const zalo = profile?.zalo_url?.match(/zalo\.me\/(\+?\d+)/)?.[1];
+  const groups = new Map();
+  for (const [label, number] of [
+    ["Hotline", profile?.hotline],
+    ["Zalo", zalo],
+    ["WhatsApp", profile?.whatsapp],
+  ]) {
+    const key = phoneDigits(number);
+    if (!key) continue;
+    if (!groups.has(key)) groups.set(key, { labels: [], number });
+    groups.get(key).labels.push(label);
+  }
+  return [...groups.values()].map(
+    ({ labels, number }) => `${labels.join("/ ")}: ${number}`,
+  );
+}
 
 const BORDER = "1pt solid rgb(248,203,173)";
 const FONT = '"Times New Roman", Times, serif';
@@ -124,7 +148,7 @@ function edge(top, bottom) {
   };
 }
 
-function Leg({ leg, issued }) {
+function Leg({ leg, issued, contactLines }) {
   const label = { ...cellBase, paddingLeft: "12px" };
   return (
     <table
@@ -173,22 +197,24 @@ function Leg({ leg, issued }) {
             </td>
           </tr>
         ))}
-        <tr style={{ height: "22.95pt" }}>
-          <td
-            colSpan={6}
-            style={{
-              ...cellBase,
-              ...edge(false, true),
-              color: "red",
-              fontSize: "12pt",
-              fontWeight: 700,
-              textAlign: "center",
-              verticalAlign: "bottom",
-            }}
-          >
-            {COMPANY.hotline}
-          </td>
-        </tr>
+        {contactLines.map((line, i) => (
+          <tr key={line} style={{ height: "22.95pt" }}>
+            <td
+              colSpan={6}
+              style={{
+                ...cellBase,
+                ...edge(false, i === contactLines.length - 1),
+                color: "red",
+                fontSize: "12pt",
+                fontWeight: 700,
+                textAlign: "center",
+                verticalAlign: "bottom",
+              }}
+            >
+              {line}
+            </td>
+          </tr>
+        ))}
         <tr style={{ height: "42pt" }}>
           <td
             colSpan={6}
@@ -400,6 +426,14 @@ export function BookingTicketDialog({ booking, open, onOpenChange }) {
   const [otherId, setOtherId] = useState("");
   const [issued, setIssued] = useState(nowStamp);
   const [busy, setBusy] = useState(false);
+  const profileQuery = useQuery({
+    queryKey: ["public-web-profile"],
+    queryFn: () => apiFetch("/public/web-profile"),
+    enabled: open,
+  });
+  const contactLines = contactLinesFrom(profileQuery.data);
+  // Never export a ticket before its contact numbers are on it.
+  const exportDisabled = busy || !profileQuery.data;
 
   // Fresh form each time the dialog opens; look for the customer's other
   // bookings (same phone) to offer as the return leg.
@@ -525,17 +559,34 @@ export function BookingTicketDialog({ booking, open, onOpenChange }) {
             <Button
               type="button"
               variant="outline"
-              disabled={busy}
+              disabled={exportDisabled}
               onClick={copyImage}
             >
               <ClipboardCopy className="size-4" />
               Copy ảnh
             </Button>
-            <Button type="button" disabled={busy} onClick={download}>
+            <Button
+              type="button"
+              disabled={exportDisabled}
+              onClick={download}
+            >
               <Download className="size-4" />
               Tải ảnh PNG
             </Button>
           </div>
+
+          {profileQuery.isError ? (
+            <p className="text-sm text-red-600">
+              Không tải được số hotline/WhatsApp để in lên vé.{" "}
+              <button
+                type="button"
+                className="font-semibold underline"
+                onClick={() => profileQuery.refetch()}
+              >
+                Thử lại
+              </button>
+            </p>
+          ) : null}
 
           <div className="overflow-auto rounded-admin border border-admin-border bg-white p-3">
             <div className="mx-auto w-max">
@@ -553,7 +604,11 @@ export function BookingTicketDialog({ booking, open, onOpenChange }) {
                     key={leg.id}
                     style={i ? { marginLeft: "-1.34px" } : null}
                   >
-                    <Leg leg={leg} issued={issued} />
+                    <Leg
+                      leg={leg}
+                      issued={issued}
+                      contactLines={contactLines}
+                    />
                   </div>
                 ))}
               </div>
