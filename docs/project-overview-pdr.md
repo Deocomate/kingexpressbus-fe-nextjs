@@ -67,6 +67,7 @@ Dashboard quản trị dành cho bộ phận điều hành & quản lý với ph
 #### D. Cấu hình Website & Nội dung
 - **Cấu hình chung (`/quan-tri/cau-hinh-website`)**: Hotline, Email, Banner, Slogan, địa chỉ văn phòng, Script tracking.
 - **Phụ phí (`/quan-tri/phu-phi`)**: Định nghĩa các khoản phụ phí đón/trả tận nơi, ngày lễ/Tết.
+- **Mẫu tin nhắn (`/quan-tri/mau-tin-nhan`)**: Soạn sẵn tin nhắn hay dùng, copy một chạm để gửi khách.
 - **Địa điểm (`/quan-tri/dia-diem`)**: Danh mục các tỉnh/thành phố và điểm đón trả cố định.
 
 ---

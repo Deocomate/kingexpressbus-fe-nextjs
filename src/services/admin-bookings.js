@@ -91,6 +91,18 @@ export function adminUpdateBookingPayment(id, body) {
 }
 
 /**
+ * Email the customer that their payment was received (paid + confirmed only).
+ * @param {number} id
+ * @returns {Promise<{message: string}>}
+ */
+export function adminSendBookingPaymentEmail(id) {
+  return apiFetch(`/admin/bookings/${id}/payment-email`, {
+    method: "POST",
+    credentials: "include",
+  });
+}
+
+/**
  * Internal follow-up (BookingStaffNoteIn). Only the keys sent change:
  * `contacted_by: "Long"` stamps "Long đã liên hệ" now, `null` clears it.
  * @param {number} id

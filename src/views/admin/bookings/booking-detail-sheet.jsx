@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Mail } from "lucide-react";
 import { toast } from "sonner";
 import {
   adminCancelBooking,
@@ -13,6 +14,7 @@ import {
   bookingRouteLabel,
   bookingStops,
 } from "@/views/admin/bookings/booking-table-cells";
+import { paidMailBlocker } from "@/views/admin/bookings/booking-paid-mail-dialog";
 import { getErrorMessage } from "@/services/admin-api";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -51,6 +53,7 @@ export function BookingDetailDialog({
   onOpenChange,
   onChanged,
   onEditPayment,
+  onSendPaidMail,
 }) {
   const [pending, setPending] = useState(false);
   const [cancelReason, setCancelReason] = useState("");
@@ -63,6 +66,7 @@ export function BookingDetailDialog({
   );
   const route = bookingRouteLabel(booking);
   const stops = bookingStops(booking);
+  const mailBlocker = paidMailBlocker(booking);
 
   async function run(action) {
     setPending(true);
@@ -196,6 +200,26 @@ export function BookingDetailDialog({
                 ? "Sửa thu tiền"
                 : "Ghi nhận đã thu tiền"}
             </Button>
+          ) : null}
+          {onSendPaidMail && booking.payment_status === "paid" ? (
+            <div className="w-full space-y-1">
+              <Button
+                type="button"
+                variant="outline"
+                className="w-full"
+                size="sm"
+                disabled={!!mailBlocker}
+                onClick={onSendPaidMail}
+              >
+                <Mail className="size-3.5" />
+                Gửi email đã thanh toán cho khách
+              </Button>
+              {mailBlocker ? (
+                <p className="text-center text-xs text-admin-muted">
+                  {mailBlocker}
+                </p>
+              ) : null}
+            </div>
           ) : null}
           {booking.status === "pending" ? (
             <Button

@@ -38,6 +38,10 @@ import { ResourceSelect } from "@/components/admin/resource-select";
 import { DateRangePicker, toApiDate } from "@/components/admin/date-picker";
 import { BookingDetailDialog } from "@/views/admin/bookings/booking-detail-sheet";
 import { BookingFormDialog } from "@/views/admin/bookings/booking-form";
+import {
+  BookingPaidMailDialog,
+  paidMailBlocker,
+} from "@/views/admin/bookings/booking-paid-mail-dialog";
 import { BookingPaymentDialog } from "@/views/admin/bookings/booking-payment-dialog";
 import { BookingTicketDialog } from "@/views/admin/bookings/booking-ticket-dialog";
 import {
@@ -104,6 +108,7 @@ export function BookingsSection() {
   const [creating, setCreating] = useState(false);
   const [collecting, setCollecting] = useState(null);
   const [ticketFor, setTicketFor] = useState(null);
+  const [mailFor, setMailFor] = useState(null);
   const [routeId, setRouteId] = useState(null);
   const [dateFrom, setDateFrom] = useState("");
   const [dateTo, setDateTo] = useState("");
@@ -454,6 +459,7 @@ export function BookingsSection() {
           setCollecting(viewing);
           setViewing(null);
         }}
+        onSendPaidMail={() => setMailFor(viewing)}
       />
       <BookingTicketDialog
         booking={ticketFor}
@@ -464,7 +470,16 @@ export function BookingsSection() {
         booking={collecting}
         open={!!collecting}
         onOpenChange={(open) => !open && setCollecting(null)}
-        onSaved={refreshAll}
+        onSaved={(updated, justPaid) => {
+          refreshAll();
+          if (justPaid && updated && !paidMailBlocker(updated)) {
+            setMailFor(updated);
+          }
+        }}
+      />
+      <BookingPaidMailDialog
+        booking={mailFor}
+        onClose={() => setMailFor(null)}
       />
       <BookingFormDialog
         open={!!editing}

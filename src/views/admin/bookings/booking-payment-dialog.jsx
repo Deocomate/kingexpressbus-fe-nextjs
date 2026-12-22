@@ -52,7 +52,10 @@ function digitsOnly(text) {
   return Number.isFinite(n) ? n : 0;
 }
 
-/** Edit whether a booking's money was collected, how, and how much. */
+/**
+ * Edit whether a booking's money was collected, how, and how much.
+ * `onSaved` gets the updated booking and whether it just became paid.
+ */
 export function BookingPaymentDialog({ booking, open, onOpenChange, onSaved }) {
   const [status, setStatus] = useState("unpaid");
   const [via, setVia] = useState("cash");
@@ -83,7 +86,7 @@ export function BookingPaymentDialog({ booking, open, onOpenChange, onSaved }) {
   async function handleSave() {
     setSaving(true);
     try {
-      await adminUpdateBookingPayment(booking.id, {
+      const result = await adminUpdateBookingPayment(booking.id, {
         payment_status: status,
         paid_amount: status === "paid" ? amount : null,
         paid_via: status === "paid" ? via : null,
@@ -91,7 +94,10 @@ export function BookingPaymentDialog({ booking, open, onOpenChange, onSaved }) {
       });
       toast.success("Đã cập nhật thanh toán");
       onOpenChange(false);
-      onSaved?.();
+      onSaved?.(
+        result.booking,
+        status === "paid" && booking.payment_status !== "paid",
+      );
     } catch (err) {
       toast.error(getErrorMessage(err, "Không thể cập nhật thanh toán."));
     } finally {
