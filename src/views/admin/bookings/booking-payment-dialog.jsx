@@ -15,6 +15,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { shortBookingCode } from "@/utils/booking-code";
 import { cn } from "@/utils/cn";
 
 const currency = new Intl.NumberFormat("vi-VN");
@@ -110,7 +111,7 @@ export function BookingPaymentDialog({ booking, open, onOpenChange, onSaved }) {
       <DialogContent size="sm">
         <DialogHeader>
           <DialogTitle>
-            Thu tiền · {booking.booking_code.slice(0, 4)}…
+            Thu tiền · {shortBookingCode(booking.booking_code)}
           </DialogTitle>
         </DialogHeader>
         <DialogBody className="space-y-4">

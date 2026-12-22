@@ -20,6 +20,7 @@ import {
 import { getErrorMessage } from "@/services/admin-api";
 import { Button } from "@/components/ui/button";
 import { HoverPopover } from "@/components/admin/hover-popover";
+import { shortBookingCode } from "@/utils/booking-code";
 import { cn } from "@/utils/cn";
 import { parseBookingNotes } from "@/utils/booking-notes";
 import { PAID_VIA_LABELS } from "@/views/admin/bookings/booking-payment-dialog";
@@ -46,8 +47,6 @@ const STATUS_META = {
     dot: "bg-admin-danger",
   },
 };
-
-const CODE_PREVIEW_LENGTH = 4;
 
 function useCopy(text) {
   const [copied, setCopied] = useState(false);
@@ -93,8 +92,7 @@ export function BookingCodeCell({ code }) {
     <HoverPopover
       trigger={
         <span className="whitespace-nowrap rounded-admin-sm bg-admin-bg px-2 py-1 font-mono text-sm font-semibold tracking-wider text-admin-ink">
-          {code.slice(0, CODE_PREVIEW_LENGTH)}
-          <span className="text-admin-muted-fg">…</span>
+          {shortBookingCode(code)}
         </span>
       }
     >
