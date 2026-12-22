@@ -161,6 +161,9 @@ export function PaymentSidebarNote({ initialPaid, verifying }) {
       {verifying
         ? t("online_payment_verifying_note")
         : t("online_payment_note")}
+      <p className="mt-2 font-medium text-amber-800">
+        {t("online_payment_domestic_note")}
+      </p>
     </div>
   );
 }

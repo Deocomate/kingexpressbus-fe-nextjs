@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ChevronDown, ExternalLink, MapPin } from "lucide-react";
 import { googleMapsSearchUrl } from "@/lib/seo";
 import { formatMoney } from "@/utils/client-format";
+import { isHanoi } from "@/utils/hanoi";
 
 /**
  * Route-page content below the trip list: facts, admin copy, stops with map
@@ -23,7 +24,7 @@ function distinctAddress(stop) {
  * @param {object} ctx
  */
 export function buildRouteFaq(t, ctx) {
-  const { name, origin, destination, route, duration, price, dateLabel, trips, pickups, hotline } =
+  const { name, origin, destination, route, duration, price, dateLabel, trips, pickups, dropoffs, hotline } =
     ctx;
   const items = [];
   if (price) {
@@ -65,6 +66,14 @@ export function buildRouteFaq(t, ctx) {
         }) + (route.available_hotel_pickup ? t("faq_hotel_pickup_a") : ""),
     });
   }
+  if (isHanoi(destination) && dropoffs.length > 0) {
+    items.push({
+      question: t("faq_hanoi_dropoff_q", { name }),
+      answer: t("faq_hanoi_dropoff_a", {
+        places: dropoffs.map((stop) => stop.name).join("; "),
+      }),
+    });
+  }
   items.push({
     question: t("faq_booking_q", { name }),
     answer:
@@ -103,7 +112,7 @@ export function RouteOverviewSection({ t, routeName, intro, facts, contentHtml }
   );
 }
 
-function StopList({ title, stops, mapLabel }) {
+function StopList({ title, stops, mapLabel, note }) {
   if (!stops.length) return null;
   return (
     <div>
@@ -140,11 +149,12 @@ function StopList({ title, stops, mapLabel }) {
           );
         })}
       </ul>
+      {note ? <p className="mt-3 text-sm font-medium text-amber-800">{note}</p> : null}
     </div>
   );
 }
 
-export function RouteStopsSection({ t, routeName, pickups, dropoffs }) {
+export function RouteStopsSection({ t, routeName, destination, pickups, dropoffs }) {
   if (!pickups.length && !dropoffs.length) return null;
   return (
     <section className="ksb-section border-t border-line">
@@ -153,7 +163,12 @@ export function RouteStopsSection({ t, routeName, pickups, dropoffs }) {
         <p className="mt-2 text-sm text-muted">{t("stops_hint")}</p>
         <div className="mt-6 grid gap-8 md:grid-cols-2">
           <StopList title={t("pickups_title")} stops={pickups} mapLabel={t("map_link")} />
-          <StopList title={t("dropoffs_title")} stops={dropoffs} mapLabel={t("map_link")} />
+          <StopList
+            title={t("dropoffs_title")}
+            stops={dropoffs}
+            mapLabel={t("map_link")}
+            note={isHanoi(destination) ? t("dropoffs_hanoi_note") : null}
+          />
         </div>
       </div>
     </section>

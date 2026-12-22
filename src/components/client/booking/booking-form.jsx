@@ -36,6 +36,7 @@ import {
   contactErrorFromApi,
   validateContact,
 } from "@/components/client/forms/contact-validation";
+import { isHanoi } from "@/utils/hanoi";
 
 // Customers only see "còn chỗ / hết chỗ", never the seat count.
 const MAX_TICKETS_PER_BOOKING = 10;
@@ -77,7 +78,10 @@ export function BookingForm({ trip, date, locale, webProfile }) {
   const [priceChanged, setPriceChanged] = useState(false);
 
   const [pickupStopId, setPickupStopId] = useState("");
-  const [dropoffStopId, setDropoffStopId] = useState("");
+  // A single drop-off (e.g. every trip to Hà Nội) is preselected.
+  const [dropoffStopId, setDropoffStopId] = useState(() =>
+    dropoffStops.length === 1 ? String(dropoffStops[0].stop_id) : "",
+  );
   const [hotelAddress, setHotelAddress] = useState("");
   const [stopSearch, setStopSearch] = useState("");
 
@@ -482,6 +486,13 @@ export function BookingForm({ trip, date, locale, webProfile }) {
                     }}
                   />
                 </div>
+                {isHanoi(trip.end_province_name) && dropoffStops.length > 0 && (
+                  <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800">
+                    {t("hanoi_dropoff_note", {
+                      places: dropoffStops.map((s) => s.name).join(", "),
+                    })}
+                  </p>
+                )}
               </fieldset>
             </section>
 
@@ -592,6 +603,7 @@ export function BookingForm({ trip, date, locale, webProfile }) {
                           key: "online_banking",
                           label: t("payment_online_label"),
                           description: t("payment_online_desc"),
+                          note: t("payment_online_domestic_note"),
                         }
                       : null,
                     {
@@ -629,6 +641,11 @@ export function BookingForm({ trip, date, locale, webProfile }) {
                             <span className="mt-0.5 block text-xs text-muted">
                               {method.description}
                             </span>
+                            {method.note && (
+                              <span className="mt-2 block text-xs font-medium text-amber-800">
+                                {method.note}
+                              </span>
+                            )}
                           </span>
                         </span>
                       </label>

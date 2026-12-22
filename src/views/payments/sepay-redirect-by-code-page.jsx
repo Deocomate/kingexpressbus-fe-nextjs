@@ -13,6 +13,9 @@ import messagesVi from "@/messages/vi.json";
 
 const t = messagesVi.client.booking.sepay;
 const POLL_MS = 4000;
+// The page itself is Vietnamese only, but this note is for foreign guests too.
+const DOMESTIC_NOTE_EN =
+  "The transfer QR code only works with Vietnamese bank accounts. If you use a foreign bank, please ask someone with a Vietnamese bank account (for example, your hotel receptionist) to pay for you.";
 
 const ERROR_MESSAGES = {
   "Booking not found": t.booking_not_found,
@@ -136,6 +139,12 @@ export default function SepayPaymentPage({ params }) {
         <p className="mt-2 text-center text-sm leading-relaxed text-muted">
           {t.instructions}
         </p>
+        <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-800">
+          <p className="font-medium">{t.domestic_note}</p>
+          <p className="mt-2" lang="en">
+            {DOMESTIC_NOTE_EN}
+          </p>
+        </div>
 
         <div className="mt-5 flex justify-center">
           {/* External VietQR image from SePay; next/image would need a remote pattern. */}

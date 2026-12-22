@@ -354,6 +354,7 @@ export default async function RouteShowPage({ params, searchParams }) {
     dateLabel,
     trips: tripSummary,
     pickups,
+    dropoffs,
     hotline: webProfile.hotline,
   });
   const seoDescription = tSeo("overview_intro", { name: route.name, origin, destination });
@@ -593,6 +594,7 @@ export default async function RouteShowPage({ params, searchParams }) {
       <RouteStopsSection
         t={tSeo}
         routeName={route.name}
+        destination={destination}
         pickups={pickups}
         dropoffs={dropoffs}
       />
