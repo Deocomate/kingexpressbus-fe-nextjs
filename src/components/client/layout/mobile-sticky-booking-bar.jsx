@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 
 /**
  * Mobile sticky booking bar on the route detail page.
- * Hidden while `#availabilities` is on screen.
+ * Hidden while any part of `#availabilities` is on screen.
  */
 export function MobileStickyBookingBar({ lowestPrice, locale }) {
   const t = useTranslations("client.route_show");
@@ -16,9 +16,6 @@ export function MobileStickyBookingBar({ lowestPrice, locale }) {
     const observer = new IntersectionObserver(
       ([entry]) => {
         setVisible(!entry.isIntersecting);
-      },
-      {
-        threshold: 0.3,
       },
     );
     observer.observe(target);

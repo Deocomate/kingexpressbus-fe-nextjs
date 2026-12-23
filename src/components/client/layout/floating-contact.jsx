@@ -4,7 +4,8 @@ import { WhatsAppIcon } from "@/components/client/ui/contact-number";
 import { telHref, whatsappHref } from "@/utils/contact-numbers";
 
 /**
- * Floating contact affordances (WhatsApp / Zalo / hotline). Presentational only.
+ * Contact rail in the right margin, only where that margin is wide enough. On
+ * narrower screens it would cover prices and buttons; the header has the links.
  */
 export async function FloatingContact({ locale, webProfile }) {
   const t = await getTranslations({
@@ -12,7 +13,7 @@ export async function FloatingContact({ locale, webProfile }) {
     namespace: "client.nav",
   });
   return (
-    <div className="ksb-floating-contact fixed bottom-6 right-0 hidden flex-col divide-y divide-white/20 md:flex">
+    <div className="ksb-floating-contact fixed bottom-6 right-0 hidden flex-col divide-y divide-white/20 min-[1420px]:flex">
       {webProfile.whatsapp && (
         <a
           href={whatsappHref(webProfile.whatsapp)}

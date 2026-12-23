@@ -85,7 +85,7 @@ export function RouteBoard({
       ) : null}
       </div>
       <div className="relative hidden lg:block">
-        <div className="sticky top-28 h-[min(100%,calc(100vh-9rem))]">
+        <div className="sticky top-24 h-[min(100%,calc(100vh-8rem))]">
           <Image
             key={active.id}
             src={routeThumbnail(active)}

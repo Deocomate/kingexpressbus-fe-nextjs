@@ -37,7 +37,9 @@
       "routes": "Routes",
       "companies": "Operators",
       "about": "About",
-      "contact": "Contact"
+      "contact": "Contact",
+      "call_24_7": "Call 24/7",
+      "all_routes": "All {count} routes"
     },
     "layout": {
       "profile": "My profile",
@@ -88,11 +90,11 @@
       "destination_label": "Destination",
       "destination_placeholder": "Select drop-off point",
       "departure_icon_alt": "Departure date",
-      "departure_label": "Departure date",
+      "departure_label": "Departure",
       "date_placeholder": "Select a date",
-      "add_return": "Add return date",
+      "add_return": "Add return",
       "return_icon_alt": "Return date",
-      "return_label": "Return date",
+      "return_label": "Return",
       "remove_return_aria": "Remove return date",
       "submit": "Find routes",
       "no_results": "No matching locations found.",
@@ -105,7 +107,8 @@
         "province": "Province/City",
         "district": "District",
         "stop": "Pickup/Drop-off point"
-      }
+      },
+      "change": "Change"
     },
     "home": {
       "meta": {
@@ -227,7 +230,7 @@
       "hero_trip_count": ":count trips/day",
       "price_from": "From {price}",
       "price_contact": "Contact for price",
-      "search_submit_label": "Change & Find Again",
+      "search_submit_label": "Search again",
       "trust": {
         "safe_booking": "Safe Booking",
         "support_247": "24/7 Support",
@@ -236,8 +239,7 @@
       },
       "results_title": "Available Trips",
       "quick_filters": {
-        "label": "Quick filters:",
-        "has_seats": "Available",
+        "has_seats": "Only trips with seats",
         "clear_all": "Clear"
       },
       "mobile_bar": {
@@ -245,18 +247,12 @@
         "view_trips": "View Trips"
       },
       "filters": {
-        "mobile_button": "Filter",
-        "mobile_title": "Filter and sort",
-        "sort_title": "Sort by",
-        "sort_recommended": "Recommended",
-        "sort_earliest": "Earliest Departure",
-        "sort_latest": "Latest Departure",
-        "sort_price_low": "Price: Low to High",
-        "sort_price_high": "Price: High to Low",
-        "sort_seats": "Available First",
-        "price_title": "Ticket Price",
-        "price_from": "From",
-        "price_to": "To",
+        "sort_title": "Sort",
+        "sort_recommended": "Default order",
+        "sort_earliest": "Earliest first",
+        "sort_latest": "Latest first",
+        "sort_price_low": "Lowest price",
+        "sort_price_high": "Highest price",
         "price_range_note": "Reference price range:",
         "time_range_title": "Time Range",
         "time_range_early_morning": "Early 5–8 am",
@@ -265,11 +261,13 @@
         "time_range_evening": "Evening 5–9 pm",
         "time_range_night": "Night 9 pm–5 am",
         "services_title": "Amenities",
-        "bus_type_title": "Bus Type",
+        "bus_type_title": "Bus type",
         "pickup_title": "Pickup Points",
         "dropoff_title": "Drop-off Points",
-        "apply_button": "Apply Filters",
-        "active": "active"
+        "title": "Filters",
+        "showing": "{shown} of {total} trips",
+        "show_count": "Show {count} trips",
+        "price_max": "Top price"
       },
       "trip_card": {
         "trip_code": "Trip Code",
@@ -295,13 +293,13 @@
         "details_button": "View Details"
       },
       "no_trips": {
-        "title": "No suitable trips found",
-        "description": "Please change the departure date or adjust the filters to see more options.",
-        "research_button": "Search Again",
+        "title": "No trips on this day",
+        "description": "Pick another day above to see trips.",
         "clear_filters_button": "Clear Filters",
         "suggestion_title": "Suggestions",
         "suggestion_1": "Try selecting a different date to find more trips",
-        "suggestion_2": "Contact our hotline for booking assistance"
+        "suggestion_2": "Contact our hotline for booking assistance",
+        "filtered_title": "No trips match these filters"
       },
       "return_section": {
         "badge": "Return",

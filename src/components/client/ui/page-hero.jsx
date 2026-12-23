@@ -5,6 +5,7 @@ import { Breadcrumbs } from "@/components/client/ui/breadcrumbs";
 /**
  * Page opener: a flat yellow field with the title, and the photo beside it
  * rather than under it. `children` (the search bar) straddles the lower edge.
+ * With a search bar, phones skip the photo so the form is on the first screen.
  * `aside` sits next to the title, e.g. a km stone.
  */
 export function PageHero({
@@ -24,7 +25,7 @@ export function PageHero({
           <div
             className={cn(
               "relative lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[44%]",
-              size === "lg" ? "h-52 sm:h-72" : "hidden lg:block",
+              size === "lg" && !children ? "h-52 sm:h-72" : "hidden lg:block",
             )}
           >
             <Image
@@ -32,7 +33,7 @@ export function PageHero({
               alt={imageAlt}
               fill
               priority
-              sizes="(min-width: 1024px) 44vw, 100vw"
+              sizes={size === "lg" && !children ? "(min-width: 1024px) 44vw, 100vw" : "(min-width: 1024px) 44vw, 1px"}
               className="object-cover"
             />
           </div>
@@ -42,18 +43,23 @@ export function PageHero({
             className={cn(
               image && "lg:w-[56%] lg:pr-10",
               size === "lg"
-                ? "py-8 lg:flex lg:min-h-[27rem] lg:flex-col lg:justify-center lg:py-14"
-                : "py-8 md:py-12",
-              children && "pb-10 lg:pb-16",
+                ? "py-6 lg:flex lg:min-h-[27rem] lg:flex-col lg:justify-center lg:py-14"
+                : "py-6 md:py-12",
+              children && "pb-6 lg:pb-16",
             )}
           >
             {breadcrumbs?.length ? (
-              <Breadcrumbs items={breadcrumbs} className="mb-4" />
+              <Breadcrumbs items={breadcrumbs} className="mb-3 lg:mb-4" />
             ) : null}
             <div className="flex items-center gap-5 md:gap-7">
               {aside}
               <div className="min-w-0">
-                <h1 className={size === "lg" ? "ksb-heading-xl" : "ksb-heading-lg"}>
+                <h1
+                  className={cn(
+                    size === "lg" ? "ksb-heading-xl" : "ksb-heading-lg",
+                    children && "max-sm:text-[1.875rem] max-sm:leading-[1.08]",
+                  )}
+                >
                   {title}
                 </h1>
                 {description ? (

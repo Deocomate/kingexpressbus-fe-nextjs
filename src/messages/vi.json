@@ -34,10 +34,12 @@
       "aria_mobile": "Điều hướng di động",
       "search_bus": "Tìm kiếm xe",
       "home": "Trang chủ",
-      "routes": "Tuyến đường",
+      "routes": "Tuyến xe",
       "companies": "Nhà xe",
       "about": "Giới thiệu",
-      "contact": "Liên hệ"
+      "contact": "Liên hệ",
+      "call_24_7": "Gọi 24/7",
+      "all_routes": "Tất cả {count} tuyến"
     },
     "layout": {
       "profile": "Trang cá nhân",
@@ -105,7 +107,8 @@
         "province": "Tỉnh/Thành phố",
         "district": "Quận/Huyện",
         "stop": "Điểm đón/trả"
-      }
+      },
+      "change": "Đổi"
     },
     "home": {
       "meta": {
@@ -227,7 +230,7 @@
       "hero_trip_count": ":count chuyến/ngày",
       "price_from": "Giá từ {price}",
       "price_contact": "Giá liên hệ",
-      "search_submit_label": "Đổi và tìm lại",
+      "search_submit_label": "Tìm lại",
       "trust": {
         "safe_booking": "Đặt vé an toàn",
         "support_247": "Hỗ trợ 24/7",
@@ -236,8 +239,7 @@
       },
       "results_title": "Chuyến xe đang mở bán",
       "quick_filters": {
-        "label": "Lọc nhanh:",
-        "has_seats": "Còn chỗ",
+        "has_seats": "Chỉ chuyến còn chỗ",
         "clear_all": "Xóa lọc"
       },
       "mobile_bar": {
@@ -245,18 +247,12 @@
         "view_trips": "Xem chuyến"
       },
       "filters": {
-        "mobile_button": "Lọc",
-        "mobile_title": "Lọc và sắp xếp",
         "sort_title": "Sắp xếp",
         "sort_recommended": "Mặc định",
-        "sort_earliest": "Giờ khởi hành sớm nhất",
-        "sort_latest": "Giờ khởi hành muộn nhất",
-        "sort_price_low": "Giá thấp đến cao",
-        "sort_price_high": "Giá cao đến thấp",
-        "sort_seats": "Còn chỗ trước",
-        "price_title": "Giá vé",
-        "price_from": "Từ",
-        "price_to": "Đến",
+        "sort_earliest": "Giờ đi sớm nhất",
+        "sort_latest": "Giờ đi muộn nhất",
+        "sort_price_low": "Giá thấp nhất",
+        "sort_price_high": "Giá cao nhất",
         "price_range_note": "Khoảng giá tham khảo:",
         "time_range_title": "Khung giờ",
         "time_range_early_morning": "Sáng sớm 5–8h",
@@ -265,11 +261,13 @@
         "time_range_evening": "Tối 17–21h",
         "time_range_night": "Đêm 21–5h",
         "services_title": "Tiện ích",
-        "bus_type_title": "Dòng xe",
+        "bus_type_title": "Loại xe",
         "pickup_title": "Điểm đón",
         "dropoff_title": "Điểm trả",
-        "apply_button": "Áp dụng lọc",
-        "active": "đang lọc"
+        "title": "Bộ lọc",
+        "showing": "{shown} trên {total} chuyến",
+        "show_count": "Xem {count} chuyến",
+        "price_max": "Giá tối đa"
       },
       "trip_card": {
         "trip_code": "Mã chuyến",
@@ -295,13 +293,13 @@
         "details_button": "Xem chi tiết"
       },
       "no_trips": {
-        "title": "Không tìm thấy chuyến xe phù hợp",
-        "description": "Vui lòng thay đổi ngày khởi hành hoặc điều chỉnh bộ lọc để xem thêm tùy chọn.",
-        "research_button": "Tìm kiếm lại",
+        "title": "Ngày này chưa có chuyến",
+        "description": "Chọn ngày khác ở trên để xem chuyến.",
         "clear_filters_button": "Xóa bộ lọc",
         "suggestion_title": "Gợi ý",
         "suggestion_1": "Thử chọn ngày khác để tìm thêm chuyến xe",
-        "suggestion_2": "Liên hệ hotline để được hỗ trợ đặt vé"
+        "suggestion_2": "Liên hệ hotline để được hỗ trợ đặt vé",
+        "filtered_title": "Không có chuyến nào khớp bộ lọc"
       },
       "return_section": {
         "badge": "Chiều về",
@@ -647,7 +645,7 @@
     "menu": {
       "home": "Trang chủ",
       "about": "Giới thiệu",
-      "routes": "Các tuyến đường",
+      "routes": "Tuyến xe",
       "hot_routes": "Tuyến phổ biến",
       "contact": "Liên hệ"
     },

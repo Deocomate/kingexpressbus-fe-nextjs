@@ -31,6 +31,7 @@ export function LocationField({
   open,
   onToggle,
   labels,
+  className,
 }) {
   const [query, setQuery] = useState("");
   const searchRef = useRef(null);
@@ -58,13 +59,13 @@ export function LocationField({
   }
 
   return (
-    <div className={cn("relative", open && "ksb-search-bar__field--open")}>
+    <div className={cn("relative min-w-0", open && "ksb-search-bar__field--open", className)}>
       <button
         type="button"
         onClick={onToggle}
         aria-haspopup="listbox"
         aria-expanded={open}
-        className={cn("ksb-search-field", kind === "destination" && "lg:pl-9", open && "ksb-search-field--active")}
+        className={cn("ksb-search-field", open && "ksb-search-field--active")}
       >
         <span
           className={cn(
@@ -116,7 +117,7 @@ export function LocationField({
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder={labels.field}
-                  className="ksb-form-control h-11 min-h-11 w-full pl-9 pr-3 text-sm"
+                  className="ksb-form-control h-11 min-h-11 w-full pl-9 pr-3"
                 />
               </label>
             </div>

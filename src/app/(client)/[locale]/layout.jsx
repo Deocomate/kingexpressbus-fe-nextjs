@@ -16,29 +16,27 @@ import {
 } from "@/lib/seo";
 
 /**
- * The header nav is
- * `staticPrefix (Trang chủ, Giới thiệu, Tuyến đường) + dynamicItems (DB menu
- * tree from /public/menus) + staticSuffix (Liên hệ)` — not the dynamic tree
- * alone. Static ids are negative to avoid colliding with real DB menu ids.
+ * Header menu: fixed pages around the DB menu tree from /public/menus. The DB
+ * group that only holds routes becomes the dropdown of the fixed "routes" item,
+ * so the bar never shows two entries for the same thing. Static ids are
+ * negative to avoid colliding with real DB menu ids.
  */
-function buildMainMenu(dynamicItems, t) {
-  const staticItem = (id, name, url) => ({
-    id,
-    name,
-    url,
-    parent_id: null,
-    priority: 0,
-    type: "custom_link",
-    related_id: null,
-    children: [],
-  });
-  const staticPrefix = [
+function buildMainMenu(dynamicItems, t, routes) {
+  const staticItem = (id, name, url, extra) => ({ id, name, url, children: [], ...extra });
+  const isRouteGroup = (item) =>
+    item.children.length > 0 && item.children.every((child) => child.type === "route");
+  const priceBySlug = new Map(routes.map((route) => [route.slug, route.price_default]));
+  const routeLinks = dynamicItems
+    .filter(isRouteGroup)
+    .flatMap((group) => group.children)
+    .map((child) => ({ ...child, price: priceBySlug.get(child.url.split("/").pop()) }));
+  return [
     staticItem(-1, t("home"), "/"),
+    staticItem(-3, t("routes"), "/tuyen-duong", { children: routeLinks, count: routes.length }),
+    ...dynamicItems.filter((item) => !isRouteGroup(item)),
     staticItem(-2, t("about"), "/gioi-thieu"),
-    staticItem(-3, t("routes"), "/tuyen-duong"),
+    staticItem(-4, t("contact"), "/lien-he"),
   ];
-  const staticSuffix = [staticItem(-4, t("contact"), "/lien-he")];
-  return [...staticPrefix, ...dynamicItems, ...staticSuffix];
 }
 
 export const viewport = rootViewport;
@@ -87,7 +85,7 @@ export default async function ClientLocaleLayout({ children, params }) {
     getTranslations({ locale, namespace: "client.menu" }),
     listRoutes().catch(() => []),
   ]);
-  const mainMenu = buildMainMenu(menus, tMenu);
+  const mainMenu = buildMainMenu(menus, tMenu, routes);
   const brandTitle = webProfile.title || "King Express Bus";
   const brandLogo =
     webProfile.logo_url || "/assets/client/images/web-information/logo.jpg";

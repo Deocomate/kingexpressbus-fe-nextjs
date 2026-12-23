@@ -26,9 +26,9 @@ export async function TripRowCard({ trip, locale, date }) {
   return (
     <article
       id={`trip-card-${trip.trip_id}`}
-      className="ksb-trip-row grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-4 md:grid-cols-[9rem_minmax(0,1fr)_auto] lg:grid-cols-[9rem_15rem_minmax(0,1fr)_auto_11rem] lg:gap-x-10"
+      className="ksb-trip-row grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 sm:gap-x-6 md:grid-cols-[9rem_minmax(0,1fr)_auto] xl:grid-cols-[8.5rem_13rem_minmax(0,1fr)_auto_auto]"
     >
-      <div className="relative hidden aspect-[3/2] overflow-hidden bg-panel md:row-span-2 md:block lg:row-span-1">
+      <div className="relative hidden aspect-[3/2] overflow-hidden bg-panel md:row-span-2 md:block xl:row-span-1">
         <Image
           src={primaryBusImage(trip)}
           alt=""
@@ -39,15 +39,15 @@ export async function TripRowCard({ trip, locale, date }) {
       </div>
 
       <div>
-        <p className="ksb-time flex items-center gap-3 text-4xl leading-none">
+        <p className="ksb-time flex items-center gap-2.5 text-4xl leading-none max-[359px]:gap-1.5 max-[359px]:text-[1.75rem]">
           {String(trip.start_time).slice(0, 5)}
-          <span className="h-0.5 w-6 bg-ink sm:w-10" aria-hidden="true" />
+          <span className="h-0.5 w-4 shrink-0 bg-ink sm:w-6" aria-hidden="true" />
           {String(trip.end_time).slice(0, 5)}
         </p>
         <p className="mt-1.5 text-muted">{duration}</p>
       </div>
 
-      <div className="order-3 col-span-2 min-w-0 md:order-none md:col-span-1 md:col-start-2 lg:col-start-auto">
+      <div className="order-3 min-w-0 md:order-none md:col-start-2 xl:col-start-auto">
         <h3 className="flex items-center gap-2 font-sans text-lg font-semibold">
           {trip.bus_name}
           {services.length > 0 ? (
@@ -57,8 +57,8 @@ export async function TripRowCard({ trip, locale, date }) {
         <TripDetailModal trip={trip} date={date} locale={locale} hasSeats={hasSeats} />
       </div>
 
-      <div className="text-right md:col-start-3 md:row-start-1 lg:col-start-auto lg:row-start-auto">
-        <p className="ksb-price text-3xl leading-none">
+      <div className="text-right md:col-start-3 md:row-start-1 xl:col-start-auto xl:row-start-auto">
+        <p className="ksb-price text-3xl leading-none max-[359px]:text-2xl">
           {formatMoney(trip.effective_price ?? trip.price, locale)}
         </p>
         {trip.has_surcharge ? (
@@ -66,13 +66,13 @@ export async function TripRowCard({ trip, locale, date }) {
         ) : null}
       </div>
 
-      <div className="order-4 col-span-2 md:order-none md:col-span-1">
+      <div className="order-4 md:order-none">
         {hasSeats ? (
-          <Link href={bookingHref} className="ksb-btn-primary w-full">
+          <Link href={bookingHref} className="ksb-btn-primary w-full px-5">
             {t("trip_card.book_button")}
           </Link>
         ) : (
-          <span className="inline-flex min-h-[48px] w-full items-center justify-center bg-panel font-semibold text-muted">
+          <span className="inline-flex min-h-[48px] w-full items-center justify-center bg-panel px-4 font-semibold text-muted">
             {isOffDay ? t("trip_card.off_day_button") : t("trip_card.sold_out_button")}
           </span>
         )}

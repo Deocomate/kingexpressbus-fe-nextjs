@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { cn } from "@/utils/cn";
 
-const DAYS_SHOWN = 7;
+const DAYS_SHOWN = 14;
+// Two at most, so the chosen day is on screen on the narrowest phone.
+const DAYS_BEFORE = 2;
 
 function addDays(iso, days) {
   const [y, m, d] = iso.split("-").map(Number);
@@ -11,11 +13,11 @@ function addDays(iso, days) {
 
 /**
  * Horizontal day picker under the route hero: one tap switches the search
- * date without reopening the calendar. Starts up to 3 days before the
+ * date without reopening the calendar. Starts up to two days before the
  * selected date but never before today.
  */
 export function DateStrip({ selectedDate, today, locale, hrefFor }) {
-  const offset = Math.min(3, daysBetween(today, selectedDate));
+  const offset = Math.min(DAYS_BEFORE, daysBetween(today, selectedDate));
   const start = addDays(selectedDate, -Math.max(0, offset));
   const intlLocale = locale === "en" ? "en-US" : "vi-VN";
   const weekday = new Intl.DateTimeFormat(intlLocale, {

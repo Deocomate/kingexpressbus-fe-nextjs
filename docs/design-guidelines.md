@@ -23,6 +23,8 @@ Quy tắc cho mọi trang khách hàng:
 - **Không giấu điều quan trọng.** Giá, hạn thanh toán, điều kiện đổi/hủy, lỗi form và
   trạng thái chỗ luôn nằm sẵn trên trang.
 - Không số liệu, đánh giá hay cam kết không có nguồn.
+- Không để nút nổi đè lên giá hoặc nút đặt vé ở bất kỳ cỡ màn hình nào (320 đến 1440px).
+- Trên điện thoại, thanh tìm chuyến nằm ở màn hình đầu, trước mọi ảnh.
 - Không gradient trang trí, blur, bóng đổ (trừ menu nổi), viên thuốc, ô icon.
 
 ### 1.1. Màu
@@ -67,6 +69,8 @@ Không dùng `slate-*`, `amber-*`, `emerald-*`... thô trong client.
 | `ui/InfoTip` | `<InfoTip label>chi tiết phụ</InfoTip>` |
 | `ui/FaqList`, `ui/Disclosure` | Hỏi đáp, danh sách mở tại chỗ |
 | `ui/MediaCard`, `ui/Filmstrip` | Hàng khách sạn/tour, dải ảnh |
+| `search/SearchBar` | Tìm chuyến. Nút đổi chiều có ô riêng, không đè lên ô nhập. `collapsible`: trên điện thoại thu thành một dòng |
+| `search/TripBrowser` + `utils/trip-filters.js` | Danh sách chuyến kèm bộ lọc tức thì, lưu trên URL. Máy tính: cột bên trái luôn hiện; điện thoại: thanh dính + bảng trượt lên |
 | `booking/StopMap` + `utils/stop-map.js` | Bản đồ theo điểm đón/trả |
 
 ### 2.1. Bản đồ điểm đón/trả

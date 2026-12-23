@@ -10,8 +10,7 @@ import {
 } from "@/components/client/search/location-field";
 import { listRoutes } from "@/services/booking-api";
 import { localePath, CLIENT_ROUTES } from "@/services/client-routes";
-import { todayIso } from "@/utils/client-format";
-import { cn } from "@/utils/cn";
+import { formatIsoDate, todayIso } from "@/utils/client-format";
 
 function findLocation(locations, id) {
   if (id == null || id === "") return null;
@@ -23,6 +22,9 @@ function findLocation(locations, id) {
 /**
  * Trip search card: origin ⇄ destination, departure date, optional return
  * date. Resolves the matching route and navigates to its detail page.
+ *
+ * `collapsible`: on phones start as one summary row that opens the form, for
+ * pages where the results matter more than searching again.
  */
 export function SearchBar({
   locale,
@@ -32,6 +34,7 @@ export function SearchBar({
   initialDestinationId,
   initialDate,
   initialReturnDate,
+  collapsible = false,
 }) {
   const t = useTranslations("client.search");
   const router = useRouter();
@@ -63,6 +66,7 @@ export function SearchBar({
   const [activeDropdown, setActiveDropdown] = useState(null);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [expanded, setExpanded] = useState(!collapsible);
   const rootRef = useRef(null);
 
   // Keep fields in sync when the parent route/search context changes
@@ -178,13 +182,27 @@ export function SearchBar({
 
   return (
     <div ref={rootRef} className="ksb-search-bar">
+      {!expanded ? (
+        <button
+          type="button"
+          onClick={() => setExpanded(true)}
+          aria-expanded="false"
+          className="flex min-h-14 w-full items-center gap-3 border-2 border-ink bg-surface px-4 text-left lg:hidden"
+        >
+          <Search className="h-5 w-5 shrink-0" aria-hidden="true" />
+          <span className="min-w-0 flex-1 truncate font-display text-xl font-bold">
+            {origin?.name} - {destination?.name}, {formatIsoDate(departureDate).slice(0, 5)}
+          </span>
+          <span className="ksb-link shrink-0">{t("change")}</span>
+        </button>
+      ) : null}
       <form
         onSubmit={handleSubmit}
-        className="border-2 border-ink bg-surface text-ink"
+        className={`border-2 border-ink bg-surface text-ink ${expanded ? "" : "max-lg:hidden"}`}
       >
-        <div className="grid divide-y divide-line lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.8fr)_minmax(0,0.8fr)_auto] lg:divide-x lg:divide-y-0">
-          {/* Origin ⇄ destination share one wrapper so the swap button can sit between them. */}
-          <div className="relative grid divide-y divide-line lg:col-span-2 lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+        <div className="grid divide-y divide-line lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_auto] lg:divide-x lg:divide-y-0">
+          {/* The swap button has its own cell, so it never covers a field. */}
+          <div className="grid grid-cols-[minmax(0,1fr)_3.5rem] lg:grid-cols-[minmax(0,1fr)_3.5rem_minmax(0,1fr)]">
             <LocationField
               kind="origin"
               locations={locations}
@@ -194,19 +212,17 @@ export function SearchBar({
               onSelect={(item) => selectLocation("origin", item)}
               labels={fieldLabels("origin")}
             />
-            <button
-              type="button"
-              onClick={swapLocations}
-              aria-label={t("swap_aria")}
-              className={cn(
-                "absolute right-4 top-1/2 z-[1] inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border-2 border-ink bg-surface text-ink transition-colors hover:bg-brand-500",
-                "lg:left-1/2 lg:right-auto lg:-translate-x-1/2",
-                activeDropdown && "lg:hidden",
-              )}
-            >
-              <ArrowUpDown className="h-4 w-4 lg:hidden" aria-hidden="true" />
-              <ArrowLeftRight className="hidden h-4 w-4 lg:block" aria-hidden="true" />
-            </button>
+            <div className="row-span-2 flex items-center justify-center border-l border-line lg:row-span-1 lg:border-x">
+              <button
+                type="button"
+                onClick={swapLocations}
+                aria-label={t("swap_aria")}
+                className="inline-flex h-full w-full items-center justify-center text-ink transition-colors hover:bg-brand-100"
+              >
+                <ArrowUpDown className="h-5 w-5 lg:hidden" aria-hidden="true" />
+                <ArrowLeftRight className="hidden h-5 w-5 lg:block" aria-hidden="true" />
+              </button>
+            </div>
             <LocationField
               kind="destination"
               locations={locations}
@@ -215,10 +231,11 @@ export function SearchBar({
               onToggle={() => toggleDropdown("destination")}
               onSelect={(item) => selectLocation("destination", item)}
               labels={fieldLabels("destination")}
+              className="border-t border-line lg:border-t-0"
             />
           </div>
 
-          <div className="grid grid-cols-2 divide-x divide-line lg:col-span-2">
+          <div className="grid grid-cols-2 divide-x divide-line">
             <ClientDatePicker
               label={t("departure_label")}
               value={departureDate}
@@ -227,10 +244,9 @@ export function SearchBar({
               locale={locale}
               placeholder={t("date_placeholder")}
               variant="search"
-              className="h-[4.5rem]"
             />
             {showReturn ? (
-              <div className="relative">
+              <div className="relative [&_.ksb-search-field]:pr-11">
                 <ClientDatePicker
                   label={t("return_label")}
                   value={returnDate}
@@ -242,12 +258,11 @@ export function SearchBar({
                   locale={locale}
                   placeholder={t("date_placeholder")}
                   variant="search"
-                  className="h-[4.5rem]"
-                />
+                    />
                 <button
                   type="button"
                   onClick={removeReturnDate}
-                  className="absolute right-2 top-1/2 inline-flex size-8 -translate-y-1/2 items-center justify-center text-muted transition-colors hover:text-danger"
+                  className="absolute right-0 top-0 inline-flex h-full w-11 items-center justify-center text-muted transition-colors hover:text-danger"
                   aria-label={t("remove_return_aria")}
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
@@ -257,7 +272,7 @@ export function SearchBar({
               <button
                 type="button"
                 onClick={() => setShowReturn(true)}
-                className="flex h-[4.5rem] w-full items-center justify-center gap-2 font-medium text-muted transition-colors hover:bg-brand-50 hover:text-ink"
+                className="flex h-16 w-full items-center justify-center gap-2 px-2 font-medium lg:h-[4.5rem] text-muted transition-colors hover:bg-brand-50 hover:text-ink"
               >
                 <Plus className="h-4 w-4" aria-hidden="true" />
                 <span className="truncate">{t("add_return")}</span>
@@ -268,7 +283,7 @@ export function SearchBar({
           <button
             type="submit"
             disabled={loading}
-            className="ksb-btn-primary h-16 w-full rounded-none px-8 text-lg lg:h-[4.5rem] lg:w-auto"
+            className="ksb-btn-primary h-14 w-full rounded-none px-6 text-lg xl:px-8 lg:h-[4.5rem] lg:w-auto"
           >
             {loading ? (
               <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
