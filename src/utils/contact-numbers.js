@@ -62,3 +62,10 @@ export function getContactNumbers(profile) {
     },
   ].filter(Boolean);
 }
+
+/** "+84924300366" as people read it: 0924 300 366 at home, +84 924 300 366 abroad. */
+export function readablePhone(raw, locale) {
+  const match = /^(?:\+?84|0)(\d{3})(\d{3})(\d{3})$/.exec(String(raw).replace(/[^\d+]/g, ""));
+  if (!match) return raw;
+  return `${locale === "vi" ? "0" : "+84 "}${match.slice(1).join(" ")}`;
+}

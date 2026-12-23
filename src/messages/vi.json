@@ -610,7 +610,8 @@
         "description": "Thông tin dịch vụ khách hàng, tổng đài và hệ thống văn phòng của King Express Bus."
       },
       "hero": {
-        "title": "Liên hệ"
+        "title": "Liên hệ",
+        "hours": "Có người nghe máy 24/7, kể cả cuối tuần, ngày lễ và Tết."
       },
       "channels": {
         "care": "Chăm sóc khách hàng",
@@ -618,11 +619,7 @@
         "facebook": "Facebook",
         "zalo": "Zalo"
       },
-      "offices_title": "Văn phòng",
-      "hours": {
-        "note": "Kể cả cuối tuần, ngày lễ và Tết.",
-        "title": "Giờ tổng đài"
-      },
+      "offices_title": "Văn phòng và điểm đón",
       "faq_items": [
         {
           "question": "Làm sao để kiểm tra tình trạng đặt vé?",
@@ -643,7 +640,10 @@
       ],
       "view_map": "Xem bản đồ",
       "faq_title": "Câu hỏi thường gặp",
-      "map_title": "Bản đồ văn phòng King Express Bus"
+      "map_title": "Bản đồ văn phòng King Express Bus",
+      "main_office": "Văn phòng chính",
+      "directions": "Chỉ đường",
+      "approx": "Vị trí gần đúng"
     },
     "menu": {
       "home": "Trang chủ",

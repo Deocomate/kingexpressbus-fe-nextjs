@@ -46,7 +46,7 @@ const VERIFIED = {
   "tuan chau harbor": { query: "Tuần Châu, Hạ Long, Quảng Ninh", approx: true },
 };
 
-function stopKey(name) {
+export function stopKey(name) {
   return String(name ?? "")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")

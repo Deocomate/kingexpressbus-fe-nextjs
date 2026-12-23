@@ -26,7 +26,7 @@ import {
 } from "@/services/client-routes";
 import { formatMoney } from "@/utils/client-format";
 import { cn } from "@/utils/cn";
-import { getContactNumbers } from "@/utils/contact-numbers";
+import { getContactNumbers, readablePhone } from "@/utils/contact-numbers";
 
 const LANGUAGE_FLAGS = {
   vi: "/assets/client/icons/vn-flag.svg",
@@ -35,13 +35,6 @@ const LANGUAGE_FLAGS = {
 
 function initialOf(name) {
   return (name || "?").slice(0, 1).toUpperCase();
-}
-
-/** "+84924300366" as people read it: 0924 300 366 at home, +84 924 300 366 abroad. */
-function readablePhone(raw, locale) {
-  const match = /^(?:\+?84|0)(\d{3})(\d{3})(\d{3})$/.exec(String(raw).replace(/[^\d+]/g, ""));
-  if (!match) return raw;
-  return `${locale === "vi" ? "0" : "+84 "}${match.slice(1).join(" ")}`;
 }
 
 /**

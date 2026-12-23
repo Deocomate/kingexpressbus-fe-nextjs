@@ -610,7 +610,8 @@
         "description": "Customer service information, hotline, and office system of King Express Bus."
       },
       "hero": {
-        "title": "Contact us"
+        "title": "Contact us",
+        "hours": "Someone answers 24/7, including weekends, public holidays and Tet."
       },
       "channels": {
         "care": "Customer care",
@@ -618,11 +619,7 @@
         "facebook": "Facebook",
         "zalo": "Zalo"
       },
-      "offices_title": "Offices",
-      "hours": {
-        "note": "Including weekends, public holidays and Tet.",
-        "title": "Phone hours"
-      },
+      "offices_title": "Offices and pickup points",
       "faq_items": [
         {
           "question": "How can I check my booking status?",
@@ -643,7 +640,10 @@
       ],
       "view_map": "View on map",
       "faq_title": "Common questions",
-      "map_title": "Map of the King Express Bus office"
+      "map_title": "Map of the King Express Bus office",
+      "main_office": "Main office",
+      "directions": "Directions",
+      "approx": "Approximate location"
     },
     "menu": {
       "home": "Home",
