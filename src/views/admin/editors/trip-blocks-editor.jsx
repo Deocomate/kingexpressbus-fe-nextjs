@@ -16,6 +16,7 @@ import {
   Dialog,
   DialogBody,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
@@ -27,28 +28,49 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useConfirmDialog } from "@/components/admin/confirm-dialog";
+import { formatIsoDate } from "@/utils/client-format";
 
 const BLOCK_TYPES = [
   { value: "off_day", label: "Nghỉ ngày" },
   { value: "sold_out", label: "Hết chỗ" },
 ];
 
+function formatRange({ start_date: start, end_date: end }) {
+  return start === end
+    ? formatIsoDate(start)
+    : `${formatIsoDate(start)} → ${formatIsoDate(end)}`;
+}
+
+/**
+ * Closed dates of one trip or, with `tripId` null, of every trip at once.
+ * A trip's list also shows the all-trip blocks, read-only, so nobody wonders
+ * why it is closed.
+ */
 export function TripBlocksEditor({ tripId, open, onOpenChange }) {
+  const allTrips = tripId == null;
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(false);
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
-  const [blockType, setBlockType] = useState("off_day");
+  const [blockType, setBlockType] = useState(allTrips ? "sold_out" : "off_day");
   const [note, setNote] = useState("");
   const { confirm, dialog } = useConfirmDialog();
 
   async function reload() {
     setLoading(true);
     try {
-      const res = await adminGet(
-        `/admin/trip-blocks?page=1&page_size=100&trip_id=${tripId}`,
+      const base = "/admin/trip-blocks?page=1&page_size=100";
+      const lists = await Promise.all([
+        adminGet(`${base}&all_trips=true`),
+        allTrips ? { items: [] } : adminGet(`${base}&trip_id=${tripId}`),
+      ]);
+      setItems(
+        lists
+          .flatMap((res) => res.items)
+          .sort((a, b) => b.start_date.localeCompare(a.start_date)),
       );
-      setItems(res.items);
+    } catch (err) {
+      toast.error(getErrorMessage(err, "Không tải được chặn lịch."));
     } finally {
       setLoading(false);
     }
@@ -59,11 +81,27 @@ export function TripBlocksEditor({ tripId, open, onOpenChange }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, tripId]);
 
-  async function handleAdd() {
+  function handleAdd() {
     if (!startDate || !endDate) {
       toast.error("Chọn khoảng ngày.");
       return;
     }
+    if (endDate < startDate) {
+      toast.error("Đến ngày phải từ ngày bắt đầu trở đi.");
+      return;
+    }
+    if (!allTrips) {
+      save();
+      return;
+    }
+    confirm({
+      title: "Chặn tất cả chuyến?",
+      description: `${formatRange({ start_date: startDate, end_date: endDate })}: khách không đặt được chuyến nào của mọi tuyến. Vé đã đặt vẫn giữ nguyên.`,
+      onConfirm: save,
+    });
+  }
+
+  async function save() {
     try {
       await adminCreate("/admin/trip-blocks", {
         trip_id: tripId,
@@ -87,6 +125,9 @@ export function TripBlocksEditor({ tripId, open, onOpenChange }) {
   function handleRemove(item) {
     confirm({
       title: "Xóa chặn lịch này?",
+      description: allTrips
+        ? `${formatRange(item)}: mọi chuyến mở bán lại, trừ chuyến có chặn lịch riêng.`
+        : undefined,
       onConfirm: async () => {
         await adminDelete(`/admin/trip-blocks/${item.id}`);
         toast.success("Đã xóa");
@@ -99,7 +140,15 @@ export function TripBlocksEditor({ tripId, open, onOpenChange }) {
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent size="md">
         <DialogHeader>
-          <DialogTitle>Chặn lịch chuyến</DialogTitle>
+          <DialogTitle>
+            {allTrips ? "Chặn lịch tất cả chuyến" : "Chặn lịch chuyến"}
+          </DialogTitle>
+          {allTrips ? (
+            <DialogDescription>
+              Áp dụng cho mọi chuyến của mọi tuyến, dùng cho ngày lễ lớn. Vé đã
+              đặt không bị ảnh hưởng.
+            </DialogDescription>
+          ) : null}
         </DialogHeader>
         <DialogBody className="space-y-4">
           <div className="space-y-3 rounded-admin-md border border-admin-border bg-admin-surface-hover p-3">
@@ -153,24 +202,27 @@ export function TripBlocksEditor({ tripId, open, onOpenChange }) {
                 >
                   <div>
                     <p className="font-medium text-admin-ink">
-                      {item.start_date} → {item.end_date}
+                      {formatRange(item)}
                     </p>
                     <p className="text-xs text-admin-muted">
+                      {!allTrips && item.trip_id == null ? "Tất cả chuyến — " : ""}
                       {BLOCK_TYPES.find((t) => t.value === item.block_type)
                         ?.label}
                       {item.note ? ` — ${item.note}` : ""}
                     </p>
                   </div>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon"
-                    className="size-7"
-                    aria-label="Xóa chặn lịch"
-                    onClick={() => handleRemove(item)}
-                  >
-                    <Trash2 className="size-3.5" />
-                  </Button>
+                  {allTrips || item.trip_id != null ? (
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      className="size-7"
+                      aria-label="Xóa chặn lịch"
+                      onClick={() => handleRemove(item)}
+                    >
+                      <Trash2 className="size-3.5" />
+                    </Button>
+                  ) : null}
                 </li>
               ))}
             </ul>
