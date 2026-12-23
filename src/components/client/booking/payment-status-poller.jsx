@@ -49,19 +49,18 @@ export function PaymentStatusPoller({ code }) {
 
   const paid = status.payment_status === "paid";
   return (
-    <div className="ksb-panel-strong space-y-3 p-6 text-center">
-      <p className="font-header text-xl font-bold text-ink">
-        {status.booking_code}
-      </p>
+    <div className="border-t-2 border-ink pt-6">
+      <p className="text-muted">{t("success.booking_code_label")}</p>
+      <p className="ksb-time break-all text-4xl">{status.booking_code}</p>
       <p
-        className={`text-sm font-semibold ${paid ? "text-pickup" : "text-warn"}`}
+        className={`mt-4 text-lg font-semibold ${paid ? "text-success" : "text-ink"}`}
         role="status"
         aria-live="polite"
       >
         {paid ? t("success.paid") : t("success.unpaid")}
       </p>
       {!paid ? (
-        <p className="text-sm text-muted">{t("common.updating")}</p>
+        <p className="text-muted">{t("common.updating")}</p>
       ) : null}
     </div>
   );
@@ -108,15 +107,13 @@ function usePaid(fallback) {
   return ctx ?? fallback;
 }
 
-export function PaymentStatusBadge({ initialPaid, size = "md" }) {
+export function PaymentStatusBadge({ initialPaid }) {
   const t = useTranslations("client.booking.success");
   const paid = usePaid(initialPaid);
-  const base =
-    size === "sm" ? "gap-1 px-3 py-1 text-xs" : "gap-2 px-4 py-2 text-xs";
   return (
     <span
       data-payment-status-badge
-      className={`inline-flex items-center rounded-lg font-semibold ${base} ${paid ? "bg-green-100 text-green-700" : "bg-amber-100 text-amber-700"}`}
+      className={`font-semibold ${paid ? "text-success" : "text-ink"}`}
     >
       {paid ? t("paid") : t("unpaid")}
     </span>
@@ -128,42 +125,28 @@ export function PaymentHeroBanner({ initialPaid, isOnlineBanking, verifying }) {
   const paid = usePaid(initialPaid);
   if (paid) {
     return (
-      <div
-        id="online-payment-success-message"
-        className="mx-auto mt-5 max-w-2xl rounded-lg border border-green-200 bg-green-50 px-5 py-4 text-sm font-semibold leading-relaxed text-green-800"
-      >
+      <p id="online-payment-success-message" className="ksb-note mb-8 text-lg">
         {t("online_payment_success_message")}
-      </div>
+      </p>
     );
   }
   if (!isOnlineBanking) return null;
   return (
-    <div
-      id="online-payment-pending-message"
-      className="mx-auto mt-5 max-w-2xl rounded-lg border border-brand-200 bg-brand-50 px-5 py-4 text-sm font-semibold leading-relaxed text-amber-800"
-    >
+    <p id="online-payment-pending-message" className="ksb-note mb-8 text-lg">
       {verifying
         ? t("online_payment_verifying_message")
         : t("online_payment_pending_message")}
-    </div>
+    </p>
   );
 }
 
-export function PaymentSidebarNote({ initialPaid, verifying }) {
+/** How to pay without a Vietnamese bank account, until the booking is paid. */
+export function PaymentSidebarNote({ initialPaid }) {
   const t = useTranslations("client.booking.success");
-  const paid = usePaid(initialPaid);
-  if (paid) return null;
+  if (usePaid(initialPaid)) return null;
   return (
-    <div
-      id="online-payment-note"
-      className="mt-4 rounded-lg border border-primary-100 bg-primary-50 p-3 text-xs text-primary-700"
-    >
-      {verifying
-        ? t("online_payment_verifying_note")
-        : t("online_payment_note")}
-      <p className="mt-2 font-medium text-amber-800">
-        {t("online_payment_domestic_note")}
-      </p>
-    </div>
+    <p id="online-payment-note" className="mt-4 text-muted">
+      {t("online_payment_domestic_note")}
+    </p>
   );
 }

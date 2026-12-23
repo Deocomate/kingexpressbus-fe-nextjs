@@ -22,7 +22,7 @@ export default async function PaymentStatusPage({ params }) {
   const { locale, code } = await params;
   setRequestLocale(locale);
   return (
-    <main className="ksb-container ksb-section-hero mx-auto max-w-md">
+    <main className="mx-auto min-h-[50vh] max-w-md px-4 py-12 md:py-16">
       <PaymentStatusPoller code={code} />
     </main>
   );

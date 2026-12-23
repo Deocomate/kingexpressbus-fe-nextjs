@@ -42,22 +42,22 @@ export const DateFieldShell = forwardRef(function DateFieldShell(
         aria-expanded={open}
         {...rest}
         className={cn(
-          "flex h-full min-h-[48px] w-full items-center gap-3 text-left transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/30 disabled:cursor-not-allowed disabled:opacity-50",
+          "flex h-full min-h-[48px] w-full items-center gap-3 text-left transition disabled:cursor-not-allowed disabled:opacity-50",
           variant === "search"
             ? "ksb-search-field"
-            : "rounded-control border border-line-strong bg-surface px-3.5 py-2.5 hover:border-ink/25",
+            : "rounded-control border border-line-strong bg-surface px-3.5 py-2.5 hover:border-ink",
           open && (variant === "search" ? "ksb-search-field--active" : "border-brand-600"),
         )}
       >
-        <Icon className="size-5 shrink-0 text-brand-600" aria-hidden="true" />
+        <Icon className="size-5 shrink-0 text-ink" aria-hidden="true" />
         <div className="min-w-0 flex-1">
           {label && (
-            <span className="block text-[11px] font-semibold uppercase tracking-wider text-muted">
+            <span className="block text-sm text-muted">
               {label}
             </span>
           )}
           <span
-            className={`block truncate text-sm font-semibold ${
+            className={`block truncate ${variant === "search" ? "font-display text-xl font-bold leading-tight" : "text-base font-medium"} ${
               valueText ? "text-ink" : "text-muted/70"
             }`}
           >

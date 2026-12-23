@@ -116,31 +116,27 @@ export function TourBookingForm({ tour, locale }) {
 
   const summaryContent = (
     <div className="space-y-4">
-      <div className="space-y-1">
-        <h2 className="font-display text-lg font-bold text-ink">{tour.name}</h2>
-        <p className="text-sm text-muted">{tour.duration_label}</p>
+      <div>
+        <h2 className="ksb-heading-sm">{tour.name}</h2>
+        <p className="text-muted">{tour.duration_label}</p>
       </div>
-      <dl className="space-y-2 border-t border-line pt-3 text-sm">
-        <div className="flex justify-between gap-3">
-          <dt className="text-muted">{t("guests")}</dt>
-          <dd className="font-semibold text-ink">{guests}</dd>
+      <dl className="ksb-facts">
+        <div>
+          <dt>{t("guests")}</dt>
+          <dd>{guests}</dd>
         </div>
-        <div className="flex justify-between gap-3">
-          <dt className="text-muted">{t("unit_price")}</dt>
-          <dd className="font-semibold text-ink">
-            {formatMoney(tour.base_price || 0, locale)}
-          </dd>
+        <div>
+          <dt>{t("unit_price")}</dt>
+          <dd>{formatMoney(tour.base_price || 0, locale)}</dd>
         </div>
-        <div className="flex justify-between gap-3 border-t border-line pt-2">
-          <dt className="font-bold text-ink">{t("total")}</dt>
-          <dd className="ksb-price text-xl font-extrabold text-brand-600">
-            {formatMoney(total, locale)}
-          </dd>
+        <div>
+          <dt>{t("total")}</dt>
+          <dd className="ksb-price text-3xl leading-none">{formatMoney(total, locale)}</dd>
         </div>
       </dl>
       <Link
         href={`${localePath(locale, CLIENT_ROUTES.tours)}/${tour.slug}`}
-        className="inline-flex text-sm font-semibold text-brand-700 hover:underline"
+        className="ksb-link"
       >
         {t("back_to_tour")}
       </Link>
@@ -155,7 +151,7 @@ export function TourBookingForm({ tour, locale }) {
             id="tour-booking-form"
             onSubmit={onSubmit}
             noValidate
-            className="space-y-6 rounded-panel border border-line bg-surface p-5 md:p-6"
+            className="space-y-6"
           >
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label={t("date")} error={errors.date} required>
@@ -257,7 +253,7 @@ export function TourBookingForm({ tour, locale }) {
             </Field>
 
             {formError ? (
-              <p className="rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm font-medium text-rose-600" role="alert">
+              <p className="ksb-alert-box" role="alert">
                 {formError}
               </p>
             ) : null}
@@ -265,7 +261,7 @@ export function TourBookingForm({ tour, locale }) {
             <button
               type="submit"
               disabled={submitting}
-              className="ksb-btn-primary hidden w-full disabled:opacity-60 xl:block"
+              className="ksb-btn-primary hidden w-full disabled:opacity-60 xl:inline-flex"
             >
               {submitting ? t("submitting") : t("submit")}
             </button>

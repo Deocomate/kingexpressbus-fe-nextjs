@@ -1,15 +1,30 @@
-import {
-  ArrowDownWideNarrow,
-  Check,
-  Clock,
-  RotateCcw,
-  Star,
-  Wallet,
-} from "lucide-react";
+/** Checkbox / radio list under one heading. */
+function FilterGroup({ title, name, type, options, isChecked }) {
+  return (
+    <fieldset className="border-b border-line py-5">
+      <legend className="float-left mb-2 w-full font-semibold">{title}</legend>
+      <div className="clear-both">
+        {options.map((option) => (
+          <label
+            key={option.value}
+            className="flex min-h-[44px] cursor-pointer items-center gap-3 hover:bg-brand-50"
+          >
+            <input
+              type={type}
+              name={name}
+              value={option.value}
+              defaultChecked={isChecked(option.value)}
+              className="h-5 w-5 shrink-0 accent-brand-700"
+            />
+            {option.label}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
 
-/**
- * Route list filter fields (origin/destination/date).
- */
+/** Sort, price, departure time and amenities for the trips of one route. */
 export function RouteFilterFields({
   filterState,
   sortOptions,
@@ -18,136 +33,60 @@ export function RouteFilterFields({
   priceRange,
   labels,
 }) {
+  const priceFields = [
+    { name: "price_min", value: filterState.priceMin, hint: priceRange.min, label: labels.price_from },
+    { name: "price_max", value: filterState.priceMax, hint: priceRange.max, label: labels.price_to },
+  ];
   return (
-    <div className="grow space-y-0">
-      <div className="border-b border-line p-5">
-        <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.1em] text-ink">
-          <ArrowDownWideNarrow
-            className="h-3.5 w-3.5 text-brand-600"
-            aria-hidden="true"
-          />
-          {labels.sort_title}
-        </p>
-        <div className="mt-3 space-y-2.5">
-          {sortOptions.map((option) => (
-            <label key={option.value} className="flex cursor-pointer items-center gap-3 text-sm text-muted hover:text-ink">
-              <input
-                type="radio"
-                name="sort"
-                value={option.value}
-                defaultChecked={filterState.sort === option.value}
-                className="h-4 w-4 accent-brand-600"
-              />
-              <span>{option.label}</span>
-            </label>
+    <div className="px-4">
+      <FilterGroup
+        title={labels.sort_title}
+        name="sort"
+        type="radio"
+        options={sortOptions}
+        isChecked={(value) => filterState.sort === value}
+      />
+      <fieldset className="border-b border-line py-5">
+        <legend className="float-left mb-2 w-full font-semibold">{labels.price_title}</legend>
+        <div className="clear-both grid grid-cols-2 gap-3">
+          {priceFields.map((field) => (
+            <input
+              key={field.name}
+              type="number"
+              name={field.name}
+              defaultValue={field.value}
+              placeholder={field.hint ? String(field.hint) : field.label}
+              aria-label={field.label}
+              min={0}
+              inputMode="numeric"
+              className="ksb-form-control w-full px-3"
+            />
           ))}
         </div>
-      </div>
-      <div className="border-b border-line p-5">
-        <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.1em] text-ink">
-          <Wallet className="h-3.5 w-3.5 text-brand-600" aria-hidden="true" />
-          {labels.price_title}
-        </p>
-        <div className="mt-3 flex items-center gap-3">
-          <input
-            type="number"
-            name="price_min"
-            defaultValue={filterState.priceMin}
-            placeholder={
-              priceRange.min ? String(priceRange.min) : labels.price_from
-            }
-            min={0}
-            inputMode="numeric"
-            className="ksb-form-control w-full px-4 py-2.5 text-sm"
-          />
-          <span className="text-line-strong">-</span>
-          <input
-            type="number"
-            name="price_max"
-            defaultValue={filterState.priceMax}
-            placeholder={
-              priceRange.max ? String(priceRange.max) : labels.price_to
-            }
-            min={0}
-            inputMode="numeric"
-            className="ksb-form-control w-full px-4 py-2.5 text-sm"
-          />
-        </div>
-      </div>
+      </fieldset>
       {timeRangeOptions.length > 0 && (
-        <div className="border-b border-line p-5">
-          <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.1em] text-ink">
-            <Clock className="h-3.5 w-3.5 text-brand-600" aria-hidden="true" />
-            {labels.time_range_title}
-          </p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {timeRangeOptions.map((option) => {
-              const checked = filterState.timeRanges.includes(option.key);
-              return (
-                <label key={option.key} className="cursor-pointer">
-                  <input
-                    type="checkbox"
-                    name="time_ranges"
-                    value={option.key}
-                    defaultChecked={checked}
-                    className="peer sr-only"
-                  />
-                  <span className="inline-flex items-center gap-1 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-muted transition hover:border-line-strong hover:text-ink peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-brand-500/30">
-                    {option.label}
-                  </span>
-                </label>
-              );
-            })}
-          </div>
-        </div>
+        <FilterGroup
+          title={labels.time_range_title}
+          name="time_ranges"
+          type="checkbox"
+          options={timeRangeOptions.map((o) => ({ value: o.key, label: o.label }))}
+          isChecked={(value) => filterState.timeRanges.includes(value)}
+        />
       )}
       {serviceOptions.length > 0 && (
-        <div className="p-5">
-          <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.1em] text-ink">
-            <Star className="h-3.5 w-3.5 text-brand-600" aria-hidden="true" />
-            {labels.services_title}
-          </p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {serviceOptions.map((service) => {
-              const checked = filterState.services.includes(service);
-              return (
-                <label key={service} className="cursor-pointer">
-                  <input
-                    type="checkbox"
-                    name="services"
-                    value={service}
-                    defaultChecked={checked}
-                    className="peer sr-only"
-                  />
-                  <span className="inline-flex items-center gap-1 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-muted transition hover:border-line-strong hover:text-ink peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-brand-500/30">
-                    {service}
-                  </span>
-                </label>
-              );
-            })}
-          </div>
-        </div>
+        <FilterGroup
+          title={labels.services_title}
+          name="services"
+          type="checkbox"
+          options={serviceOptions.map((s) => ({ value: s, label: s }))}
+          isChecked={(value) => filterState.services.includes(value)}
+        />
       )}
-      <div className="border-t border-line p-4">
-        <button
-          type="submit"
-          className="ksb-btn-dark w-full text-sm"
-        >
-          <Check className="h-4 w-4" aria-hidden="true" />
+      <div className="sticky bottom-0 bg-surface py-4 ksb-safe-bottom">
+        <button type="submit" className="ksb-btn-primary w-full">
           {labels.apply_button}
         </button>
       </div>
     </div>
-  );
-}
-export function RouteFilterClearLink({ href, label }) {
-  return (
-    <a
-      href={href}
-      className="mt-2 flex w-full items-center justify-center gap-2 min-h-[44px] rounded-control border border-line bg-surface text-sm font-semibold text-muted transition hover:border-line-strong hover:bg-panel hover:text-ink"
-    >
-      <RotateCcw className="h-4 w-4" aria-hidden="true" />
-      {label}
-    </a>
   );
 }

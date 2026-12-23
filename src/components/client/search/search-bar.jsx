@@ -180,14 +180,13 @@ export function SearchBar({
     <div ref={rootRef} className="ksb-search-bar">
       <form
         onSubmit={handleSubmit}
-        className="rounded-hero border border-white/40 bg-surface p-3 text-ink shadow-lift sm:p-4"
+        className="border-2 border-ink bg-surface text-ink"
       >
-        <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.8fr)_minmax(0,0.8fr)_auto] lg:items-center lg:gap-2">
+        <div className="grid divide-y divide-line lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.8fr)_minmax(0,0.8fr)_auto] lg:divide-x lg:divide-y-0">
           {/* Origin ⇄ destination share one wrapper so the swap button can sit between them. */}
-          <div className="relative grid gap-3 lg:col-span-2 lg:grid-cols-2 lg:gap-2">
+          <div className="relative grid divide-y divide-line lg:col-span-2 lg:grid-cols-2 lg:divide-x lg:divide-y-0">
             <LocationField
-              iconSrc="/assets/client/icons/pickup.svg"
-              iconAlt={t("origin_icon_alt")}
+              kind="origin"
               locations={locations}
               value={origin}
               open={activeDropdown === "origin"}
@@ -200,7 +199,7 @@ export function SearchBar({
               onClick={swapLocations}
               aria-label={t("swap_aria")}
               className={cn(
-                "absolute right-4 top-1/2 z-[1] inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-line-strong bg-surface text-ink shadow-card transition hover:border-brand-600 hover:text-brand-700 active:rotate-180",
+                "absolute right-4 top-1/2 z-[1] inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border-2 border-ink bg-surface text-ink transition-colors hover:bg-brand-500",
                 "lg:left-1/2 lg:right-auto lg:-translate-x-1/2",
                 activeDropdown && "lg:hidden",
               )}
@@ -209,8 +208,7 @@ export function SearchBar({
               <ArrowLeftRight className="hidden h-4 w-4 lg:block" aria-hidden="true" />
             </button>
             <LocationField
-              iconSrc="/assets/client/icons/dropoff.svg"
-              iconAlt={t("destination_icon_alt")}
+              kind="destination"
               locations={locations}
               value={destination}
               open={activeDropdown === "destination"}
@@ -220,7 +218,7 @@ export function SearchBar({
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-3 lg:col-span-2 lg:gap-2">
+          <div className="grid grid-cols-2 divide-x divide-line lg:col-span-2">
             <ClientDatePicker
               label={t("departure_label")}
               value={departureDate}
@@ -229,7 +227,7 @@ export function SearchBar({
               locale={locale}
               placeholder={t("date_placeholder")}
               variant="search"
-              className="h-16"
+              className="h-[4.5rem]"
             />
             {showReturn ? (
               <div className="relative">
@@ -244,12 +242,12 @@ export function SearchBar({
                   locale={locale}
                   placeholder={t("date_placeholder")}
                   variant="search"
-                  className="h-16"
+                  className="h-[4.5rem]"
                 />
                 <button
                   type="button"
                   onClick={removeReturnDate}
-                  className="absolute right-2 top-1/2 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-full text-muted transition hover:bg-rose-50 hover:text-rose-600"
+                  className="absolute right-2 top-1/2 inline-flex size-8 -translate-y-1/2 items-center justify-center text-muted transition-colors hover:text-danger"
                   aria-label={t("remove_return_aria")}
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
@@ -259,7 +257,7 @@ export function SearchBar({
               <button
                 type="button"
                 onClick={() => setShowReturn(true)}
-                className="flex h-16 w-full items-center justify-center gap-2 rounded-control border border-dashed border-line-strong text-sm font-semibold text-muted transition hover:border-brand-600 hover:bg-brand-50 hover:text-brand-800"
+                className="flex h-[4.5rem] w-full items-center justify-center gap-2 font-medium text-muted transition-colors hover:bg-brand-50 hover:text-ink"
               >
                 <Plus className="h-4 w-4" aria-hidden="true" />
                 <span className="truncate">{t("add_return")}</span>
@@ -270,7 +268,7 @@ export function SearchBar({
           <button
             type="submit"
             disabled={loading}
-            className="ksb-btn-primary h-14 w-full px-7 text-base lg:h-16 lg:w-auto"
+            className="ksb-btn-primary h-16 w-full rounded-none px-8 text-lg lg:h-[4.5rem] lg:w-auto"
           >
             {loading ? (
               <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
@@ -283,7 +281,7 @@ export function SearchBar({
         {error ? (
           <p
             role="alert"
-            className="mt-3 rounded-control border border-rose-100 bg-rose-50 px-3.5 py-2.5 text-sm font-medium text-rose-700"
+            className="border-t border-line px-4 py-3 font-medium text-danger"
           >
             {error}
           </p>

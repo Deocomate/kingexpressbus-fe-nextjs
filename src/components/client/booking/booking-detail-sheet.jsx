@@ -30,7 +30,7 @@ export function BookingDetailSheet({
     <>
       <button
         type="button"
-        className="fixed inset-0 z-drawer bg-black/40 xl:hidden"
+        className="fixed inset-0 z-drawer bg-contrast-900/70 xl:hidden"
         aria-label={closeLabel}
         onClick={onClose}
       />
@@ -40,13 +40,12 @@ export function BookingDetailSheet({
         aria-modal="true"
         aria-label={title}
       >
-        <div className="max-h-[80dvh] overflow-y-auto rounded-t-2xl bg-surface p-5 shadow-card ksb-safe-bottom">
-          <div className="mx-auto mb-3 h-1.5 w-12 rounded-lg bg-line-strong" />
+        <div className="max-h-[80dvh] overflow-y-auto border-t-4 border-brand-500 bg-surface p-5 ksb-safe-bottom">
           <div className="mb-3 flex items-center justify-between">
-            <h3 className="font-display font-bold text-ink">{title}</h3>
+            <h3 className="ksb-heading-sm">{title}</h3>
             <button
               type="button"
-              className="flex size-11 items-center justify-center rounded-lg bg-panel text-muted hover:text-ink"
+              className="flex size-11 items-center justify-center text-ink hover:bg-panel"
               aria-label={closeLabel}
               onClick={onClose}
             >

@@ -31,8 +31,8 @@ export function DateStrip({ selectedDate, today, locale, hrefFor }) {
   const days = Array.from({ length: DAYS_SHOWN }, (_, i) => addDays(start, i));
 
   return (
-    <nav aria-label="Dates" className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-      <ol className="flex min-w-max gap-2">
+    <nav aria-label="Dates" className="ksb-scroll-row">
+      <ol className="flex min-w-max gap-1 border-b border-line lg:min-w-full">
         {days.map((iso) => {
           const date = new Date(`${iso}T00:00:00Z`);
           const active = iso === selectedDate;
@@ -42,21 +42,16 @@ export function DateStrip({ selectedDate, today, locale, hrefFor }) {
                 href={hrefFor(iso)}
                 aria-current={active ? "date" : undefined}
                 className={cn(
-                  "flex min-w-[4.75rem] flex-col items-center rounded-xl border px-3 py-2 text-center transition",
+                  "flex min-w-[5rem] flex-col items-center border-b-4 px-3 py-2 text-center transition-colors",
                   active
-                    ? "border-ink bg-ink text-white shadow-card"
-                    : "border-line bg-surface text-ink hover:border-line-strong hover:bg-panel",
+                    ? "border-brand-500 bg-brand-100"
+                    : "border-transparent hover:bg-brand-50",
                 )}
               >
-                <span
-                  className={cn(
-                    "text-[11px] font-semibold uppercase tracking-wide",
-                    active ? "text-brand-400" : "text-muted",
-                  )}
-                >
+                <span className="text-sm text-muted">
                   {weekday.format(date)}
                 </span>
-                <span className="font-numeric text-sm font-extrabold tabular-nums">
+                <span className="ksb-time text-xl leading-tight">
                   {dayMonth.format(date)}
                 </span>
               </Link>

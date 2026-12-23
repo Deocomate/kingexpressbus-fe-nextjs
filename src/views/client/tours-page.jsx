@@ -1,4 +1,3 @@
-import { Clock3 } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { listTours } from "@/services/tour-api";
 import { CLIENT_ROUTES, localePath } from "@/services/client-routes";
@@ -31,7 +30,6 @@ export default async function ToursIndexPage({ params }) {
   return (
     <main>
       <PageHero
-        eyebrow={t("index.eyebrow")}
         title={t("index.title")}
         description={t("index.subtitle")}
         image={HERO_IMAGE}
@@ -44,23 +42,18 @@ export default async function ToursIndexPage({ params }) {
         {tours.length === 0 ? (
           <FeedbackEmpty title={t("index.empty")} />
         ) : (
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div>
             {tours.map((tour, index) => (
               <MediaCard
                 key={tour.id}
                 href={`${localePath(locale, CLIENT_ROUTES.tours)}/${tour.slug}`}
                 image={tour.thumbnail_url}
                 title={tour.name}
-                priority={index < 3}
+                priority={index === 0}
                 description={tour.short_description}
-                meta={
-                  <span className="inline-flex items-center gap-1.5">
-                    <Clock3 className="h-4 w-4 text-brand-600" aria-hidden="true" />
-                    {tour.duration_label || t("index.duration_tba")}
-                  </span>
-                }
+                meta={tour.duration_label || t("index.duration_tba")}
                 footer={
-                  <span className="ksb-price text-xl font-extrabold">
+                  <span className="ksb-price text-3xl">
                     {formatMoney(tour.base_price, locale)}
                   </span>
                 }

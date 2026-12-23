@@ -65,7 +65,7 @@ export function ResponsiveDateSurface({
         <PopoverContent
           align="start"
           sideOffset={8}
-          className="z-popover w-auto rounded-panel border border-line bg-surface p-2 shadow-lift"
+          className="z-popover w-auto rounded-panel border border-ink bg-surface p-2 shadow-lift"
         >
           {content}
         </PopoverContent>
@@ -73,25 +73,24 @@ export function ResponsiveDateSurface({
       {useSheet && open && (
         <div className="md:hidden">
           <div
-            className="fixed inset-0 z-drawer bg-black/50 backdrop-blur-xs animate-in fade-in-0 duration-200"
+            className="fixed inset-0 z-drawer bg-contrast-900/60"
             onClick={() => onOpenChange(false)}
             aria-hidden="true"
           />
           <div
-            className="fixed bottom-0 left-0 right-0 z-modal flex max-h-[90dvh] flex-col rounded-t-2xl border-t border-line bg-surface p-4 shadow-card ksb-safe-bottom animate-in slide-in-from-bottom duration-200"
+            className="fixed bottom-0 left-0 right-0 z-modal flex max-h-[90dvh] flex-col bg-surface p-4 ksb-safe-bottom"
             role="dialog"
             aria-modal="true"
             aria-label={title}
           >
-            <div className="mx-auto mb-2.5 h-1.5 w-12 rounded-full bg-line-strong/60" />
             <div className="mb-2 flex items-center justify-between border-b border-line pb-2.5">
-              <h3 className="text-base font-bold text-ink">{title}</h3>
+              <h3 className="ksb-heading-sm">{title}</h3>
               <button
                 ref={closeBtnRef}
                 type="button"
                 onClick={() => onOpenChange(false)}
                 aria-label={closeLabel}
-                className="inline-flex size-9 items-center justify-center rounded-md border border-line bg-page text-muted hover:text-ink hover:bg-panel transition active:scale-95"
+                className="inline-flex size-11 items-center justify-center text-ink hover:bg-panel"
               >
                 <X className="size-4" />
               </button>

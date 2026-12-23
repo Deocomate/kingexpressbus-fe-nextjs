@@ -101,11 +101,11 @@ export default function SepayPaymentPage({ params }) {
   if (state.status === "error") {
     return (
       <Shell>
-        <div className="ksb-panel-strong max-w-[420px] p-8 text-center">
-          <h1 className="font-display text-xl font-extrabold text-dropoff">
+        <div className="w-full max-w-md">
+          <h1 className="ksb-heading-lg">
             {state.message}
           </h1>
-          <p className="mt-3 text-sm text-muted">
+          <p className="mt-3 text-muted">
             {t.booking_code_label}:{" "}
             <span className="font-semibold text-ink">{code}</span>
           </p>
@@ -118,9 +118,9 @@ export default function SepayPaymentPage({ params }) {
   if (state.status === "loading") {
     return (
       <Shell>
-        <div className="ksb-panel-strong max-w-[420px] p-8 text-center">
+        <div className="w-full max-w-md">
           <Spinner label={t.loading} />
-          <p className="mt-4 text-sm text-muted">{t.loading}</p>
+          <p className="mt-4 text-muted">{t.loading}</p>
         </div>
       </Shell>
     );
@@ -130,11 +130,11 @@ export default function SepayPaymentPage({ params }) {
   const paid = state.status === "paid";
   return (
     <Shell>
-      <div className="ksb-panel-strong w-full max-w-[480px] p-6 sm:p-8">
-        <h1 className="text-center font-display text-xl font-extrabold text-ink sm:text-2xl">
+      <div className="w-full max-w-[30rem]">
+        <h1 className="ksb-heading-lg">
           {t.heading}
         </h1>
-        <p className="mt-2 text-center text-sm leading-relaxed text-muted">
+        <p className="mt-2">
           {t.instructions}
         </p>
         <ForeignPaymentOptions code={info.booking_code} />
@@ -147,11 +147,11 @@ export default function SepayPaymentPage({ params }) {
             alt={`VietQR ${info.transfer_content}`}
             width={280}
             height={280}
-            className="h-auto w-[280px] max-w-full rounded-lg border border-line bg-white"
+            className="h-auto w-[280px] max-w-full bg-white"
           />
         </div>
 
-        <dl className="mt-5 divide-y divide-line border border-line bg-white text-sm">
+        <dl className="mt-5 divide-y divide-line border-y border-line">
           <Row label={t.bank_label} value={info.bank_name} />
           <Row label={t.account_label} value={info.account_number} copy />
           {info.account_name ? (
@@ -165,7 +165,7 @@ export default function SepayPaymentPage({ params }) {
           />
           <Row label={t.content_label} value={info.transfer_content} copy emphasis />
         </dl>
-        <p className="mt-3 text-xs leading-relaxed text-muted">{t.exact_note}</p>
+        <p className="ksb-note mt-4">{t.exact_note}</p>
 
         {!paid && info.expires_at ? (
           <Countdown
@@ -177,7 +177,7 @@ export default function SepayPaymentPage({ params }) {
         ) : null}
 
         <div
-          className={`mt-5 flex items-center justify-center gap-3 rounded-lg px-4 py-3 text-sm font-semibold ${paid ? "bg-green-50 text-green-700" : "bg-brand-50 text-ink"}`}
+          className={`mt-5 flex items-center gap-3 text-lg font-semibold ${paid ? "text-success" : "text-ink"}`}
           role="status"
           aria-live="polite"
         >
@@ -211,12 +211,12 @@ function Countdown({ expiresAt, onExpired }) {
   const urgent = left < 3 * 60 * 1000;
   return (
     <div
-      className={`mt-5 flex items-center justify-between rounded-lg border px-4 py-3 text-sm ${urgent ? "border-red-200 bg-red-50 text-red-700" : "border-line bg-white text-ink"}`}
+      className={`mt-6 flex items-center justify-between px-4 py-3 ${urgent ? "bg-dropoff text-white" : "bg-brand-500 text-ink"}`}
       role="timer"
       aria-live="off"
     >
       <span className="font-medium">{t.time_left}</span>
-      <span className="font-display text-xl font-extrabold tabular-nums">
+      <span className="ksb-time text-3xl leading-none">
         {hours ? `${hours}:` : ""}
         {minutes}:{seconds}
       </span>
@@ -226,14 +226,14 @@ function Countdown({ expiresAt, onExpired }) {
 
 function Shell({ children }) {
   return (
-    <main className="flex min-h-[100dvh] items-center justify-center bg-page px-4 py-10 font-sans text-ink">
+    <main className="flex min-h-[100dvh] items-center justify-center px-4 py-10">
       {children}
     </main>
   );
 }
 
 function Spinner({ label, small }) {
-  const size = small ? "h-5 w-5 border-2" : "mx-auto h-12 w-12 border-4";
+  const size = small ? "h-5 w-5 border-2" : "h-10 w-10 border-4";
   return (
     <span
       className={`${size} inline-block animate-spin rounded-full border-brand-100 border-t-brand-600`}
@@ -245,14 +245,10 @@ function Spinner({ label, small }) {
 
 function StatusLink({ code, subtle }) {
   return (
-    <div className="mt-5 text-center">
+    <div className="mt-6">
       <Link
         href={`${localePath("vi", CLIENT_ROUTES.paymentStatus)}/${code}`}
-        className={
-          subtle
-            ? "text-sm font-medium text-primary-700 hover:underline"
-            : "ksb-btn-primary inline-flex px-5 py-2.5 text-sm"
-        }
+        className={subtle ? "ksb-link" : "ksb-btn-primary"}
       >
         {t.view_status}
       </Link>
@@ -273,11 +269,11 @@ function Row({ label, value, copy, copyValue, emphasis }) {
     }
   }
   return (
-    <div className="flex flex-col gap-1 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
-      <dt className="shrink-0 text-xs text-muted sm:text-sm">{label}</dt>
+    <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+      <dt className="shrink-0 text-muted">{label}</dt>
       <dd className="flex min-w-0 items-center justify-between gap-2 sm:justify-end sm:text-right">
         <span
-          className={`break-all ${emphasis ? "font-bold tracking-tight text-primary-700" : "font-semibold text-ink"}`}
+          className={`break-all ${emphasis ? "text-lg font-bold" : "font-semibold"}`}
         >
           {value}
         </span>
@@ -285,7 +281,7 @@ function Row({ label, value, copy, copyValue, emphasis }) {
           <button
             type="button"
             onClick={onCopy}
-            className="shrink-0 rounded-md border border-line px-2 py-1 text-xs font-medium text-muted transition-colors hover:border-primary-300 hover:text-primary-700"
+            className="ksb-link min-h-[36px] shrink-0"
           >
             {copied ? t.copied : t.copy}
           </button>

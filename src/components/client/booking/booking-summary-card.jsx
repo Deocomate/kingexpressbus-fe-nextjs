@@ -1,23 +1,15 @@
+/** Titled group in a booking flow, set off by a rule instead of a frame. */
 export function BookingSummaryCard({
   title,
   subtitle,
   children,
-  soft = false,
   className = "",
 }) {
   return (
-    <div
-      className={`rounded-panel border border-line bg-surface p-5 md:p-6 ${
-        soft ? "bg-panel/60" : ""
-      } ${className}`}
-    >
-      {title && (
-        <h2 className="mb-3 font-display text-lg font-bold text-ink">
-          {title}
-        </h2>
-      )}
-      {subtitle && <p className="mb-4 text-sm text-muted">{subtitle}</p>}
+    <section className={`border-t-2 border-ink pt-5 ${className}`}>
+      {title && <h2 className="ksb-heading-sm mb-4">{title}</h2>}
+      {subtitle && <p className="-mt-3 mb-4 text-muted">{subtitle}</p>}
       {children}
-    </div>
+    </section>
   );
 }

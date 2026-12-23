@@ -1,10 +1,10 @@
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getWebProfile, resolveCmsPageContent } from "@/services/client-api";
-import { listProvinces } from "@/services/booking-api";
 import { CLIENT_ROUTES, localePath } from "@/services/client-routes";
-import { CmsPageHero } from "@/components/client/cms-page/cms-page-hero";
-import { CmsPageSidebar } from "@/components/client/cms-page/cms-page-sidebar";
+import { ContactNumberLink } from "@/components/client/ui/contact-number";
+import { PageHero } from "@/components/client/ui/page-hero";
+import { getContactNumbers } from "@/utils/contact-numbers";
 import { buildPageMetadata } from "@/lib/seo";
 
 /**
@@ -50,60 +50,42 @@ export default async function CmsPage({ params }) {
   setRequestLocale(locale);
   const meta = await resolvePageMeta(locale, slug);
   if (!meta) notFound();
-  const [t, tNav, webProfile, provinces] = await Promise.all([
-    getTranslations({
-      locale,
-      namespace: "client.page_view",
-    }),
+  const [t, tNav, webProfile] = await Promise.all([
+    getTranslations({ locale, namespace: "client.page_view" }),
     getTranslations({ locale, namespace: "client.nav" }),
     getWebProfile(),
-    listProvinces(),
   ]);
   const content = resolveCmsPageContent(webProfile, slug);
   if (!content) notFound();
-  const updatedAtDisplay = null; // WebProfile doesn't expose an `updated_at` timestamp publicly; Shown only when one is present.
 
   return (
     <main>
-      <CmsPageHero
-        t={t}
-        locale={locale}
-        provinces={provinces}
+      <PageHero
         title={meta.title}
-        updatedAtDisplay={updatedAtDisplay}
         breadcrumbs={[
           { label: tNav("home"), href: localePath(locale, CLIENT_ROUTES.home) },
           { label: meta.title },
         ]}
       />
       <section className="ksb-section">
-        <div className="ksb-container grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
-          <article className="ksb-panel space-y-6 p-6 md:p-10 lg:col-span-8">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-6">
-              <div>
-                <p className="ksb-eyebrow">
-                  {t("content.label")}
-                </p>
-                <h2 className="ksb-heading-md mt-2 text-ink">
-                  {meta.title}
-                </h2>
-              </div>
-              <a
-                href={localePath(locale, CLIENT_ROUTES.routesIndex)}
-                className="ksb-btn-primary px-5 text-sm"
-              >
-                {t("content.cta_book_now")}
-              </a>
+        <div className="ksb-container grid gap-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-20">
+          <article
+            className="ksb-prose"
+            // Sanitized server-side by the API (nh3 allowlist).
+            dangerouslySetInnerHTML={{ __html: content }}
+          />
+          <aside>
+            <h2 className="ksb-heading-sm mb-3">{t("support_title")}</h2>
+            <div className="space-y-1">
+              {getContactNumbers(webProfile).map((contact) => (
+                <ContactNumberLink
+                  key={contact.key}
+                  contact={contact}
+                  className="flex min-h-[44px] items-center gap-2 hover:underline"
+                />
+              ))}
             </div>
-
-            <div
-              className="ksb-prose max-w-none"
-              dangerouslySetInnerHTML={{
-                __html: content,
-              }}
-            />
-          </article>
-          <CmsPageSidebar t={t} locale={locale} />
+          </aside>
         </div>
       </section>
     </main>

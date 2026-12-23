@@ -170,43 +170,37 @@ export function HotelBookingForm({
 
   const summaryContent = (
     <div className="space-y-4">
-      <div className="space-y-1">
-        <h2 className="font-display text-lg font-bold text-ink">{hotel.name}</h2>
-        <p className="text-sm font-semibold text-brand-600">{room?.name}</p>
+      <div>
+        <h2 className="ksb-heading-sm">{hotel.name}</h2>
+        <p className="text-muted">{room?.name}</p>
       </div>
-      <dl className="space-y-2 border-t border-line pt-3 text-sm">
-        <div className="flex justify-between gap-3">
-          <dt className="text-muted">{t("nights")}</dt>
-          <dd className="font-semibold text-ink">{nights || "—"}</dd>
+      <dl className="ksb-facts">
+        <div>
+          <dt>{t("nights")}</dt>
+          <dd>{nights || "-"}</dd>
         </div>
-        <div className="flex justify-between gap-3">
-          <dt className="text-muted">{t("rooms_count")}</dt>
-          <dd className="font-semibold text-ink">{roomsCount}</dd>
+        <div>
+          <dt>{t("rooms_count")}</dt>
+          <dd>{roomsCount}</dd>
         </div>
-        <div className="flex justify-between gap-3">
-          <dt className="text-muted">{t("unit_price")}</dt>
-          <dd className="font-semibold text-ink">
-            {room ? formatMoney(room.sale_price, locale) : "—"}
-          </dd>
+        <div>
+          <dt>{t("unit_price")}</dt>
+          <dd>{room ? formatMoney(room.sale_price, locale) : "-"}</dd>
         </div>
         {breakfastCount > 0 && room?.breakfast_price > 0 && (
-          <div className="flex justify-between gap-3">
-            <dt className="text-muted">{t("breakfast")}</dt>
-            <dd className="font-semibold text-ink">
-              {formatMoney(room.breakfast_price * breakfastCount * nights, locale)}
-            </dd>
+          <div>
+            <dt>{t("breakfast")}</dt>
+            <dd>{formatMoney(room.breakfast_price * breakfastCount * nights, locale)}</dd>
           </div>
         )}
-        <div className="flex justify-between gap-3 border-t border-line pt-2">
-          <dt className="font-bold text-ink">{t("total")}</dt>
-          <dd className="ksb-price text-xl font-extrabold text-brand-600">
-            {formatMoney(total, locale)}
-          </dd>
+        <div>
+          <dt>{t("total")}</dt>
+          <dd className="ksb-price text-3xl leading-none">{formatMoney(total, locale)}</dd>
         </div>
       </dl>
       <Link
         href={`${localePath(locale, CLIENT_ROUTES.hotels)}/${hotel.slug}`}
-        className="inline-flex text-sm font-semibold text-brand-700 hover:underline"
+        className="ksb-link"
       >
         {t("back_to_hotel")}
       </Link>
@@ -221,7 +215,7 @@ export function HotelBookingForm({
             id="hotel-booking-form"
             onSubmit={onSubmit}
             noValidate
-            className="space-y-6 rounded-panel border border-line bg-surface p-5 md:p-6"
+            className="space-y-6"
           >
             <Field label={t("room")} htmlFor="hotel_room_id" error={errors.room} required>
               <SelectInput
@@ -236,14 +230,14 @@ export function HotelBookingForm({
               >
                 {rooms.map((item) => (
                   <option key={item.id} value={item.id}>
-                    {item.name} — {formatMoney(item.sale_price, locale)}/{t("night")}
+                    {item.name}, {formatMoney(item.sale_price, locale)}/{t("night")}
                   </option>
                 ))}
               </SelectInput>
             </Field>
 
             <Field
-              label={`${t("check_in")} — ${t("check_out")}`}
+              label={`${t("check_in")} - ${t("check_out")}`}
               error={errors.dates}
               required
             >
@@ -261,7 +255,7 @@ export function HotelBookingForm({
               />
             </Field>
 
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-x-12 gap-y-4 sm:grid-cols-2">
               <Field error={errors.roomsCount}>
                 <NumberStepper
                   label={t("rooms_count")}
@@ -376,7 +370,7 @@ export function HotelBookingForm({
             </Field>
 
             {formError ? (
-              <p className="rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm font-medium text-rose-600" role="alert">
+              <p className="ksb-alert-box" role="alert">
                 {formError}
               </p>
             ) : null}
@@ -384,7 +378,7 @@ export function HotelBookingForm({
             <button
               type="submit"
               disabled={submitting}
-              className="ksb-btn-primary hidden w-full disabled:opacity-60 xl:block"
+              className="ksb-btn-primary hidden w-full disabled:opacity-60 xl:inline-flex"
             >
               {submitting ? t("submitting") : t("submit")}
             </button>

@@ -1,4 +1,3 @@
-import { MapPinned } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { listHotels } from "@/services/hotel-api";
 import { CLIENT_ROUTES, localePath } from "@/services/client-routes";
@@ -31,7 +30,6 @@ export default async function HotelsIndexPage({ params }) {
   return (
     <main>
       <PageHero
-        eyebrow={t("index.eyebrow")}
         title={t("index.title")}
         description={t("index.subtitle")}
         image={HERO_IMAGE}
@@ -44,22 +42,15 @@ export default async function HotelsIndexPage({ params }) {
         {hotels.length === 0 ? (
           <FeedbackEmpty title={t("index.empty")} />
         ) : (
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div>
             {hotels.map((hotel, index) => (
               <MediaCard
                 key={hotel.id}
                 href={`${localePath(locale, CLIENT_ROUTES.hotels)}/${hotel.slug}`}
                 image={hotel.thumbnail_url || normalizeImageList(hotel.image_list_url)[0]}
                 title={hotel.name}
-                priority={index < 3}
-                meta={
-                  hotel.address ? (
-                    <span className="inline-flex items-start gap-2">
-                      <MapPinned className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" aria-hidden="true" />
-                      <span>{hotel.address}</span>
-                    </span>
-                  ) : null
-                }
+                priority={index === 0}
+                meta={hotel.address}
                 description={hotel.short_description}
                 ctaLabel={t("index.view_details")}
               />

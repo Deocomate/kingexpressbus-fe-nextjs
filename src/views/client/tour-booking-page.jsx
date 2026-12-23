@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ApiError } from "@/services/api-base";
 import { getTourBySlug, listTours } from "@/services/tour-api";
 import { TourBookingForm } from "@/components/client/tour/tour-booking-form";
+import { PageHero } from "@/components/client/ui/page-hero";
 import { buildPageMetadata } from "@/lib/seo";
 import { CLIENT_ROUTES } from "@/services/client-routes";
 
@@ -42,16 +43,8 @@ export default async function TourBookingPage({ params, searchParams }) {
   }
 
   return (
-    <main className="ksb-page-has-action-bar bg-page text-ink">
-      <section className="booking-hero ksb-section-hero px-4 text-white">
-        <div className="ksb-container py-4 md:py-6">
-          <p className="ksb-section-label text-brand-300">{t("eyebrow")}</p>
-          <h1 className="mt-2 font-display text-3xl font-extrabold md:text-4xl">
-            {t("title")}
-          </h1>
-          <p className="mt-2 text-white/85">{tour.name}</p>
-        </div>
-      </section>
+    <main className="ksb-page-has-action-bar">
+      <PageHero title={t("title")} description={tour.name} />
       <section className="ksb-container ksb-section">
         <TourBookingForm tour={tour} locale={locale} />
       </section>

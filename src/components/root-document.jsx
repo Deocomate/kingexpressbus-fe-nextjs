@@ -47,14 +47,15 @@ export const rootViewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#FFC900",
+  themeColor: "#1B1455",
 };
 
-export function RootDocument({ lang, children }) {
+/** `client` turns on the customer look (faces, radii); admin leaves it off. */
+export function RootDocument({ lang, client = false, children }) {
   return (
     <html lang={lang} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body
-        className="antialiased bg-page text-ink font-sans"
+        className={`antialiased bg-page text-ink font-sans ${client ? "client-ui" : ""}`}
         suppressHydrationWarning
       >
         {children}

@@ -93,7 +93,7 @@ export default async function ClientLocaleLayout({ children, params }) {
     webProfile.logo_url || "/assets/client/images/web-information/logo.jpg";
   const orgJsonLd = buildOrganizationWebsiteJsonLd(webProfile, locale);
   return (
-    <RootDocument lang={locale}>
+    <RootDocument lang={locale} client>
     <NextIntlClientProvider messages={messages}>
       <JsonLd data={orgJsonLd} />
       <div className="flex min-h-screen flex-col bg-page text-ink">

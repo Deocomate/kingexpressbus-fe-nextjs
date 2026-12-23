@@ -36,19 +36,19 @@ export function NumberStepper({
   return (
     <div className={`flex items-center justify-between gap-3 ${className}`}>
       {label && (
-        <span className="text-sm font-medium text-ink">{label}</span>
+        <span className="font-medium text-ink">{label}</span>
       )}
-      <div className="inline-flex items-center rounded-panel border border-line bg-surface p-1">
+      <div className="inline-flex shrink-0 items-center rounded-control border border-line-strong bg-surface">
         <button
           type="button"
           onClick={handleDecrease}
           disabled={!canDecrease}
           aria-label={decreaseLabel}
-          className="inline-flex size-11 items-center justify-center rounded-lg text-ink hover:bg-panel disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex size-12 items-center justify-center text-ink hover:bg-panel disabled:cursor-not-allowed disabled:opacity-40"
         >
           <Minus className="size-4" />
         </button>
-        <span className="min-w-10 text-center text-sm font-bold text-ink">
+        <span className="ksb-time min-w-9 text-center text-2xl">
           {currentVal}
           {unitLabel ? ` ${unitLabel}` : ""}
         </span>
@@ -57,7 +57,7 @@ export function NumberStepper({
           onClick={handleIncrease}
           disabled={!canIncrease}
           aria-label={increaseLabel}
-          className="inline-flex size-11 items-center justify-center rounded-lg text-ink hover:bg-panel disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex size-12 items-center justify-center text-ink hover:bg-panel disabled:cursor-not-allowed disabled:opacity-40"
         >
           <Plus className="size-4" />
         </button>

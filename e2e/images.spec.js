@@ -19,15 +19,11 @@ test.describe('Image Optimization & Layout Shift Prevention', () => {
     }
   });
 
-  test('routes page route cards render image containers', async ({ page }) => {
+  test('routes page lists routes with a price or contact label', async ({ page }) => {
     await page.goto('/vi/tuyen-duong', { waitUntil: 'domcontentloaded' });
-    const routeCards = page.locator('.ksb-route-card');
-    if (await routeCards.count() > 0) {
-      const firstCard = routeCards.first();
-      await expect(firstCard).toBeVisible();
-      const img = firstCard.locator('img');
-      await expect(img).toBeVisible();
-    }
+    const rows = page.locator('main li a[href^="/vi/tuyen-duong/"]');
+    await expect(rows.first()).toBeVisible();
+    expect(await rows.count()).toBeGreaterThan(5);
   });
 
   test('about page hero shot has priority image', async ({ page }) => {

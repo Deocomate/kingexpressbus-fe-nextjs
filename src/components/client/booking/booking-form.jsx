@@ -3,30 +3,22 @@
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import {
-  ArrowRight,
-  CalendarDays,
-  CheckCircle2,
-  Loader2,
-  MapPin,
-  Minus,
-  Plus,
-  Search,
-} from "lucide-react";
+import { Loader2, Search } from "lucide-react";
 import { ApiError } from "@/services/api-base";
 import { createBooking } from "@/services/booking-api";
 import { CLIENT_ROUTES, localePath } from "@/services/client-routes";
 import { BookingActionBar } from "@/components/client/booking/booking-action-bar";
 import { BookingDetailSheet } from "@/components/client/booking/booking-detail-sheet";
-import { BookingLayout } from "@/components/client/booking/booking-layout";
 import { BookingStopSection } from "@/components/client/booking/booking-stop-section";
+import { StopMap, useSettled } from "@/components/client/booking/stop-map";
+import { Field } from "@/components/client/forms/field";
+import { NumberStepper } from "@/components/client/forms/number-stepper";
 import { PhoneCountryInput } from "@/components/client/forms/phone-country-input";
 import { PriceSummary } from "@/components/client/booking/price-summary";
 import {
   apiErrorMessage,
   clearFieldError,
   flagFieldError,
-  formatBookingDate as formatDate,
   formatBookingMoney as formatMoney,
   isDropoffStop,
   isPickupStop,
@@ -37,11 +29,16 @@ import {
   validateContact,
 } from "@/components/client/forms/contact-validation";
 import { ContactNumberLink } from "@/components/client/ui/contact-number";
+import { InfoTip } from "@/components/client/ui/info-tip";
 import { getContactNumbers } from "@/utils/contact-numbers";
+import { hotelPlace, stopPlace } from "@/utils/stop-map";
 import { isHanoi } from "@/utils/hanoi";
+import { cn } from "@/utils/cn";
 
 // Customers only see "còn chỗ / hết chỗ", never the seat count.
 const MAX_TICKETS_PER_BOOKING = 10;
+// Below this the whole list is on screen and a search box only adds noise.
+const STOP_SEARCH_FROM = 12;
 
 /**
  * Client booking create form — trip/date come from the server page;
@@ -49,16 +46,20 @@ const MAX_TICKETS_PER_BOOKING = 10;
  */
 export function BookingForm({ trip, date, locale, webProfile }) {
   const t = useTranslations("client.booking.create");
+  const tCommon = useTranslations("client.common.stepper");
   const tStore = useTranslations("client.booking.store");
   const tPrice = useTranslations("client.booking.price_changed");
   const tContact = useTranslations("client.contact_check");
   const router = useRouter();
 
   const availableSeats = Math.max(0, Number(trip.available_seats ?? 0));
-  const stops = Array.isArray(trip.stops) ? trip.stops : [];
+  const stops = useMemo(
+    () => (Array.isArray(trip.stops) ? trip.stops : []),
+    [trip.stops],
+  );
   const pickupStops = useMemo(() => stops.filter(isPickupStop), [stops]);
   const dropoffStops = useMemo(() => stops.filter(isDropoffStop), [stops]);
-  const showStopSearch = pickupStops.length + dropoffStops.length > 6;
+  const showStopSearch = pickupStops.length + dropoffStops.length >= STOP_SEARCH_FROM;
 
   const initialBreakdown = useMemo(
     () =>
@@ -86,6 +87,7 @@ export function BookingForm({ trip, date, locale, webProfile }) {
   );
   const [hotelAddress, setHotelAddress] = useState("");
   const [stopSearch, setStopSearch] = useState("");
+  const [mapView, setMapView] = useState("pickup");
 
   const [customerName, setCustomerName] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
@@ -102,33 +104,37 @@ export function BookingForm({ trip, date, locale, webProfile }) {
   const isHotelPickup = pickupStopId === "hotel_pickup";
   const totalPrice = breakdown.finalUnitPrice * quantity;
 
+  const pickupStop = pickupStops.find((s) => String(s.stop_id) === pickupStopId);
+  const dropoffStop = dropoffStops.find((s) => String(s.stop_id) === dropoffStopId);
   const pickupLabel = isHotelPickup
-    ? t("pickup_at_hotel")
-    : (pickupStops.find((s) => String(s.stop_id) === pickupStopId)?.name ??
-      t("not_selected"));
-  const dropoffLabel =
-    dropoffStops.find((s) => String(s.stop_id) === dropoffStopId)?.name ??
-    t("not_selected");
+    ? hotelAddress.trim() || t("pickup_at_hotel")
+    : (pickupStop?.name ?? t("not_selected"));
+  const dropoffLabel = dropoffStop?.name ?? t("not_selected");
 
-  const step2Done = Boolean(pickupStopId) && Boolean(dropoffStopId);
+  const settledHotel = useSettled(hotelAddress);
+  const pickupPlace = isHotelPickup
+    ? hotelPlace(settledHotel, t("hotel_area"))
+    : stopPlace(pickupStop, pickupStop?.province_name ?? trip.start_province_name);
+  const dropoffPlace = stopPlace(
+    dropoffStop,
+    dropoffStop?.province_name ?? trip.end_province_name,
+  );
+
   const requireEmail = paymentMethod === "online_banking";
-  const step3Done =
-    Boolean(customerName.trim()) &&
-    !validateContact({
-      email: customerEmail,
-      phone: customerPhone,
-      requireEmail,
-    });
   const contactFieldId = { email: "customer_email", phone: "phone-input-wrapper" };
 
   const policyHref = `${localePath(locale, CLIENT_ROUTES.page)}/chinh-sach`;
   const termsHtml = t.raw("terms_agreement").replace(":link", policyHref);
 
-  function changeQuantity(next) {
-    // Not capped at the real seats left: the count is never revealed to
-    // customers; the server rejects a quantity it cannot seat.
-    const max = MAX_TICKETS_PER_BOOKING;
-    setQuantity(Math.min(max, Math.max(1, next)));
+  function selectPickup(id) {
+    setPickupStopId(id);
+    setMapView("pickup");
+    clearFieldError("pickup-stops-container");
+  }
+  function selectDropoff(id) {
+    setDropoffStopId(id);
+    setMapView("dropoff");
+    clearFieldError("dropoff-stops-container");
   }
 
   function validate() {
@@ -158,6 +164,7 @@ export function BookingForm({ trip, date, locale, webProfile }) {
       return tContact(contactError.code);
     }
     if (!confirmInfo) {
+      flagFieldError("confirm-info-row");
       return t("frontend_confirm_required");
     }
     return null;
@@ -235,392 +242,291 @@ export function BookingForm({ trip, date, locale, webProfile }) {
     }
   }
 
+  const submitLabel = priceChanged ? tPrice("confirm_new_price") : t("submit_button");
+  const paymentMethods = [
+    onlinePaymentEnabled && {
+      key: "online_banking",
+      label: t("payment_online_label"),
+      description: t("payment_online_desc"),
+      how: t("payment_online_how"),
+    },
+    {
+      key: "cash_on_pickup",
+      label: t("payment_cash_label"),
+      description: t("payment_cash_desc"),
+    },
+  ].filter(Boolean);
+
+  const summary = (
+    <>
+      <dl className="mb-5 space-y-3">
+        <SummaryStop label={t("pickup_label")} value={pickupLabel} />
+        <SummaryStop label={t("dropoff_label")} value={dropoffLabel} dropoff />
+      </dl>
+      <PriceSummary
+        {...breakdown}
+        quantity={quantity}
+        totalPrice={totalPrice}
+        locale={locale}
+      />
+    </>
+  );
+
   return (
     <>
-      <section className="ksb-section-compact border-b border-line bg-surface px-4 py-4">
-        <div className="ksb-container">
-          <div className="step-progress ksb-booking-step mx-auto max-w-lg">
-            <div className="step-item">
-              <div className="step-circle active">1</div>
-              <span className="step-label active">{t("step_trip")}</span>
-            </div>
-            <div className="step-item">
-              <div
-                className={`step-circle ${step2Done ? "active" : "pending"}`}
-              >
-                2
-              </div>
-              <span className={`step-label ${step2Done ? "active" : ""}`}>
-                {t("step_passenger")}
-              </span>
-            </div>
-            <div className="step-item">
-              <div
-                className={`step-circle ${step3Done ? "active" : "pending"}`}
-              >
-                3
-              </div>
-              <span className={`step-label ${step3Done ? "active" : ""}`}>
-                {t("step_confirm")}
-              </span>
-            </div>
+      <form
+        id="booking-form"
+        className="ksb-container pb-12 lg:pt-10"
+        onSubmit={handleSubmit}
+        onChange={() => {
+          if (formError && !priceChanged) setFormError(null);
+        }}
+        noValidate
+      >
+        {formError && (
+          <div
+            className="sticky top-16 z-search -mx-4 mb-4 border-l-4 border-danger bg-rose-50 px-4 py-3 sm:mx-0 lg:top-32"
+            role="alert"
+          >
+            <p>
+              {priceChanged ? <strong>{tPrice("title")}. </strong> : null}
+              {formError}
+            </p>
+            {priceChanged && (
+              <p className="mt-1 font-semibold">{tPrice("confirm_new_price")}</p>
+            )}
           </div>
-        </div>
-      </section>
+        )}
 
-      <section className="ksb-section ksb-section-band px-4 pb-28 xl:pb-16">
-        <BookingLayout
-          className="ksb-container"
-          main={
-            <form
-              id="booking-form"
-              className="space-y-6"
-              onSubmit={handleSubmit}
-              noValidate
-            >
-            {formError && (
-              <div
-                className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-red-700"
-                role="alert"
-              >
-                <strong className="font-bold">
-                  {priceChanged ? tPrice("title") : t("validation_error_title")}
-                </strong>
-                <p className="mt-2">{formError}</p>
-                {priceChanged && (
-                  <p className="mt-2 text-sm font-semibold text-brand-800">
-                    {tPrice("confirm_new_price")}
-                  </p>
-                )}
+        <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-12">
+          <StopMap
+            view={mapView}
+            onViewChange={setMapView}
+            pickup={pickupPlace}
+            dropoff={dropoffPlace}
+            missing={Boolean(mapView === "dropoff" ? dropoffStop : pickupStop)}
+            cityQuery={
+              (mapView === "dropoff"
+                ? trip.end_province_name
+                : trip.start_province_name) ?? "Việt Nam"
+            }
+            locale={locale}
+            className="sticky top-16 z-elevated -mx-4 h-[17rem] self-start border-b sm:-mx-6 lg:order-last lg:mx-0 lg:h-[min(38rem,calc(100vh-10rem))] lg:top-32"
+          />
+
+          <div className="min-w-0 space-y-8 pt-6 lg:pt-0">
+            {showStopSearch && (
+              <div className="relative">
+                <Search
+                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+                  aria-hidden="true"
+                />
+                <input
+                  type="text"
+                  value={stopSearch}
+                  onChange={(e) => setStopSearch(e.target.value)}
+                  placeholder={t("search_stop_placeholder")}
+                  aria-label={t("search_stop_placeholder")}
+                  className="ksb-form-control w-full px-3 pl-10"
+                  autoComplete="off"
+                />
               </div>
             )}
 
-            <section className="booking-panel space-y-5 p-5 md:p-6">
-              <h2 className="flex items-center gap-2 font-display text-lg font-bold text-ink">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-sm text-white">
-                  1
-                </span>
-                {t("trip_info_title")}
-              </h2>
-              <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-                <div>
-                  <label
-                    htmlFor="booking_date"
-                    className="mb-2 block text-sm font-semibold text-ink"
+            <fieldset className="min-w-0">
+              <legend className="ksb-heading-sm mb-2">{t("pickup_label")}</legend>
+              <div id="pickup-stops-container">
+                {trip.available_hotel_pickup && (
+                  <div
+                    className={cn(
+                      "mb-2 border-b border-line",
+                      isHotelPickup && "bg-brand-100",
+                    )}
                   >
-                    {t("departure_date_label")}
-                  </label>
-                  <div className="relative">
-                    <CalendarDays
-                      className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
-                      aria-hidden="true"
-                    />
-                    <input
-                      id="booking_date"
-                      type="text"
-                      readOnly
-                      value={formatDate(date)}
-                      className="ksb-form-control w-full px-3 py-3 pl-10 text-base"
-                    />
-                  </div>
-                </div>
-                <div>
-                  <label
-                    htmlFor="quantity"
-                    className="mb-2 block text-sm font-semibold text-ink"
-                  >
-                    {t("quantity_label")}
-                  </label>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <div className="inline-flex items-center rounded-lg border border-line-strong bg-panel p-1">
-                      <button
-                        type="button"
-                        aria-label="-"
-                        className="quantity-btn flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-surface text-ink"
-                        onClick={() => changeQuantity(quantity - 1)}
-                        disabled={quantity <= 1}
-                      >
-                        <Minus className="h-4 w-4" />
-                      </button>
-                      <div className="flex w-16 flex-col items-center justify-center">
-                        <input
-                          id="quantity"
-                          type="number"
-                          readOnly
-                          value={quantity}
-                          className="w-full border-0 bg-transparent p-0 text-center text-xl font-bold text-ink focus:ring-0"
-                        />
-                        <span className="-mt-1 text-[10px] uppercase tracking-wide text-muted">
-                          {t("tickets_unit")}
-                        </span>
-                      </div>
-                      <button
-                        type="button"
-                        aria-label="+"
-                        className="quantity-btn flex h-10 w-10 items-center justify-center rounded-lg bg-brand-600 text-white"
-                        onClick={() => changeQuantity(quantity + 1)}
-                        disabled={quantity >= MAX_TICKETS_PER_BOOKING}
-                      >
-                        <Plus className="h-4 w-4" />
-                      </button>
-                    </div>
-                    <div className="inline-flex items-center gap-1.5 rounded-lg border border-green-100 bg-green-50 px-3 py-2 text-xs font-medium text-green-700">
-                      {availableSeats > 0 ? t("seats_available") : t("sold_out")}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <section className="booking-panel space-y-5 p-5 md:p-6">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="flex items-center gap-2 font-display text-lg font-bold text-ink">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-sm text-white">
-                    2
-                  </span>
-                  {t("location_title")}
-                </h2>
-                {showStopSearch && (
-                  <div className="relative w-full sm:w-64">
-                    <Search
-                      className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted"
-                      aria-hidden="true"
-                    />
-                    <input
-                      type="text"
-                      value={stopSearch}
-                      onChange={(e) => setStopSearch(e.target.value)}
-                      placeholder={t("search_stop_placeholder")}
-                      className="ksb-form-control w-full px-3 py-2 pl-9 text-sm"
-                      autoComplete="off"
-                    />
-                  </div>
-                )}
-              </div>
-
-              <fieldset>
-                <legend className="mb-3 block text-sm font-semibold text-ink">
-                  <MapPin className="mr-1 inline h-4 w-4 text-green-500" />
-                  {t("pickup_label")}
-                </legend>
-                <div
-                  id="pickup-stops-container"
-                  className="grid grid-cols-1 gap-3 md:grid-cols-2"
-                >
-                  {trip.available_hotel_pickup && (
                     <label
-                      className={`stop-card hotel-pickup-badge flex items-start gap-3 rounded-lg p-4${isHotelPickup ? " selected" : ""}`}
+                      className={cn(
+                        "ksb-choice pl-3",
+                        isHotelPickup && "ksb-choice--selected",
+                      )}
                     >
                       <input
                         type="radio"
                         name="pickup_stop_id"
                         value="hotel_pickup"
                         checked={isHotelPickup}
-                        onChange={() => {
-                          setPickupStopId("hotel_pickup");
-                          clearFieldError("pickup-stops-container");
-                        }}
-                        className="sr-only stop-input"
+                        onChange={() => selectPickup("hotel_pickup")}
+                        onClick={() => selectPickup("hotel_pickup")}
+                        className="sr-only"
                       />
-                      <span className="stop-radio" aria-hidden="true" />
+                      <span className="ksb-radio" aria-hidden="true" />
                       <span className="min-w-0 flex-1">
-                        <span className="block font-semibold text-ink">
-                          {t("pickup_at_hotel")}
-                        </span>
-                        <span className="mt-1 flex items-center gap-1 text-xs text-amber-800">
+                        <span className="block font-medium">{t("pickup_at_hotel")}</span>
+                        <span className="block text-sm text-muted">
                           {t("hotel_pickup_hanoi_only")}
                         </span>
                       </span>
                     </label>
-                  )}
-                  <BookingStopSection
-                    stops={pickupStops}
-                    dataType="pickup"
-                    selectedId={isHotelPickup ? "" : pickupStopId}
-                    searchQuery={stopSearch}
-                    onSelect={(id) => {
-                      setPickupStopId(id);
-                      clearFieldError("pickup-stops-container");
-                    }}
-                  />
-                </div>
-              </fieldset>
-
-              {isHotelPickup && (
-                <div id="hotel-pickup-address-wrapper">
-                  <label
-                    htmlFor="hotel_pickup_address"
-                    className="mb-2 block text-sm font-semibold text-ink"
-                  >
-                    {t("hotel_address_label")}
-                  </label>
-                  <input
-                    id="hotel_pickup_address"
-                    type="text"
-                    value={hotelAddress}
-                    onChange={(e) => {
-                      setHotelAddress(e.target.value);
-                      clearFieldError("hotel_pickup_address");
-                    }}
-                    placeholder={t("hotel_address_placeholder")}
-                    className="ksb-form-control w-full px-3 py-3 text-base"
-                  />
-                </div>
-              )}
-
-              <fieldset>
-                <legend className="mb-3 block text-sm font-semibold text-ink">
-                  <MapPin className="mr-1 inline h-4 w-4 text-dropoff" />
-                  {t("dropoff_label")}
-                </legend>
-                <div
-                  id="dropoff-stops-container"
-                  className="grid grid-cols-1 gap-3 md:grid-cols-2"
-                >
-                  <BookingStopSection
-                    stops={dropoffStops}
-                    dataType="dropoff"
-                    selectedId={dropoffStopId}
-                    searchQuery={stopSearch}
-                    onSelect={(id) => {
-                      setDropoffStopId(id);
-                      clearFieldError("dropoff-stops-container");
-                    }}
-                  />
-                </div>
-                {isHanoi(trip.end_province_name) && dropoffStops.length > 0 && (
-                  <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800">
-                    {t("hanoi_dropoff_note", {
-                      places: dropoffStops.map((s) => s.name).join(", "),
-                    })}
-                  </p>
+                    {isHotelPickup && (
+                      <div className="px-3 pb-4 pl-11">
+                        <input
+                          id="hotel_pickup_address"
+                          type="text"
+                          value={hotelAddress}
+                          onChange={(e) => {
+                            setHotelAddress(e.target.value);
+                            setMapView("pickup");
+                            clearFieldError("hotel_pickup_address");
+                          }}
+                          aria-label={t("hotel_address_label")}
+                          placeholder={t("hotel_address_placeholder")}
+                          className="ksb-form-control w-full px-3"
+                        />
+                      </div>
+                    )}
+                  </div>
                 )}
-              </fieldset>
-            </section>
+                <BookingStopSection
+                  stops={pickupStops}
+                  dataType="pickup"
+                  selectedId={pickupStopId}
+                  searchQuery={stopSearch}
+                  onSelect={selectPickup}
+                />
+              </div>
+            </fieldset>
 
-            <section className="booking-panel space-y-5 p-5 md:p-6">
-              <h2 className="flex items-center gap-2 font-display text-lg font-bold text-ink">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-sm text-white">
-                  3
-                </span>
-                {t("passenger_info_title")}
-              </h2>
+            <fieldset className="min-w-0">
+              <legend className="ksb-heading-sm mb-2">{t("dropoff_label")}</legend>
+              <div id="dropoff-stops-container">
+                <BookingStopSection
+                  stops={dropoffStops}
+                  dataType="dropoff"
+                  selectedId={dropoffStopId}
+                  searchQuery={stopSearch}
+                  onSelect={selectDropoff}
+                />
+              </div>
+              {isHanoi(trip.end_province_name) && dropoffStops.length > 0 && (
+                <p className="ksb-note mt-3">
+                  {t("hanoi_dropoff_note", {
+                    places: dropoffStops.map((s) => s.name).join(", "),
+                  })}
+                </p>
+              )}
+            </fieldset>
+          </div>
+        </div>
 
-              <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-                <div>
-                  <label
-                    htmlFor="customer_name"
-                    className="mb-2 block text-sm font-semibold text-ink"
-                  >
-                    {t("name_label")}
-                  </label>
+        <div className="mt-10 grid gap-12 border-t-2 border-ink pt-8 lg:mt-14 xl:grid-cols-[minmax(0,1fr)_22rem] xl:gap-20">
+          <div className="min-w-0 space-y-10">
+            <section>
+              <h2 className="ksb-heading-md mb-6">{t("passenger_info_title")}</h2>
+              <NumberStepper
+                className="mb-6 border-y border-line py-4"
+                label={t("quantity_label")}
+                value={quantity}
+                // Not capped at the real seats left: the count is never revealed
+                // to customers; the server rejects a quantity it cannot seat.
+                min={1}
+                max={MAX_TICKETS_PER_BOOKING}
+                onChange={setQuantity}
+                decreaseLabel={tCommon("decrease")}
+                increaseLabel={tCommon("increase")}
+              />
+              {availableSeats <= 0 ? (
+                <p className="ksb-alert-box mb-6">{t("sold_out")}</p>
+              ) : null}
+              <div className="grid gap-x-6 gap-y-5 md:grid-cols-2">
+                <Field label={t("name_label")} htmlFor="customer_name">
                   <input
                     id="customer_name"
                     type="text"
+                    autoComplete="name"
                     value={customerName}
                     onChange={(e) => {
                       setCustomerName(e.target.value);
                       clearFieldError("customer_name");
                     }}
-                    placeholder={t("name_placeholder")}
-                    className="ksb-form-control w-full px-3 py-3 text-base"
+                    className="ksb-form-control w-full px-3"
                     required
                   />
-                </div>
-                <div>
-                  <label
-                    htmlFor="phone-input-wrapper"
-                    className="mb-2 block text-sm font-semibold text-ink"
-                  >
-                    {tContact("whatsapp_label")}
-                    {requireEmail && (
-                      <span className="ml-1 font-normal text-muted">
-                        {tContact("optional")}
-                      </span>
-                    )}
-                  </label>
+                </Field>
+                <Field
+                  label={
+                    <OptionalLabel
+                      text={tContact("whatsapp_label")}
+                      optional={requireEmail && tContact("optional")}
+                    />
+                  }
+                >
                   <PhoneCountryInput
                     id="phone-input-wrapper"
-                    placeholder={t("phone_placeholder")}
+                    placeholder=""
                     onChange={(value) => {
                       setCustomerPhone(value);
                       clearFieldError("phone-input-wrapper");
                     }}
                   />
-                </div>
-                <div>
-                  <label
-                    htmlFor="customer_email"
-                    className="mb-2 block text-sm font-semibold text-ink"
-                  >
-                    {t("email_label")}
-                    {!requireEmail && (
-                      <span className="ml-1 font-normal text-muted">
-                        {tContact("optional")}
-                      </span>
-                    )}
-                  </label>
+                </Field>
+                <Field
+                  htmlFor="customer_email"
+                  label={
+                    <OptionalLabel
+                      text={t("email_label")}
+                      optional={!requireEmail && tContact("optional")}
+                    />
+                  }
+                  hint={requireEmail ? tContact("hint_online") : tContact("hint_cash")}
+                >
                   <input
                     id="customer_email"
                     type="email"
+                    autoComplete="email"
                     value={customerEmail}
                     onChange={(e) => {
                       setCustomerEmail(e.target.value);
                       clearFieldError("customer_email");
                     }}
-                    placeholder={t("email_placeholder")}
-                    className="ksb-form-control w-full px-3 py-3 text-base"
+                    className="ksb-form-control w-full px-3"
                     required={requireEmail}
                   />
-                  <p className="mt-1 text-xs text-muted">
-                    {requireEmail ? tContact("hint_online") : tContact("hint_cash")}
-                  </p>
-                </div>
-                <div>
-                  <label
-                    htmlFor="notes"
-                    className="mb-2 block text-sm font-semibold text-ink"
-                  >
-                    {t("notes_label")}
-                  </label>
+                </Field>
+                <Field
+                  htmlFor="notes"
+                  label={
+                    <OptionalLabel
+                      text={t("notes_label")}
+                      optional={tContact("optional")}
+                    />
+                  }
+                >
                   <textarea
                     id="notes"
                     rows={1}
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder={t("notes_placeholder")}
-                    className="ksb-form-control w-full px-3 py-3 text-base"
+                    className="ksb-form-control block w-full px-3 py-3"
                   />
-                </div>
+                </Field>
               </div>
+            </section>
 
-              <div>
-                <h3 className="mb-3 text-sm font-semibold text-ink">
-                  {t("payment_method_title")}
-                </h3>
-                <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-                  {[
-                    onlinePaymentEnabled
-                      ? {
-                          key: "online_banking",
-                          label: t("payment_online_label"),
-                          description: t("payment_online_desc"),
-                          note: t("payment_online_domestic_note"),
-                        }
-                      : null,
-                    {
-                      key: "cash_on_pickup",
-                      label: t("payment_cash_label"),
-                      description: t("payment_cash_desc"),
-                    },
-                  ]
-                    .filter(Boolean)
-                    .map((method) => {
-                    const selected = paymentMethod === method.key;
-                    return (
+            <fieldset className="min-w-0">
+              <legend className="ksb-heading-md mb-4">{t("payment_method_title")}</legend>
+              <div className="divide-y divide-line border-y border-line">
+                {paymentMethods.map((method) => {
+                  const selected = paymentMethod === method.key;
+                  return (
+                    <div
+                      key={method.key}
+                      className={cn(selected && "bg-brand-100")}
+                    >
                       <label
-                        key={method.key}
-                        className={`payment-method-label block rounded-lg border border-line-strong p-4${selected ? " selected" : ""}`}
+                        className={cn(
+                          "ksb-choice pl-3",
+                          selected && "ksb-choice--selected",
+                        )}
                       >
                         <input
                           type="radio"
@@ -628,187 +534,96 @@ export function BookingForm({ trip, date, locale, webProfile }) {
                           value={method.key}
                           checked={selected}
                           onChange={() => setPaymentMethod(method.key)}
-                          className="sr-only payment-method-input"
+                          className="sr-only"
                         />
-                        <span className="flex items-start gap-3">
-                          <span className="radio-icon mt-0.5 flex h-5 w-5 items-center justify-center rounded-lg border-2 border-line-strong">
-                            <span
-                              className={`${selected ? "block" : "hidden"} h-2.5 w-2.5 rounded-lg bg-brand-600`}
-                            />
+                        <span className="ksb-radio" aria-hidden="true" />
+                        <span className="flex-1">
+                          <span className="block text-lg font-semibold leading-tight">
+                            {method.label}
                           </span>
-                          <span className="flex-1">
-                            <span className="block text-sm font-semibold text-ink">
-                              {method.label}
-                            </span>
-                            <span className="mt-0.5 block text-xs text-muted">
-                              {method.description}
-                            </span>
-                            {method.note && (
-                              <span className="mt-2 block text-xs font-medium text-amber-800">
-                                {method.note}
-                              </span>
-                            )}
-                          </span>
+                          <span className="mt-1 block">{method.description}</span>
                         </span>
                       </label>
-                    );
-                  })}
-                </div>
-              </div>
-            </section>
-
-            <section className="booking-panel space-y-4 p-5 md:p-6">
-              <div className="grid grid-cols-3 gap-3 text-center">
-                {[t("trust_secure"), t("trust_support"), t("trust_instant")].map(
-                  (label) => (
-                    <div
-                      key={label}
-                      className="flex flex-col items-center gap-1.5 rounded-lg bg-panel p-3"
-                    >
-                      <CheckCircle2
-                        className="h-5 w-5 text-brand-600"
-                        aria-hidden="true"
-                      />
-                      <span className="text-[11px] font-medium text-muted">
-                        {label}
-                      </span>
+                      {method.how ? (
+                        <p className="-mt-1 pb-3 pl-11 pr-3">
+                          {method.how}{" "}
+                          <InfoTip text={t("payment_online_foreign_label")}>
+                            {t("payment_online_foreign")}
+                          </InfoTip>
+                        </p>
+                      ) : null}
                     </div>
-                  ),
-                )}
+                  );
+                })}
               </div>
+            </fieldset>
 
+            <div>
               <label
+                id="confirm-info-row"
                 htmlFor="confirm_info"
-                className="flex cursor-pointer items-start gap-3 rounded-lg border border-line-strong p-4 transition hover:border-brand-600 hover:bg-brand-50/40"
+                className="flex min-h-[48px] cursor-pointer items-center gap-3"
               >
                 <input
                   id="confirm_info"
                   type="checkbox"
                   checked={confirmInfo}
-                  onChange={(e) => setConfirmInfo(e.target.checked)}
-                  className="mt-0.5 h-5 w-5 shrink-0 rounded border-line-strong text-brand-600 focus:ring-brand-500"
+                  onChange={(e) => {
+                    setConfirmInfo(e.target.checked);
+                    clearFieldError("confirm-info-row");
+                  }}
+                  className="h-6 w-6 shrink-0 accent-brand-700"
                 />
-                <span className="text-sm text-ink">{t("confirm_info_label")}</span>
+                <span className="font-medium">{t("confirm_info_label")}</span>
               </label>
-
               <p
-                className="text-xs text-muted"
+                className="mt-2 text-sm text-muted [&_a]:font-semibold [&_a]:text-brand-700 [&_a]:underline"
                 dangerouslySetInnerHTML={{ __html: termsHtml }}
               />
-
               <button
                 type="submit"
                 disabled={submitting || availableSeats <= 0}
-                className="ksb-btn-primary hidden w-full px-6 py-3.5 text-sm disabled:cursor-not-allowed disabled:opacity-60 xl:inline-flex xl:w-auto"
+                className="ksb-btn-primary mt-6 hidden min-h-[56px] px-10 text-lg xl:inline-flex"
               >
-                <span>
-                  {priceChanged ? tPrice("confirm_new_price") : t("submit_button")}
-                </span>
+                {submitLabel}
                 {submitting ? (
-                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                ) : (
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                )}
+                  <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
+                ) : null}
               </button>
-            </section>
-          </form>
-        }
-        summary={
-            <>
-              <div className="booking-sidebar-card space-y-4 p-5 md:p-6">
-                <h2 className="font-display text-lg font-bold text-ink">
-                  {t("summary_title")}
-                </h2>
-                <div className="space-y-3 text-sm">
-                  <div className="flex items-start gap-2">
-                    <div className="min-w-0">
-                      <span className="text-xs text-muted">{t("pickup_label")}</span>
-                      <p className="font-medium text-ink">{pickupLabel}</p>
-                    </div>
-                  </div>
-                  <div className="ksb-route-timeline mx-3" />
-                  <div className="flex items-start gap-2">
-                    <div className="min-w-0">
-                      <span className="text-xs text-muted">{t("dropoff_label")}</span>
-                      <p className="font-medium text-ink">{dropoffLabel}</p>
-                    </div>
-                  </div>
-                </div>
-                <hr className="border-line" />
-                <PriceSummary
-                  {...breakdown}
-                  quantity={quantity}
-                  totalPrice={totalPrice}
-                  locale={locale}
+            </div>
+          </div>
+
+          <aside className="sticky-summary self-start">
+            <div className="hidden xl:block">{summary}</div>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-1 xl:mt-8 xl:border-t xl:border-line xl:pt-4">
+              <h2 className="w-full font-semibold">{t("support_title")}</h2>
+              {getContactNumbers(webProfile).map((contact) => (
+                <ContactNumberLink
+                  key={contact.key}
+                  contact={contact}
+                  className="inline-flex min-h-[40px] items-center gap-2 underline-offset-4 hover:underline"
                 />
-              </div>
-              <div className="booking-sidebar-card booking-sidebar-card--soft space-y-3 p-5 text-sm text-ink md:p-6">
-                <h3 className="text-sm font-semibold text-ink">
-                  {t("amenities_title")}
-                </h3>
-                <ul className="grid grid-cols-2 gap-x-3 gap-y-2">
-                  {trip.bus_services?.length > 0 ? (
-                    trip.bus_services.map((service) => (
-                      <li
-                        key={service}
-                        className="flex items-center gap-2 text-xs text-muted"
-                      >
-                        {service}
-                      </li>
-                    ))
-                  ) : (
-                    <>
-                      <li className="flex items-center gap-2 text-xs text-muted">
-                        {t("amenity_ac")}
-                      </li>
-                      <li className="flex items-center gap-2 text-xs text-muted">
-                        {t("amenity_blanket")}
-                      </li>
-                      <li className="flex items-center gap-2 text-xs text-muted">
-                        {t("amenity_water")}
-                      </li>
-                      <li className="flex items-center gap-2 text-xs text-muted">
-                        {t("amenity_wifi")}
-                      </li>
-                    </>
-                  )}
-                </ul>
-              </div>
-              <div className="booking-sidebar-card space-y-3 p-5 md:p-6">
-                <h3 className="text-sm font-semibold text-ink">
-                  {t("support_title")}
-                </h3>
-                <div className="space-y-2">
-                  {getContactNumbers(webProfile).map((contact) => (
-                    <ContactNumberLink
-                      key={contact.key}
-                      contact={contact}
-                      className="flex items-center gap-2 rounded-lg bg-panel p-2.5 text-sm text-ink transition hover:bg-brand-50"
-                      iconClassName="text-brand-700"
-                    />
-                  ))}
-                  {webProfile?.zalo_url && (
-                    <a
-                      href={webProfile.zalo_url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex items-center gap-2 rounded-lg bg-panel p-2.5 text-sm transition hover:bg-brand-50"
-                    >
-                      <span className="font-medium text-ink">Zalo</span>
-                    </a>
-                  )}
-                </div>
-              </div>
-            </>
-          }
-        />
-      </section>
+              ))}
+              {webProfile?.zalo_url && (
+                <a
+                  href={webProfile.zalo_url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-[40px] items-center font-semibold underline-offset-4 hover:underline"
+                >
+                  Zalo
+                </a>
+              )}
+            </div>
+          </aside>
+        </div>
+      </form>
 
       <BookingActionBar
         totalDisplay={formatMoney(totalPrice, locale)}
         totalLabel={t("mobile_total_label")}
         viewDetailsLabel={t("view_price_details")}
-        submitLabel={priceChanged ? tPrice("confirm_new_price") : t("submit_button")}
+        submitLabel={submitLabel}
         formId="booking-form"
         onOpenDetails={() => setPriceSheetOpen(true)}
         disabled={availableSeats <= 0}
@@ -821,23 +636,35 @@ export function BookingForm({ trip, date, locale, webProfile }) {
         title={t("price_details_title")}
         closeLabel={t("hide_price_details")}
       >
-        <div className="mb-3 space-y-2 rounded-lg bg-panel p-3 text-sm">
-          <div>
-            <span className="text-xs text-muted">{t("pickup_label")}</span>
-            <p className="font-medium text-ink">{pickupLabel}</p>
-          </div>
-          <div>
-            <span className="text-xs text-muted">{t("dropoff_label")}</span>
-            <p className="font-medium text-ink">{dropoffLabel}</p>
-          </div>
-        </div>
-        <PriceSummary
-          {...breakdown}
-          quantity={quantity}
-          totalPrice={totalPrice}
-          locale={locale}
-        />
+        {summary}
       </BookingDetailSheet>
     </>
+  );
+}
+
+function OptionalLabel({ text, optional }) {
+  return (
+    <>
+      {text}
+      {optional ? <span className="font-normal text-muted"> {optional}</span> : null}
+    </>
+  );
+}
+
+function SummaryStop({ label, value, dropoff = false }) {
+  return (
+    <div className="grid grid-cols-[1rem_minmax(0,1fr)] gap-x-3">
+      <dt className="col-start-2 text-sm text-muted">{label}</dt>
+      <dd className="contents">
+        <span
+          className={cn(
+            "mt-1 h-4 w-4 rounded-full border-[3px]",
+            dropoff ? "border-dropoff bg-dropoff" : "border-ink",
+          )}
+          aria-hidden="true"
+        />
+        <span className="font-semibold leading-snug">{value}</span>
+      </dd>
+    </div>
   );
 }

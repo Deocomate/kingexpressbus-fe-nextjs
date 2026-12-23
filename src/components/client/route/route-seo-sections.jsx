@@ -1,7 +1,7 @@
-import Link from "next/link";
-import { ArrowRight, ChevronDown, ExternalLink, MapPin } from "lucide-react";
-import { googleMapsSearchUrl } from "@/lib/seo";
-import { formatMoney } from "@/utils/client-format";
+import { RouteBoard } from "@/components/client/route/route-board";
+import { FaqList } from "@/components/client/ui/faq-list";
+import { cn } from "@/utils/cn";
+import { mapsSearchUrl, stopPlace } from "@/utils/stop-map";
 import { isHanoi } from "@/utils/hanoi";
 
 /**
@@ -84,26 +84,24 @@ export function buildRouteFaq(t, ctx) {
 
 export function RouteOverviewSection({ t, routeName, intro, facts, contentHtml }) {
   return (
-    <section className="ksb-section border-t border-line bg-surface">
-      <div className="ksb-container grid gap-8 lg:grid-cols-[minmax(0,1fr)_360px]">
+    <section className="ksb-section border-t border-line">
+      <div className="ksb-container grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20">
         <div className="min-w-0">
-          <h2 className="ksb-heading-md text-ink">
-            {t("overview_title", { name: routeName })}
-          </h2>
-          <p className="mt-4 text-base leading-8 text-slate-700">{intro}</p>
+          <h2 className="ksb-heading-md">{t("overview_title", { name: routeName })}</h2>
+          <p className="mt-4 max-w-prose">{intro}</p>
           {contentHtml ? (
             <div
-              className="ksb-prose mt-6 max-w-none"
+              className="ksb-prose mt-4"
               // Sanitized server-side by the API (nh3 allowlist).
               dangerouslySetInnerHTML={{ __html: contentHtml }}
             />
           ) : null}
         </div>
-        <dl className="h-fit divide-y divide-line rounded-panel border border-line bg-page">
+        <dl className="ksb-facts h-fit">
           {facts.map((fact) => (
-            <div key={fact.label} className="flex items-start justify-between gap-4 px-5 py-3.5">
-              <dt className="text-sm text-muted">{fact.label}</dt>
-              <dd className="text-right text-sm font-semibold text-ink">{fact.value}</dd>
+            <div key={fact.label}>
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
             </div>
           ))}
         </dl>
@@ -112,44 +110,47 @@ export function RouteOverviewSection({ t, routeName, intro, facts, contentHtml }
   );
 }
 
-function StopList({ title, stops, mapLabel, note }) {
+function StopList({ title, stops, mapLabel, note, dropoff = false }) {
   if (!stops.length) return null;
   return (
     <div>
-      <h3 className="text-lg font-extrabold text-ink">{title}</h3>
-      <ul className="mt-4 space-y-3">
+      <h3 className="ksb-heading-sm mb-2">{title}</h3>
+      <ul className="border-t border-line">
         {stops.map((stop) => {
           const address = distinctAddress(stop);
-          const mapUrl = googleMapsSearchUrl(stop.name, address, stop.province_name);
+          const place = stopPlace(stop, stop.province_name);
           return (
             <li
               key={stop.stop_id}
-              className="flex items-start gap-3 rounded-panel border border-line bg-surface p-4"
+              className="flex items-start gap-3 border-b border-line py-3"
             >
-              <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" aria-hidden="true" />
+              <span
+                className={cn(
+                  "mt-1 h-4 w-4 shrink-0 rounded-full border-[3px]",
+                  dropoff ? "border-dropoff bg-dropoff" : "border-ink",
+                )}
+                aria-hidden="true"
+              />
               <div className="min-w-0 flex-1">
-                <p className="font-semibold text-ink">{stop.name}</p>
-                {address ? <p className="mt-1 text-sm text-muted">{address}</p> : null}
-                <p className="mt-1 text-xs text-muted">
-                  {[stop.district_name, stop.province_name].filter(Boolean).join(", ")}
-                </p>
+                <p className="font-medium">{stop.name}</p>
+                {address ? <p className="text-sm text-muted">{address}</p> : null}
               </div>
-              {mapUrl ? (
+              {place ? (
                 <a
-                  href={mapUrl}
+                  href={mapsSearchUrl(place.query)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-brand-700 hover:underline"
+                  aria-label={`${mapLabel}: ${stop.name}`}
+                  className="ksb-link shrink-0"
                 >
                   {mapLabel}
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               ) : null}
             </li>
           );
         })}
       </ul>
-      {note ? <p className="mt-3 text-sm font-medium text-amber-800">{note}</p> : null}
+      {note ? <p className="ksb-note mt-4">{note}</p> : null}
     </div>
   );
 }
@@ -159,15 +160,15 @@ export function RouteStopsSection({ t, routeName, destination, pickups, dropoffs
   return (
     <section className="ksb-section border-t border-line">
       <div className="ksb-container">
-        <h2 className="ksb-heading-md text-ink">{t("stops_title", { name: routeName })}</h2>
-        <p className="mt-2 text-sm text-muted">{t("stops_hint")}</p>
-        <div className="mt-6 grid gap-8 md:grid-cols-2">
+        <h2 className="ksb-heading-md">{t("stops_title", { name: routeName })}</h2>
+        <div className="mt-6 grid gap-10 md:grid-cols-2 lg:gap-20">
           <StopList title={t("pickups_title")} stops={pickups} mapLabel={t("map_link")} />
           <StopList
             title={t("dropoffs_title")}
             stops={dropoffs}
             mapLabel={t("map_link")}
             note={isHanoi(destination) ? t("dropoffs_hanoi_note") : null}
+            dropoff
           />
         </div>
       </div>
@@ -178,55 +179,27 @@ export function RouteStopsSection({ t, routeName, destination, pickups, dropoffs
 export function RouteFaqSection({ t, routeName, items }) {
   if (!items.length) return null;
   return (
-    <section className="ksb-section border-t border-line bg-surface">
-      <div className="ksb-container max-w-4xl">
-        <h2 className="ksb-heading-md text-ink">{t("faq_title", { name: routeName })}</h2>
-        <div className="mt-6 divide-y divide-line rounded-panel border border-line bg-page">
-          {items.map((item, index) => (
-            <details key={item.question} className="group px-5 py-4" open={index === 0}>
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ink [&::-webkit-details-marker]:hidden">
-                <h3 className="text-base">{item.question}</h3>
-                <ChevronDown
-                  className="h-5 w-5 shrink-0 text-muted transition-transform group-open:rotate-180"
-                  aria-hidden="true"
-                />
-              </summary>
-              <p className="mt-3 leading-7 text-slate-700">{item.answer}</p>
-            </details>
-          ))}
-        </div>
+    <section className="ksb-section border-t border-line">
+      <div className="ksb-container grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-20">
+        <h2 className="ksb-heading-md">{t("faq_title", { name: routeName })}</h2>
+        <FaqList items={items} />
       </div>
     </section>
   );
 }
 
-export function RelatedRoutesSection({ t, tRoute, routes, routesIndexHref, locale, contactLabel }) {
+export function RelatedRoutesSection({ t, routes, routesIndexHref, locale, labels }) {
   if (!routes.length) return null;
   return (
     <section className="ksb-section border-t border-line">
       <div className="ksb-container">
-        <h2 className="ksb-heading-md text-ink">{t("related_title")}</h2>
-        <p className="mt-2 text-sm text-muted">{t("related_subtitle")}</p>
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {routes.map((item) => (
-            <li key={item.id}>
-              <Link
-                href={`${routesIndexHref}/${item.slug}`}
-                className="group flex h-full items-center justify-between gap-3 rounded-panel border border-line bg-surface p-4 transition hover:border-line-strong"
-              >
-                <span className="min-w-0">
-                  <span className="block font-semibold text-ink group-hover:text-brand-700">
-                    {tRoute("h1", { name: item.name })}
-                  </span>
-                  <span className="ksb-price mt-1 block text-sm font-bold">
-                    {item.price_default > 0 ? formatMoney(item.price_default, locale) : contactLabel}
-                  </span>
-                </span>
-                <ArrowRight className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <h2 className="ksb-heading-md mb-6">{t("related_title")}</h2>
+        <RouteBoard
+          routes={routes}
+          baseHref={routesIndexHref}
+          locale={locale}
+          labels={labels}
+        />
       </div>
     </section>
   );

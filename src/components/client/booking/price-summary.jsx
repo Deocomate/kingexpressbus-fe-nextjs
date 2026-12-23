@@ -1,5 +1,7 @@
 import { useTranslations } from "next-intl";
 import { formatMoney } from "@/utils/client-format";
+
+/** Price lines. Rows that say nothing (no surcharge, no fee) are left out. */
 export function PriceSummary({
   baseUnitPrice,
   globalSurchargeUnit,
@@ -11,61 +13,46 @@ export function PriceSummary({
   locale,
 }) {
   const t = useTranslations("client.booking.create");
+  const money = (value) =>
+    value > 0 ? formatMoney(value, locale) : t("summary_contact_price");
+  const hasSurcharge = globalSurchargeUnit > 0 || routeSurchargeUnit > 0;
   return (
     <>
-      <div className="space-y-2 text-sm text-muted">
-        <div className="flex items-center justify-between">
-          <span>{t("summary_base_price")}</span>
-          <span className="font-semibold text-ink">
-            {baseUnitPrice > 0
-              ? formatMoney(baseUnitPrice, locale)
-              : t("summary_contact_price")}
-          </span>
-        </div>
-        {globalSurchargeUnit > 0 && (
-          <div className="flex items-center justify-between">
-            <span>{t("summary_global_surcharge")}</span>
-            <span className="font-semibold text-brand-700">
-              +{formatMoney(globalSurchargeUnit, locale)}
-            </span>
+      <dl className="ksb-facts">
+        {hasSurcharge ? (
+          <div>
+            <dt>{t("summary_base_price")}</dt>
+            <dd>{money(baseUnitPrice)}</dd>
           </div>
-        )}
-        {routeSurchargeUnit > 0 && (
-          <div className="flex items-center justify-between">
-            <span>{t("summary_route_surcharge")}</span>
-            <span className="font-semibold text-brand-700">
-              +{formatMoney(routeSurchargeUnit, locale)}
-            </span>
+        ) : null}
+        {globalSurchargeUnit > 0 ? (
+          <div>
+            <dt>{t("summary_global_surcharge")}</dt>
+            <dd>+{formatMoney(globalSurchargeUnit, locale)}</dd>
           </div>
-        )}
-        <div className="flex items-center justify-between">
-          <span>{t("summary_price_per_ticket")}</span>
-          <span className="font-semibold text-ink">
-            {finalUnitPrice > 0
-              ? formatMoney(finalUnitPrice, locale)
-              : t("summary_contact_price")}
-          </span>
+        ) : null}
+        {routeSurchargeUnit > 0 ? (
+          <div>
+            <dt>{t("summary_route_surcharge")}</dt>
+            <dd>+{formatMoney(routeSurchargeUnit, locale)}</dd>
+          </div>
+        ) : null}
+        <div>
+          <dt>{t("summary_price_per_ticket")}</dt>
+          <dd>
+            {money(finalUnitPrice)} × {quantity}
+          </dd>
         </div>
-        <div className="flex items-center justify-between">
-          <span>{t("summary_quantity")}</span>
-          <span className="font-semibold text-ink">{quantity}</span>
-        </div>
-        <div className="flex items-center justify-between">
-          <span>{t("summary_service_fee")}</span>
-          <span className="font-semibold text-green-600">
-            {t("summary_free")}
-          </span>
-        </div>
-        {surchargeSnapshot && (
-          <p className="pt-1 text-xs leading-relaxed text-brand-800">
-            {t("summary_surcharge_note")}: {surchargeSnapshot}
-          </p>
-        )}
-      </div>
-      <div className="mt-3 flex items-center justify-between border-t border-line pt-3 text-lg font-bold text-ink">
-        <span>{t("summary_total")}</span>
-        <span className="ksb-price">{formatMoney(totalPrice, locale)}</span>
-      </div>
+      </dl>
+      {surchargeSnapshot ? (
+        <p className="ksb-note mt-3 text-sm">{surchargeSnapshot}</p>
+      ) : null}
+      <p className="mt-4 flex items-baseline justify-between gap-4">
+        <span className="font-semibold">{t("summary_total")}</span>
+        <span className="ksb-price text-4xl leading-none">
+          {formatMoney(totalPrice, locale)}
+        </span>
+      </p>
     </>
   );
 }

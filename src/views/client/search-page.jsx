@@ -53,13 +53,13 @@ export default async function SearchRedirectPage({ params, searchParams }) {
   ]);
   return (
     <main className="ksb-section">
-      <div className="mx-auto max-w-xl px-4">
+      <div className="ksb-container">
         <FeedbackEmpty
           title={t("no_route_found")}
           action={
             <a
               href={localePath(locale, CLIENT_ROUTES.routesIndex)}
-              className="ksb-btn-primary px-6 text-sm"
+              className="ksb-btn-primary"
             >
               {tRoutes("view_all_routes")}
             </a>

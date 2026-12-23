@@ -59,7 +59,7 @@ function contactLinks(profile) {
   ].filter(Boolean);
 }
 
-const LINK = "font-semibold text-primary-700 underline underline-offset-2";
+const LINK = "font-semibold underline decoration-brand-500 decoration-2 underline-offset-4";
 
 export function ForeignPaymentOptions({ code }) {
   const [profile, setProfile] = useState(null);
@@ -80,21 +80,21 @@ export function ForeignPaymentOptions({ code }) {
 
   const contacts = contactLinks(profile);
   return (
-    <details className="mt-4 rounded-lg border border-amber-200 bg-amber-50 text-sm leading-relaxed text-ink">
-      <summary className="cursor-pointer px-4 py-3 text-amber-800">
+    <details className="mt-4 border-y border-line">
+      <summary className="cursor-pointer py-3 hover:bg-brand-50">
         <span className="font-semibold" lang="en">
           No Vietnamese bank account? See how to pay
         </span>
-        <span className="mt-0.5 block text-xs">
+        <span className="mt-0.5 block text-muted">
           Không có tài khoản ngân hàng Việt Nam? Xem cách thanh toán
         </span>
       </summary>
-      <div className="border-t border-amber-200 px-4 py-3" lang="en">
+      <div className="pb-5" lang="en">
         <ol className="list-decimal space-y-3 pl-5">
           {OPTIONS.map((option) => (
             <li key={option.title}>
               <span className="font-semibold">{option.title}</span>{" "}
-              <span className="text-xs text-muted" lang="vi">
+              <span className="text-muted" lang="vi">
                 / {option.titleVi}
               </span>
               <span className="block">
@@ -129,11 +129,11 @@ export function ForeignPaymentOptions({ code }) {
             ))}
           </p>
         ) : null}
-        <p className="mt-2 text-xs text-muted" lang="vi">
+        <p className="mt-2 text-muted" lang="vi">
           Nếu thanh toán theo cách 2 đến 4, vui lòng gửi biên lai kèm mã đặt chỗ
           cho nhà xe, vì nội dung chuyển khoản có thể không được giữ nguyên.
         </p>
-        <p className="mt-3 text-xs text-muted">
+        <p className="mt-3 text-sm text-muted">
           Alipay, WeChat Pay and Korean GLN apps are made for VIETQRGlobal shop
           codes and may not read this one. Apple Pay and Google Pay cannot scan
           it directly. The apps above are independent services, not affiliated

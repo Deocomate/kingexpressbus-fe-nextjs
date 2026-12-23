@@ -9,7 +9,6 @@ import {
   LogOut,
   Menu,
   Phone,
-  Ticket,
   UserRound,
   X,
 } from "lucide-react";
@@ -35,7 +34,7 @@ function initialOf(name) {
 }
 
 /**
- * Client header: navy utility strip (hotline / WhatsApp, language, account) above a
+ * Client header: cham utility strip (hotline / WhatsApp, language, account) above a
  * white main bar (logo, menu, booking CTA) and a slide-in mobile drawer.
  */
 export function NavBar({ locale, brandTitle, brandLogo, hotline, whatsapp, mainMenu }) {
@@ -49,7 +48,6 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, whatsapp, mainM
   const [accountOpen, setAccountOpen] = useState(false);
   const [openDropdownId, setOpenDropdownId] = useState(null);
   const [openAccordionId, setOpenAccordionId] = useState(null);
-  const [scrolled, setScrolled] = useState(false);
   const [authUser, setAuthUser] = useState(null);
   const languageMenuRef = useRef(null);
   const accountMenuRef = useRef(null);
@@ -90,15 +88,6 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, whatsapp, mainM
       window.removeEventListener(AUTH_CHANGED_EVENT, refreshAuth);
     };
   }, [pathname]);
-
-  useEffect(() => {
-    function onScroll() {
-      setScrolled(window.scrollY > 24);
-    }
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     function onKeydown(event) {
@@ -187,22 +176,18 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, whatsapp, mainM
 
   return (
     <header
-      className={cn(
-        "ksb-header sticky top-0 bg-white/95 backdrop-blur",
-        scrolled ? "ksb-header--scrolled" : "border-b border-line",
-      )}
+      className="ksb-header sticky top-0"
     >
       {/* Utility strip */}
       <div className="ksb-header-top hidden lg:block">
-        <div className="ksb-container flex h-9 items-center justify-between gap-4">
-          <p className="truncate text-xs text-white/60">{brandTitle}</p>
+        <div className="ksb-container flex h-10 items-center justify-end gap-4">
           <div className="flex items-center gap-4">
             {contactNumbers.map((contact) => (
               <ContactNumberLink
                 key={contact.key}
                 contact={contact}
                 className="ksb-header-utility inline-flex items-center gap-1.5"
-                iconClassName="h-3.5 w-3.5 text-brand-400"
+                iconClassName="h-3.5 w-3.5"
                 numberClassName="text-white"
               />
             ))}
@@ -247,7 +232,7 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, whatsapp, mainM
                         className={cn(
                           "ksb-menu-item",
                           locale === language.code &&
-                            "bg-brand-50 font-semibold text-ink",
+                            "bg-brand-100 font-semibold",
                         )}
                       >
                         <Image
@@ -292,7 +277,7 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, whatsapp, mainM
                     className="absolute right-0 top-full z-header-menu w-60 pt-2"
                   >
                     <div className="ksb-menu-panel">
-                      <div className="mb-1 rounded-lg bg-panel px-3 py-2.5">
+                      <div className="border-b border-line px-4 pb-2.5 pt-1">
                         <p className="truncate text-sm font-bold text-ink">
                           {authUser.name}
                         </p>
@@ -339,7 +324,7 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, whatsapp, mainM
                 </Link>
                 <Link
                   href={localePath(locale, CLIENT_ROUTES.register)}
-                  className="ksb-btn-primary-sm h-6"
+                  className="ksb-header-utility font-semibold text-white"
                 >
                   {t("register")}
                 </Link>
@@ -351,7 +336,7 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, whatsapp, mainM
 
       {/* Main bar */}
       <div className="ksb-container">
-        <div className="flex h-16 items-center gap-4 lg:h-[4.5rem]">
+        <div className="flex h-16 items-center gap-6 lg:h-[4.5rem]">
           <Link
             href={localePath(locale, CLIENT_ROUTES.home)}
             className="inline-flex shrink-0 items-center gap-2.5"
@@ -362,17 +347,17 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, whatsapp, mainM
               alt={brandTitle}
               width={44}
               height={44}
-              className="h-10 w-10 rounded-xl object-cover ring-1 ring-line lg:h-11 lg:w-11"
+              className="h-11 w-11 object-cover lg:h-14 lg:w-14"
             />
-            <span className="hidden flex-col leading-tight sm:flex">
-              <span className="max-w-[14rem] truncate text-base font-extrabold tracking-tight text-ink">
+            <span className="flex flex-col leading-tight">
+              <span className="max-w-[14rem] truncate font-display text-2xl font-bold text-ink">
                 {brandName}
               </span>
             </span>
           </Link>
 
           <nav
-            className="hidden min-w-0 flex-1 items-center justify-center gap-1 xl:flex"
+            className="hidden h-full min-w-0 flex-1 items-stretch justify-end gap-7 xl:flex"
             aria-label={t("aria_main")}
           >
             {mainMenu.map((item) =>
@@ -403,7 +388,7 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, whatsapp, mainM
                     aria-expanded={openDropdownId === item.id}
                     aria-haspopup="menu"
                     className={cn(
-                      "ksb-nav-link inline-flex items-center gap-1",
+                      "ksb-nav-link",
                       isBranchActive(item) && "ksb-nav-link--active",
                     )}
                   >
@@ -419,7 +404,7 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, whatsapp, mainM
                   {openDropdownId === item.id ? (
                     <div
                       role="menu"
-                      className="absolute left-0 top-full z-header-menu w-60 pt-2"
+                      className="absolute right-0 top-full z-header-menu w-64"
                     >
                       <div className="ksb-menu-panel">
                         {item.children.map((child) => (
@@ -430,7 +415,7 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, whatsapp, mainM
                             className={cn(
                               "ksb-menu-item",
                               isMenuItemActive(child.url) &&
-                                "bg-brand-50 font-semibold text-ink",
+                                "bg-brand-100 font-semibold",
                             )}
                           >
                             {child.name}
@@ -449,16 +434,15 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, whatsapp, mainM
               <a
                 href={`tel:${hotlineTel}`}
                 aria-label={`${t("hotline")} ${hotline}`}
-                className="inline-flex size-11 items-center justify-center rounded-full border border-line text-ink transition hover:bg-panel lg:hidden"
+                className="inline-flex size-11 items-center justify-center text-ink transition-colors hover:bg-panel lg:hidden"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
               </a>
             ) : null}
             <Link
               href={bookHref}
-              className="ksb-btn-primary hidden rounded-full px-5 text-sm sm:inline-flex"
+              className="ksb-btn-primary hidden px-5 sm:inline-flex"
             >
-              <Ticket className="h-4 w-4" aria-hidden="true" />
               <span className="hidden md:inline">{tRoutes("cta_button")}</span>
               <span className="md:hidden">{t("search_bus")}</span>
             </Link>
@@ -469,7 +453,7 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, whatsapp, mainM
               aria-expanded={mobileOpen}
               aria-controls="client-mobile-nav"
               aria-label={t("open_menu")}
-              className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-white text-ink transition hover:bg-panel xl:hidden"
+              className="inline-flex size-11 items-center justify-center text-ink transition-colors hover:bg-panel xl:hidden"
             >
               <Menu className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -480,7 +464,7 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, whatsapp, mainM
       {/* Mobile drawer */}
       {mobileOpen ? (
         <div
-          className="fixed inset-0 z-drawer min-h-dvh bg-contrast-900/60 backdrop-blur-sm xl:hidden"
+          className="fixed inset-0 z-drawer min-h-dvh bg-contrast-900/70 xl:hidden"
           onClick={closeMobile}
           aria-hidden="true"
         />
@@ -495,7 +479,7 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, whatsapp, mainM
           aria-hidden={!mobileOpen}
           inert={!mobileOpen}
           className={cn(
-            "pointer-events-auto absolute right-0 top-0 flex h-dvh w-[88vw] max-w-sm flex-col bg-white shadow-lift transition-transform duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)]",
+            "pointer-events-auto absolute right-0 top-0 flex h-dvh w-[88vw] max-w-sm flex-col bg-white transition-transform duration-300",
             mobileOpen ? "translate-x-0" : "translate-x-full",
           )}
         >
@@ -506,9 +490,9 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, whatsapp, mainM
                 alt={brandTitle}
                 width={40}
                 height={40}
-                className="h-10 w-10 shrink-0 rounded-xl object-cover ring-1 ring-line"
+                className="h-11 w-11 shrink-0 object-cover"
               />
-              <p className="truncate text-sm font-extrabold text-ink">
+              <p className="truncate font-display text-2xl font-bold text-ink">
                 {brandName}
               </p>
             </div>
@@ -517,7 +501,7 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, whatsapp, mainM
               type="button"
               onClick={closeMobile}
               aria-label={t("close_menu")}
-              className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-panel text-ink transition hover:bg-line"
+              className="inline-flex size-11 shrink-0 items-center justify-center text-ink transition-colors hover:bg-panel"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -525,7 +509,7 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, whatsapp, mainM
 
           <div className="flex-1 overflow-y-auto px-4 py-4">
             {isCustomer && authUser ? (
-              <div className="mb-4 rounded-panel bg-panel p-3">
+              <div className="mb-4 border-b border-line pb-4">
                 <div className="flex items-center gap-3">
                   <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-brand-500 text-sm font-bold text-ink">
                     {initialOf(authUser.name)}
@@ -545,7 +529,7 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, whatsapp, mainM
                       key={link.href}
                       href={link.href}
                       onClick={() => setMobileOpen(false)}
-                      className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium text-ink/80 hover:bg-white hover:text-ink"
+                      className="flex items-center gap-2 min-h-[44px] font-medium hover:underline"
                     >
                       <UserRound
                         className="h-4 w-4 text-muted"
@@ -557,7 +541,7 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, whatsapp, mainM
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-left text-sm font-semibold text-ink/80 hover:bg-white hover:text-ink"
+                    className="flex items-center gap-2 min-h-[44px] text-left font-medium hover:underline"
                   >
                     <LogOut className="h-4 w-4 text-muted" aria-hidden="true" />
                     {t("logout")}
@@ -566,7 +550,7 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, whatsapp, mainM
               </div>
             ) : null}
 
-            <nav className="space-y-1" aria-label={t("aria_mobile")}>
+            <nav className="divide-y divide-line border-b border-line" aria-label={t("aria_mobile")}>
               {mainMenu.map((item) =>
                 item.children.length === 0 ? (
                   <Link
@@ -574,10 +558,10 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, whatsapp, mainM
                     href={localizeMenuUrl(locale, item.url)}
                     onClick={() => setMobileOpen(false)}
                     className={cn(
-                      "flex items-center rounded-xl px-3.5 py-3 text-[15px] font-semibold transition-colors",
+                      "flex min-h-[52px] items-center border-l-4 px-3 text-lg font-medium transition-colors",
                       isMenuItemActive(item.url)
-                        ? "bg-brand-100 text-ink"
-                        : "text-ink/80 hover:bg-panel hover:text-ink",
+                        ? "border-brand-500 font-semibold"
+                        : "border-transparent hover:bg-panel",
                     )}
                   >
                     {item.name}
@@ -593,10 +577,10 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, whatsapp, mainM
                       }
                       aria-expanded={openAccordionId === item.id}
                       className={cn(
-                        "flex w-full items-center justify-between rounded-xl px-3.5 py-3 text-left text-[15px] font-semibold transition-colors",
+                        "flex min-h-[52px] w-full items-center justify-between border-l-4 px-3 text-left text-lg font-medium transition-colors",
                         isBranchActive(item)
-                          ? "bg-brand-100 text-ink"
-                          : "text-ink/80 hover:bg-panel hover:text-ink",
+                          ? "border-brand-500 font-semibold"
+                          : "border-transparent hover:bg-panel",
                       )}
                     >
                       {item.name}
@@ -609,17 +593,17 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, whatsapp, mainM
                       />
                     </button>
                     {openAccordionId === item.id ? (
-                      <div className="ml-3 mt-1 space-y-0.5 border-l-2 border-line pl-3">
+                      <div className="pb-3 pl-4">
                         {item.children.map((child) => (
                           <Link
                             key={child.id}
                             href={localizeMenuUrl(locale, child.url)}
                             onClick={() => setMobileOpen(false)}
                             className={cn(
-                              "block rounded-lg px-3 py-2.5 text-sm",
+                              "flex min-h-[44px] items-center px-3 text-base",
                               isMenuItemActive(child.url)
-                                ? "bg-brand-50 font-semibold text-ink"
-                                : "text-ink/75 hover:bg-panel hover:text-ink",
+                                ? "font-semibold"
+                                : "hover:bg-panel",
                             )}
                           >
                             {child.name}
@@ -652,7 +636,7 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, whatsapp, mainM
             ) : null}
 
             <div className="mt-6">
-              <p className="mb-2 px-1 text-xs font-bold uppercase tracking-[0.12em] text-muted">
+              <p className="mb-2 text-sm text-muted">
                 {t("language")}
               </p>
               <div className="grid grid-cols-2 gap-2">
@@ -663,10 +647,10 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, whatsapp, mainM
                     onClick={() => switchLocale(language.code)}
                     aria-pressed={locale === language.code}
                     className={cn(
-                      "flex min-h-[44px] items-center justify-center gap-2 rounded-xl border text-sm font-semibold transition-colors",
+                      "flex min-h-[44px] items-center justify-center gap-2 rounded-control border text-base font-medium transition-colors",
                       locale === language.code
-                        ? "border-ink bg-ink text-white"
-                        : "border-line text-ink/75 hover:bg-panel hover:text-ink",
+                        ? "border-ink bg-brand-100"
+                        : "border-line-strong hover:bg-panel",
                     )}
                   >
                     <Image
@@ -689,7 +673,6 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, whatsapp, mainM
               onClick={() => setMobileOpen(false)}
               className="ksb-btn-primary w-full text-sm"
             >
-              <Ticket className="h-4 w-4" aria-hidden="true" />
               {tRoutes("cta_button")}
             </Link>
             {contactNumbers.map((contact) => (

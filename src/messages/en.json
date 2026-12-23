@@ -61,11 +61,9 @@
       }
     },
     "seo": {
-      "default_description": "Book bus tickets online - Connecting thousands of high-quality coach routes across Vietnam. Easy booking, secure payment.",
       "default_keywords": "bus tickets, limousine bus, sleeper bus, Hanoi Sa Pa, King Express Bus, online tickets, premium coach"
     },
     "footer": {
-      "default_description": "Trusted coach service with premium cabins and nationwide partners.",
       "about": "About us",
       "links": {
         "intro": "Introduction",
@@ -75,11 +73,8 @@
         "companies": "Operators",
         "contact": "Contact"
       },
-      "support": "Support",
       "support_links": {
-        "cancellation": "Ticket cancellation policy",
-        "terms": "Terms of service",
-        "privacy": "Privacy policy"
+        "cancellation": "Ticket cancellation policy"
       },
       "contact": "Contact",
       "phone_label": "Phone",
@@ -87,11 +82,9 @@
       "popular_routes": "Popular routes"
     },
     "search": {
-      "origin_icon_alt": "Departure point",
       "origin_label": "Origin",
       "origin_placeholder": "Select pickup point",
       "swap_aria": "Swap origin and destination",
-      "destination_icon_alt": "Destination point",
       "destination_label": "Destination",
       "destination_placeholder": "Select drop-off point",
       "departure_icon_alt": "Departure date",
@@ -152,7 +145,6 @@
         "title": "Featured partners",
         "description": "Partner operators that keep passengers confident on every journey.",
         "cta": "View partner list",
-        "route_count": "{0}No active routes|{1}:count active route|[2,*]:count active routes",
         "details": "View details"
       },
       "service_highlights": {
@@ -160,30 +152,14 @@
         "description": "Amenities deployed consistently across the King Express Bus fleet.",
         "item_description_default": "Standard amenities on all King Express Bus vehicles."
       },
-      "default_services": {
-        "item_1_title": "Private Cabin",
-        "item_1_description": "Discreet cabin space, smooth start, and full amenities.",
-        "item_2_title": "Smart Utilities",
-        "item_2_description": "Warm blankets, chargers, TV, automatic air conditioning on every trip.",
-        "item_3_title": "24/7 Support",
-        "item_3_description": "Our call center is always ready to assist you on every journey."
-      },
+      "default_services": {},
       "media_showcase": {
         "title": "Journey snapshots",
-        "description": "Experience every moment from the cabin to the destination.",
-        "item_1_title": "Limousine Cabin Space",
-        "item_1_description": "Private cabin, curtains, and upgraded seats.",
-        "item_2_title": "Smart Sleeper Berth",
-        "item_2_description": "Efficient layout, safe boarding, suitable for overnight travel.",
-        "item_3_title": "Central Bus Station",
-        "item_3_description": "Pickup and drop-off points are located in the city center for convenience."
+        "description": "Experience every moment from the cabin to the destination."
       },
       "gallery": {
         "title": "Photo gallery",
         "description": "Memorable scenes along every route ahead.",
-        "item_1_title": "Luxurious Waiting Lounge",
-        "item_2_title": "Scenery of Hoi An",
-        "item_3_title": "Green Ninh Binh",
         "item_4_title": "Hanoi at Night"
       },
       "testimonials": {
@@ -209,9 +185,7 @@
         "meta_title": "Sleeper Bus & Limousine Routes | King Express Bus",
         "meta_description": "{count} sleeper bus, limousine and VIP cabin routes: {examples}... Book bus tickets online easily with King Express Bus.",
         "badge": "FIND ROUTES",
-        "hero_title": "Find and book sleeper and coach buses",
-        "hero_subtitle": "Over 100 routes nationwide — book online quickly and securely",
-        "popular_searches": "Popular:",
+        "hero_title": "All sleeper bus routes",
         "scroll_hint": "Scroll down",
         "stat_routes": "Routes",
         "stat_companies": "Partner operators",
@@ -221,9 +195,6 @@
         "companies": "operators",
         "all_provinces": "All",
         "trending_badge": "Trending",
-        "popular_title": "Popular",
-        "popular_highlight": "Routes",
-        "popular_subtitle": "Most loved routes by our customers",
         "view_all": "View all",
         "trips": "trips",
         "from": "From",
@@ -237,8 +208,9 @@
         "typing_3": "100+ routes",
         "typing_4": "Quality coaches",
         "all_routes_title": "All sleeper bus routes",
-        "all_routes_subtitle": "Pick a route to see schedules, fares and pickup points.",
-        "from_province": "Sleeper buses from {province}"
+        "from_province": "Sleeper buses from {province}",
+        "show_all": "Show all {count} routes",
+        "from_label": "From"
       }
     },
     "route_show": {
@@ -247,14 +219,12 @@
       "meta_description_dynamic": "Book {name} sleeper bus tickets online: {origin} to {destination} VIP cabin and limousine buses.",
       "meta_description_price": " Fares from {price}.",
       "meta_description_duration": " Travel time about {duration}.",
-      "hero_brand": "King Express Bus Route",
       "hero_origin": "Origin",
       "hero_destination": "Destination",
       "hero_operators": "Operators",
       "hero_operator_count": ":count operators",
       "hero_price_label": "Reference Price",
       "hero_trip_count": ":count trips/day",
-      "hero_trips": "Schedule",
       "price_from": "From {price}",
       "price_contact": "Contact for price",
       "search_submit_label": "Change & Find Again",
@@ -265,8 +235,6 @@
         "best_price": "Best Price"
       },
       "results_title": "Available Trips",
-      "results_subtitle": "Showing {filtered} / {total} trips for {date}",
-      "results_subtitle_filtered": "{filtered} / {total} trips • {date}",
       "quick_filters": {
         "label": "Quick filters:",
         "has_seats": "Available",
@@ -277,8 +245,8 @@
         "view_trips": "View Trips"
       },
       "filters": {
-        "mobile_button": "Filter Results",
-        "mobile_title": "Filter Results",
+        "mobile_button": "Filter",
+        "mobile_title": "Filter and sort",
         "sort_title": "Sort by",
         "sort_recommended": "Recommended",
         "sort_earliest": "Earliest Departure",
@@ -291,24 +259,21 @@
         "price_to": "To",
         "price_range_note": "Reference price range:",
         "time_range_title": "Time Range",
-        "time_range_early_morning": "Early Morning (05:00 - 08:00)",
-        "time_range_morning": "Morning (08:00 - 12:00)",
-        "time_range_afternoon": "Afternoon (12:00 - 17:00)",
-        "time_range_evening": "Evening (17:00 - 21:00)",
-        "time_range_night": "Late Night (21:00 - 05:00)",
+        "time_range_early_morning": "Early 5–8 am",
+        "time_range_morning": "Morning 8–12",
+        "time_range_afternoon": "Afternoon 12–5 pm",
+        "time_range_evening": "Evening 5–9 pm",
+        "time_range_night": "Night 9 pm–5 am",
         "services_title": "Amenities",
         "bus_type_title": "Bus Type",
         "pickup_title": "Pickup Points",
         "dropoff_title": "Drop-off Points",
         "apply_button": "Apply Filters",
-        "clear_button": "Clear Filters",
-        "sidebar_title": "Filters",
         "active": "active"
       },
       "trip_card": {
         "trip_code": "Trip Code",
         "seats_available": "Available",
-        "seats_full": "Full",
         "holiday_surcharge_badge": "Holiday surcharge",
         "duration_label": "Travel time",
         "duration_format": "{hours}h {minutes}m",
@@ -327,7 +292,6 @@
         "book_button": "Select Trip",
         "sold_out_button": "Sold Out",
         "off_day_button": "Not Running",
-        "off_day_badge": "Not Running",
         "details_button": "View Details"
       },
       "no_trips": {
@@ -368,11 +332,9 @@
         "title": "Trip Details",
         "close": "Close",
         "overview_title": "Trip overview",
-        "journey_summary": "Route & timing",
         "gallery_hint": "Click image to preview",
         "bus_info_title": "Bus Information",
         "bus_image_alt": "Bus image",
-        "gallery_title": "Gallery",
         "lightbox_preview_aria": "Image preview",
         "lightbox_close_aria": "Close",
         "lightbox_prev_aria": "Previous image",
@@ -386,7 +348,6 @@
         "seat_available": "Available",
         "seat_booked": "Booked",
         "seat_selected": "Selected",
-        "stops_info_title": "Pickup/Drop-off Information",
         "pickup_points_title": "Pickup Points",
         "dropoff_points_title": "Drop-off Points",
         "status": "Status:",
@@ -429,7 +390,6 @@
         "fact_hotel_pickup": "Hotel pickup",
         "fact_hotel_pickup_value": "Hanoi Old Quarter only, when departing Hanoi",
         "stops_title": "{name} bus pickup and drop-off points",
-        "stops_hint": "Tap “View on map” to open Google Maps with directions to each point.",
         "pickups_title": "Pickup points",
         "dropoffs_title": "Drop-off points",
         "dropoffs_hanoi_note": "In Hanoi, the bus only drops off at the point above. There is no hotel drop-off.",
@@ -450,8 +410,7 @@
         "faq_booking_q": "How do I book a {name} bus ticket?",
         "faq_booking_a": "Choose your travel date, pick a trip and enter passenger details to book your {name} ticket online.",
         "faq_booking_hotline_a": " You can also call the hotline {hotline} for help.",
-        "related_title": "Related routes",
-        "related_subtitle": "See schedules and fares for other sleeper bus routes."
+        "related_title": "Related routes"
       }
     },
     "booking": {
@@ -472,10 +431,8 @@
       "create": {
         "meta_title": "Book Tickets - King Express Bus",
         "meta_description": "Complete your information to book sleeper, cabin, and limousine bus tickets quickly and securely.",
-        "header_subtitle": "Online Booking",
-        "insurance_badge": "Trip Insurance",
+        "insurance_badge": "Trip insurance included",
         "error_title": "An error occurred!",
-        "validation_error_title": "Please check your information:",
         "general_validation_error": "Please check and fill in all required information.",
         "frontend_pickup_required": "Please select a pickup point.",
         "frontend_dropoff_required": "Please select a drop-off point.",
@@ -485,77 +442,53 @@
         "frontend_phone_invalid": "Invalid phone number.",
         "frontend_email_required": "Please enter your email.",
         "frontend_email_invalid": "Invalid email address.",
-        "trip_info_title": "Trip Information",
         "step_1": "Step 1/3",
         "step_2": "Step 2/3",
         "step_3": "Step 3/3",
-        "step_trip": "Trip",
-        "step_passenger": "Pickup/Dropoff",
-        "step_confirm": "Passenger",
-        "location_title": "Select Pickup & Drop-off",
-        "hotel_pickup_hanoi_only": "Only for hotels in Hanoi Old Quarter, when departing from Hanoi",
+        "hotel_pickup_hanoi_only": "Hanoi Old Quarter only",
         "hanoi_dropoff_note": "In Hanoi, the bus only drops off at {places}. There is no hotel drop-off.",
         "not_selected": "Not selected",
-        "departure_date_label": "Departure Date",
-        "quantity_label": "Number of Tickets",
-        "tickets_unit": "tickets",
+        "quantity_label": "Tickets",
         "seats_available": "Seats available",
         "sold_out": "Sold out",
-        "passenger_info_title": "Passenger Information",
-        "name_label": "Full Name",
-        "name_placeholder": "e.g., John Doe",
+        "passenger_info_title": "Passenger",
+        "name_label": "Full name",
         "phone_label": "Phone Number",
-        "phone_placeholder": "Phone to receive ticket info",
         "search_country_placeholder": "Search country...",
         "email_label": "Email",
-        "email_placeholder": "Email to receive booking confirmation",
-        "notes_label": "Additional Notes",
-        "notes_placeholder": "e.g., bulky luggage, travelling with small children...",
+        "notes_label": "Notes",
+        "notes_placeholder": "Large luggage, small children…",
         "pickup_label": "Pickup Point",
         "pickup_placeholder": "Choose your pickup point",
         "pickup_at_hotel": "Pickup at hotel",
         "dropoff_label": "Drop-off Point",
         "dropoff_placeholder": "Choose your drop-off point",
         "hotel_address_label": "Hotel Address",
-        "hotel_address_placeholder": "Hotel name, street number and street in the Old Quarter...",
-        "payment_method_title": "Payment Method",
-        "payment_online_label": "Bank Transfer",
-        "payment_online_desc": "We confirm your seat, then email you a bank-transfer QR code. Please pay within 6 hours (2 hours if the trip leaves within the next 24 hours) to keep your seat. If we confirm outside 9:00–17:00 (Vietnam time), you have until the following 12:00 noon, and always before departure. The email states the exact deadline.",
-        "payment_online_domestic_note": "Pay by VietQR code with a Vietnamese banking app. No Vietnamese bank account? Ask your hotel receptionist to pay for you, or use a traveller app such as Moreta Pay or PayMoji. Full instructions are in the payment email.",
-        "payment_cash_label": "Pay at Bus Office",
-        "payment_cash_desc": "After we confirm, please pay within 24 hours at our office or via Zalo to keep your seat.",
-        "terms_agreement": "By continuing, you agree to our <a href=\":link\" class=\"font-semibold text-blue-600 hover:underline\">policy</a>.",
+        "hotel_address_placeholder": "Hotel name, street number, street",
+        "payment_method_title": "Payment",
+        "payment_online_label": "Bank transfer",
+        "payment_online_desc": "Pay within 6 hours after we confirm, or 2 hours if the bus leaves within 24 hours. Confirmed outside 9:00–17:00 (Vietnam time): pay by the following 12:00 noon. Always before departure.",
+        "payment_cash_label": "Pay at our office",
+        "payment_cash_desc": "Pay within 24 hours after we confirm, at our office or via Zalo.",
+        "terms_agreement": "By booking you agree to our <a href=\":link\">policy</a>.",
         "terms_link_text": "policy",
-        "confirm_info_label": "I confirm the booking information above is correct.",
+        "confirm_info_label": "The booking details above are correct.",
         "frontend_confirm_required": "Please confirm your booking information is correct.",
-        "trust_secure": "Secure information",
-        "trust_support": "24/7 support",
-        "trust_instant": "Fast confirmation",
         "price_details_title": "Price details",
         "view_price_details": "View details",
         "hide_price_details": "Hide",
         "mobile_total_label": "Total",
         "search_stop_placeholder": "Search pickup/drop-off...",
         "no_stop_found": "No matching stop found.",
-        "submit_button": "Confirm Booking",
-        "summary_title": "Cost Summary",
+        "submit_button": "Book",
         "summary_base_price": "Base price per ticket",
-        "summary_global_surcharge": "Holiday surcharge (global)",
-        "summary_route_surcharge": "Route-specific surcharge",
-        "summary_price_per_ticket": "Price per ticket",
+        "summary_global_surcharge": "Holiday surcharge",
+        "summary_route_surcharge": "Route surcharge",
+        "summary_price_per_ticket": "Fare",
         "summary_contact_price": "Contact",
-        "summary_quantity": "Quantity",
-        "summary_service_fee": "Service Fee",
-        "summary_free": "Free",
         "summary_total": "Total",
-        "summary_surcharge_note": "Surcharge note",
         "amenities_title": "Onboard Amenities",
-        "amenity_ac": "Air Conditioner",
-        "amenity_blanket": "Blanket & Pillow",
-        "amenity_water": "Water",
-        "amenity_wifi": "Wi-Fi",
         "support_title": "Need help?",
-        "support_description": "If you have any questions, please contact us for assistance.",
         "support_hotline": "Hotline",
         "support_call_center": "Call Center",
         "support_email": "Email",
@@ -563,7 +496,11 @@
         "support_whatsapp": "Chat on WhatsApp",
         "support_facebook": "Chat on Facebook",
         "trip_not_found": "The trip does not exist or has been suspended.",
-        "invalid_date": "Invalid departure date."
+        "invalid_date": "Invalid departure date.",
+        "hotel_area": "Hanoi Old Quarter",
+        "payment_online_how": "We email a VietQR code; scan it with a Vietnamese banking app.",
+        "payment_online_foreign_label": "No Vietnamese bank account?",
+        "payment_online_foreign": "Ask your hotel receptionist to pay for you, or use a traveller app such as Moreta Pay or PayMoji. The payment email explains how."
       },
       "store": {
         "not_enough_seats": "The trip does not have enough seats for the selected tickets.",
@@ -602,18 +539,15 @@
         "meta_title": "Booking Successful",
         "meta_description": "Your booking confirmation at King Express Bus.",
         "title": "Booking Successful!",
-        "thank_you_message": "Thank you for choosing King Express Bus. Your ticket information has been sent to <strong>:email</strong>. The operator will contact you soon to confirm.",
-        "your_email": "your email",
-        "booking_code_label": "Your booking code",
+        "thank_you_message": "Booking details were sent to <strong>:email</strong>.",
+        "booking_code_label": "Booking code",
         "passenger_info_title": "Passenger Information",
         "passenger_name": "Full Name",
         "passenger_phone": "Phone Number",
         "passenger_email": "Email",
-        "trip_info_title": "Trip Information",
         "route": "Route",
         "company": "Operator",
         "departure_date": "Departure Date",
-        "departure_time": "Departure Time",
         "quantity": "Quantity",
         "payment_status": "Payment Status",
         "paid": "Paid",
@@ -621,49 +555,52 @@
         "pickup_point": "Pickup Point",
         "dropoff_point": "Drop-off Point",
         "address_updating": "Address will be updated",
-        "arrival_time": "Arrival Time",
         "bus": "Bus",
         "bus_name_fallback": "Operator coach",
         "tickets": "tickets",
-        "locations_title": "Pickup & Drop-off",
-        "next_steps_title": "Next Steps",
+        "next_steps_title": "What happens next",
         "step_1": "Check your confirmation email for the ticket code and detailed payment instructions (if any).",
         "step_2": "Be at the pickup point 15 minutes before departure to ensure you don't miss the trip.",
         "step_3": "Contact the operator's hotline <strong class=\"text-gray-800\">:hotline</strong> if you need assistance with your trip.",
         "next_step_1_title": "Check confirmation email",
         "next_step_1_desc": "We will confirm your ticket by email. After confirmation, please pay within 24 hours at our office or via Zalo to keep your seat.",
-        "next_step_1_online_title": "Wait for seat confirmation",
-        "next_step_1_online_desc": "Your booking request is being processed. The operator will check seat availability before requesting payment.",
+        "next_step_1_online_title": "We confirm your seat",
+        "next_step_1_online_desc": "You get an email with a QR code and the payment deadline.",
         "next_step_2_title": "Arrive at pickup point on time",
-        "next_step_2_desc": "Be at the pickup point 15 minutes before departure to ensure you don't miss the trip.",
-        "next_step_2_online_title": "Pay after receiving the email",
-        "next_step_2_online_desc": "If seats are available, we will email you a QR code and payment link. Once paid, you immediately receive a seat confirmation email.",
-        "next_step_3_title": "Contact support if needed",
-        "next_step_3_desc": "Call hotline <strong class=\"text-gray-800\">:hotline</strong> if you need assistance with your trip.",
-        "payment_info_title": "Payment Information",
+        "next_step_2_desc": "Be there 15 minutes before departure.",
+        "next_step_2_online_title": "Pay before the deadline",
+        "next_step_2_online_desc": "Once paid, your seat confirmation arrives by email right away.",
         "total_price": "Total Price",
         "payment_method": "Method",
         "payment_method_online": "Bank Transfer",
         "payment_method_cash": "Pay at Bus Office",
-        "online_payment_note": "Your request is being processed. We will send a payment request email after confirming seat availability.",
         "online_payment_domestic_note": "Pay by VietQR code with a Vietnamese banking app. No Vietnamese bank account? Ask your hotel receptionist to pay for you, or use a traveller app such as Moreta Pay or PayMoji. Full instructions are in the payment email.",
-        "online_payment_pending_message": "Your request is being processed. We will send a payment request email after confirming seat availability.",
-        "online_payment_verifying_note": "This page updates automatically when your transfer is received.",
+        "online_payment_pending_message": "No transfer needed yet. We will email you once we confirm there is a seat.",
         "online_payment_verifying_message": "Waiting for your transfer to be confirmed. Please keep this page open.",
         "online_payment_success_message": "Thank you, your ticket is paid and your seat is reserved. A confirmation email has been sent to your inbox.",
-        "support_title": "Need General Support?",
-        "support_description": "The King Express Bus customer care team is always ready to help you 24/7.",
+        "support_title": "Need help?",
         "call_button": "Call Hotline",
         "contact_link": "Contact Customer Service",
-        "other_routes_title": "Other Routes You Might Like",
-        "account_cta_title": "Create an account to manage tickets",
-        "account_cta_desc": "Sign up with the same booking email to view trip history and book faster next time.",
-        "account_cta_button": "Create account"
+        "other_routes_title": "See other routes",
+        "account_cta_title": "Manage tickets with an account",
+        "account_cta_desc": "Sign up with the email you booked with.",
+        "account_cta_button": "Create account",
+        "load_error": "We could not open this booking. The link may have expired."
       },
       "price_changed": {
         "title": "Price has changed",
         "description": "The fare was updated because a surcharge applies to this date. Please review the new price below.",
         "confirm_new_price": "Confirm booking at the new price"
+      },
+      "map": {
+        "title": "Pickup and drop-off map",
+        "tab_pickup": "Pickup",
+        "tab_dropoff": "Drop-off",
+        "tab_route": "Whole trip",
+        "missing": "This point has no address yet. We will call you with directions.",
+        "approx": "Approximate location",
+        "prompt_pickup": "Choose a pickup point to see it on the map",
+        "prompt_dropoff": "Choose a drop-off point to see it on the map"
       }
     },
     "contact": {
@@ -672,45 +609,20 @@
         "description": "Customer service information, hotline, and office system of King Express Bus."
       },
       "hero": {
-        "badge": "24/7 SUPPORT",
-        "title": "Contact Us",
-        "subtitle": "Our customer service team is available 24/7. Please contact us when you need assistance.",
-        "zalo_cta": "Zalo chat",
-        "search_submit": "Find routes",
-        "stats": {
-          "routes": "Active routes",
-          "fleet": "Fleet size",
-          "trips": "Active trips"
-        }
+        "title": "Contact us"
       },
-      "headings": {
-        "support_channels": "Support Channels",
-        "working_hours": "Working Hours",
-        "offices": "Office Locations",
-        "faq": "Frequently Asked Questions",
-        "map": "Location on Map"
-      },
-      "support_desc": "Choose the contact channel that suits you. We will respond as soon as possible.",
       "channels": {
-        "hotline": "Booking Hotline",
-        "care": "Customer Care Center",
-        "email": "Support Email",
-        "messenger": "Messenger",
-        "facebook": "Facebook Fanpage",
-        "zalo": "Zalo Chat",
-        "whatsapp": "WhatsApp",
-        "hotline_whatsapp": "Booking Hotline / WhatsApp"
+        "care": "Customer care",
+        "email": "Email",
+        "facebook": "Facebook",
+        "zalo": "Zalo"
       },
-      "support_title": "Connect quickly with our support team",
-      "working_hours_title": "Customer support hours",
-      "offices_title": "Featured office list",
-      "office_fallback_name": "Office",
-      "faq_badge": "FAQ",
-      "map_updating": "Map is being updated.",
+      "offices_title": "Offices",
       "hours": {
         "weekday_label": "Monday - Friday",
         "weekend_label": "Saturday - Sunday",
-        "note": "Call center operates on holidays. Average response time: 5 minutes."
+        "note": "Open on public holidays and Tet.",
+        "title": "Phone hours"
       },
       "faq_items": [
         {
@@ -730,24 +642,9 @@
           "answer": "We support payment at the bus operator office or by bank transfer."
         }
       ],
-      "no_offices": "No office information available.",
-      "map_desc": "Find directions to our main office",
-      "cta": {
-        "badge": "Support team",
-        "title": "Need More Help?",
-        "subtitle": "Book now or call our hotline for free consultation.",
-        "book_button": "Book Now",
-        "call_button": "Call Hotline"
-      },
-      "faq": {
-        "q1": "How can I check my booking status?",
-        "a1": "Log in to your King Express Bus account, go to Account > My Bookings to see ticket details and status.",
-        "q2": "What are the support hours for the call center?",
-        "a2": "The call center supports customers from 07:00 to 22:00 every day, including weekends and holidays.",
-        "q3": "Can I change my departure schedule?",
-        "a3": "You can contact the call center 12 hours before departure to get advice on changing your schedule or canceling your ticket according to regulations."
-      },
-      "view_map": "View on map"
+      "view_map": "View on map",
+      "faq_title": "Common questions",
+      "map_title": "Map of the King Express Bus office"
     },
     "menu": {
       "home": "Home",
@@ -759,179 +656,36 @@
     "about": {
       "meta": {
         "title": "About King Express Bus",
-        "description": "Learn about the mission, core values, and commitment of King Express Bus to providing a safe, high-quality travel experience."
+        "description": "Sleeper and cabin buses from Hanoi to Sa Pa, Ninh Binh, Hue and Da Nang since 2017."
       },
       "hero": {
-        "title": "King Express Bus",
-        "subtitle": "7 Years of Building High-Quality Transport Services",
-        "tagline": "SAFE • PROFESSIONAL • HIGH QUALITY",
-        "image_alt": "Interior of a King Express Bus cabin"
+        "title": "Running buses out of Hanoi since 2017",
+        "subtitle": "Sleeper and private-cabin buses, with an office in the Old Quarter.",
+        "cta": "See routes and prices",
+        "image_alt": "The aisle between two rows of cabins on a King Express Bus"
       },
-      "typing": {
-        "1": "Safe journey, high-quality experience",
-        "2": "Your companion on every road",
-        "3": "7 years of setting transportation standards",
-        "4": "Elevating experience on every mile"
+      "road": {
+        "title": "How far from Hanoi?",
+        "view_all": "All {count} routes"
       },
-      "position": {
-        "title": "Position & Milestones",
-        "badge": "7 YEARS JOURNEY",
-        "paragraph1": "With over 7 years of establishment and development, King Express Bus has built its position as a high-quality passenger transport operator trusted by many customers.",
-        "paragraph2": "From the first trips conquering the Hanoi ⇄ Sapa mountain pass route, King Express Bus has now left its mark on Vietnam's tourism map, expanding connections to famous destinations like Ninh Binh, Hue, and Da Nang.",
-        "paragraph3": "We not only provide transportation services but also deliver comprehensive mobility solutions where customers are at the center of every experience."
-      },
-      "fleet": {
-        "title": "High-Quality Fleet System",
-        "badge": "LIMOUSINE & VIP CABIN",
-        "description": "Understanding that comfort is a key factor, King Express Bus continuously invests in and upgrades its fleet. We operate modern Limousine Cabin and sleeper buses for different long-distance travel needs.",
-        "highlight": "With private space, comfortable interiors, and essential amenities, passengers can rest more easily throughout the journey.",
-        "features": [
-          "Private cabin, spacious room",
-          "Massage seats, individual AC",
-          "Entertainment TV, USB charging",
-          "Premium blankets, free drinks"
-        ]
-      },
-      "vision": {
-        "title": "Vision",
-        "badge": "HIGH-QUALITY SERVICE",
-        "description": "King Express Bus aims to develop as a high-quality tourism transport brand in Vietnam, focusing on safety, professionalism, and reliable service on every journey."
-      },
-      "mission": {
-        "title": "Mission",
-        "with_customers": {
-          "title": "With Customers",
-          "content": "Creating happy journeys. We commit to \"Elevating experience on every mile\" with absolute safety and heartfelt service attitude."
-        },
-        "with_society": {
-          "title": "With Society",
-          "content": "Contributing to national tourism development by connecting scenic spots with high-quality, safe, and friendly transportation services."
-        }
-      },
-      "core_values": {
-        "title": "Core Values",
-        "badge": "QUALITY PERSONNEL",
-        "description": "The strength of King Express Bus lies in our people. Our drivers are rigorously selected, skilled in handling situations, and always adhere to the principle \"Safety is life\". Additionally, our enthusiastic consultants are ready to assist passengers 24/7.",
-        "items": [
-          {
-            "icon": "fa-solid fa-shield-halved",
-            "title": "Safety First",
-            "description": "Putting passenger safety first on every journey."
-          },
-          {
-            "icon": "fa-solid fa-gem",
-            "title": "Consistent Quality",
-            "description": "Continuously improving service standards and investing in modern fleet."
-          },
-          {
-            "icon": "fa-solid fa-heart",
-            "title": "Wholehearted Service",
-            "description": "Putting customers at the center, serving with all our heart."
-          },
-          {
-            "icon": "fa-solid fa-bolt",
-            "title": "Continuous Innovation",
-            "description": "Applying technology to make booking and travel more convenient."
-          }
-        ]
-      },
-      "stats": {
+      "story": "We started with Hanoi to Sa Pa and now also run to Ninh Binh, Ha Giang, Ha Long, Hue, Da Nang and Hoi An. On night buses you sleep in a curtained cabin and arrive in the morning.",
+      "facts": {
+        "since": "Running since",
         "routes": "Routes",
-        "buses": "Quality Buses",
-        "partners": "Partner Operators",
-        "customers": "Customers Served",
-        "bookings": "Bookings Made",
-        "years": "Years of Experience",
-        "satisfaction": "Customer Satisfaction"
+        "places": "Places served",
+        "hotel_pickup": "Hanoi pickup",
+        "hotel_pickup_value": "At your Old Quarter hotel",
+        "hotel_pickup_detail": "Enter the hotel address when you book. We call to confirm the pickup time."
       },
-      "why_choose": {
-        "title": "Why Choose Us?",
-        "subtitle": "King Express Bus is committed to providing the safest, most comfortable, and premium travel experience.",
-        "items": [
-          {
-            "icon": "fa-solid fa-star",
-            "title": "5-Star Service",
-            "description": "VIP cabin and limousine fleet with modern amenities."
-          },
-          {
-            "icon": "fa-solid fa-shield-halved",
-            "title": "Safety First",
-            "description": "Professional, experienced drivers. Strict vehicle inspections before each trip."
-          },
-          {
-            "icon": "fa-solid fa-headset",
-            "title": "24/7 Support",
-            "description": "Customer service operates 24/7, ready to answer questions and assist booking."
-          }
-        ]
-      },
-      "gallery": {
-        "title": "Real Images",
-        "subtitle": "Explore our premium fleet and passenger experiences"
-      },
-      "cta": {
-        "title": "Ready for Your Next Journey?",
-        "subtitle": "Let King Express Bus accompany you, turning every trip into a beautiful and complete memory!",
-        "button": "Book Now",
-        "routes_button": "View All Routes"
-      },
-      "title": "Why Choose Us?",
-      "subtitle": "About King Express Bus",
-      "description": "King Express Bus is committed to providing the safest, most comfortable, and premium travel experience for our customers.",
-      "years_experience": "Years of experience",
-      "feature_1_title": "5-Star Service",
-      "feature_1_desc": "Experience a smooth journey with modern Limousine and Cabin buses.",
-      "feature_2_title": "Safety First",
-      "feature_2_desc": "Experienced drivers, regularly maintained vehicles.",
-      "feature_3_title": "24/7 Support",
-      "feature_3_desc": "Customer service operates 24/7.",
-      "badge_subtitle": "Satisfied",
-      "image_alt": "Interior of a King Express Bus cabin",
-      "intro": {
-        "title": "Our Mission",
-        "paragraph1": "King Express Bus was founded to redefine long-distance travel in Vietnam.",
-        "paragraph2": "By combining modern fleet and smart online booking platform."
-      },
-      "strengths": {
-        "title": "What Makes Us Different?",
-        "subtitle": "We are proud to deliver outstanding value.",
-        "items": [
-          {
-            "icon": "fa-solid fa-bus-simple",
-            "title": "Modern & Diverse Fleet",
-            "description": "Premium Limousine, Cabin and Sleeper buses."
-          },
-          {
-            "icon": "fa-solid fa-wifi",
-            "title": "Superior Amenities",
-            "description": "High-speed Wi-Fi, USB ports, TV, blankets and free drinks."
-          },
-          {
-            "icon": "fa-solid fa-laptop-code",
-            "title": "Smart Booking Platform",
-            "description": "Search, compare and book tickets in minutes."
-          },
-          {
-            "icon": "fa-solid fa-user-shield",
-            "title": "Professional Driver Team",
-            "description": "Experienced, well-trained drivers."
-          },
-          {
-            "icon": "fa-solid fa-headset",
-            "title": "24/7 Dedicated Support",
-            "description": "Always ready to answer questions."
-          },
-          {
-            "icon": "fa-solid fa-handshake",
-            "title": "Extensive Partner Network",
-            "description": "Collaborate with reputable operators nationwide."
-          }
-        ]
+      "fleet_title": "Our buses",
+      "office": {
+        "title": "Hanoi office",
+        "directions": "Directions",
+        "map_title": "Map of the King Express Bus office"
       }
     },
     "auth": {
       "common": {
-        "or": "Or",
         "back_to_login": "Back to login"
       },
       "validation": {
@@ -961,14 +715,7 @@
       "login": {
         "meta_title": "Login - King Express Bus",
         "meta_description": "Log in to manage your trips, book tickets faster, and manage your account.",
-        "badge": "Member benefits",
-        "welcome_title": "Welcome back",
-        "welcome_brand": "King Express Bus",
-        "welcome_description": "Log in to manage tickets, review your trips, and receive exclusive offers.",
-        "feature_manage_title": "Manage your trips",
-        "feature_manage_desc": "Track your booking history and payment status in real time.",
         "form_title": "Log in",
-        "form_subtitle": "Enter your email and password to continue.",
         "login_label": "Email",
         "login_hint": "Use your registered email.",
         "password_label": "Password",
@@ -979,33 +726,24 @@
         "forgot_password_link": "Forgot password?",
         "submit": "Log in",
         "submitting": "Signing in…",
-        "no_account": "Do not have an account?",
-        "register_now": "Sign up now"
+        "no_account": "No account yet?",
+        "register_now": "Sign up"
       },
       "register": {
         "meta_title": "Create account",
         "meta_description": "Create a King Express Bus account for a better travel experience.",
-        "badge": "Member registration",
-        "welcome_title": "Start your journey",
-        "welcome_brand": "with King Express",
-        "welcome_description": "Create your account today to earn points, redeem tickets, and unlock exclusive deals.",
-        "feature_points_title": "Earn & redeem points",
-        "feature_points_desc": "Every trip gives reward points that you can redeem for free tickets.",
-        "feature_offers_title": "Exclusive offers",
-        "feature_offers_desc": "Get early updates on promotions and deep discounts.",
         "form_title": "Create account",
-        "form_subtitle": "Booked before? Use the same email to see your trip history.",
+        "form_subtitle": "Use the email you booked with to see past trips.",
         "name_label": "Full Name",
-        "email_hint": "Use the same email from booking to link your trip history.",
         "phone_label": "Phone Number",
         "phone_hint": "Optional, helps receive updates faster.",
         "password_label": "Password",
         "password_hint": "At least 8 characters.",
-        "password_confirmation_label": "Confirm",
+        "password_confirmation_label": "Repeat password",
         "submit": "Create account",
         "submitting": "Creating account…",
-        "has_account": "Already a member?",
-        "login_now": "Log in now",
+        "has_account": "Already have an account?",
+        "login_now": "Sign in",
         "email_label": "Email"
       },
       "verify": {
@@ -1020,7 +758,7 @@
         "resend": "Resend code",
         "resending": "Sending…",
         "resend_sent": "A new code was sent if the email needs verification.",
-        "back": "Back to registration"
+        "back": "Back to sign up"
       },
       "forgot_password": {
         "meta_title": "Forgot password",
@@ -1048,30 +786,25 @@
       },
       "default_user_name": "Customer",
       "hero": {
-        "badge": "Loyal member",
         "greeting": "Hello, {name}"
       },
       "stats": {
         "total_tickets": "Tickets",
-        "total_tickets_desc": "Successfully booked",
         "upcoming": "Upcoming",
-        "upcoming_desc": "Trips departing soon",
         "completed": "Completed",
-        "completed_desc": "Trips completed safely",
-        "spending": "Spending",
-        "spending_desc": "Total ticket spending"
+        "spending": "Spending"
       },
       "tabs": {
         "upcoming": "Upcoming",
         "history": "Booking history"
       },
       "empty_upcoming": {
-        "title": "No upcoming trips yet",
+        "title": "No upcoming trips",
         "description": "Plan your next journey today.",
         "cta": "Find routes"
       },
       "empty_history": {
-        "title": "No history yet",
+        "title": "No past trips",
         "description": "You have not completed any trips with King Express Bus yet."
       },
       "loading": "Loading your account…",
@@ -1081,95 +814,42 @@
         "retry": "Try again"
       },
       "preferred_routes": {
-        "title": "Favorite routes"
+        "title": "Your usual routes"
       },
-      "support": {
-        "title": "Need support?",
-        "item_1": "Easy schedule changes",
-        "item_2": "Online ticket cancellation support",
-        "item_3": "24/7 call center consultation",
-        "cta": "Contact now"
-      }
+      "support_cta": "Contact support"
     },
     "booking_card": {
       "departure": "Departure",
       "pickup": "Pickup point",
       "dropoff": "Drop-off point",
-      "total_payment": "Total payment",
       "actions": {
         "details": "Details",
         "rebook": "Book again"
+      },
+      "status": {
+        "pending": "Awaiting confirmation",
+        "confirmed": "Confirmed",
+        "completed": "Completed",
+        "cancelled": "Cancelled"
       }
     },
     "page_view": {
-      "hero": {
-        "badge": "King Express Bus journey information",
-        "fallback_title": "Useful content for your trip",
-        "description": "Quickly find routes, stay updated, and prepare your trip with a modern booking experience.",
-        "updated_at": "Updated: {datetime}",
-        "trust_note": "Transparent and easy-to-follow information",
-        "search_submit": "Find trips now"
-      },
-      "content": {
-        "label": "Detailed content",
-        "fallback_title": "Detailed information",
-        "cta_book_now": "Book now"
-      },
-      "support": {
-        "title": "24/7 booking support",
-        "description": "Need help with pickup points, drop-off points, or schedule changes? Our team is always ready to help.",
-        "cta": "Contact support"
-      },
-      "destinations": {
-        "title": "Featured destinations",
-        "sapa": {
-          "name": "Sa Pa",
-          "desc": "Cool weather all year round"
-        },
-        "hanoi": {
-          "name": "Hanoi",
-          "desc": "Rich cuisine and culture"
-        },
-        "ninh_binh": {
-          "name": "Ninh Binh",
-          "desc": "Magnificent nature and relaxation"
-        }
-      },
-      "popular_pages": {
-        "title": "Popular pages",
-        "about": "About",
-        "policy": "Support policy",
-        "home": "Home"
-      }
+      "support_title": "Need help?"
     },
     "home_page": {
       "hero": {
-        "badge": "Fast ticket booking for Gen Z",
-        "title_line_1": "Book bus tickets super fast,",
-        "title_line_2": "get on your trip right away",
-        "description": "King Express Bus delivers a smooth and intuitive booking experience with clear schedules and transparent prices from the first step.",
-        "search_submit": "Find trips",
-        "stats": {
-          "routes": "Active routes",
-          "trips": "Active trips",
-          "bookings": "Successful bookings"
-        }
+        "title": "Sleeper buses from Hanoi to Sa Pa, Ninh Binh, Hue and Da Nang",
+        "image_alt": "A private cabin with curtains on a King Express Bus"
       },
       "popular_routes": {
-        "label": "Popular routes",
-        "title": "Featured routes this week",
-        "view_all": "View all",
-        "trips_per_day": ":count trips/day",
-        "price_from": "From",
-        "empty": "No featured routes available yet."
+        "title": "Routes from Hanoi and back",
+        "view_all": "All {count} routes",
+        "price_from": "from",
+        "empty": "No routes yet."
       },
       "destinations": {
-        "label": "Destinations",
-        "title": "Inspiring destinations",
-        "description": "Every trip is a journey through culture, cuisine, and nature in a youthful and flexible way.",
-        "view_all": "Explore all routes",
+        "title": "Where to?",
         "cities": {
-          "hanoi": "Hanoi",
           "sapa": "Sa Pa",
           "ninh_binh": "Ninh Binh",
           "da_nang": "Da Nang",
@@ -1180,142 +860,48 @@
           "ha_giang": "Ha Giang"
         },
         "tags": {
-          "hanoi": "Street food & old quarter",
-          "sapa": "Terraced fields & mountain mist",
-          "ninh_binh": "Trang An & Tam Coc",
-          "da_nang": "Beaches & Golden Bridge",
-          "hoi_an": "Ancient town & lanterns",
-          "hue": "Imperial city & royal cuisine",
-          "cat_ba": "Bay & limestone islands",
-          "phong_nha": "Spectacular cave systems",
-          "ha_giang": "Ha Giang Loop & buckwheat blooms"
+          "sapa": "Rice terraces, Fansipan",
+          "ninh_binh": "Trang An, Tam Coc",
+          "da_nang": "My Khe beach, Ba Na",
+          "hoi_an": "Old town, lanterns",
+          "hue": "Imperial City",
+          "cat_ba": "Lan Ha Bay",
+          "phong_nha": "Caves",
+          "ha_giang": "Ma Pi Leng pass"
         }
       },
-      "advantages": {
-        "label": "Travel confidence",
-        "title": "Why young travelers choose King Express",
-        "item_1_title": "Book in 60 seconds",
-        "item_1_desc": "Short and simple flow with no confusion.",
-        "item_2_title": "Transparent pricing, no hidden fees",
-        "item_2_desc": "Compare prices quickly and check schedules directly on cards.",
-        "item_3_title": "24/7 realtime support",
-        "item_3_desc": "Fast response through hotline and chat channels."
-      },
       "fleet": {
-        "label": "Fleet",
-        "title": "Featured vehicle lines",
-        "seats": "seats"
-      },
-      "social_proof": {
-        "label": "Social proof",
-        "title": "\"Smooth booking, clear interface, super fast actions.\"",
-        "description": "Over 10,000+ passengers rate the King Express Bus booking experience as fast, transparent, and mobile-friendly.",
-        "review_1_quote": "\"Clean bus, quick support, and I still caught my trip even when booking late.\"",
-        "review_1_author": "Ngoc Anh · Hanoi - Sa Pa route",
-        "review_2_quote": "\"The route search form is easy to use, and the location dropdown is very convenient.\"",
-        "review_2_author": "Minh Khoi · Hue - Hoi An route"
-      },
-      "cta": {
-        "label": "Ready to go",
-        "title": "Plan your next journey today",
-        "description": "Choose great seats, pick the right time, and complete booking in just a few steps.",
-        "primary_button": "Find trips now",
-        "secondary_button": "Need consultation"
-      },
-      "steps": {
-        "label": "Easy booking",
-        "title": "Book your ticket in 3 steps",
-        "description": "A short, transparent flow from searching a trip to boarding the bus.",
-        "item_1_title": "Pick a route & date",
-        "item_1_desc": "Choose your origin, destination and the departure date that fits your plan.",
-        "item_2_title": "Pick a trip & pickup point",
-        "item_2_desc": "Compare departure times, bus types and fares, then choose pickup and drop-off.",
-        "item_3_title": "Pay & get your ticket",
-        "item_3_desc": "Pay securely, receive your booking confirmation and get ready to go."
-      }
-    },
-    "about_page": {
-      "fleet_cards": {
+        "title": "Two kinds of bus",
+        "on_board": "On board: {name}",
         "cabin": {
-          "name": "VIP Cabin",
-          "meta": "Private, smooth, premium"
-        },
-        "limousine": {
-          "name": "Limousine",
-          "meta": "Spacious seats, next-gen comfort"
+          "name": "Private cabin, single or double",
+          "detail": "Full curtain, USB charging, air conditioning, blanket, pillow and water."
         },
         "sleeper": {
-          "name": "Sleeper",
-          "meta": "Ideal for long overnight journeys"
-        }
-      },
-      "hero": {
-        "primary_button": "Book now",
-        "secondary_button": "Learn more",
-        "review_label": "What customers say",
-        "review_quote": "\"Super fast booking, easy interface, and smooth on mobile.\"",
-        "review_author": "Minh Anh · Hanoi - Sa Pa route",
-        "rating_label": "Average rating",
-        "return_rate_label": "Return rate",
-        "search_submit": "Find trips now"
-      },
-      "position": {
-        "label": "Brand position"
-      },
-      "tabs": {
-        "aria_label": "Brand values"
-      },
-      "popular_routes": {
-        "label": "Popular routes",
-        "title": "Featured routes from King Express",
-        "view_all": "View all routes",
-        "trip_count": "{count} trips",
-        "price_from": "From",
-        "empty": "No featured routes available yet."
-      },
-      "fleet": {
-        "label": "Premium fleet"
-      },
-      "core_values": {
-        "label": "Core values"
-      },
-      "destinations": {
-        "label": "Destinations",
-        "title": "Inspiring destinations",
-        "description": "Every trip is a journey through culture, cuisine, and nature in a youthful and flexible way.",
-        "cities": {
-          "sapa": "Sa Pa",
-          "hanoi": "Hanoi",
-          "ninh_binh": "Ninh Binh",
-          "da_nang": "Da Nang",
-          "hoi_an": "Hoi An"
+          "name": "Sleeper berth",
+          "detail": "Air conditioning, blanket, pillow and water."
         }
       },
       "cta": {
-        "label": "Ready to ride",
-        "title": "Ready for your next journey with King Express Bus?",
-        "description": "Optimized route search, seat selection, and booking confirmation in one intuitive flow.",
-        "primary_button": "Find trips now",
-        "secondary_button": "Contact support"
+        "title": "Where to next?",
+        "primary_button": "See routes"
       }
     },
     "hotels": {
       "index": {
         "meta_title": "Sa Pa Hotels - King Express Bus",
         "meta_description": "Book Sa Pa hotels with King Express Bus. Pay at the property — no card required.",
-        "eyebrow": "SA PA",
         "title": "Sa Pa Hotels",
-        "subtitle": "Book Sapa Cosy Hotel and partner stays. Pay at property — no card required.",
+        "subtitle": "Pay at the hotel, no card needed.",
         "empty": "No hotels yet.",
         "view_details": "View details"
       },
       "detail": {
         "meta_title": "{name} - Sa Pa Hotel",
         "meta_description_fallback": "Book {name} with King Express Bus.",
-        "eyebrow": "HOTEL",
         "amenities": "Amenities",
         "rooms": "Room types",
-        "rooms_hint": "Pick a room, then choose your dates.",
+        "rooms_hint": "Pick a room, then your dates.",
         "available": "{count} rooms left",
         "per_night": "/ night",
         "book_room": "Book room",
@@ -1328,8 +914,7 @@
       "booking": {
         "meta_title": "Book a hotel room",
         "meta_description": "Submit a Sa Pa hotel booking request with King Express Bus.",
-        "eyebrow": "BOOKING",
-        "title": "Hotel booking details",
+        "title": "Book a room",
         "room": "Room type",
         "night": "night",
         "check_in": "Check-in",
@@ -1344,7 +929,7 @@
         "payment": "Payment method",
         "pay_cash": "Pay at property",
         "pay_bank": "Manual bank transfer",
-        "payment_note": "You will not be charged now. An admin will confirm your request.",
+        "payment_note": "No charge now. We confirm first.",
         "notes": "Notes",
         "submit": "Submit booking request",
         "submitting": "Submitting…",
@@ -1366,9 +951,8 @@
       "success": {
         "meta_title": "Hotel booking received",
         "meta_description": "Confirmation for your hotel booking request.",
-        "eyebrow": "SUCCESS",
         "title": "Hotel booking request received",
-        "subtitle": "We will confirm by email as soon as possible.",
+        "subtitle": "We will confirm by email.",
         "code": "Booking code",
         "hotel": "Hotel",
         "room": "Room",
@@ -1382,16 +966,14 @@
       "index": {
         "meta_title": "Sa Pa Tours - King Express Bus",
         "meta_description": "Book Sa Pa tours with King Express Bus.",
-        "eyebrow": "SA PA",
         "title": "Sa Pa Tours",
-        "subtitle": "Book Sa Pa tours. Placeholder content can be updated in admin.",
+        "subtitle": "See Sa Pa on a guided day out.",
         "empty": "No tours yet.",
         "duration_tba": "Duration TBA"
       },
       "detail": {
         "meta_title": "{name} - Sa Pa Tour",
         "meta_description_fallback": "Book the {name} tour with King Express Bus.",
-        "eyebrow": "TOUR",
         "book": "Book tour",
         "itinerary": "Itinerary",
         "highlights": "Highlights",
@@ -1401,8 +983,7 @@
       "booking": {
         "meta_title": "Book a Sa Pa tour",
         "meta_description": "Submit a Sa Pa tour booking request with King Express Bus.",
-        "eyebrow": "BOOKING",
-        "title": "Tour booking details",
+        "title": "Book a tour",
         "date": "Tour date",
         "guests": "Guests",
         "name": "Full name",
@@ -1411,7 +992,7 @@
         "payment": "Payment method",
         "pay_cash": "Pay on-site",
         "pay_bank": "Manual bank transfer",
-        "payment_note": "No charge now. An admin will confirm your request.",
+        "payment_note": "No charge now. We confirm first.",
         "notes": "Notes",
         "submit": "Submit tour request",
         "submitting": "Submitting…",
@@ -1431,9 +1012,8 @@
       "success": {
         "meta_title": "Tour booking received",
         "meta_description": "Confirmation for your tour booking request.",
-        "eyebrow": "SUCCESS",
         "title": "Tour booking request received",
-        "subtitle": "We will confirm by email shortly.",
+        "subtitle": "We will confirm by email.",
         "code": "Booking code",
         "tour": "Tour",
         "date": "Date",
@@ -1449,8 +1029,8 @@
       "email_invalid": "Email format is invalid.",
       "email_undeliverable": "This email cannot receive mail (the domain does not exist or does not accept email). Please check it.",
       "phone_invalid": "Invalid phone/WhatsApp number. Please pick the right country code and enter the full number.",
-      "hint_cash": "Enter at least a valid email or WhatsApp number to receive your booking info.",
-      "hint_online": "An email that can receive mail is required for QR bank transfer.",
+      "hint_cash": "We need an email or a WhatsApp number to send your ticket.",
+      "hint_online": "The QR code goes to this email.",
       "optional": "(optional)",
       "whatsapp_label": "Phone / WhatsApp"
     }

@@ -3,18 +3,6 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import {
-  CheckCircle2,
-  Clock,
-  Flag,
-  Heart,
-  LogOut,
-  Mail,
-  Phone,
-  Search,
-  Ticket,
-  Wallet,
-} from "lucide-react";
 import { ApiError } from "@/services/api-base";
 import { getMe, logout } from "@/services/client-auth";
 import { listMyBookings, getTripDetail } from "@/services/booking-api";
@@ -24,6 +12,8 @@ import {
   FeedbackError,
   FeedbackLoading,
 } from "@/components/client/ui/feedback-state";
+import { PageHero } from "@/components/client/ui/page-hero";
+import { cn } from "@/utils/cn";
 import { CLIENT_ROUTES, localePath } from "@/services/client-routes";
 import { formatMoney } from "@/utils/client-format";
 
@@ -137,6 +127,7 @@ export function ProfileBookings({ locale }) {
           routeName: trip?.route_name ?? tCommon("not_available"),
           routeSlug: trip?.route_slug ?? "",
           bookingDate: booking.booking_date,
+          startTime: trip?.start_time?.slice(0, 5) ?? null,
           pickupName: pickupStop?.name ?? null,
           dropoffName: dropoffStop?.name ?? null,
           totalPrice: booking.total_price,
@@ -201,7 +192,7 @@ export function ProfileBookings({ locale }) {
 
   if (loading) {
     return (
-      <main className="ksb-section bg-page">
+      <main className="ksb-section">
         <div className="ksb-container max-w-lg">
           <FeedbackLoading label={t("loading")} />
         </div>
@@ -210,7 +201,7 @@ export function ProfileBookings({ locale }) {
   }
   if (error || !bookings || !user) {
     return (
-      <main className="ksb-section bg-page">
+      <main className="ksb-section">
         <div className="ksb-container max-w-lg">
           <FeedbackError
             title={t("load_error.title")}
@@ -218,7 +209,7 @@ export function ProfileBookings({ locale }) {
             action={
               <button
                 type="button"
-                className="ksb-btn-primary px-6 py-3 text-sm"
+                className="ksb-btn-primary"
                 onClick={() => window.location.reload()}
               >
                 {t("load_error.retry")}
@@ -230,270 +221,114 @@ export function ProfileBookings({ locale }) {
     );
   }
 
-  const greeting = t("hero.greeting", {
-    name: user.name ?? t("default_user_name"),
-  });
   const visibleBookings =
     tab === "upcoming" ? upcomingBookings : historyBookings;
-  const initial = (user.name ?? "K").slice(0, 1).toUpperCase();
+
+  const totals = [
+    { key: "total_tickets", value: stats.total.toLocaleString("vi-VN") },
+    { key: "completed", value: stats.completed.toLocaleString("vi-VN") },
+    { key: "spending", value: formatMoney(stats.totalSpent, locale) },
+  ];
+  const tabs = [
+    { key: "upcoming", count: upcomingBookings.length },
+    { key: "history", count: historyBookings.length },
+  ];
 
   return (
-    <main className="bg-page">
-      <section className="border-b border-line bg-linear-to-b from-brand-50 to-page">
-        <div className="ksb-container ksb-section-hero py-8 sm:py-10">
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex min-w-0 items-start gap-4">
-              <span className="inline-flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-brand-500 text-2xl font-extrabold text-ink shadow-cta">
-                {initial}
-              </span>
-              <div className="min-w-0 space-y-2">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
-                  {t("hero.badge")}
-                </p>
-                <h1 className="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
-                  {greeting}
-                </h1>
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
-                  {user.email ? (
-                    <span className="inline-flex min-w-0 items-center gap-1.5">
-                      <Mail
-                        className="h-3.5 w-3.5 shrink-0 text-brand-600"
-                        aria-hidden="true"
-                      />
-                      <span className="truncate">{user.email}</span>
-                    </span>
-                  ) : null}
-                  {user.phone ? (
-                    <span className="inline-flex items-center gap-1.5">
-                      <Phone
-                        className="h-3.5 w-3.5 shrink-0 text-pickup"
-                        aria-hidden="true"
-                      />
-                      {user.phone}
-                    </span>
-                  ) : null}
-                </div>
-              </div>
+    <main>
+      <PageHero
+        title={t("hero.greeting", { name: user.name ?? t("default_user_name") })}
+        description={[user.email, user.phone].filter(Boolean).join(" · ")}
+      />
+      <section className="ksb-section pt-8 md:pt-10">
+        <div className="ksb-container grid gap-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-20">
+          <div className="min-w-0">
+            <div className="flex gap-6 border-b-2 border-ink">
+              {tabs.map(({ key, count }) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => setTab(key)}
+                  aria-pressed={tab === key}
+                  className={cn("ksb-tab", tab === key && "ksb-tab--active")}
+                >
+                  {t(`tabs.${key}`)} ({count})
+                </button>
+              ))}
             </div>
-            <button
-              type="button"
-              onClick={handleLogout}
-              disabled={loggingOut}
-              className="ksb-btn-secondary inline-flex shrink-0 items-center justify-center gap-2 px-5 py-2.5 text-sm disabled:opacity-60"
-            >
-              <LogOut className="h-4 w-4" aria-hidden="true" />
-              <span>{tNav("logout")}</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <section className="ksb-section">
-        <div className="ksb-container space-y-8">
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-            <StatCard
-              icon={<Ticket className="h-5 w-5" aria-hidden="true" />}
-              iconClass="bg-brand-50 text-brand-700"
-              label={t("stats.total_tickets")}
-              value={stats.total.toLocaleString("vi-VN")}
-              hint={t("stats.total_tickets_desc")}
-            />
-            <StatCard
-              icon={<Clock className="h-5 w-5" aria-hidden="true" />}
-              iconClass="bg-brand-50 text-amber-700"
-              label={t("stats.upcoming")}
-              value={stats.upcoming.toLocaleString("vi-VN")}
-              hint={t("stats.upcoming_desc")}
-            />
-            <StatCard
-              icon={<Flag className="h-5 w-5" aria-hidden="true" />}
-              iconClass="bg-emerald-50 text-emerald-700"
-              label={t("stats.completed")}
-              value={stats.completed.toLocaleString("vi-VN")}
-              hint={t("stats.completed_desc")}
-            />
-            <StatCard
-              icon={<Wallet className="h-5 w-5" aria-hidden="true" />}
-              iconClass="bg-panel text-ink/75"
-              label={t("stats.spending")}
-              value={formatMoney(stats.totalSpent, locale)}
-              hint={t("stats.spending_desc")}
-            />
-          </div>
-
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-8">
-            <div className="space-y-5 lg:col-span-2">
-              <div className="flex gap-1 border-b border-line">
-                <TabButton
-                  active={tab === "upcoming"}
-                  onClick={() => setTab("upcoming")}
-                  count={upcomingBookings.length}
-                  accent
-                >
-                  {t("tabs.upcoming")}
-                </TabButton>
-                <TabButton
-                  active={tab === "history"}
-                  onClick={() => setTab("history")}
-                  count={historyBookings.length}
-                >
-                  {t("tabs.history")}
-                </TabButton>
-              </div>
-
-              <div id={tab === "history" ? "history" : undefined} className="space-y-4">
-                {visibleBookings.length === 0 ? (
-                  tab === "upcoming" ? (
-                    <FeedbackEmpty
-                      title={t("empty_upcoming.title")}
-                      description={t("empty_upcoming.description")}
-                      action={
+            <div id={tab === "history" ? "history" : undefined}>
+              {visibleBookings.length > 0 ? (
+                visibleBookings.map((booking) => (
+                  <BookingCard
+                    key={booking.bookingCode}
+                    locale={locale}
+                    booking={booking}
+                    type={tab}
+                  />
+                ))
+              ) : (
+                <div className="py-10">
+                  <FeedbackEmpty
+                    title={t(`empty_${tab}.title`)}
+                    action={
+                      tab === "upcoming" ? (
                         <Link
                           href={localePath(locale, CLIENT_ROUTES.routesIndex)}
-                          className="ksb-btn-primary inline-flex px-6 py-3"
+                          className="ksb-btn-primary"
                         >
-                          <Search className="h-4 w-4" aria-hidden="true" />
                           {t("empty_upcoming.cta")}
                         </Link>
-                      }
-                    />
-                  ) : (
-                    <FeedbackEmpty
-                      title={t("empty_history.title")}
-                      description={t("empty_history.description")}
-                    />
-                  )
-                ) : (
-                  visibleBookings.map((booking) => (
-                    <BookingCard
-                      key={booking.bookingCode}
-                      locale={locale}
-                      booking={booking}
-                      type={tab}
-                    />
-                  ))
-                )}
-              </div>
-            </div>
-
-            <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
-              {preferredRoutes.length > 0 ? (
-                <div className="border border-line bg-white p-5">
-                  <h2 className="mb-4 flex items-center gap-2 font-display text-base font-bold text-ink">
-                    <Heart
-                      className="h-4 w-4 text-red-500"
-                      aria-hidden="true"
-                    />
-                    {t("preferred_routes.title")}
-                  </h2>
-                  <ul className="space-y-2">
-                    {preferredRoutes.map((item) => (
-                      <li key={item.slug}>
-                        <Link
-                          href={`${localePath(locale, CLIENT_ROUTES.routesIndex)}/${item.slug}`}
-                          className="group flex items-center justify-between gap-3 px-2 py-2.5 transition-colors hover:bg-brand-50"
-                        >
-                          <span className="text-sm font-semibold text-ink group-hover:text-brand-700">
-                            {item.name}
-                          </span>
-                          <span className="inline-flex items-center gap-1 rounded-lg bg-brand-100 px-2 py-0.5 text-xs font-semibold text-brand-700">
-                            {item.count}
-                            <CheckCircle2
-                              className="h-3 w-3"
-                              aria-hidden="true"
-                            />
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
+                      ) : null
+                    }
+                  />
                 </div>
-              ) : null}
-
-              <div className="bg-contrast-900 p-5 text-white">
-                <h2 className="font-display text-base font-bold">
-                  {t("support.title")}
-                </h2>
-                <ul className="mt-3 space-y-2.5 text-sm text-white/75">
-                  <li className="flex gap-2">
-                    <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-brand-400"
-                      aria-hidden="true"
-                    />
-                    <span>{t("support.item_1")}</span>
-                  </li>
-                  <li className="flex gap-2">
-                    <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-brand-400"
-                      aria-hidden="true"
-                    />
-                    <span>{t("support.item_2")}</span>
-                  </li>
-                  <li className="flex gap-2">
-                    <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-brand-400"
-                      aria-hidden="true"
-                    />
-                    <span>{t("support.item_3")}</span>
-                  </li>
-                </ul>
-                <Link
-                  href={localePath(locale, CLIENT_ROUTES.contact)}
-                  className="mt-5 block w-full rounded-lg bg-white px-4 py-3 text-center text-sm font-semibold text-brand-700 transition-colors hover:bg-brand-50"
-                >
-                  {t("support.cta")}
-                </Link>
-              </div>
-            </aside>
+              )}
+            </div>
           </div>
+
+          <aside className="space-y-10">
+            <dl className="ksb-facts">
+              {totals.map(({ key, value }) => (
+                <div key={key}>
+                  <dt>{t(`stats.${key}`)}</dt>
+                  <dd className="ksb-time text-2xl leading-none">{value}</dd>
+                </div>
+              ))}
+            </dl>
+            {preferredRoutes.length > 0 ? (
+              <div>
+                <h2 className="ksb-heading-sm mb-2">{t("preferred_routes.title")}</h2>
+                <ul className="divide-y divide-line border-y border-line">
+                  {preferredRoutes.map((item) => (
+                    <li key={item.slug}>
+                      <Link
+                        href={`${localePath(locale, CLIENT_ROUTES.routesIndex)}/${item.slug}`}
+                        className="flex min-h-[48px] items-center justify-between gap-3 hover:bg-brand-50"
+                      >
+                        {item.name}
+                        <span className="text-muted">{item.count}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+            <div className="flex flex-col items-start gap-3">
+              <Link href={localePath(locale, CLIENT_ROUTES.contact)} className="ksb-link">
+                {t("support_cta")}
+              </Link>
+              <button
+                type="button"
+                onClick={handleLogout}
+                disabled={loggingOut}
+                className="min-h-[44px] text-muted hover:text-ink disabled:opacity-60"
+              >
+                {tNav("logout")}
+              </button>
+            </div>
+          </aside>
         </div>
       </section>
     </main>
-  );
-}
-
-function StatCard({ icon, iconClass, label, value, hint }) {
-  return (
-    <div className="border border-line bg-white p-4 sm:p-5">
-      <div className="mb-3 flex items-center justify-between gap-2">
-        <div
-          className={`flex h-10 w-10 items-center justify-center rounded-lg ${iconClass}`}
-        >
-          {icon}
-        </div>
-        <span className="text-[10px] font-semibold uppercase tracking-wider text-muted sm:text-xs">
-          {label}
-        </span>
-      </div>
-      <p className="font-display text-2xl font-extrabold text-ink sm:text-3xl">
-        {value}
-      </p>
-      <p className="mt-1 text-xs text-muted sm:text-sm">{hint}</p>
-    </div>
-  );
-}
-
-function TabButton({ active, onClick, count, children, accent }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`-mb-px inline-flex items-center gap-2 border-b-2 px-4 py-3 text-sm font-semibold transition-colors ${
-        active
-          ? "border-brand-600 text-brand-700"
-          : "border-transparent text-muted hover:text-ink"
-      }`}
-    >
-      {children}
-      <span
-        className={`rounded-lg px-1.5 py-0.5 text-xs font-semibold ${
-          active && accent
-            ? "bg-brand-100 text-brand-700"
-            : "bg-neutral-100 text-neutral-600"
-        }`}
-      >
-        {count}
-      </span>
-    </button>
   );
 }

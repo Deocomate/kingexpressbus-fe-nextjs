@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CalendarX, Clock3, MapPinned, Sliders, Tag, Ticket, X } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ApiError } from "@/services/api-base";
 import {
@@ -12,16 +11,14 @@ import {
 import { getWebProfile } from "@/services/client-api";
 import { CLIENT_ROUTES, localePath } from "@/services/client-routes";
 import { SearchBar } from "@/components/client/search/search-bar";
-import {
-  RouteFilterFields,
-  RouteFilterClearLink,
-} from "@/components/client/search/route-filter-fields";
-import { RouteMobileFilterDrawer } from "@/components/client/search/route-mobile-filter-drawer";
+import { RouteFilterDrawer } from "@/components/client/search/route-filter-drawer";
 import { TripRowCard } from "@/components/client/trip/trip-row-card";
 import { MobileStickyBookingBar } from "@/components/client/layout/mobile-sticky-booking-bar";
 import { DateStrip } from "@/components/client/search/date-strip";
-import { PageHero, HeroChip } from "@/components/client/ui/page-hero";
+import { KmStone } from "@/components/client/ui/km-stone";
+import { PageHero } from "@/components/client/ui/page-hero";
 import { FeedbackEmpty } from "@/components/client/ui/feedback-state";
+import { cn } from "@/utils/cn";
 import {
   formatIsoDate,
   formatMoney,
@@ -261,10 +258,6 @@ export default async function RouteShowPage({ params, searchParams }) {
   const hasActiveFilters = activeFilterCount > 0;
   const showHref = `${localePath(locale, CLIENT_ROUTES.routesIndex)}/${slug}`;
   const clearFiltersUrl = `${showHref}?date=${date}`;
-  const priceDisplay =
-    route.price_default > 0
-      ? t("price_from", { price: formatMoney(route.price_default, locale) })
-      : t("price_contact");
   const dateLabel = formatIsoDate(date);
 
   function quickFilterHref(overrides) {
@@ -307,8 +300,9 @@ export default async function RouteShowPage({ params, searchParams }) {
     apply_button: t("filters.apply_button"),
     close: t("details_modal.close"),
   };
-  const [tNav, tCommon] = await Promise.all([
+  const [tNav, tRoutes, tCommon] = await Promise.all([
     getTranslations("client.nav"),
+    getTranslations("client.home_page"),
     getTranslations("client.common"),
   ]);
   const routesIndexHref = localePath(locale, CLIENT_ROUTES.routesIndex);
@@ -358,12 +352,6 @@ export default async function RouteShowPage({ params, searchParams }) {
     hotline: webProfile.hotline,
   });
   const seoDescription = tSeo("overview_intro", { name: route.name, origin, destination });
-  const chipClass = (active) =>
-    `inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-2 text-xs font-semibold transition ${
-      active
-        ? "border-ink bg-ink text-white"
-        : "border-line bg-surface text-ink hover:border-line-strong hover:bg-panel"
-    }`;
   return (
     <main className="ksb-page-has-action-bar">
       <JsonLd
@@ -394,27 +382,21 @@ export default async function RouteShowPage({ params, searchParams }) {
       <div id="search-section">
         <PageHero
           image={routeThumbnail(route)}
-          eyebrow={t("hero_brand")}
           title={keywordName}
+          description={[
+            durationText,
+            priceText ? t("price_from", { price: priceText }) : t("price_contact"),
+          ]
+            .filter(Boolean)
+            .join(" · ")}
+          aside={
+            route.distance_km ? <KmStone km={route.distance_km} size="lg" className="hidden sm:inline-flex" /> : null
+          }
           breadcrumbs={[
             { label: tNav("home"), href: localePath(locale, CLIENT_ROUTES.home) },
             { label: tNav("routes"), href: routesIndexHref },
             { label: keywordName },
           ]}
-          meta={
-            <>
-              <HeroChip icon={Ticket}>
-                {allTrips.length} {t("hero_trips")}
-              </HeroChip>
-              <HeroChip icon={Tag}>{priceDisplay}</HeroChip>
-              {durationText ? (
-                <HeroChip icon={Clock3}>{durationText}</HeroChip>
-              ) : null}
-              {route.distance_km ? (
-                <HeroChip icon={MapPinned}>{route.distance_km} km</HeroChip>
-              ) : null}
-            </>
-          }
         >
           <SearchBar
             locale={locale}
@@ -428,38 +410,39 @@ export default async function RouteShowPage({ params, searchParams }) {
         </PageHero>
       </div>
 
-      <section className="border-b border-line bg-surface py-4">
+      <section id="availabilities" className="scroll-mt-28 pb-12 pt-8 md:pb-16 md:pt-10">
         <div className="ksb-container">
+          <h2 className="sr-only">{t("results_title")}</h2>
           <DateStrip
             selectedDate={date}
             today={todayIso()}
             locale={locale}
             hrefFor={(iso) => `${showHref}?date=${iso}`}
           />
-        </div>
-      </section>
 
-      {allTrips.length > 0 || hasActiveFilters ? (
-        <section id="availabilities" className="ksb-section pt-8 md:pt-10">
-          <div className="ksb-container">
-            <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-              <div>
-                <h2 className="ksb-heading-md text-ink">{t("results_title")}</h2>
-                <p className="mt-1.5 text-sm text-muted">
-                  {trips.length < allTrips.length
-                    ? t("results_subtitle_filtered", {
-                        filtered: trips.length,
-                        total: allTrips.length,
-                        date: dateLabel,
-                      })
-                    : t("results_subtitle", {
-                        filtered: trips.length,
-                        total: allTrips.length,
-                        date: dateLabel,
-                      })}
-                </p>
-              </div>
-              <RouteMobileFilterDrawer
+          {allTrips.length > 0 ? (
+            <div className="flex items-center justify-between gap-6 border-b-2 border-ink py-3">
+              <nav aria-label={t("quick_filters.label")} className="ksb-scroll-row min-w-0 gap-5">
+                {quickTimeFilters.map((key) => {
+                  const active = filterState.timeRanges.includes(key);
+                  return (
+                    <Link
+                      key={key}
+                      href={quickFilterHref({ time_range: key })}
+                      aria-current={active ? "true" : undefined}
+                      className={cn("ksb-tab", active && "ksb-tab--active")}
+                    >
+                      {t(`filters.time_range_${key}`)}
+                    </Link>
+                  );
+                })}
+                {hasActiveFilters ? (
+                  <Link href={clearFiltersUrl} className="ksb-tab text-danger">
+                    {t("quick_filters.clear_all")}
+                  </Link>
+                ) : null}
+              </nav>
+              <RouteFilterDrawer
                 action={showHref}
                 filterState={filterState}
                 sortOptions={sortOptions}
@@ -474,116 +457,33 @@ export default async function RouteShowPage({ params, searchParams }) {
                 mobileTitle={t("filters.mobile_title")}
               />
             </div>
+          ) : null}
 
-            <div className="-mx-4 mb-6 flex items-center gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              <span className="mr-1 whitespace-nowrap text-sm font-semibold text-muted">
-                {t("quick_filters.label")}
-              </span>
-              {quickTimeFilters.map((key) => (
-                <Link
-                  key={key}
-                  href={quickFilterHref({ time_range: key })}
-                  className={chipClass(filterState.timeRanges.includes(key))}
-                >
-                  {t(`filters.time_range_${key}`)}
-                </Link>
-              ))}
-              <Link
-                href={quickFilterHref({ has_seats: !hasSeatsFilter })}
-                className={chipClass(hasSeatsFilter)}
-              >
-                {t("quick_filters.has_seats")}
-              </Link>
-              {hasActiveFilters ? (
-                <Link
-                  href={clearFiltersUrl}
-                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-100"
-                >
-                  <X className="h-3.5 w-3.5" aria-hidden="true" />
-                  {t("quick_filters.clear_all")}
-                </Link>
-              ) : null}
+          {trips.length > 0 ? (
+            trips.map((trip) => (
+              <TripRowCard key={trip.trip_id} trip={trip} date={date} locale={locale} />
+            ))
+          ) : (
+            <div className="py-10">
+              <FeedbackEmpty
+                title={t("no_trips.title")}
+                description={t("no_trips.description")}
+                action={
+                  hasActiveFilters ? (
+                    <Link href={clearFiltersUrl} className="ksb-btn-secondary">
+                      {t("no_trips.clear_filters_button")}
+                    </Link>
+                  ) : (
+                    <a href="#search-section" className="ksb-btn-secondary">
+                      {t("no_trips.research_button")}
+                    </a>
+                  )
+                }
+              />
             </div>
-
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-[280px_minmax(0,1fr)]">
-              <aside className="hidden lg:block">
-                <div className="ksb-filter-shell sticky top-32">
-                  <div className="flex items-center justify-between border-b border-line px-5 py-4">
-                    <h3 className="flex items-center gap-2 text-sm font-bold text-ink">
-                      <Sliders className="h-4 w-4 text-brand-600" aria-hidden="true" />
-                      {t("filters.sidebar_title")}
-                    </h3>
-                    {hasActiveFilters ? (
-                      <span className="inline-flex items-center justify-center rounded-full bg-brand-100 px-2.5 py-0.5 text-xs font-bold text-brand-800">
-                        {activeFilterCount} {t("filters.active")}
-                      </span>
-                    ) : null}
-                  </div>
-                  <form action={showHref} method="get" className="flex flex-col">
-                    <input type="hidden" name="date" value={date} />
-                    {hasSeatsFilter ? (
-                      <input type="hidden" name="has_seats" value="1" />
-                    ) : null}
-                    <RouteFilterFields
-                      filterState={filterState}
-                      sortOptions={sortOptions}
-                      timeRangeOptions={timeRangeOptions}
-                      serviceOptions={serviceOptions}
-                      priceRange={priceRange}
-                      labels={filterLabels}
-                    />
-                  </form>
-                  <div className="px-4 pb-4">
-                    <RouteFilterClearLink
-                      href={clearFiltersUrl}
-                      label={t("filters.clear_button")}
-                    />
-                  </div>
-                </div>
-              </aside>
-              <div className="space-y-4">
-                {trips.length > 0 ? (
-                  trips.map((trip) => (
-                    <TripRowCard
-                      key={trip.trip_id}
-                      trip={trip}
-                      date={date}
-                      locale={locale}
-                    />
-                  ))
-                ) : (
-                  <FeedbackEmpty
-                    title={t("no_trips.title")}
-                    description={t("no_trips.description")}
-                    action={
-                      hasActiveFilters ? (
-                        <Link href={clearFiltersUrl} className="ksb-btn-secondary px-5 text-sm">
-                          {t("no_trips.clear_filters_button")}
-                        </Link>
-                      ) : null
-                    }
-                  />
-                )}
-              </div>
-            </div>
-          </div>
-        </section>
-      ) : (
-        <section className="ksb-section">
-          <div className="mx-auto max-w-lg px-4 text-center">
-            <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-panel">
-              <CalendarX className="h-9 w-9 text-muted" aria-hidden="true" />
-            </div>
-            <h2 className="ksb-heading-md mb-3 text-ink">{t("no_trips.title")}</h2>
-            <p className="mb-8 leading-relaxed text-muted">
-              {t("no_trips.description")}
-            </p>
-            <a href="#search-section" className="ksb-btn-secondary px-6">
-              {t("no_trips.research_button")}
-            </a>
-          </div>
-        </section>
-      )}
+          )}
+        </div>
+      </section>
       <RouteOverviewSection
         t={tSeo}
         routeName={route.name}
@@ -601,11 +501,14 @@ export default async function RouteShowPage({ params, searchParams }) {
       <RouteFaqSection t={tSeo} routeName={route.name} items={faqItems} />
       <RelatedRoutesSection
         t={tSeo}
-        tRoute={t}
         routes={relatedRoutes(route, allRoutes)}
         routesIndexHref={routesIndexHref}
         locale={locale}
-        contactLabel={tCommon("contact_price")}
+        labels={{
+          priceFrom: tRoutes("popular_routes.price_from"),
+          contact: tCommon("contact_price"),
+          updating: tCommon("not_available"),
+        }}
       />
       {trips.length > 0 ? (
         <MobileStickyBookingBar lowestPrice={lowestPrice} locale={locale} />

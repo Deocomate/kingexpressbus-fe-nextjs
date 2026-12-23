@@ -61,11 +61,9 @@
       }
     },
     "seo": {
-      "default_description": "Đặt vé xe khách trực tuyến - Kết nối hàng nghìn chuyến xe chất lượng cao trên khắp Việt Nam. Đặt vé dễ dàng, thanh toán an toàn.",
       "default_keywords": "đặt vé xe khách, xe limousine, xe giường nằm, Hà Nội Sa Pa, King Express Bus, vé xe online, xe khách chất lượng cao"
     },
     "footer": {
-      "default_description": "Dịch vụ xe khách chất lượng với đội xe cao cấp và mạng lưới đối tác toàn quốc.",
       "about": "Về chúng tôi",
       "links": {
         "intro": "Giới thiệu",
@@ -75,11 +73,8 @@
         "companies": "Nhà xe",
         "contact": "Liên hệ"
       },
-      "support": "Hỗ trợ",
       "support_links": {
-        "cancellation": "Chính sách hủy vé",
-        "terms": "Điều khoản dịch vụ",
-        "privacy": "Bảo mật thông tin"
+        "cancellation": "Chính sách hủy vé"
       },
       "contact": "Liên hệ",
       "phone_label": "Điện thoại",
@@ -87,11 +82,9 @@
       "popular_routes": "Tuyến xe phổ biến"
     },
     "search": {
-      "origin_icon_alt": "Điểm xuất phát",
       "origin_label": "Nơi xuất phát",
       "origin_placeholder": "Chọn điểm đón",
       "swap_aria": "Đổi điểm đi và điểm đến",
-      "destination_icon_alt": "Điểm đến",
       "destination_label": "Nơi đến",
       "destination_placeholder": "Chọn điểm đến",
       "departure_icon_alt": "Ngày đi",
@@ -152,7 +145,6 @@
         "title": "Đối tác tiêu biểu",
         "description": "Những nhà xe đồng hành giúp hành khách yên tâm trên mọi chặng đường.",
         "cta": "Xem danh sách nhà xe",
-        "route_count": "{0}Chưa có tuyến|{1}:count tuyến đang khai thác|[2,*]:count tuyến đang khai thác",
         "details": "Xem chi tiết"
       },
       "service_highlights": {
@@ -160,30 +152,14 @@
         "description": "Tiện nghi được trang bị đồng nhất trên đội xe King Express Bus, mang đến trải nghiệm sang trọng và thoải mái.",
         "item_description_default": "Tiện ích tiêu chuẩn trên toàn bộ xe King Express Bus."
       },
-      "default_services": {
-        "item_1_title": "Cabin riêng tư",
-        "item_1_description": "Không gian cabin kín đáo, khởi động êm và đầy đủ tiện nghi.",
-        "item_2_title": "Tiện ích thông minh",
-        "item_2_description": "Chăn ấm, sạc điện, TV, điều hòa tự động trên mỗi chuyến.",
-        "item_3_title": "Hỗ trợ 24/7",
-        "item_3_description": "Tổng đài luôn sẵn sàng đồng hành trong mọi hành trình."
-      },
+      "default_services": {},
       "media_showcase": {
         "title": "Hình ảnh hành trình",
-        "description": "Trọn vẹn trải nghiệm từ cabin, tiện ích đến điểm đến.",
-        "item_1_title": "Không gian cabin limousine",
-        "item_1_description": "Cabin riêng tư, rèm che và ghế nâng cấp.",
-        "item_2_title": "Giường nằm thông minh",
-        "item_2_description": "Sắp xếp hợp lý, lên xuống an toàn, phù hợp du lịch đêm.",
-        "item_3_title": "Bến xe trung tâm",
-        "item_3_description": "Điểm đón trả nằm ngay trung tâm thành phố, di chuyển thuận tiện."
+        "description": "Trọn vẹn trải nghiệm từ cabin, tiện ích đến điểm đến."
       },
       "gallery": {
         "title": "Thư viện hình ảnh",
         "description": "Những khoảnh khắc đẹp trên các chặng đường phía trước.",
-        "item_1_title": "Phòng chờ khách sang trọng",
-        "item_2_title": "Quảng cảnh Hội An",
-        "item_3_title": "Ninh Bình trong xanh",
         "item_4_title": "Hà Nội về đêm"
       },
       "testimonials": {
@@ -209,9 +185,7 @@
         "meta_title": "Tuyến xe giường nằm, limousine giá tốt | King Express Bus",
         "meta_description": "{count} tuyến xe giường nằm, limousine, cabin VIP: {examples}... Đặt vé xe khách trực tuyến dễ dàng với King Express Bus.",
         "badge": "TÌM TUYẾN XE",
-        "hero_title": "Tìm và đặt vé xe giường nằm, xe khách",
-        "hero_subtitle": "Hơn 100 tuyến đường trên toàn quốc, đặt vé trực tuyến nhanh chóng và an toàn",
-        "popular_searches": "Phổ biến:",
+        "hero_title": "Tất cả tuyến xe giường nằm",
         "scroll_hint": "Cuộn xuống",
         "stat_routes": "Tuyến đường",
         "stat_companies": "Nhà xe đối tác",
@@ -221,9 +195,6 @@
         "companies": "nhà xe",
         "all_provinces": "Tất cả",
         "trending_badge": "Được yêu thích",
-        "popular_title": "Tuyến đường",
-        "popular_highlight": "Phổ biến",
-        "popular_subtitle": "Các tuyến đường được khách hàng yêu thích nhất",
         "view_all": "Xem tất cả",
         "trips": "chuyến",
         "from": "Giá từ",
@@ -237,8 +208,9 @@
         "typing_3": "Hơn 100 tuyến đường",
         "typing_4": "Xe chất lượng cao",
         "all_routes_title": "Tất cả tuyến xe giường nằm",
-        "all_routes_subtitle": "Chọn tuyến để xem giờ chạy, giá vé và điểm đón trả.",
-        "from_province": "Xe giường nằm từ {province}"
+        "from_province": "Xe giường nằm từ {province}",
+        "show_all": "Hiện cả {count} tuyến",
+        "from_label": "Đi từ"
       }
     },
     "route_show": {
@@ -247,14 +219,12 @@
       "meta_description_dynamic": "Đặt vé xe giường nằm {name} online, xe {origin} đi {destination} cabin VIP, limousine chất lượng cao.",
       "meta_description_price": " Giá vé từ {price}.",
       "meta_description_duration": " Thời gian di chuyển khoảng {duration}.",
-      "hero_brand": "Tuyến xe King Express Bus",
       "hero_origin": "Điểm xuất phát",
       "hero_destination": "Điểm đến",
       "hero_operators": "Nhà xe khai thác",
       "hero_operator_count": ":count đơn vị",
       "hero_price_label": "Giá vé tham khảo",
       "hero_trip_count": ":count chuyến/ngày",
-      "hero_trips": "Lịch trình",
       "price_from": "Giá từ {price}",
       "price_contact": "Giá liên hệ",
       "search_submit_label": "Đổi và tìm lại",
@@ -265,8 +235,6 @@
         "best_price": "Giá tốt nhất"
       },
       "results_title": "Chuyến xe đang mở bán",
-      "results_subtitle": "Hiển thị {filtered} / {total} chuyến cho ngày {date}",
-      "results_subtitle_filtered": "{filtered} / {total} chuyến • {date}",
       "quick_filters": {
         "label": "Lọc nhanh:",
         "has_seats": "Còn chỗ",
@@ -277,8 +245,8 @@
         "view_trips": "Xem chuyến"
       },
       "filters": {
-        "mobile_button": "Lọc kết quả",
-        "mobile_title": "Lọc kết quả",
+        "mobile_button": "Lọc",
+        "mobile_title": "Lọc và sắp xếp",
         "sort_title": "Sắp xếp",
         "sort_recommended": "Mặc định",
         "sort_earliest": "Giờ khởi hành sớm nhất",
@@ -291,24 +259,21 @@
         "price_to": "Đến",
         "price_range_note": "Khoảng giá tham khảo:",
         "time_range_title": "Khung giờ",
-        "time_range_early_morning": "Sáng sớm (05:00 - 08:00)",
-        "time_range_morning": "Buổi sáng (08:00 - 12:00)",
-        "time_range_afternoon": "Buổi chiều (12:00 - 17:00)",
-        "time_range_evening": "Buổi tối (17:00 - 21:00)",
-        "time_range_night": "Đêm khuya (21:00 - 05:00)",
+        "time_range_early_morning": "Sáng sớm 5–8h",
+        "time_range_morning": "Sáng 8–12h",
+        "time_range_afternoon": "Chiều 12–17h",
+        "time_range_evening": "Tối 17–21h",
+        "time_range_night": "Đêm 21–5h",
         "services_title": "Tiện ích",
         "bus_type_title": "Dòng xe",
         "pickup_title": "Điểm đón",
         "dropoff_title": "Điểm trả",
         "apply_button": "Áp dụng lọc",
-        "clear_button": "Xóa bộ lọc",
-        "sidebar_title": "Bộ lọc",
         "active": "đang lọc"
       },
       "trip_card": {
         "trip_code": "Mã chuyến",
         "seats_available": "Còn chỗ",
-        "seats_full": "Hết chỗ",
         "holiday_surcharge_badge": "Phụ thu lễ",
         "duration_label": "Thời gian di chuyển",
         "duration_format": "{hours} giờ {minutes} phút",
@@ -327,7 +292,6 @@
         "book_button": "Chọn chuyến",
         "sold_out_button": "Hết chỗ",
         "off_day_button": "Ngừng chạy",
-        "off_day_badge": "Ngừng chạy",
         "details_button": "Xem chi tiết"
       },
       "no_trips": {
@@ -368,11 +332,9 @@
         "title": "Chi tiết chuyến xe",
         "close": "Đóng",
         "overview_title": "Tổng quan chuyến xe",
-        "journey_summary": "Lộ trình & thời gian",
         "gallery_hint": "Nhấn ảnh để xem lớn",
         "bus_info_title": "Thông tin xe",
         "bus_image_alt": "Hình xe",
-        "gallery_title": "Hình ảnh",
         "lightbox_preview_aria": "Xem trước hình ảnh",
         "lightbox_close_aria": "Đóng",
         "lightbox_prev_aria": "Ảnh trước",
@@ -386,7 +348,6 @@
         "seat_available": "Còn trống",
         "seat_booked": "Đã đặt",
         "seat_selected": "Đang chọn",
-        "stops_info_title": "Thông tin điểm đón/trả",
         "pickup_points_title": "Điểm đón",
         "dropoff_points_title": "Điểm trả",
         "status": "Trạng thái:",
@@ -429,7 +390,6 @@
         "fact_hotel_pickup": "Đón tại khách sạn",
         "fact_hotel_pickup_value": "Chỉ trong phố cổ Hà Nội, chiều đi",
         "stops_title": "Điểm đón, trả khách xe {name}",
-        "stops_hint": "Nhấn “Xem bản đồ” để mở Google Maps và chỉ đường tới điểm đón, trả.",
         "pickups_title": "Điểm đón",
         "dropoffs_title": "Điểm trả",
         "dropoffs_hanoi_note": "Về Hà Nội, xe chỉ trả khách tại điểm trên. Không trả tại khách sạn.",
@@ -450,8 +410,7 @@
         "faq_booking_q": "Đặt vé xe {name} như thế nào?",
         "faq_booking_a": "Chọn ngày đi, chọn chuyến phù hợp rồi điền thông tin hành khách để đặt vé xe {name} trực tuyến.",
         "faq_booking_hotline_a": " Bạn cũng có thể gọi hotline {hotline} để được hỗ trợ đặt vé.",
-        "related_title": "Tuyến xe liên quan",
-        "related_subtitle": "Xem thêm giờ chạy và giá vé các tuyến xe giường nằm khác."
+        "related_title": "Tuyến xe liên quan"
       }
     },
     "booking": {
@@ -472,10 +431,8 @@
       "create": {
         "meta_title": "Đặt vé King Express Bus",
         "meta_description": "Hoàn tất thông tin để đặt vé xe giường nằm, cabin, limousine một cách nhanh chóng và an toàn.",
-        "header_subtitle": "Đặt vé trực tuyến",
-        "insurance_badge": "Bảo hiểm chuyến đi",
+        "insurance_badge": "Có bảo hiểm chuyến đi",
         "error_title": "Đã có lỗi xảy ra!",
-        "validation_error_title": "Vui lòng kiểm tra lại thông tin:",
         "general_validation_error": "Vui lòng kiểm tra lại và điền đầy đủ thông tin.",
         "frontend_pickup_required": "Vui lòng chọn điểm đón.",
         "frontend_dropoff_required": "Vui lòng chọn điểm trả.",
@@ -485,77 +442,53 @@
         "frontend_phone_invalid": "Số điện thoại không hợp lệ.",
         "frontend_email_required": "Vui lòng nhập email.",
         "frontend_email_invalid": "Email không hợp lệ.",
-        "trip_info_title": "Thông tin chuyến đi",
         "step_1": "Bước 1/3",
         "step_2": "Bước 2/3",
         "step_3": "Bước 3/3",
-        "step_trip": "Chuyến đi",
-        "step_passenger": "Điểm đón/trả",
-        "step_confirm": "Hành khách",
-        "location_title": "Chọn điểm đón & trả",
-        "hotel_pickup_hanoi_only": "Chỉ đón khách sạn trong phố cổ Hà Nội, chiều đi từ Hà Nội",
+        "hotel_pickup_hanoi_only": "Chỉ trong phố cổ Hà Nội",
         "hanoi_dropoff_note": "Về Hà Nội, xe chỉ trả khách tại {places}. Không trả tại khách sạn.",
         "not_selected": "Chưa chọn",
-        "departure_date_label": "Ngày đi",
-        "quantity_label": "Số lượng vé",
-        "tickets_unit": "vé",
+        "quantity_label": "Số vé",
         "seats_available": "Còn chỗ",
         "sold_out": "Hết vé",
-        "passenger_info_title": "Thông tin hành khách",
-        "name_label": "Họ tên hành khách",
-        "name_placeholder": "Ví dụ: Nguyễn Văn An",
+        "passenger_info_title": "Hành khách",
+        "name_label": "Họ tên",
         "phone_label": "Số điện thoại",
-        "phone_placeholder": "Số điện thoại nhận thông tin vé",
         "search_country_placeholder": "Tìm quốc gia...",
-        "email_label": "Email nhận vé",
-        "email_placeholder": "Email để nhận xác nhận đặt vé",
-        "notes_label": "Ghi chú bổ sung",
-        "notes_placeholder": "Ví dụ: có hành lý cồng kềnh, đi cùng trẻ nhỏ...",
+        "email_label": "Email",
+        "notes_label": "Ghi chú",
+        "notes_placeholder": "Hành lý to, đi cùng trẻ nhỏ…",
         "pickup_label": "Điểm đón",
         "pickup_placeholder": "Chọn điểm đón của bạn",
         "pickup_at_hotel": "Đón tại khách sạn",
         "dropoff_label": "Điểm trả",
         "dropoff_placeholder": "Chọn điểm trả của bạn",
         "hotel_address_label": "Địa chỉ khách sạn",
-        "hotel_address_placeholder": "Tên khách sạn, số nhà, tên phố trong phố cổ...",
-        "payment_method_title": "Phương thức thanh toán",
-        "payment_online_label": "Thanh toán chuyển khoản",
-        "payment_online_desc": "Nhà xe xác nhận chỗ rồi gửi email kèm mã QR chuyển khoản. Vui lòng thanh toán trong 6 giờ (2 giờ nếu chuyến khởi hành trong 24 giờ tới) để giữ vé. Vé được xác nhận ngoài 9h–17h có hạn thanh toán đến 12h trưa kế tiếp, và luôn trước giờ khởi hành. Hạn chính xác có trong email.",
-        "payment_online_domestic_note": "Quét mã VietQR bằng ứng dụng ngân hàng Việt Nam. Không có tài khoản Việt Nam? Bạn có thể nhờ lễ tân khách sạn chuyển giúp hoặc dùng ứng dụng cho du khách như Moreta Pay, PayMoji. Hướng dẫn chi tiết có trong email thanh toán.",
-        "payment_cash_label": "Thanh toán tại nhà xe",
-        "payment_cash_desc": "Sau khi nhà xe xác nhận, vui lòng thanh toán trong 24 giờ tại văn phòng hoặc qua Zalo nhà xe để giữ vé.",
-        "terms_agreement": "Bằng cách tiếp tục, bạn đồng ý với <a href=\":link\" class=\"font-semibold text-blue-600 hover:underline\">chính sách</a> của chúng tôi.",
+        "hotel_address_placeholder": "Tên khách sạn, số nhà, phố",
+        "payment_method_title": "Thanh toán",
+        "payment_online_label": "Chuyển khoản",
+        "payment_online_desc": "Hạn trả: 6 giờ sau khi nhà xe xác nhận, hoặc 2 giờ nếu xe chạy trong 24 giờ tới. Xác nhận ngoài 9h–17h: hạn đến 12h trưa kế tiếp. Luôn trước giờ xe chạy.",
+        "payment_cash_label": "Trả tại nhà xe",
+        "payment_cash_desc": "Trả trong 24 giờ sau khi nhà xe xác nhận, tại văn phòng hoặc qua Zalo.",
+        "terms_agreement": "Khi đặt vé, bạn đồng ý với <a href=\":link\">chính sách</a> của nhà xe.",
         "terms_link_text": "chính sách",
-        "confirm_info_label": "Tôi xác nhận các thông tin đặt vé phía trên là chính xác.",
+        "confirm_info_label": "Thông tin đặt vé ở trên là đúng.",
         "frontend_confirm_required": "Vui lòng xác nhận thông tin đặt vé là chính xác.",
-        "trust_secure": "Bảo mật thông tin",
-        "trust_support": "Hỗ trợ 24/7",
-        "trust_instant": "Xác nhận nhanh chóng",
         "price_details_title": "Chi tiết giá vé",
         "view_price_details": "Xem chi tiết",
         "hide_price_details": "Thu gọn",
         "mobile_total_label": "Tổng cộng",
         "search_stop_placeholder": "Tìm điểm đón/trả...",
         "no_stop_found": "Không tìm thấy điểm phù hợp.",
-        "submit_button": "Xác nhận đặt vé",
-        "summary_title": "Tóm tắt chi phí",
+        "submit_button": "Đặt vé",
         "summary_base_price": "Giá gốc mỗi vé",
-        "summary_global_surcharge": "Phụ thu lễ (global)",
-        "summary_route_surcharge": "Phụ thu riêng theo tuyến",
-        "summary_price_per_ticket": "Giá mỗi vé",
+        "summary_global_surcharge": "Phụ thu lễ",
+        "summary_route_surcharge": "Phụ thu của tuyến",
+        "summary_price_per_ticket": "Giá vé",
         "summary_contact_price": "Liên hệ",
-        "summary_quantity": "Số lượng",
-        "summary_service_fee": "Phí dịch vụ",
-        "summary_free": "Miễn phí",
         "summary_total": "Tổng cộng",
-        "summary_surcharge_note": "Ghi chú phụ thu",
         "amenities_title": "Tiện nghi trên xe",
-        "amenity_ac": "Điều hòa",
-        "amenity_blanket": "Chăn gối",
-        "amenity_water": "Nước suối",
-        "amenity_wifi": "Wi-Fi",
         "support_title": "Cần hỗ trợ?",
-        "support_description": "Nếu có thắc mắc, vui lòng liên hệ với chúng tôi để được hỗ trợ.",
         "support_hotline": "Hotline",
         "support_call_center": "Tổng đài",
         "support_email": "Email",
@@ -563,7 +496,11 @@
         "support_whatsapp": "Chat qua WhatsApp",
         "support_facebook": "Chat qua Facebook",
         "trip_not_found": "Chuyến xe không tồn tại hoặc đã tạm dừng.",
-        "invalid_date": "Ngày khởi hành không hợp lệ."
+        "invalid_date": "Ngày khởi hành không hợp lệ.",
+        "hotel_area": "Khu phố cổ Hà Nội",
+        "payment_online_how": "Mã VietQR gửi qua email, quét bằng app ngân hàng Việt Nam.",
+        "payment_online_foreign_label": "Không có tài khoản Việt Nam?",
+        "payment_online_foreign": "Nhờ lễ tân khách sạn chuyển giúp, hoặc dùng app cho du khách như Moreta Pay, PayMoji. Email thanh toán có hướng dẫn."
       },
       "store": {
         "not_enough_seats": "Chuyến xe không còn đủ chỗ cho số vé đã chọn.",
@@ -602,18 +539,15 @@
         "meta_title": "Đặt vé thành công",
         "meta_description": "Thông tin xác nhận đặt vé của bạn tại King Express Bus.",
         "title": "Đặt vé thành công",
-        "thank_you_message": "Cảm ơn quý khách đã tin tưởng King Express Bus. Thông tin vé đã được gửi đến email <strong>:email</strong>. Nhà xe sẽ sớm liên hệ với quý khách để xác nhận.",
-        "your_email": "của bạn",
-        "booking_code_label": "Mã đặt chỗ của bạn",
+        "thank_you_message": "Thông tin vé đã gửi đến <strong>:email</strong>.",
+        "booking_code_label": "Mã đặt chỗ",
         "passenger_info_title": "Thông tin hành khách",
         "passenger_name": "Họ và tên",
         "passenger_phone": "Số điện thoại",
         "passenger_email": "Email",
-        "trip_info_title": "Thông tin hành trình",
         "route": "Tuyến xe",
         "company": "Nhà xe",
         "departure_date": "Ngày khởi hành",
-        "departure_time": "Giờ xuất bến",
         "quantity": "Số lượng vé",
         "payment_status": "Trạng thái thanh toán",
         "paid": "Đã thanh toán",
@@ -621,49 +555,52 @@
         "pickup_point": "Điểm đón",
         "dropoff_point": "Điểm trả",
         "address_updating": "Địa chỉ sẽ được cập nhật",
-        "arrival_time": "Giờ đến",
         "bus": "Xe",
         "bus_name_fallback": "Xe nhà xe",
         "tickets": "vé",
-        "locations_title": "Điểm đón & trả",
-        "next_steps_title": "Thao tác tiếp theo",
+        "next_steps_title": "Việc tiếp theo",
         "step_1": "Kiểm tra email xác nhận để nhận mã vé và hướng dẫn thanh toán chi tiết (nếu có).",
         "step_2": "Chuẩn bị đến điểm đón trước giờ khởi hành 15 phút để đảm bảo không lỡ chuyến.",
         "step_3": "Liên hệ hotline nhà xe <strong class=\"text-gray-800\">:hotline</strong> khi cần hỗ trợ về chuyến đi.",
         "next_step_1_title": "Kiểm tra email xác nhận",
         "next_step_1_desc": "Nhà xe sẽ xác nhận vé qua email. Sau khi xác nhận, vui lòng thanh toán trong 24 giờ tại văn phòng hoặc qua Zalo nhà xe để giữ vé.",
-        "next_step_1_online_title": "Chờ nhà xe xác nhận còn chỗ",
-        "next_step_1_online_desc": "Yêu cầu đặt vé của bạn đang được xử lý. Nhà xe sẽ kiểm tra tình trạng chỗ trước khi yêu cầu thanh toán.",
+        "next_step_1_online_title": "Nhà xe xác nhận còn chỗ",
+        "next_step_1_online_desc": "Bạn nhận email có mã QR và hạn thanh toán.",
         "next_step_2_title": "Đến điểm đón đúng giờ",
-        "next_step_2_desc": "Chuẩn bị đến điểm đón trước giờ khởi hành 15 phút để đảm bảo không lỡ chuyến.",
-        "next_step_2_online_title": "Thanh toán sau khi nhận email",
-        "next_step_2_online_desc": "Nếu còn chỗ, chúng tôi sẽ gửi email kèm mã QR và link thanh toán. Thanh toán xong bạn nhận ngay email xác nhận giữ chỗ.",
-        "next_step_3_title": "Liên hệ hỗ trợ nếu cần",
-        "next_step_3_desc": "Gọi hotline <strong class=\"text-gray-800\">:hotline</strong> nếu bạn cần hỗ trợ về chuyến đi.",
-        "payment_info_title": "Thông tin thanh toán",
+        "next_step_2_desc": "Có mặt trước giờ khởi hành 15 phút.",
+        "next_step_2_online_title": "Chuyển khoản trước hạn",
+        "next_step_2_online_desc": "Thanh toán xong, email xác nhận giữ chỗ được gửi ngay.",
         "total_price": "Tổng tiền",
         "payment_method": "Phương thức",
         "payment_method_online": "Chuyển khoản",
         "payment_method_cash": "Thanh toán tại nhà xe",
-        "online_payment_note": "Yêu cầu đang được xử lý. Chúng tôi sẽ gửi email yêu cầu thanh toán sau khi xác nhận còn chỗ.",
         "online_payment_domestic_note": "Quét mã VietQR bằng ứng dụng ngân hàng Việt Nam. Không có tài khoản Việt Nam? Bạn có thể nhờ lễ tân khách sạn chuyển giúp hoặc dùng ứng dụng cho du khách như Moreta Pay, PayMoji. Hướng dẫn chi tiết có trong email thanh toán.",
-        "online_payment_pending_message": "Yêu cầu đang được xử lý. Chúng tôi sẽ gửi email yêu cầu thanh toán sau khi xác nhận còn chỗ.",
-        "online_payment_verifying_note": "Trang này sẽ tự cập nhật khi hệ thống nhận được chuyển khoản.",
+        "online_payment_pending_message": "Chưa cần chuyển khoản. Chúng tôi sẽ gửi email khi xác nhận còn chỗ.",
         "online_payment_verifying_message": "Đang chờ xác nhận chuyển khoản. Vui lòng giữ nguyên trang này trong giây lát.",
         "online_payment_success_message": "Cảm ơn bạn, vé đã được thanh toán và giữ chỗ thành công. Email xác nhận đã được gửi về hộp thư của bạn.",
-        "support_title": "Cần hỗ trợ chung?",
-        "support_description": "Đội ngũ chăm sóc khách hàng của King Express Bus luôn sẵn sàng trợ giúp bạn 24/7.",
+        "support_title": "Cần hỗ trợ?",
         "call_button": "Gọi tổng đài",
         "contact_link": "Liên hệ chăm sóc khách hàng",
-        "other_routes_title": "Tuyến xe khác bạn có thể thích",
-        "account_cta_title": "Tạo tài khoản để quản lý vé",
-        "account_cta_desc": "Đăng ký bằng cùng email đặt vé để xem lịch sử chuyến đi và đặt nhanh lần sau.",
-        "account_cta_button": "Tạo tài khoản ngay"
+        "other_routes_title": "Xem tuyến khác",
+        "account_cta_title": "Quản lý vé bằng tài khoản",
+        "account_cta_desc": "Đăng ký bằng chính email đặt vé.",
+        "account_cta_button": "Tạo tài khoản",
+        "load_error": "Không mở được thông tin vé. Liên kết có thể đã hết hạn."
       },
       "price_changed": {
         "title": "Giá đã thay đổi",
         "description": "Giá vé đã được cập nhật do phụ thu áp dụng cho ngày này. Vui lòng kiểm tra lại giá mới bên dưới.",
         "confirm_new_price": "Xác nhận đặt vé với giá mới"
+      },
+      "map": {
+        "title": "Bản đồ điểm đón, trả",
+        "tab_pickup": "Điểm đón",
+        "tab_dropoff": "Điểm trả",
+        "tab_route": "Cả chặng",
+        "missing": "Điểm này chưa có địa chỉ. Nhà xe sẽ gọi để chỉ chỗ.",
+        "approx": "Vị trí gần đúng",
+        "prompt_pickup": "Chọn điểm đón để xem trên bản đồ",
+        "prompt_dropoff": "Chọn điểm trả để xem trên bản đồ"
       }
     },
     "contact": {
@@ -672,45 +609,20 @@
         "description": "Thông tin dịch vụ khách hàng, tổng đài và hệ thống văn phòng của King Express Bus."
       },
       "hero": {
-        "badge": "HỖ TRỢ 24/7",
-        "title": "Liên Hệ Với Chúng Tôi",
-        "subtitle": "Đội ngũ chăm sóc khách hàng sẵn sàng hỗ trợ bạn 24/7. Vui lòng liên hệ khi cần.",
-        "zalo_cta": "Zalo chat",
-        "search_submit": "Tìm chuyến",
-        "stats": {
-          "routes": "Tuyến đang khai thác",
-          "fleet": "Đội xe hiện có",
-          "trips": "Chuyến hoạt động"
-        }
+        "title": "Liên hệ"
       },
-      "headings": {
-        "support_channels": "Kênh Hỗ Trợ",
-        "working_hours": "Giờ Làm Việc",
-        "offices": "Hệ Thống Văn Phòng",
-        "faq": "Câu Hỏi Thường Gặp",
-        "map": "Vị Trí Trên Bản Đồ"
-      },
-      "support_desc": "Chọn kênh liên lạc phù hợp. Chúng tôi sẽ phản hồi trong thời gian sớm nhất.",
       "channels": {
-        "hotline": "Hotline Đặt Vé",
-        "care": "Tổng Đài Chăm Sóc",
-        "email": "Email Hỗ Trợ",
-        "messenger": "Messenger",
-        "facebook": "Facebook Fanpage",
-        "zalo": "Zalo Chat",
-        "whatsapp": "WhatsApp",
-        "hotline_whatsapp": "Hotline Đặt Vé / WhatsApp"
+        "care": "Chăm sóc khách hàng",
+        "email": "Email",
+        "facebook": "Facebook",
+        "zalo": "Zalo"
       },
-      "support_title": "Kết nối nhanh với đội ngũ hỗ trợ",
-      "working_hours_title": "Khung giờ hỗ trợ khách hàng",
-      "offices_title": "Danh sách văn phòng nổi bật",
-      "office_fallback_name": "Văn phòng",
-      "faq_badge": "FAQ",
-      "map_updating": "Bản đồ đang được cập nhật.",
+      "offices_title": "Văn phòng",
       "hours": {
         "weekday_label": "Thứ 2 - Thứ 6",
         "weekend_label": "Thứ 7 - Chủ nhật",
-        "note": "Tổng đài hoạt động cả ngày lễ và Tết. Thời gian phản hồi trung bình: 5 phút."
+        "note": "Mở cả ngày lễ và Tết.",
+        "title": "Giờ tổng đài"
       },
       "faq_items": [
         {
@@ -730,24 +642,9 @@
           "answer": "Chúng tôi hỗ trợ thanh toán tại văn phòng nhà xe hoặc chuyển khoản ngân hàng."
         }
       ],
-      "no_offices": "Chưa có thông tin văn phòng.",
-      "map_desc": "Tìm đường đến văn phòng chính của chúng tôi",
-      "cta": {
-        "badge": "Đội ngũ hỗ trợ",
-        "title": "Cần Hỗ Trợ Thêm?",
-        "subtitle": "Đặt vé ngay hoặc gọi tổng đài để được tư vấn miễn phí.",
-        "book_button": "Đặt Vé Ngay",
-        "call_button": "Gọi Hotline"
-      },
-      "faq": {
-        "q1": "Làm sao để kiểm tra tình trạng đặt vé?",
-        "a1": "Đăng nhập tài khoản King Express Bus, vào trang Tài khoản > Đặt vé của tôi để xem chi tiết mã vé và trạng thái.",
-        "q2": "Thời gian hỗ trợ của tổng đài?",
-        "a2": "Tổng đài hỗ trợ khách hàng từ 07:00 đến 22:00 mỗi ngày, kể cả cuối tuần và ngày lễ.",
-        "q3": "Có thể đổi lịch khởi hành không?",
-        "a3": "Bạn có thể liên hệ tổng đài trước giờ khởi hành 12 giờ để được tư vấn đổi lịch hoặc hủy vé theo quy định."
-      },
-      "view_map": "Xem bản đồ"
+      "view_map": "Xem bản đồ",
+      "faq_title": "Câu hỏi thường gặp",
+      "map_title": "Bản đồ văn phòng King Express Bus"
     },
     "menu": {
       "home": "Trang chủ",
@@ -759,179 +656,36 @@
     "about": {
       "meta": {
         "title": "Giới thiệu về King Express Bus",
-        "description": "Tìm hiểu về sứ mệnh, giá trị cốt lõi và cam kết của King Express Bus trong việc mang đến trải nghiệm di chuyển an toàn, chất lượng cao."
+        "description": "Nhà xe giường nằm và cabin chạy từ Hà Nội đi Sa Pa, Ninh Bình, Huế, Đà Nẵng từ năm 2017."
       },
       "hero": {
-        "title": "King Express Bus",
-        "subtitle": "Hành Trình 7 Năm Phát Triển Dịch Vụ Chất Lượng Cao",
-        "tagline": "AN TOÀN • CHUYÊN NGHIỆP • CHẤT LƯỢNG CAO",
-        "image_alt": "Nội thất xe cabin King Express Bus"
+        "title": "Chạy xe từ Hà Nội từ năm 2017",
+        "subtitle": "Xe giường nằm và cabin riêng, văn phòng ngay trong phố cổ.",
+        "cta": "Xem tuyến và giá",
+        "image_alt": "Lối đi giữa hai dãy cabin trên xe King Express Bus"
       },
-      "typing": {
-        "1": "Hành trình an toàn, trải nghiệm chất lượng cao",
-        "2": "Đồng hành cùng bạn trên mọi nẻo đường",
-        "3": "7 năm kiến tạo chuẩn mực vận tải",
-        "4": "Nâng tầm trải nghiệm trên mỗi dặm đường"
+      "road": {
+        "title": "Từ Hà Nội, bao xa cũng có xe",
+        "view_all": "Cả {count} tuyến"
       },
-      "position": {
-        "title": "Vị Thế & Dấu Ấn",
-        "badge": "HÀNH TRÌNH 7 NĂM",
-        "paragraph1": "Trải qua chặng đường hơn 7 năm hình thành và phát triển, King Express Bus từng bước xây dựng vị thế là một đơn vị vận tải hành khách chất lượng cao, được nhiều khách hàng tin chọn.",
-        "paragraph2": "Từ những chuyến xe đầu tiên chinh phục cung đường đèo Hà Nội ⇄ Sapa, đến nay, dấu chân của King Express Bus đã in đậm trên bản đồ du lịch Việt Nam, mở rộng kết nối đến các di sản trứ danh như Ninh Bình, Huế và Đà Nẵng.",
-        "paragraph3": "Chúng tôi không chỉ cung cấp dịch vụ vận chuyển, mà còn mang đến một giải pháp di chuyển toàn diện, nơi khách hàng được đặt làm trọng tâm của mọi trải nghiệm."
+      "story": "Chúng tôi bắt đầu từ cung Hà Nội đi Sa Pa, nay chạy tới Ninh Bình, Hà Giang, Hạ Long, Huế, Đà Nẵng và Hội An. Chuyến đêm có cabin kéo rèm để ngủ, sáng tới nơi.",
+      "facts": {
+        "since": "Chạy từ năm",
+        "routes": "Số tuyến",
+        "places": "Số điểm đến",
+        "hotel_pickup": "Đón ở Hà Nội",
+        "hotel_pickup_value": "Tận khách sạn trong phố cổ",
+        "hotel_pickup_detail": "Ghi địa chỉ khách sạn khi đặt vé. Nhà xe gọi xác nhận giờ đón."
       },
-      "fleet": {
-        "title": "Hệ Thống Phương Tiện Chất Lượng Cao",
-        "badge": "LIMOUSINE & CABIN VIP",
-        "description": "Hiểu rằng sự tiện nghi là yếu tố then chốt, King Express Bus liên tục đầu tư và nâng cấp hệ thống xe. Chúng tôi vận hành các dòng Limousine Cabin và giường nằm hiện đại, phù hợp cho nhiều nhu cầu di chuyển đường dài.",
-        "highlight": "Với không gian riêng tư, nội thất thoải mái cùng các tiện ích cần thiết, hành khách có thể nghỉ ngơi tốt hơn trong suốt hành trình.",
-        "features": [
-          "Cabin riêng tư, không gian rộng rãi",
-          "Ghế massage, điều hòa cá nhân",
-          "TV giải trí, sạc điện USB",
-          "Chăn gối cao cấp, nước uống miễn phí"
-        ]
-      },
-      "vision": {
-        "title": "Tầm Nhìn",
-        "badge": "DỊCH VỤ CHẤT LƯỢNG CAO",
-        "description": "King Express Bus định hướng phát triển thành thương hiệu vận tải du lịch chất lượng cao tại Việt Nam, tập trung vào sự an toàn, chuyên nghiệp và ổn định trong từng hành trình."
-      },
-      "mission": {
-        "title": "Sứ Mệnh",
-        "with_customers": {
-          "title": "Với Khách Hàng",
-          "content": "Kiến tạo những hành trình dễ chịu. Chúng tôi cam kết chăm chút trải nghiệm trên mỗi dặm đường bằng sự an toàn được ưu tiên và thái độ phục vụ tận tâm."
-        },
-        "with_society": {
-          "title": "Với Xã Hội",
-          "content": "Góp phần thúc đẩy du lịch quốc gia thông qua việc kết nối các danh thắng bằng dịch vụ vận tải chất lượng cao, an toàn và thân thiện."
-        }
-      },
-      "core_values": {
-        "title": "Giá Trị Cốt Lõi",
-        "badge": "NHÂN SỰ CHẤT LƯỢNG",
-        "description": "Sức mạnh của King Express Bus nằm ở con người. Đội ngũ tài xế của chúng tôi được tuyển chọn khắt khe, giàu kỹ năng xử lý tình huống và luôn tuân thủ nguyên tắc \"An toàn là sinh mệnh\". Bên cạnh đó là đội ngũ tư vấn viên nhiệt huyết, sẵn sàng hỗ trợ hành khách 24/7.",
-        "items": [
-          {
-            "icon": "fa-solid fa-shield-halved",
-            "title": "An Toàn Được Ưu Tiên",
-            "description": "Luôn đặt sự an toàn của hành khách lên hàng đầu trong mọi hành trình."
-          },
-          {
-            "icon": "fa-solid fa-gem",
-            "title": "Chất Lượng Ổn Định",
-            "description": "Không ngừng nâng cao tiêu chuẩn dịch vụ và đầu tư đội xe hiện đại."
-          },
-          {
-            "icon": "fa-solid fa-heart",
-            "title": "Phục Vụ Tận Tâm",
-            "description": "Đặt khách hàng làm trung tâm, phục vụ bằng cả trái tim."
-          },
-          {
-            "icon": "fa-solid fa-bolt",
-            "title": "Đổi Mới Liên Tục",
-            "description": "Ứng dụng công nghệ để hành trình đặt vé và di chuyển thuận tiện hơn."
-          }
-        ]
-      },
-      "stats": {
-        "routes": "Tuyến đường",
-        "buses": "Xe chất lượng",
-        "partners": "Đối tác nhà xe",
-        "customers": "Khách hàng phục vụ",
-        "bookings": "Lượt đặt vé",
-        "years": "Năm kinh nghiệm",
-        "satisfaction": "Khách hàng hài lòng"
-      },
-      "why_choose": {
-        "title": "Tại Sao Nên Chọn Chúng Tôi?",
-        "subtitle": "King Express Bus cam kết mang đến trải nghiệm hành trình an toàn, tiện nghi và chất lượng cao.",
-        "items": [
-          {
-            "icon": "fa-solid fa-star",
-            "title": "Dịch Vụ Chất Lượng Cao",
-            "description": "Hệ thống xe cabin VIP và limousine được trang bị tiện nghi hiện đại, phù hợp cho hành trình đường dài."
-          },
-          {
-            "icon": "fa-solid fa-shield-halved",
-            "title": "An Toàn Được Ưu Tiên",
-            "description": "Đội ngũ tài xế chuyên nghiệp, giàu kinh nghiệm. Kiểm tra kỹ thuật xe nghiêm ngặt trước mỗi chuyến đi."
-          },
-          {
-            "icon": "fa-solid fa-headset",
-            "title": "Hỗ Trợ 24/7",
-            "description": "Tổng đài chăm sóc khách hàng hoạt động 24/7, sẵn sàng giải đáp mọi thắc mắc và hỗ trợ đặt vé."
-          }
-        ]
-      },
-      "gallery": {
-        "title": "Hình Ảnh Thực Tế",
-        "subtitle": "Explore our premium fleet and passenger experiences"
-      },
-      "cta": {
-        "title": "Sẵn Sàng Cho Hành Trình Tiếp Theo?",
-        "subtitle": "King Express Bus đồng hành cùng bạn trên mỗi hành trình an toàn và tiện lợi.",
-        "button": "Đặt Vé Ngay",
-        "routes_button": "Xem Tất Cả Tuyến Xe"
-      },
-      "title": "Tại sao nên chọn chúng tôi?",
-      "subtitle": "Về King Express Bus",
-      "description": "King Express Bus cam kết mang đến trải nghiệm hành trình an toàn, tiện nghi và chất lượng cao cho quý khách hàng.",
-      "years_experience": "Năm kinh nghiệm",
-      "feature_1_title": "Dịch vụ 5 sao",
-      "feature_1_desc": "Trải nghiệm hành trình êm ái với dòng xe Limousine và Cabin hiện đại.",
-      "feature_2_title": "An toàn được ưu tiên",
-      "feature_2_desc": "Đội ngũ tài xế giàu kinh nghiệm, xe được bảo dưỡng định kỳ thường xuyên.",
-      "feature_3_title": "Hỗ trợ 24/7",
-      "feature_3_desc": "Tổng đài chăm sóc khách hàng hoạt động 24/7.",
-      "badge_subtitle": "Hài lòng",
-      "image_alt": "Nội thất xe cabin King Express Bus",
-      "intro": {
-        "title": "Sứ Mệnh Của Chúng Tôi",
-        "paragraph1": "King Express Bus ra đời với sứ mệnh tái định nghĩa trải nghiệm di chuyển đường dài tại Việt Nam.",
-        "paragraph2": "Bằng cách kết hợp đội xe hiện đại, tiện nghi vượt trội và nền tảng đặt vé trực tuyến thông minh."
-      },
-      "strengths": {
-        "title": "Điều Gì Làm Nên Sự Khác Biệt?",
-        "subtitle": "Chúng tôi tự hào mang đến những giá trị vượt trội.",
-        "items": [
-          {
-            "icon": "fa-solid fa-bus-simple",
-            "title": "Đội Xe Đời Mới & Đa Dạng",
-            "description": "Sở hữu các dòng xe Limousine, Cabin và Giường nằm cao cấp."
-          },
-          {
-            "icon": "fa-solid fa-wifi",
-            "title": "Tiện Ích Vượt Trội",
-            "description": "Wifi tốc độ cao, cổng sạc USB, TV giải trí, chăn ấm và nước uống miễn phí."
-          },
-          {
-            "icon": "fa-solid fa-laptop-code",
-            "title": "Nền Tảng Đặt Vé Thông Minh",
-            "description": "Website cho phép tìm kiếm, so sánh và đặt vé chỉ trong vài phút."
-          },
-          {
-            "icon": "fa-solid fa-user-shield",
-            "title": "Đội Ngũ Lái Xe Chuyên Nghiệp",
-            "description": "Các tài xế dày dạn kinh nghiệm, được đào tạo bài bản."
-          },
-          {
-            "icon": "fa-solid fa-headset",
-            "title": "Hỗ Trợ Tận Tâm 24/7",
-            "description": "Tổng đài luôn sẵn sàng giải đáp mọi thắc mắc."
-          },
-          {
-            "icon": "fa-solid fa-handshake",
-            "title": "Mạng Lưới Đối Tác Rộng Khắp",
-            "description": "Hợp tác với các nhà xe uy tín trên toàn quốc."
-          }
-        ]
+      "fleet_title": "Xe của chúng tôi",
+      "office": {
+        "title": "Văn phòng Hà Nội",
+        "directions": "Chỉ đường",
+        "map_title": "Bản đồ văn phòng King Express Bus"
       }
     },
     "auth": {
       "common": {
-        "or": "Hoặc",
         "back_to_login": "Quay lại đăng nhập"
       },
       "validation": {
@@ -961,14 +715,7 @@
       "login": {
         "meta_title": "Đăng nhập King Express Bus",
         "meta_description": "Đăng nhập để theo dõi hành trình, đặt vé nhanh và quản lý thông tin cá nhân của bạn.",
-        "badge": "Thành viên ưu đãi",
-        "welcome_title": "Chào mừng trở lại",
-        "welcome_brand": "King Express Bus",
-        "welcome_description": "Đăng nhập để quản lý vé, xem lịch sử chuyến đi và nhận các ưu đãi độc quyền dành riêng cho bạn.",
-        "feature_manage_title": "Quản lý chuyến đi",
-        "feature_manage_desc": "Xem lại lịch sử đặt vé và trạng thái thanh toán theo thời gian thực.",
         "form_title": "Đăng nhập",
-        "form_subtitle": "Nhập email và mật khẩu để tiếp tục.",
         "login_label": "Email",
         "login_hint": "Dùng email đã đăng ký.",
         "password_label": "Mật khẩu",
@@ -979,33 +726,24 @@
         "forgot_password_link": "Quên mật khẩu?",
         "submit": "Đăng nhập",
         "submitting": "Đang đăng nhập…",
-        "no_account": "Bạn chưa có tài khoản?",
-        "register_now": "Đăng ký ngay"
+        "no_account": "Chưa có tài khoản?",
+        "register_now": "Đăng ký"
       },
       "register": {
         "meta_title": "Đăng ký tài khoản",
         "meta_description": "Tạo tài khoản King Express Bus để trải nghiệm dịch vụ tốt hơn.",
-        "badge": "Đăng ký thành viên",
-        "welcome_title": "Bắt đầu hành trình",
-        "welcome_brand": "cùng King Express",
-        "welcome_description": "Tạo tài khoản ngay hôm nay để tích điểm, đổi vé và nhận vô vàn ưu đãi hấp dẫn trên mọi chuyến đi.",
-        "feature_points_title": "Tích điểm đổi quà",
-        "feature_points_desc": "Mỗi chuyến đi đều mang lại điểm thưởng để quy đổi thành vé miễn phí.",
-        "feature_offers_title": "Ưu đãi độc quyền",
-        "feature_offers_desc": "Nhận thông báo sớm nhất về các chương trình khuyến mãi và giảm giá sâu.",
         "form_title": "Tạo tài khoản",
-        "form_subtitle": "Đã từng đặt vé? Dùng cùng email để xem lịch sử chuyến đi.",
+        "form_subtitle": "Dùng email từng đặt vé để xem lại chuyến đã đi.",
         "name_label": "Họ và tên",
-        "email_hint": "Dùng cùng email khi đặt vé để gắn lịch sử vào tài khoản.",
         "phone_label": "Số điện thoại",
         "phone_hint": "Tuỳ chọn, giúp nhận thông báo nhanh hơn.",
         "password_label": "Mật khẩu",
         "password_hint": "Tối thiểu 8 ký tự.",
-        "password_confirmation_label": "Xác nhận",
+        "password_confirmation_label": "Nhập lại mật khẩu",
         "submit": "Đăng ký tài khoản",
         "submitting": "Đang đăng ký…",
-        "has_account": "Đã là thành viên?",
-        "login_now": "Đăng nhập ngay",
+        "has_account": "Đã có tài khoản?",
+        "login_now": "Đăng nhập",
         "email_label": "Email"
       },
       "verify": {
@@ -1020,7 +758,7 @@
         "resend": "Gửi lại mã",
         "resending": "Đang gửi lại…",
         "resend_sent": "Đã gửi lại mã xác thực nếu email hợp lệ.",
-        "back": "Quay lại form đăng ký"
+        "back": "Quay lại đăng ký"
       },
       "forgot_password": {
         "meta_title": "Quên mật khẩu",
@@ -1048,30 +786,25 @@
       },
       "default_user_name": "Khách hàng",
       "hero": {
-        "badge": "Thành viên thân thiết",
         "greeting": "Xin chào, {name}"
       },
       "stats": {
         "total_tickets": "Tổng vé",
-        "total_tickets_desc": "Đã đặt thành công",
         "upcoming": "Sắp đi",
-        "upcoming_desc": "Chuyến sắp khởi hành",
         "completed": "Hoàn thành",
-        "completed_desc": "Chuyến đi an toàn",
-        "spending": "Chi tiêu",
-        "spending_desc": "Tổng tiền vé"
+        "spending": "Chi tiêu"
       },
       "tabs": {
         "upcoming": "Sắp khởi hành",
         "history": "Lịch sử đặt vé"
       },
       "empty_upcoming": {
-        "title": "Chưa có chuyến đi nào",
+        "title": "Chưa có chuyến nào sắp đi",
         "description": "Hãy lên kế hoạch cho chuyến đi tiếp theo của bạn ngay hôm nay.",
         "cta": "Tìm chuyến xe"
       },
       "empty_history": {
-        "title": "Lịch sử trống",
+        "title": "Chưa có chuyến nào đã đi",
         "description": "Bạn chưa thực hiện chuyến đi nào tại King Express Bus."
       },
       "loading": "Đang tải thông tin tài khoản…",
@@ -1081,95 +814,42 @@
         "retry": "Thử lại"
       },
       "preferred_routes": {
-        "title": "Tuyến đi yêu thích"
+        "title": "Tuyến hay đi"
       },
-      "support": {
-        "title": "Bạn cần hỗ trợ?",
-        "item_1": "Thay đổi lịch trình dễ dàng",
-        "item_2": "Hỗ trợ hủy vé online",
-        "item_3": "Tư vấn qua tổng đài 24/7",
-        "cta": "Liên hệ ngay"
-      }
+      "support_cta": "Liên hệ hỗ trợ"
     },
     "booking_card": {
       "departure": "Khởi hành",
       "pickup": "Điểm đón",
       "dropoff": "Điểm trả",
-      "total_payment": "Tổng thanh toán",
       "actions": {
         "details": "Chi tiết",
         "rebook": "Đặt lại"
+      },
+      "status": {
+        "pending": "Chờ xác nhận",
+        "confirmed": "Đã xác nhận",
+        "completed": "Đã đi",
+        "cancelled": "Đã hủy"
       }
     },
     "page_view": {
-      "hero": {
-        "badge": "Thông tin hành trình King Express Bus",
-        "fallback_title": "Nội dung hữu ích cho chuyến đi của bạn",
-        "description": "Tìm nhanh tuyến xe, cập nhật thông tin mới nhất và chuẩn bị hành trình thuận tiện với trải nghiệm đặt vé trực quan, hiện đại.",
-        "updated_at": "Cập nhật: {datetime}",
-        "trust_note": "Thông tin minh bạch, dễ theo dõi",
-        "search_submit": "Tìm chuyến ngay"
-      },
-      "content": {
-        "label": "Nội dung chi tiết",
-        "fallback_title": "Thông tin chi tiết",
-        "cta_book_now": "Đặt vé ngay"
-      },
-      "support": {
-        "title": "Hỗ trợ đặt vé 24/7",
-        "description": "Cần tư vấn thêm về điểm đón, điểm trả hay thay đổi lịch trình? Đội ngũ của chúng tôi luôn sẵn sàng hỗ trợ bạn.",
-        "cta": "Liên hệ hỗ trợ"
-      },
-      "destinations": {
-        "title": "Điểm đến nổi bật",
-        "sapa": {
-          "name": "Sa Pa",
-          "desc": "Không khí mát lạnh quanh năm"
-        },
-        "hanoi": {
-          "name": "Hà Nội",
-          "desc": "Ẩm thực và văn hóa đặc sắc"
-        },
-        "ninh_binh": {
-          "name": "Ninh Bình",
-          "desc": "Thiên nhiên hùng vĩ, thư giãn"
-        }
-      },
-      "popular_pages": {
-        "title": "Trang phổ biến",
-        "about": "Giới thiệu",
-        "policy": "Chính sách hỗ trợ",
-        "home": "Trang chủ"
-      }
+      "support_title": "Cần hỗ trợ?"
     },
     "home_page": {
       "hero": {
-        "badge": "Vé xe nhanh gọn cho Gen Z",
-        "title_line_1": "Book vé xe cực nhanh,",
-        "title_line_2": "lên chuyến liền tay",
-        "description": "King Express Bus mang đến trải nghiệm đặt vé mềm mại, trực quan, hiển thị rõ lịch trình và giá vé minh bạch ngay từ thao tác đầu tiên.",
-        "search_submit": "Tìm chuyến",
-        "stats": {
-          "routes": "Tuyến đang khai thác",
-          "trips": "Chuyến hoạt động",
-          "bookings": "Lượt đặt thành công"
-        }
+        "title": "Xe giường nằm từ Hà Nội đi Sa Pa, Ninh Bình, Huế, Đà Nẵng",
+        "image_alt": "Cabin riêng có rèm trên xe King Express Bus"
       },
       "popular_routes": {
-        "label": "Tuyến phổ biến",
-        "title": "Tuyến nổi bật trong tuần",
-        "view_all": "Xem tất cả",
-        "trips_per_day": ":count chuyến/ngày",
-        "price_from": "Giá từ",
-        "empty": "Chưa có tuyến nổi bật để hiển thị."
+        "title": "Tuyến xe từ Hà Nội và chiều về",
+        "view_all": "Cả {count} tuyến",
+        "price_from": "từ",
+        "empty": "Chưa có tuyến nào."
       },
       "destinations": {
-        "label": "Điểm đến",
-        "title": "Điểm đến truyền cảm hứng",
-        "description": "Mỗi chuyến đi là một hành trình trải nghiệm văn hóa, ẩm thực và thiên nhiên theo cách trẻ trung, linh hoạt.",
-        "view_all": "Khám phá tuyến đường",
+        "title": "Đi đâu?",
         "cities": {
-          "hanoi": "Hà Nội",
           "sapa": "Sa Pa",
           "ninh_binh": "Ninh Bình",
           "da_nang": "Đà Nẵng",
@@ -1180,142 +860,48 @@
           "ha_giang": "Hà Giang"
         },
         "tags": {
-          "hanoi": "Ẩm thực & phố cổ",
-          "sapa": "Ruộng bậc thang & mây núi",
-          "ninh_binh": "Tràng An & Tam Cốc",
-          "da_nang": "Biển & cầu Vàng",
-          "hoi_an": "Phố cổ & đèn lồng",
-          "hue": "Cố đô & ẩm thực cung đình",
-          "cat_ba": "Vịnh & đảo đá vôi",
-          "phong_nha": "Hang động kỳ vĩ",
-          "ha_giang": "Đèo Hà Giang & hoa tam giác mạch"
+          "sapa": "Ruộng bậc thang, Fansipan",
+          "ninh_binh": "Tràng An, Tam Cốc",
+          "da_nang": "Biển Mỹ Khê, Bà Nà",
+          "hoi_an": "Phố cổ, đèn lồng",
+          "hue": "Đại Nội, bún bò",
+          "cat_ba": "Vịnh Lan Hạ",
+          "phong_nha": "Hang động",
+          "ha_giang": "Đèo Mã Pí Lèng"
         }
       },
-      "advantages": {
-        "label": "An tâm khi đi",
-        "title": "Lý do khách trẻ chọn King Express",
-        "item_1_title": "Đặt vé trong 60 giây",
-        "item_1_desc": "Luồng thao tác ngắn gọn, không rối bước.",
-        "item_2_title": "Giá rõ ràng, không phí ẩn",
-        "item_2_desc": "So sánh giá nhanh, xem lịch chạy ngay trên card.",
-        "item_3_title": "Hỗ trợ realtime 24/7",
-        "item_3_desc": "Đội ngũ hỗ trợ phản hồi nhanh qua hotline và chat."
-      },
       "fleet": {
-        "label": "Đội xe",
-        "title": "Dòng xe nổi bật",
-        "seats": "chỗ"
-      },
-      "social_proof": {
-        "label": "Khách hàng nói gì",
-        "title": "\"Đặt vé mượt, giao diện rõ ràng, thao tác cực nhanh.\"",
-        "description": "Hơn 10.000+ hành khách đánh giá trải nghiệm đặt vé tại King Express Bus nhanh, minh bạch và thân thiện với mobile.",
-        "review_1_quote": "\"Xe sạch, nhân viên hỗ trợ nhanh, mình đặt lúc gấp vẫn kịp chuyến.\"",
-        "review_1_author": "Ngọc Anh · Tuyến Hà Nội - Sa Pa",
-        "review_2_quote": "\"Form tìm chuyến dễ dùng, dropdown tìm tỉnh/huyện rất tiện.\"",
-        "review_2_author": "Minh Khôi · Tuyến Huế - Hội An"
-      },
-      "cta": {
-        "label": "Sẵn sàng khởi hành",
-        "title": "Lên lịch hành trình tiếp theo ngay hôm nay",
-        "description": "Săn chỗ đẹp, chọn giờ đẹp, và hoàn tất đặt vé chỉ trong vài thao tác.",
-        "primary_button": "Tìm chuyến ngay",
-        "secondary_button": "Cần tư vấn"
-      },
-      "steps": {
-        "label": "Đặt vé dễ dàng",
-        "title": "Đặt vé chỉ với 3 bước",
-        "description": "Quy trình gọn nhẹ, minh bạch từ lúc tìm chuyến đến khi lên xe.",
-        "item_1_title": "Chọn tuyến & ngày đi",
-        "item_1_desc": "Chọn điểm đi, điểm đến và ngày khởi hành phù hợp với lịch trình của bạn.",
-        "item_2_title": "Chọn chuyến & điểm đón",
-        "item_2_desc": "So sánh giờ chạy, loại xe, giá vé và chọn điểm đón, trả thuận tiện.",
-        "item_3_title": "Thanh toán & nhận vé",
-        "item_3_desc": "Thanh toán an toàn, nhận xác nhận đặt vé và sẵn sàng lên đường."
-      }
-    },
-    "about_page": {
-      "fleet_cards": {
+        "title": "Hai loại xe",
+        "on_board": "Có gì trên {name}",
         "cabin": {
-          "name": "Cabin VIP",
-          "meta": "Riêng tư, êm ái, premium"
-        },
-        "limousine": {
-          "name": "Limousine",
-          "meta": "Ghế rộng, tiện nghi thế hệ mới"
+          "name": "Cabin riêng, đơn hoặc đôi",
+          "detail": "Rèm kéo kín, cổng sạc USB, điều hoà, chăn gối và nước uống."
         },
         "sleeper": {
-          "name": "Sleeper",
-          "meta": "Phù hợp hành trình đêm đường dài"
-        }
-      },
-      "hero": {
-        "primary_button": "Đặt vé ngay",
-        "secondary_button": "Tìm hiểu thêm",
-        "review_label": "Khách hàng nói gì",
-        "review_quote": "\"Đặt vé cực nhanh, giao diện dễ hiểu và mượt trên điện thoại.\"",
-        "review_author": "Minh Anh · Tuyến Hà Nội - Sa Pa",
-        "rating_label": "Đánh giá trung bình",
-        "return_rate_label": "Tỷ lệ quay lại",
-        "search_submit": "Tìm chuyến ngay"
-      },
-      "position": {
-        "label": "Vị thế thương hiệu"
-      },
-      "tabs": {
-        "aria_label": "Giá trị thương hiệu"
-      },
-      "popular_routes": {
-        "label": "Popular routes",
-        "title": "Tuyến nổi bật từ King Express",
-        "view_all": "Xem toàn bộ tuyến",
-        "trip_count": "{count} chuyến",
-        "price_from": "Giá từ",
-        "empty": "Chưa có tuyến nổi bật để hiển thị."
-      },
-      "fleet": {
-        "label": "Premium fleet"
-      },
-      "core_values": {
-        "label": "Core values"
-      },
-      "destinations": {
-        "label": "Destinations",
-        "title": "Điểm đến truyền cảm hứng",
-        "description": "Mỗi chuyến đi là một hành trình trải nghiệm văn hóa, ẩm thực và thiên nhiên theo cách trẻ trung, linh hoạt.",
-        "cities": {
-          "sapa": "Sa Pa",
-          "hanoi": "Hà Nội",
-          "ninh_binh": "Ninh Bình",
-          "da_nang": "Đà Nẵng",
-          "hoi_an": "Hội An"
+          "name": "Giường nằm",
+          "detail": "Điều hoà, chăn gối và nước uống."
         }
       },
       "cta": {
-        "label": "Ready to ride",
-        "title": "Sẵn sàng cho hành trình tiếp theo cùng King Express Bus?",
-        "description": "Tối ưu thao tác tìm chuyến, chọn chỗ và xác nhận đặt vé theo một luồng trực quan, thân thiện cho người dùng trẻ.",
-        "primary_button": "Tìm chuyến ngay",
-        "secondary_button": "Liên hệ tư vấn"
+        "title": "Đi chuyến nào tiếp?",
+        "primary_button": "Xem tuyến xe"
       }
     },
     "hotels": {
       "index": {
         "meta_title": "Khách sạn Sa Pa - King Express Bus",
         "meta_description": "Đặt phòng khách sạn Sa Pa cùng King Express Bus. Thanh toán tại chỗ, không cần thẻ.",
-        "eyebrow": "SA PA",
         "title": "Khách sạn Sa Pa",
-        "subtitle": "Đặt phòng Sapa Cosy Hotel và các chỗ nghỉ đối tác. Thanh toán tại chỗ, không cần thẻ.",
+        "subtitle": "Trả tiền tại khách sạn, không cần thẻ.",
         "empty": "Chưa có khách sạn.",
         "view_details": "Xem chi tiết"
       },
       "detail": {
         "meta_title": "{name} - Khách sạn Sa Pa",
         "meta_description_fallback": "Đặt phòng {name} cùng King Express Bus.",
-        "eyebrow": "KHÁCH SẠN",
         "amenities": "Tiện nghi",
         "rooms": "Loại phòng",
-        "rooms_hint": "Chọn phòng rồi điền ngày nhận/trả.",
+        "rooms_hint": "Chọn phòng rồi điền ngày.",
         "available": "Còn {count} phòng",
         "per_night": "/ đêm",
         "book_room": "Đặt phòng",
@@ -1328,8 +914,7 @@
       "booking": {
         "meta_title": "Đặt phòng khách sạn",
         "meta_description": "Gửi yêu cầu đặt phòng khách sạn Sa Pa với King Express Bus.",
-        "eyebrow": "ĐẶT PHÒNG",
-        "title": "Thông tin đặt phòng",
+        "title": "Đặt phòng",
         "room": "Loại phòng",
         "night": "đêm",
         "check_in": "Ngày nhận",
@@ -1344,7 +929,7 @@
         "payment": "Hình thức thanh toán",
         "pay_cash": "Thanh toán tại chỗ nghỉ",
         "pay_bank": "Chuyển khoản thủ công",
-        "payment_note": "Bạn sẽ không bị trừ tiền ngay. Admin xác nhận sau khi nhận yêu cầu.",
+        "payment_note": "Chưa trừ tiền ngay. Chúng tôi xác nhận trước.",
         "notes": "Ghi chú",
         "submit": "Gửi yêu cầu đặt phòng",
         "submitting": "Đang gửi…",
@@ -1366,9 +951,8 @@
       "success": {
         "meta_title": "Đặt phòng thành công",
         "meta_description": "Xác nhận yêu cầu đặt phòng của bạn.",
-        "eyebrow": "THÀNH CÔNG",
         "title": "Đã nhận yêu cầu đặt phòng",
-        "subtitle": "Chúng tôi sẽ xác nhận qua email trong thời gian sớm nhất.",
+        "subtitle": "Chúng tôi sẽ xác nhận qua email.",
         "code": "Mã đặt chỗ",
         "hotel": "Khách sạn",
         "room": "Phòng",
@@ -1382,16 +966,14 @@
       "index": {
         "meta_title": "Tour Sa Pa - King Express Bus",
         "meta_description": "Đặt tour khám phá Sa Pa cùng King Express Bus.",
-        "eyebrow": "SA PA",
         "title": "Tour Sa Pa",
-        "subtitle": "Đặt tour khám phá Sa Pa. Nội dung mẫu có thể cập nhật trên trang quản trị.",
+        "subtitle": "Khám phá Sa Pa theo ngày, có người dẫn.",
         "empty": "Chưa có tour.",
         "duration_tba": "Thời lượng cập nhật sau"
       },
       "detail": {
         "meta_title": "{name} - Tour Sa Pa",
         "meta_description_fallback": "Đặt tour {name} cùng King Express Bus.",
-        "eyebrow": "TOUR",
         "book": "Đặt tour",
         "itinerary": "Lịch trình",
         "highlights": "Điểm nổi bật",
@@ -1401,8 +983,7 @@
       "booking": {
         "meta_title": "Đặt tour Sa Pa",
         "meta_description": "Gửi yêu cầu đặt tour Sa Pa với King Express Bus.",
-        "eyebrow": "ĐẶT TOUR",
-        "title": "Thông tin đặt tour",
+        "title": "Đặt tour",
         "date": "Ngày đi",
         "guests": "Số khách",
         "name": "Họ tên",
@@ -1411,7 +992,7 @@
         "payment": "Hình thức thanh toán",
         "pay_cash": "Thanh toán tại chỗ",
         "pay_bank": "Chuyển khoản thủ công",
-        "payment_note": "Không trừ tiền ngay. Admin sẽ xác nhận yêu cầu.",
+        "payment_note": "Chưa trừ tiền ngay. Chúng tôi xác nhận trước.",
         "notes": "Ghi chú",
         "submit": "Gửi yêu cầu đặt tour",
         "submitting": "Đang gửi…",
@@ -1431,9 +1012,8 @@
       "success": {
         "meta_title": "Đặt tour thành công",
         "meta_description": "Xác nhận yêu cầu đặt tour của bạn.",
-        "eyebrow": "THÀNH CÔNG",
         "title": "Đã nhận yêu cầu đặt tour",
-        "subtitle": "Chúng tôi sẽ xác nhận qua email sớm nhất.",
+        "subtitle": "Chúng tôi sẽ xác nhận qua email.",
         "code": "Mã đặt chỗ",
         "tour": "Tour",
         "date": "Ngày",
@@ -1449,10 +1029,10 @@
       "email_invalid": "Email không đúng định dạng.",
       "email_undeliverable": "Email này không nhận được thư (tên miền không tồn tại hoặc không nhận mail). Vui lòng kiểm tra lại.",
       "phone_invalid": "Số điện thoại/WhatsApp không hợp lệ. Vui lòng chọn đúng mã quốc gia và nhập đủ số.",
-      "hint_cash": "Nhập ít nhất email hoặc số WhatsApp hợp lệ để nhận thông tin.",
-      "hint_online": "Bắt buộc email nhận được thư khi thanh toán chuyển khoản QR.",
+      "hint_cash": "Cần email hoặc số WhatsApp để nhận vé.",
+      "hint_online": "Mã QR gửi vào email này.",
       "optional": "(không bắt buộc)",
-      "whatsapp_label": "Số điện thoại / WhatsApp"
+      "whatsapp_label": "Điện thoại / WhatsApp"
     }
   }
 }

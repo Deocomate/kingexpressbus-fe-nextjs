@@ -1,48 +1,34 @@
-/**
- * Shared loading / empty / error panels for client flows.
- * Reuses existing ksb- visual classes — no new design-system folder.
- */
+/** Shared loading / empty / error states for client flows. */
 export function FeedbackLoading({ label }) {
   return (
     <div
       role="status"
       aria-live="polite"
-      className="ksb-panel flex flex-col items-center justify-center gap-3 px-6 py-12 text-center"
+      className="flex flex-col items-center justify-center gap-4 px-6 py-12 text-center"
     >
       <div
-        className="h-10 w-10 animate-spin rounded-full border-4 border-brand-100 border-t-brand-600"
+        className="h-10 w-10 animate-spin rounded-full border-4 border-line border-t-brand-700"
         aria-hidden="true"
       />
-      <p className="text-sm font-semibold text-muted">{label}</p>
+      <p className="font-medium text-muted">{label}</p>
     </div>
   );
 }
 
-export function FeedbackEmpty({ title, description, action }) {
+function Message({ title, description, action, role, className }) {
   return (
-    <div className="ksb-panel border-dashed px-6 py-12 text-center">
-      <h2 className="font-display text-xl font-extrabold text-ink">{title}</h2>
-      {description ? (
-        <p className="mt-2 text-sm leading-relaxed text-muted">{description}</p>
-      ) : null}
-      {action ? <div className="mt-6 flex justify-center">{action}</div> : null}
+    <div role={role} className={`border-l-4 py-2 pl-5 ${className}`}>
+      <h2 className="ksb-heading-sm">{title}</h2>
+      {description ? <p className="mt-1 max-w-prose text-muted">{description}</p> : null}
+      {action ? <div className="mt-5">{action}</div> : null}
     </div>
   );
 }
 
-export function FeedbackError({ title, description, action }) {
-  return (
-    <div
-      role="alert"
-      className="ksb-panel border-rose-200 bg-rose-50 px-6 py-10 text-center"
-    >
-      <h2 className="font-display text-xl font-extrabold text-dropoff">
-        {title}
-      </h2>
-      {description ? (
-        <p className="mt-2 text-sm leading-relaxed text-muted">{description}</p>
-      ) : null}
-      {action ? <div className="mt-6 flex justify-center">{action}</div> : null}
-    </div>
-  );
+export function FeedbackEmpty(props) {
+  return <Message {...props} className="border-brand-500" />;
+}
+
+export function FeedbackError(props) {
+  return <Message {...props} role="alert" className="border-danger" />;
 }

@@ -1,8 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Check } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Filmstrip } from "@/components/client/ui/filmstrip";
+import { InfoTip } from "@/components/client/ui/info-tip";
+import { PageHero } from "@/components/client/ui/page-hero";
+import { SectionHeader } from "@/components/client/ui/section-header";
 import { ApiError } from "@/services/api-base";
 import { getHotelBySlug } from "@/services/hotel-api";
 import { CLIENT_ROUTES, localePath } from "@/services/client-routes";
@@ -13,6 +16,13 @@ import {
   buildHotelJsonLd,
   buildPageMetadata,
 } from "@/lib/seo";
+
+const FALLBACK_IMAGE = "/assets/client/images/city_imgs/sapa.jpg";
+
+function timeRange(from, to) {
+  if (!from) return null;
+  return to ? `${from} – ${to}` : from;
+}
 
 export async function generateMetadata({ params }) {
   const { locale, slug } = await params;
@@ -45,7 +55,10 @@ export default async function HotelDetailPage({ params, searchParams }) {
   const { locale, slug } = await params;
   const query = await searchParams;
   setRequestLocale(locale);
-  const t = await getTranslations("client.hotels");
+  const [t, tNav] = await Promise.all([
+    getTranslations("client.hotels"),
+    getTranslations("client.nav"),
+  ]);
 
   let hotel;
   try {
@@ -62,6 +75,12 @@ export default async function HotelDetailPage({ params, searchParams }) {
   const amenities = Array.isArray(hotel.amenities) ? hotel.amenities : [];
   const policies =
     hotel.policies && typeof hotel.policies === "object" ? hotel.policies : {};
+  const policyRows = [
+    { key: "check_in", value: timeRange(hotel.check_in_from, hotel.check_in_to) },
+    { key: "check_out", value: timeRange(hotel.check_out_from, hotel.check_out_to) },
+    { key: "payment_policy", value: policies.payment },
+    { key: "cancel_policy", value: policies.cancellation },
+  ].filter((row) => row.value);
   const bookingBase = localePath(locale, CLIENT_ROUTES.hotelBooking);
 
   return (
@@ -80,82 +99,32 @@ export default async function HotelDetailPage({ params, searchParams }) {
           }),
         ]}
       />
-      <section className="relative min-h-[52vh] overflow-hidden">
-        <Image
-          src={
-            hotel.thumbnail_url ||
-            gallery[0] ||
-            "/assets/client/images/city_imgs/sapa.jpg"
-          }
-          alt={hotel.name}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-linear-to-t from-contrast-900/90 via-contrast-900/40 to-contrast-900/10" />
-        <div className="ksb-container relative flex min-h-[52vh] flex-col justify-end pb-10 pt-24 text-white">
-          <p className="ksb-eyebrow text-brand-400">{t("detail.eyebrow")}</p>
-          <h1 className="ksb-heading-xl mt-3 max-w-4xl">
-            {hotel.name}
-          </h1>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-white/80 md:text-lg">
-            {hotel.short_description || hotel.address}
-          </p>
-        </div>
-      </section>
+      <PageHero
+        size="lg"
+        title={hotel.name}
+        description={hotel.short_description || hotel.address}
+        image={hotel.thumbnail_url || gallery[0] || FALLBACK_IMAGE}
+        imageAlt={hotel.name}
+        breadcrumbs={[
+          { label: tNav("home"), href: localePath(locale, CLIENT_ROUTES.home) },
+          { label: t("index.title"), href: localePath(locale, CLIENT_ROUTES.hotels) },
+          { label: hotel.name },
+        ]}
+      />
 
-      <section className="ksb-container ksb-section space-y-12">
-        {gallery.length > 1 ? (
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:grid-rows-2">
-            {gallery.slice(0, 7).map((src, index) => (
-              <div
-                key={src}
-                className={`relative w-full overflow-hidden rounded-panel bg-panel ${index === 0 ? "col-span-2 h-56 md:row-span-2 md:h-full" : "h-36 md:h-44"}`}
-              >
-                <Image
-                  src={src}
-                  alt=""
-                  fill
-                  sizes="(min-width: 768px) 25vw, 50vw"
-                  className="object-cover"
-                />
-              </div>
-            ))}
-          </div>
-        ) : null}
+      <Filmstrip images={gallery.slice(0, 8)} />
 
+      <section className="ksb-container ksb-section space-y-14">
         {hotel.description ? (
           <div
-            className="ksb-prose max-w-none"
+            className="ksb-prose"
             dangerouslySetInnerHTML={{ __html: hotel.description }}
           />
         ) : null}
 
-        {amenities.length ? (
-          <div>
-            <h2 className="ksb-heading-md text-ink">
-              {t("detail.amenities")}
-            </h2>
-            <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-              {amenities.map((item) => (
-                <li key={item} className="flex items-center gap-2.5 rounded-control border border-line bg-surface px-4 py-3 text-sm font-medium text-ink">
-                  <Check className="h-4 w-4 shrink-0 text-success" aria-hidden="true" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ) : null}
-
-        <div>
-          <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-            <h2 className="ksb-heading-md text-ink">
-              {t("detail.rooms")}
-            </h2>
-            <p className="text-sm text-muted">{t("detail.rooms_hint")}</p>
-          </div>
-          <div className="space-y-4">
+        <div id="rooms" className="scroll-mt-28">
+          <SectionHeader title={t("detail.rooms")} description={t("detail.rooms_hint")} />
+          <div className="border-t-2 border-ink">
             {(hotel.rooms || []).map((room) => {
               const qs = new URLSearchParams({
                 hotel: hotel.slug,
@@ -166,53 +135,59 @@ export default async function HotelDetailPage({ params, searchParams }) {
               return (
                 <article
                   key={room.id}
-                  className="ksb-panel grid gap-5 p-4 transition hover:shadow-card md:grid-cols-[220px_1fr_auto] md:p-5"
+                  className="grid gap-5 border-b border-line py-6 md:grid-cols-[15rem_minmax(0,1fr)_auto] md:items-center md:gap-8"
                 >
-                  <div className="relative h-44 w-full min-h-[160px] overflow-hidden rounded-xl bg-panel md:h-full">
+                  <div className="relative aspect-[3/2] w-full overflow-hidden bg-panel">
                     <Image
                       src={
                         room.thumbnail_url ||
                         normalizeImageList(room.image_list_url)[0] ||
                         hotel.thumbnail_url ||
-                        "/assets/client/images/city_imgs/sapa.jpg"
+                        FALLBACK_IMAGE
                       }
                       alt={room.name}
                       fill
-                      sizes="(min-width: 768px) 180px, 100vw"
+                      sizes="(min-width: 768px) 15rem, 100vw"
                       className="object-cover"
                     />
                   </div>
                   <div>
-                    <h3 className="font-display text-xl font-extrabold text-ink">{room.name}</h3>
-                    <p className="mt-1 text-sm text-muted">
+                    <h3 className="ksb-heading-sm flex items-center gap-2">
+                      {room.name}
+                      {Array.isArray(room.amenities) && room.amenities.length ? (
+                        <InfoTip label={t("detail.amenities")}>
+                          {room.amenities.join(", ")}
+                        </InfoTip>
+                      ) : null}
+                    </h3>
+                    <p className="mt-1 text-muted">
                       {[room.bed_label, room.size_m2 ? `${room.size_m2} m²` : null]
                         .filter(Boolean)
                         .join(" · ")}
                     </p>
-                    {Array.isArray(room.amenities) ? (
-                      <p className="mt-3 line-clamp-2 text-sm text-muted">
-                        {room.amenities.join(" · ")}
-                      </p>
-                    ) : null}
                     {typeof room.available_count === "number" ? (
-                      <p className="mt-3 inline-flex rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">
+                      <p className="mt-1">
                         {t("detail.available", { count: room.available_count })}
                       </p>
                     ) : null}
                   </div>
-                  <div className="flex flex-col items-start justify-center gap-2 border-t border-line pt-4 md:items-end md:border-l md:border-t-0 md:pl-6 md:pt-0">
-                    {room.base_price > room.sale_price ? (
-                      <p className="text-sm text-muted line-through">
-                        {formatMoney(room.base_price, locale)}
+                  <div className="flex flex-wrap items-end justify-between gap-4 md:flex-col md:items-end">
+                    <div className="md:text-right">
+                      {room.base_price > room.sale_price ? (
+                        <p className="text-muted line-through">
+                          {formatMoney(room.base_price, locale)}
+                        </p>
+                      ) : null}
+                      <p>
+                        <span className="ksb-price text-3xl">
+                          {formatMoney(room.sale_price, locale)}
+                        </span>{" "}
+                        <span className="text-muted">{t("detail.per_night")}</span>
                       </p>
-                    ) : null}
-                    <p className="ksb-price text-2xl font-extrabold">
-                      {formatMoney(room.sale_price, locale)}
-                    </p>
-                    <p className="text-xs text-muted">{t("detail.per_night")}</p>
+                    </div>
                     <Link
                       href={`${bookingBase}?${qs.toString()}`}
-                      className="ksb-btn-primary mt-2 px-6 text-sm"
+                      className="ksb-btn-primary"
                     >
                       {t("detail.book_room")}
                     </Link>
@@ -223,45 +198,35 @@ export default async function HotelDetailPage({ params, searchParams }) {
           </div>
         </div>
 
-        {(policies.payment || policies.cancellation || hotel.check_in_from) && (
-          <div className="ksb-panel p-6 md:p-8">
-            <h2 className="ksb-heading-md text-ink">
-              {t("detail.policies")}
-            </h2>
-            <dl className="mt-6 grid gap-5 text-sm md:grid-cols-2">
-              {hotel.check_in_from ? (
-                <div>
-                  <dt className="font-bold text-ink">{t("detail.check_in")}</dt>
-                  <dd className="mt-1 text-muted">
-                    {hotel.check_in_from}
-                    {hotel.check_in_to ? ` – ${hotel.check_in_to}` : ""}
-                  </dd>
+        {amenities.length ? (
+          <div>
+            <SectionHeader title={t("detail.amenities")} />
+            <ul className="gap-x-10 border-t border-line pt-4 sm:columns-2 lg:columns-3">
+              {amenities.map((item) => (
+                <li key={item} className="py-1.5">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+
+        {policyRows.length ? (
+          <div>
+            <SectionHeader title={t("detail.policies")} />
+            <dl className="border-t border-line">
+              {policyRows.map((row) => (
+                <div
+                  key={row.key}
+                  className="grid gap-1 border-b border-line py-4 md:grid-cols-[14rem_minmax(0,1fr)]"
+                >
+                  <dt className="font-semibold">{t(`detail.${row.key}`)}</dt>
+                  <dd className="max-w-prose">{row.value}</dd>
                 </div>
-              ) : null}
-              {hotel.check_out_from ? (
-                <div>
-                  <dt className="font-bold text-ink">{t("detail.check_out")}</dt>
-                  <dd className="mt-1 text-muted">
-                    {hotel.check_out_from}
-                    {hotel.check_out_to ? ` – ${hotel.check_out_to}` : ""}
-                  </dd>
-                </div>
-              ) : null}
-              {policies.payment ? (
-                <div>
-                  <dt className="font-bold text-ink">{t("detail.payment_policy")}</dt>
-                  <dd className="mt-1 text-muted">{policies.payment}</dd>
-                </div>
-              ) : null}
-              {policies.cancellation ? (
-                <div>
-                  <dt className="font-bold text-ink">{t("detail.cancel_policy")}</dt>
-                  <dd className="mt-1 text-muted">{policies.cancellation}</dd>
-                </div>
-              ) : null}
+              ))}
             </dl>
           </div>
-        )}
+        ) : null}
       </section>
     </main>
   );

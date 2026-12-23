@@ -24,8 +24,7 @@ const MAX_RESULTS = 24;
  * labels: { field, placeholder, noResults, typeLabel(type) }
  */
 export function LocationField({
-  iconSrc,
-  iconAlt,
+  kind = "origin",
   locations,
   value,
   onSelect,
@@ -65,14 +64,20 @@ export function LocationField({
         onClick={onToggle}
         aria-haspopup="listbox"
         aria-expanded={open}
-        className={cn("ksb-search-field", open && "ksb-search-field--active")}
+        className={cn("ksb-search-field", kind === "destination" && "lg:pl-9", open && "ksb-search-field--active")}
       >
-        <img src={iconSrc} alt={iconAlt} className="h-5 w-5 shrink-0" />
+        <span
+          className={cn(
+            "h-4 w-4 shrink-0 rounded-full border-[3px]",
+            kind === "destination" ? "border-dropoff bg-dropoff" : "border-ink",
+          )}
+          aria-hidden="true"
+        />
         <span className="min-w-0 flex-1">
-          <span className="block text-[11px] font-semibold uppercase tracking-wider text-muted">
+          <span className="block text-sm text-muted">
             {labels.field}
           </span>
-          <span className="block truncate text-[15px] font-bold text-ink">
+          <span className="block truncate font-display text-xl font-bold leading-tight text-ink">
             {value?.name || labels.placeholder}
           </span>
         </span>
@@ -118,7 +123,7 @@ export function LocationField({
             <div className="max-h-72 overflow-y-auto p-2" role="listbox">
               {groups.map((group) => (
                 <div key={group.type} className="mb-2 last:mb-0">
-                  <p className="px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-muted">
+                  <p className="px-2.5 py-1.5 text-sm text-muted">
                     {labels.typeLabel(group.type)}
                   </p>
                   {group.items.map((item) => (
@@ -129,9 +134,9 @@ export function LocationField({
                       aria-selected={isSelected(item)}
                       onClick={() => onSelect(item)}
                       className={cn(
-                        "flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left transition-colors",
+                        "flex min-h-[44px] w-full items-center gap-2.5 px-3 py-2 text-left transition-colors",
                         isSelected(item)
-                          ? "bg-brand-50 text-brand-800"
+                          ? "bg-brand-100 text-ink"
                           : "text-ink hover:bg-panel",
                       )}
                     >
@@ -142,7 +147,7 @@ export function LocationField({
                         )}
                         aria-hidden="true"
                       />
-                      <span className="truncate text-sm font-semibold">
+                      <span className="truncate font-medium">
                         {item.name}
                       </span>
                     </button>

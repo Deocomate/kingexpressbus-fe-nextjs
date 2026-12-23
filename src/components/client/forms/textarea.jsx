@@ -21,8 +21,8 @@ export const TextareaInput = forwardRef(function TextareaInput(
       disabled={disabled}
       aria-invalid={error ? "true" : undefined}
       aria-describedby={errorId}
-      className={`ksb-form-control min-h-[96px] w-full p-3 text-sm ${
-        error ? "border-rose-500 focus-visible:ring-rose-500" : ""
+      className={`ksb-form-control min-h-[96px] w-full p-3 text-base ${
+        error ? "border-danger" : ""
       } ${className}`}
       {...props}
     />

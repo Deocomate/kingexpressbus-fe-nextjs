@@ -1,13 +1,14 @@
+import { cn } from "@/utils/cn";
+
 /**
- * Pickup/dropoff stop radios for the booking form.
- * Returns stop cards only — parent owns the grid so hotel pickup
- * can sit in the same row without nested grids.
+ * Pickup / drop-off radios as points on one line, in the order the bus passes
+ * them. The address is only shown when it says more than the name.
  */
 export function BookingStopSection({
   stops,
   selectedId,
   onSelect,
-  searchQuery,
+  searchQuery = "",
   dataType,
 }) {
   const q = searchQuery.trim().toLowerCase();
@@ -15,34 +16,41 @@ export function BookingStopSection({
     (stop) =>
       !q || `${stop.name} ${stop.address ?? ""}`.toLowerCase().includes(q),
   );
-  return visible.map((stop) => {
-    const idStr = String(stop.stop_id);
-    const selected = selectedId === idStr;
-    return (
-      <label
-        key={idStr}
-        className={`stop-card flex items-start gap-3 rounded-lg border border-line-strong bg-panel p-4${selected ? " selected" : ""}`}
-      >
-        <input
-          type="radio"
-          name={`${dataType}_stop_id`}
-          value={idStr}
-          checked={selected}
-          onChange={() => onSelect(idStr)}
-          className="sr-only stop-input"
-        />
-        <span className="stop-radio" aria-hidden="true" />
-        <span className="min-w-0 flex-1">
-          <span className="block truncate font-semibold text-ink">
-            {stop.name}
-          </span>
-          {stop.address && (
-            <span className="mt-1 line-clamp-2 block text-xs text-muted">
-              {stop.address}
+  return (
+    <div className="ksb-stop-line">
+      {visible.map((stop) => {
+        const idStr = String(stop.stop_id);
+        const selected = selectedId === idStr;
+        const address = stop.address?.trim();
+        return (
+          <label
+            key={idStr}
+            className={cn(
+              "ksb-choice",
+              dataType === "dropoff" && "ksb-choice--dropoff",
+              selected && "ksb-choice--selected",
+            )}
+          >
+            <input
+              type="radio"
+              name={`${dataType}_stop_id`}
+              value={idStr}
+              checked={selected}
+              onChange={() => onSelect(idStr)}
+              // Tapping the chosen stop again brings the map back to it.
+              onClick={() => onSelect(idStr)}
+              className="sr-only"
+            />
+            <span className="ksb-radio" aria-hidden="true" />
+            <span className="min-w-0 flex-1">
+              <span className="block font-medium">{stop.name}</span>
+              {address && address !== stop.name?.trim() ? (
+                <span className="block text-sm text-muted">{address}</span>
+              ) : null}
             </span>
-          )}
-        </span>
-      </label>
-    );
-  });
+          </label>
+        );
+      })}
+    </div>
+  );
 }

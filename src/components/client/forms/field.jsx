@@ -15,20 +15,20 @@ export function Field({
       {label && (
         <label
           htmlFor={htmlFor}
-          className="block text-sm font-semibold text-ink"
+          className="block font-medium text-ink"
         >
           {label}
-          {required && <span className="ml-1 text-rose-500">*</span>}
+          {required && <span className="ml-0.5 text-danger">*</span>}
         </label>
       )}
       {children}
       {hint && !error && (
-        <p id={hintId} className="text-xs text-muted">
+        <p id={hintId} className="text-sm text-muted">
           {hint}
         </p>
       )}
       {error && (
-        <p id={errorId} className="text-xs font-medium text-rose-600" role="alert">
+        <p id={errorId} className="text-sm font-medium text-danger" role="alert">
           {error}
         </p>
       )}

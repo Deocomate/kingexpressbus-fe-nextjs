@@ -9,121 +9,92 @@ contract áp dụng cho **King Express Bus Frontend**.
 
 ---
 
-## 1. Tokens & Theme Foundations
+## 1. Hướng thiết kế và token
 
-Hướng thiết kế (tham chiếu khảo sát UX các nhà xe top SEO Việt Nam, xem
-`plans/reports/research-261206-1225-vn-bus-operator-ux-survey.md`): nền xám mát
-sáng, chữ navy đậm, vàng thương hiệu chỉ dành cho CTA và điểm nhấn, hero navy
-có ảnh, form tìm chuyến nổi lên trên hero.
+Ý tưởng: **biển báo đường và tờ vé xe**, không phải các thẻ của ứng dụng. Trang là
+mặt giấy trắng, thông tin xếp thành hàng, ngăn bằng đường kẻ.
 
-### 1.1. Color roles
+Quy tắc cho mọi trang khách hàng:
 
-| Nhóm | Token | Vai trò |
-|---|---|---|
-| Brand | `--color-brand-50` → `--color-brand-900` | Thang vàng/cam. Neo thương hiệu `--color-brand-500: #FFC900` (nền CTA); `brand-600 #F5A300` cho viền focus/hover; `brand-700 #C77A00` cho chữ nhấn và giá |
-| Accent | `--color-accent*` | Giữ để tương thích; client mới dùng `brand-*` |
-| Surface | `--color-surface` | Nền card / panel (trắng) |
-| Surface | `--color-page` | Nền trang xám mát `#F5F7FA` |
-| Surface | `--color-panel` | Nền ô phụ, badge, ô tìm kiếm `#EEF1F5` |
-| Line | `--color-line`, `--color-line-strong` | Viền phân tách `#E4E8EE` và viền nhấn `#D3D9E2` |
-| Text | `--color-ink`, `--color-muted` | Chữ chính navy `#0B1526` và chữ phụ `#5A6578` |
-| Contrast | `--color-contrast-700/800/900` (= `--color-navy-*`) | Nền tối cho hero, utility bar header, chip ngày đang chọn |
-| Functional | `--color-pickup`, `--color-dropoff` | Điểm đón (xanh) / điểm trả (đỏ) trên lộ trình |
-| Functional | `--color-success`, `--color-danger`, `--color-info`, `--color-warn` | Trạng thái và thông báo |
+- **Không đặt khung trong khung.** Nhóm nội dung bằng đường kẻ và khoảng trống.
+  Chỉ ô nhập, menu nổi và hộp thoại có viền kín.
+- **Chữ tối thiểu.** Tiêu đề viết thường, không nhãn nhỏ phía trên, không khẩu hiệu.
+  Chi tiết phụ đưa vào `InfoTip` (rê chuột, chạm, bàn phím đều mở được).
+- **Không giấu điều quan trọng.** Giá, hạn thanh toán, điều kiện đổi/hủy, lỗi form và
+  trạng thái chỗ luôn nằm sẵn trên trang.
+- Không số liệu, đánh giá hay cam kết không có nguồn.
+- Không gradient trang trí, blur, bóng đổ (trừ menu nổi), viên thuốc, ô icon.
 
-Không dùng `slate-*`/`amber-*` thô trong client — luôn dùng token ở trên
-(`text-ink`, `text-muted`, `border-line`, `bg-brand-50`...).
+### 1.1. Màu
 
-### 1.2. Typography
+| Token | Vai trò |
+|---|---|
+| `brand-50` → `brand-500` (`#FFC61A`) | Vàng xe, chỉ làm mảng phẳng: đầu trang, mục đang chọn, gạch chân. Chữ trên vàng là `ink`, không dùng vàng làm màu chữ |
+| `brand-600` → `brand-900` (`#261D73`) | Chàm: nút, giá, liên kết, viền focus |
+| `contrast-*` | Chàm đậm cho thanh trên cùng và chân trang |
+| `dropoff` / `danger` (`#CF2E26`) | Chỉ cho chỏm cột km, điểm trả và lỗi |
+| `page` / `panel` / `line` | Nền trắng, nền ảnh chờ tải, đường kẻ |
+| `ink` / `muted` | Chữ chính / chữ phụ |
 
-- `--font-sans`, `--font-display`, `--font-header`: **Be Vietnam Pro** — body, tiêu đề, nhãn, nút.
-- `--font-numeric` (utility `font-numeric`): **Manrope** — giờ chạy, giá, ngày
-  (kèm `tabular-nums`). `.ksb-price` đã gồm sẵn.
-- Thang tiêu đề: `.ksb-heading-xl` (hero), `.ksb-heading-lg` (section),
-  `.ksb-heading-md` (khối con); đoạn mở đầu dùng `.ksb-lead`; nhãn nhỏ phía trên
-  tiêu đề dùng `.ksb-eyebrow`.
+Không dùng `slate-*`, `amber-*`, `emerald-*`... thô trong client.
 
-### 1.3. Radius & Elevation
+### 1.2. Chữ
 
-| Token | Giá trị | Dùng cho |
-|---|---|---|
-| `--radius-control` (`rounded-control`) | 12px | Nút, input, ô tìm kiếm, icon tile |
-| `--radius-panel` (`rounded-panel`) | 16px | Card, panel, popover |
-| `--radius-hero` (`rounded-hero`) | 24px | Form tìm chuyến, khối hero lớn |
-| `rounded-full` | — | Badge, chip, pill nav, avatar, nút tròn |
-
-Bóng đổ: `shadow-xs` (card tĩnh), `shadow-card` (nổi nhẹ), `shadow-lift`
-(hover, dialog, form tìm chuyến), `shadow-cta` (nút vàng chính).
+- **Barlow** cho nội dung, **Barlow Condensed** cho tiêu đề, giờ, giá (gốc là chữ biển
+  báo giao thông). Chỉ có hiệu lực trong `.client-ui`, admin giữ font riêng.
+- `.ksb-heading-xl/lg/md/sm`, `.ksb-time`, `.ksb-price`. Cỡ chữ nền 17px, không dưới 14px.
+- Bo góc 3px cho mọi thứ (`rounded-control`, `rounded-panel`), 4px cho hộp thoại.
 
 ---
 
-## 2. Component & Class Vocabulary (`ksb-*`)
-
-Client dùng **duy nhất** tiền tố `ksb-*`. Định nghĩa nằm trong `@layer components`
-của `globals.css`; bảng dưới chỉ nêu vai trò.
+## 2. Thành phần
 
 | Class | Vai trò |
 |---|---|
-| `.ksb-container` | Khung nội dung `max-w-7xl`, padding ngang `4/6/8` theo breakpoint |
-| `.ksb-section` / `-compact` / `-hero` | Nhịp dọc của section (`py-12 → py-20` cho section chuẩn) |
-| `.ksb-eyebrow`, `.ksb-heading-*`, `.ksb-lead`, `.ksb-link` | Thang chữ (xem 1.2) |
-| `.ksb-panel` / `.ksb-surface` / `.ksb-panel-strong` | Khối nền trắng, viền `line`, `rounded-panel` |
-| `.ksb-card` | Panel có hover nhấc lên (`-translate-y-0.5` + `shadow-lift`) — dùng cho thẻ bấm được |
-| `.ksb-btn-primary` / `-primary-sm` | CTA vàng, `min-h-[44px]`, `shadow-cta` |
-| `.ksb-btn-secondary` | Nút viền trung tính trên nền sáng |
-| `.ksb-btn-dark` | Nút nền navy (áp dụng bộ lọc, hành động phụ mạnh) |
-| `.ksb-btn-ghost` | Nút trong suốt trên nền tối (hero) |
-| `.ksb-badge`, `.ksb-chip` / `.ksb-chip-active` | Nhãn tròn và chip lọc |
-| `.ksb-icon-tile` / `--dark` | Ô icon 44px nền `brand-100` (hoặc trên nền tối) |
-| `.ksb-price` | Giá: `font-numeric` + `text-brand-700` |
-| `.ksb-form-control` | Input 48px, viền `line-strong`, focus ring vàng |
-| `.ksb-search-field` / `--active` | Ô trong form tìm chuyến (điểm đi/đến, ngày) |
-| `.ksb-nav-link` / `--active`, `.ksb-menu-panel`, `.ksb-menu-item` | Điều hướng header dạng pill và dropdown |
-| `.ksb-prose` | Nội dung HTML từ CMS (bài viết, mô tả khách sạn/tour) |
-| `.ksb-route-card`, `.ksb-trip-row` | Thẻ tuyến và hàng chuyến — selector được e2e dùng, không đổi tên |
+| `.ksb-container`, `.ksb-section(-compact)` | Khung ngang và nhịp dọc |
+| `.ksb-btn-primary/secondary/ghost/dark`, `.ksb-link` | Nút và liên kết (đã gồm padding) |
+| `.ksb-facts` | `dl > div > dt + dd`: bảng thông tin hai cột có đường kẻ |
+| `.ksb-note`, `.ksb-alert-box` | Ghi chú gạch vàng / báo lỗi gạch đỏ |
+| `.ksb-tab(--active)`, `.ksb-scroll-row` | Bộ lọc nhanh, thẻ chuyển; cuộn ngang trên mobile |
+| `.ksb-trip-row` | Một chuyến xe là một hàng |
+| `.ksb-choice(--selected)`, `.ksb-stop-line`, `.ksb-radio` | Chọn điểm đón/trả trên một đường tuyến |
+| `.ksb-prose` | HTML từ CMS |
 
-### 2.1. React primitives (`src/components/client/ui/`)
-
-| Component | Dùng cho |
+| Component (`src/components/client/`) | Dùng cho |
 |---|---|
-| `PageHero` (+ `HeroChip`) | Hero navy có ảnh, breadcrumb, eyebrow, mô tả, chip số liệu và slot `children` (form tìm kiếm) |
-| `Breadcrumbs` | Đường dẫn `items=[{label, href}]`, `tone="dark"` trên hero |
-| `SectionHeader` | Eyebrow + tiêu đề + mô tả + `action` bên phải |
-| `IconFeature` | Icon + tiêu đề + mô tả; `variant="card" \| "glass" \| "plain"` |
-| `MediaCard` | Thẻ ảnh cho danh sách khách sạn/tour (`badge`, `meta`, `footer`, `ctaLabel`) |
-| `FeedbackEmpty` / `FeedbackError` / `FeedbackLoading` | Trạng thái rỗng / lỗi / đang tải thống nhất (`feedback-state.jsx`) |
-| `Reveal` | Hiệu ứng xuất hiện khi cuộn |
+| `ui/PageHero` | Đầu trang vàng: `title, description, image, breadcrumbs, aside, size`; `children` là thanh tìm chuyến |
+| `ui/KmStone`, `route/RouteBoard` | Cột km và bảng tuyến |
+| `ui/InfoTip` | `<InfoTip label>chi tiết phụ</InfoTip>` |
+| `ui/FaqList`, `ui/Disclosure` | Hỏi đáp, danh sách mở tại chỗ |
+| `ui/MediaCard`, `ui/Filmstrip` | Hàng khách sạn/tour, dải ảnh |
+| `booking/StopMap` + `utils/stop-map.js` | Bản đồ theo điểm đón/trả |
 
-Thẻ tuyến: `RouteTile` (lưới dọc, trang chủ) và `RouteListCard` (danh sách ngang,
-trang tuyến đường) trong `src/components/client/route/route-card.jsx`.
+### 2.1. Bản đồ điểm đón/trả
+
+Điểm dừng chưa có tọa độ trong dữ liệu, nên bản đồ tra theo chữ. `VERIFIED` trong
+`utils/stop-map.js` giữ câu tra đã xem bằng mắt cho từng tên điểm. Thêm hoặc đổi tên
+điểm trong admin thì mở trang đặt vé xem ghim; nếu lệch, thêm một dòng vào bảng đó.
+Điểm chưa có trong bảng được ghi "Vị trí gần đúng".
 
 ---
 
-## 3. Page Shell Recipe
+## 3. Khung trang
 
 ```jsx
-<main className="bg-page text-ink">
-  <PageHero
-    eyebrow="Nhãn mục"
-    title="Tiêu đề trang"
-    description="Một câu mô tả."
-    breadcrumbs={[{ label: "Trang chủ", href: "/vi" }, { label: "Tuyến đường" }]}
-  >
-    <SearchBar locale={locale} provinces={provinces} />
-  </PageHero>
-
+<main>
+  <PageHero title="Tiêu đề trang" image={IMAGE} breadcrumbs={[...]} />
   <section className="ksb-section">
     <div className="ksb-container">
-      <SectionHeader eyebrow="..." title="..." action={<Link className="ksb-link">...</Link>} />
-      <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">...</div>
+      <SectionHeader title="..." action={<Link className="ksb-link">...</Link>} />
+      {/* hàng có đường kẻ, không phải lưới thẻ */}
     </div>
   </section>
 </main>
 ```
 
-Footer đã có dải CTA vàng (hotline + đặt vé), tự ẩn trên trang đặt vé/đặt phòng/đặt tour
-(`layout/footer-cta-gate.jsx`) — không thêm section CTA riêng ở
-cuối trang. Chỉ thêm `.ksb-page-has-action-bar` khi trang có action bar sticky.
+Footer đã có dải kêu gọi đặt vé, tự ẩn trên trang đặt vé/đặt phòng/đặt tour
+(`layout/footer-cta-gate.jsx`), không thêm dải riêng ở cuối trang. Chỉ thêm
+`.ksb-page-has-action-bar` khi trang có action bar sticky.
 
 ---
 
@@ -190,8 +161,7 @@ trong JSX — luôn dùng utility ở trên.
   (`padding-bottom: max(0.75rem, env(safe-area-inset-bottom))`).
 - Trang có action bar sticky thêm `.ksb-page-has-action-bar` (`padding-bottom: 6.5rem`).
 - Overlay và drawer dùng `100dvh`, không dùng `100vh`.
-- Header client có `backdrop-filter` nên là containing block của phần tử `fixed` bên trong:
-  overlay/drawer đặt trong header phải tự khai báo `h-dvh` (không dựa vào `inset-0`), và drawer
+- Drawer đặt trong header tự khai báo `h-dvh` (không dựa vào `inset-0`), và drawer
   ẩn ngoài màn hình phải nằm trong wrapper `overflow-hidden` để không làm trang cuộn ngang.
 
 ### 5.3. Overlay & Scroll Lock
@@ -211,10 +181,10 @@ trong JSX — luôn dùng utility ở trên.
 
 | Đặc tính | Client (`/(client)`) | Admin (`/quan-tri`) |
 |---|---|---|
-| Tone & palette | Navy + brand yellow `#FFC900` cho CTA, nền xám mát `#F5F7FA` | Cùng palette: nút hành động navy, vàng chỉ để nhấn (menu đang chọn, biểu đồ, avatar), sidebar navy `#07162B` |
-| Mật độ điều khiển | Control 48px, touch target ≥ 44px, bo góc 12–24px | Control 32–40px, bo góc 8/12/16px, tối ưu bảng dữ liệu |
+| Tone & palette | Vàng `#FFC61A` làm mảng phẳng, chàm cho chữ và nút, nền trắng | Navy và vàng: nút hành động navy, vàng chỉ để nhấn (menu đang chọn, biểu đồ, avatar), sidebar navy `#07162B` |
+| Mật độ điều khiển | Control 48px, touch target ≥ 44px, bo góc 3px | Control 32–40px, bo góc 8/12/16px, tối ưu bảng dữ liệu |
 | Calendar | `tone="client"`, bottom sheet trên mobile | `tone="admin"`, popover gọn |
-| Typography | `Be Vietnam Pro` cho chữ, `Manrope` (`font-numeric`) cho giờ/giá | Heading `Be Vietnam Pro`, số liệu `Manrope` |
+| Typography | `Barlow` cho chữ, `Barlow Condensed` cho tiêu đề, giờ, giá | Heading `Be Vietnam Pro`, số liệu `Manrope` |
 | Tiền & ngày | `formatMoney(amount, locale)`, `formatIsoDate(iso)` | Định dạng ISO chi tiết |
 
 ### 6.1. Admin tokens & khung

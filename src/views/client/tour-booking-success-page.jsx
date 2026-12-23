@@ -4,6 +4,7 @@ import { ApiError } from "@/services/api-base";
 import { getSignedTourBooking } from "@/services/tour-api";
 import { CLIENT_ROUTES, localePath } from "@/services/client-routes";
 import { formatIsoDate, formatMoney } from "@/utils/client-format";
+import { PageHero } from "@/components/client/ui/page-hero";
 import { buildPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }) {
@@ -37,46 +38,44 @@ export default async function TourBookingSuccessPage({ params, searchParams }) {
   }
 
   return (
-    <main className="ksb-container ksb-section">
-      <div className="ksb-panel mx-auto max-w-2xl p-6 md:p-8">
-        <p className="ksb-section-label text-brand-700">{t("eyebrow")}</p>
-        <h1 className="mt-2 font-display text-3xl font-extrabold">{t("title")}</h1>
-        <p className="mt-3 text-muted">{t("subtitle")}</p>
+    <main>
+      <PageHero title={t("title")} description={t("subtitle")} />
+      <section className="ksb-container ksb-section">
         {booking ? (
-          <dl className="mt-6 space-y-3 text-sm">
-            <div className="flex justify-between gap-4">
-              <dt className="text-muted">{t("code")}</dt>
-              <dd className="font-semibold">#{booking.booking_code}</dd>
+          <dl className="ksb-facts max-w-2xl">
+            <div>
+              <dt>{t("code")}</dt>
+              <dd>#{booking.booking_code}</dd>
             </div>
-            <div className="flex justify-between gap-4">
-              <dt className="text-muted">{t("tour")}</dt>
-              <dd className="font-semibold">{booking.tour_name_snapshot}</dd>
+            <div>
+              <dt>{t("tour")}</dt>
+              <dd>{booking.tour_name_snapshot}</dd>
             </div>
-            <div className="flex justify-between gap-4">
-              <dt className="text-muted">{t("date")}</dt>
-              <dd className="font-semibold">{formatIsoDate(booking.tour_date)}</dd>
+            <div>
+              <dt>{t("date")}</dt>
+              <dd>{formatIsoDate(booking.tour_date)}</dd>
             </div>
-            <div className="flex justify-between gap-4">
-              <dt className="text-muted">{t("guests")}</dt>
-              <dd className="font-semibold">{booking.guests}</dd>
+            <div>
+              <dt>{t("guests")}</dt>
+              <dd>{booking.guests}</dd>
             </div>
-            <div className="flex justify-between gap-4 border-t border-line pt-3">
-              <dt className="font-semibold">{t("total")}</dt>
-              <dd className="ksb-price text-xl font-extrabold">
+            <div>
+              <dt>{t("total")}</dt>
+              <dd className="ksb-price text-3xl leading-none">
                 {formatMoney(booking.total_price, locale)}
               </dd>
             </div>
           </dl>
         ) : (
-          <p className="mt-6 text-muted">{t("missing")}</p>
+          <p className="text-muted">{t("missing")}</p>
         )}
         <Link
           href={localePath(locale, CLIENT_ROUTES.tours)}
-          className="ksb-btn-primary mt-8 inline-flex"
+          className="ksb-btn-primary mt-8"
         >
           {t("back")}
         </Link>
-      </div>
+      </section>
     </main>
   );
 }
