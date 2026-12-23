@@ -8,13 +8,12 @@ import {
   ChevronDown,
   LogOut,
   Menu,
-  Phone,
   UserRound,
   X,
 } from "lucide-react";
 import {
+  ContactNumberIcon,
   ContactNumberLink,
-  WhatsAppIcon,
   contactLinkProps,
 } from "@/components/client/ui/contact-number";
 import { useBodyScrollLock } from "@/hooks/use-body-scroll-lock";
@@ -46,9 +45,10 @@ function readablePhone(raw, locale) {
 }
 
 /**
- * Client header: one white bar (logo, menu, hotline, language, account, booking
- * CTA). The current section is a yellow tab that runs into the yellow hero.
- * Below lg the menu moves into a slide-in drawer.
+ * Client header. From lg: a white row (logo, phone numbers, language, account,
+ * booking CTA) that scrolls away, and a cham menu row that stays; the current
+ * section is a yellow tab that runs into the yellow hero. Below lg there is one
+ * row and the menu moves into a slide-in drawer.
  */
 export function NavBar({ locale, brandTitle, brandLogo, hotline, whatsapp, mainMenu }) {
   const t = useTranslations("client.nav");
@@ -146,7 +146,6 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, whatsapp, mainM
   const currentLanguage =
     languageOptions.find((l) => l.code === locale) ?? languageOptions[0];
   const contactNumbers = getContactNumbers({ hotline, whatsapp });
-  const hotlineTel = hotline ? hotline.replace(/[^\d+]/g, "") : "";
   const isCustomer =
     authUser?.role === "customer" || authUser?.role === "admin";
   const customerLinks = isCustomer
@@ -181,8 +180,8 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, whatsapp, mainM
   const otherLanguage = languageOptions.find((l) => l.code !== currentLanguage.code);
 
   return (
-    <header className="ksb-header sticky top-0">
-      <div className="ksb-container flex h-14 items-center gap-4 lg:h-[4.5rem] lg:gap-6">
+    <header className="ksb-header sticky top-0 lg:-top-16">
+      <div className="ksb-container flex h-14 items-center gap-4 lg:h-16">
         <Link
           href={localePath(locale, CLIENT_ROUTES.home)}
           className="inline-flex min-w-0 shrink-0 items-center gap-2.5"
@@ -195,138 +194,33 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, whatsapp, mainM
             height={48}
             className="h-10 w-10 object-cover lg:h-12 lg:w-12"
           />
-          <span className="whitespace-nowrap font-display text-[1.375rem] font-bold leading-none text-ink lg:hidden xl:inline xl:text-2xl">
+          <span className="whitespace-nowrap font-display text-[1.375rem] font-bold leading-none text-ink lg:text-[1.75rem]">
             {brandName}
           </span>
         </Link>
 
-        <nav
-          className="hidden h-full min-w-0 items-stretch lg:flex"
-          aria-label={t("aria_main")}
-        >
-          {/* The logo already goes home; the drawer keeps the written link. */}
-          {mainMenu.filter((item) => item.url !== "/").map((item) =>
-            item.children.length === 0 ? (
-              <Link
-                key={item.id}
-                href={localizeMenuUrl(locale, item.url)}
-                aria-current={isMenuItemActive(item.url) ? "page" : undefined}
-                className={cn(
-                  "ksb-nav-link",
-                  isMenuItemActive(item.url) && "ksb-nav-link--active",
-                )}
-              >
-                {item.name}
-              </Link>
-            ) : (
-              <div
-                key={item.id}
-                className="relative shrink-0"
-                onPointerEnter={(event) =>
-                  event.pointerType === "mouse" && setOpenDropdownId(item.id)
-                }
-                onPointerLeave={(event) =>
-                  event.pointerType === "mouse" && setOpenDropdownId(null)
-                }
-                onBlur={(event) => {
-                  if (!event.currentTarget.contains(event.relatedTarget)) {
-                    setOpenDropdownId(null);
-                  }
-                }}
-              >
-                <button
-                  type="button"
-                  onClick={(event) =>
-                    // Hover already opened it for a mouse; a click must not shut it.
-                    setOpenDropdownId((current) =>
-                      current === item.id && event.detail === 0 ? null : item.id,
-                    )
-                  }
-                  aria-expanded={openDropdownId === item.id}
-                  className={cn(
-                    "ksb-nav-link",
-                    isBranchActive(item) && "ksb-nav-link--active",
-                  )}
-                >
-                  {item.name}
-                  <ChevronDown
-                    className={cn(
-                      "h-4 w-4 transition-transform",
-                      openDropdownId === item.id && "rotate-180",
-                    )}
-                    aria-hidden="true"
-                  />
-                </button>
-                {openDropdownId === item.id ? (
-                  <div className="ksb-menu-panel absolute left-0 top-full z-header-menu w-[34rem] p-0">
-                    <ul className="grid grid-cols-2 p-2">
-                      {item.children.map((child) => (
-                        <li key={child.id}>
-                          <Link
-                            href={localizeMenuUrl(locale, child.url)}
-                            onClick={() => setOpenDropdownId(null)}
-                            className={cn(
-                              "ksb-menu-item justify-between",
-                              isMenuItemActive(child.url) && "bg-brand-100 font-semibold",
-                            )}
-                          >
-                            {child.name}
-                            {child.price ? (
-                              <span className="ksb-price text-lg">
-                                {formatMoney(child.price, locale)}
-                              </span>
-                            ) : null}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                    {item.url && item.url !== "#" ? (
-                      <Link
-                        href={localizeMenuUrl(locale, item.url)}
-                        onClick={() => setOpenDropdownId(null)}
-                        className="ksb-menu-item border-t border-line px-5 font-semibold"
-                      >
-                        {item.count ? t("all_routes", { count: item.count }) : item.name}
-                      </Link>
-                    ) : null}
-                  </div>
-                ) : null}
-              </div>
-            ),
-          )}
-        </nav>
-
-        <div className="ml-auto flex shrink-0 items-center gap-0 lg:gap-3">
-          {hotline ? (
+        <div className="ml-auto flex shrink-0 items-center lg:gap-6">
+          {contactNumbers.map((contact) => (
             <a
-              href={`tel:${hotlineTel}`}
-              aria-label={`${t("hotline")} ${hotline}`}
-              className="inline-flex h-11 min-w-11 items-center justify-center gap-2.5 text-ink hover:text-brand-600"
+              key={contact.key}
+              {...contactLinkProps(contact)}
+              aria-label={`${contact.label}: ${contact.number}`}
+              className={cn(
+                "inline-flex h-11 min-w-11 items-center justify-center gap-2.5 text-ink hover:text-brand-600",
+                contact.key === "whatsapp" && "max-[359px]:hidden",
+              )}
             >
-              <Phone className="h-5 w-5" aria-hidden="true" />
-              <span className="hidden text-left xl:block">
-                <span className="block text-sm leading-tight text-muted">{t("call_24_7")}</span>
+              <ContactNumberIcon contact={contact} className="h-5 w-5" />
+              <span className="hidden text-left lg:block">
+                <span className="block text-sm leading-tight text-muted">
+                  {contact.key === "whatsapp" ? contact.label : t("call_24_7")}
+                </span>
                 <span className="block whitespace-nowrap font-display text-xl font-bold leading-tight">
-                  {readablePhone(hotline, locale)}
+                  {readablePhone(contact.number, locale)}
                 </span>
               </span>
             </a>
-          ) : null}
-
-          {/* From 1420px the contact rail in the page margin covers this. */}
-          {contactNumbers
-            .filter((contact) => contact.key === "whatsapp")
-            .map((contact) => (
-              <a
-                key={contact.key}
-                {...contactLinkProps(contact)}
-                aria-label={`${contact.label}: ${contact.number}`}
-                title={`${contact.label}: ${contact.number}`}
-                className="inline-flex size-11 items-center justify-center text-ink hover:text-brand-600 max-[359px]:hidden min-[1420px]:hidden"
-              >
-                <WhatsAppIcon className="h-5 w-5" />
-              </a>
-            ))}
+          ))}
 
           <button
             type="button"
@@ -421,6 +315,103 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, whatsapp, mainM
             <Menu className="h-6 w-6" aria-hidden="true" />
           </button>
         </div>
+      </div>
+
+      <div className="hidden bg-contrast-900 lg:block">
+        <nav
+          className="ksb-container flex h-12 items-stretch"
+          aria-label={t("aria_main")}
+        >
+          {mainMenu.map((item) =>
+            item.children.length === 0 ? (
+              <Link
+                key={item.id}
+                href={localizeMenuUrl(locale, item.url)}
+                aria-current={isMenuItemActive(item.url) ? "page" : undefined}
+                className={cn(
+                  "ksb-nav-link",
+                  isMenuItemActive(item.url) && "ksb-nav-link--active",
+                )}
+              >
+                {item.name}
+              </Link>
+            ) : (
+              <div
+                key={item.id}
+                className="relative shrink-0"
+                onPointerEnter={(event) =>
+                  event.pointerType === "mouse" && setOpenDropdownId(item.id)
+                }
+                onPointerLeave={(event) =>
+                  event.pointerType === "mouse" && setOpenDropdownId(null)
+                }
+                onBlur={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget)) {
+                    setOpenDropdownId(null);
+                  }
+                }}
+              >
+                <button
+                  type="button"
+                  onClick={(event) =>
+                    // Hover already opened it for a mouse; a click must not shut it.
+                    setOpenDropdownId((current) =>
+                      current === item.id && event.detail === 0 ? null : item.id,
+                    )
+                  }
+                  aria-expanded={openDropdownId === item.id}
+                  className={cn(
+                    "ksb-nav-link",
+                    isBranchActive(item) && "ksb-nav-link--active",
+                  )}
+                >
+                  {item.name}
+                  <ChevronDown
+                    className={cn(
+                      "h-4 w-4 transition-transform",
+                      openDropdownId === item.id && "rotate-180",
+                    )}
+                    aria-hidden="true"
+                  />
+                </button>
+                {openDropdownId === item.id ? (
+                  <div className="ksb-menu-panel absolute left-0 top-full z-header-menu w-[34rem] p-0">
+                    <ul className="grid grid-cols-2 p-2">
+                      {item.children.map((child) => (
+                        <li key={child.id}>
+                          <Link
+                            href={localizeMenuUrl(locale, child.url)}
+                            onClick={() => setOpenDropdownId(null)}
+                            className={cn(
+                              "ksb-menu-item justify-between",
+                              isMenuItemActive(child.url) && "bg-brand-100 font-semibold",
+                            )}
+                          >
+                            {child.name}
+                            {child.price ? (
+                              <span className="ksb-price text-lg">
+                                {formatMoney(child.price, locale)}
+                              </span>
+                            ) : null}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                    {item.url && item.url !== "#" ? (
+                      <Link
+                        href={localizeMenuUrl(locale, item.url)}
+                        onClick={() => setOpenDropdownId(null)}
+                        className="ksb-menu-item border-t border-line px-5 font-semibold"
+                      >
+                        {item.count ? t("all_routes", { count: item.count }) : item.name}
+                      </Link>
+                    ) : null}
+                  </div>
+                ) : null}
+              </div>
+            ),
+          )}
+        </nav>
       </div>
 
       {/* Mobile drawer */}

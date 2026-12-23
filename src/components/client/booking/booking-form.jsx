@@ -285,7 +285,7 @@ export function BookingForm({ trip, date, locale, webProfile }) {
       >
         {formError && (
           <div
-            className="sticky top-14 z-search -mx-4 mb-4 border-l-4 border-danger bg-rose-50 px-4 py-3 sm:mx-0 lg:top-24"
+            className="sticky top-14 z-search -mx-4 mb-4 border-l-4 border-danger bg-rose-50 px-4 py-3 sm:mx-0 lg:top-16"
             role="alert"
           >
             <p>
@@ -311,7 +311,7 @@ export function BookingForm({ trip, date, locale, webProfile }) {
                 : trip.start_province_name) ?? "Việt Nam"
             }
             locale={locale}
-            className="sticky top-14 z-elevated -mx-4 h-[17rem] self-start border-b sm:-mx-6 lg:order-last lg:mx-0 lg:h-[min(38rem,calc(100vh-8rem))] lg:top-24"
+            className="sticky top-14 z-elevated -mx-4 h-[17rem] self-start border-b sm:-mx-6 lg:order-last lg:mx-0 lg:h-[min(38rem,calc(100vh-6rem))] lg:top-16"
           />
 
           <div className="min-w-0 space-y-8 pt-6 lg:pt-0">

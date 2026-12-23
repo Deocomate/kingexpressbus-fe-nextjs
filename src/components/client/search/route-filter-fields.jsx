@@ -11,7 +11,7 @@ function toggle(values, value) {
 function CheckGroup({ title, options, selected, onToggle }) {
   if (options.length < 2) return null;
   return (
-    <fieldset className="border-b border-line py-4 first:pt-0">
+    <fieldset className="border-b border-line py-4 first:pt-0 last:border-b-0 lg:py-3">
       <legend className="float-left mb-1 w-full font-semibold">{title}</legend>
       <div className="clear-both">
         {options.map((option) => {
@@ -19,7 +19,7 @@ function CheckGroup({ title, options, selected, onToggle }) {
           return (
             <label
               key={option.value}
-              className="flex min-h-[44px] cursor-pointer items-center gap-3 leading-tight hover:bg-brand-50 lg:min-h-[38px]"
+              className="flex min-h-[44px] cursor-pointer items-center gap-3 leading-tight hover:bg-brand-50 lg:min-h-[34px]"
             >
               <input
                 type="checkbox"
@@ -74,7 +74,7 @@ export function RouteFilterFields({ items, options, filters, onChange, locale })
         onToggle={(value) => onChange({ buses: toggle(filters.buses, value) })}
       />
       {options.prices.length > 1 ? (
-        <div className="border-b border-line py-4">
+        <div className="border-b border-line py-4 last:border-b-0 lg:py-3">
           <label htmlFor="filter-price-max" className="flex items-baseline justify-between gap-3">
             <span className="font-semibold">{t("filters.price_max")}</span>
             <span className="ksb-price text-xl">
@@ -96,7 +96,7 @@ export function RouteFilterFields({ items, options, filters, onChange, locale })
                 priceMax: index === options.prices.length - 1 ? null : options.prices[index],
               });
             }}
-            className="mt-2 h-11 w-full cursor-pointer accent-brand-700 lg:h-8"
+            className="mt-2 h-11 w-full lg:mt-1 cursor-pointer accent-brand-700 lg:h-8"
           />
           <div className="flex justify-between text-sm text-muted">
             <span>{formatMoney(lowest, locale)}</span>

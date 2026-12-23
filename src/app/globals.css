@@ -126,6 +126,13 @@
         line-height: 1.55;
     }
 
+    /* Slim, quiet scrollbars for the page and everything that scrolls in it. */
+    html:has(> .client-ui),
+    .client-ui * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-line-strong) transparent;
+    }
+
     .client-ui {
         font-size: 1.0625rem;
         line-height: 1.5;
@@ -207,6 +214,10 @@
     .ksb-scroll-row {
         @apply -mx-4 flex overflow-x-auto px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0;
         scrollbar-width: none;
+    }
+
+    .client-ui .ksb-scroll-on-hover:not(:hover, :focus-within) {
+        scrollbar-color: transparent transparent;
     }
 
     .ksb-scroll-row::-webkit-scrollbar {
@@ -358,7 +369,7 @@
     /* ---------- Header / footer ---------- */
     .ksb-header {
         z-index: var(--z-index-header);
-        @apply border-b border-line bg-surface font-header;
+        @apply border-b border-line bg-surface font-header lg:border-b-0;
     }
 
     .ksb-header-menu {
@@ -366,13 +377,17 @@
     }
 
     .ksb-nav-link {
-        @apply inline-flex h-full shrink-0 items-center gap-1 whitespace-nowrap px-3 text-[1.0625rem] font-semibold text-ink transition-colors duration-150 hover:bg-brand-100 min-[1420px]:px-4;
+        @apply inline-flex h-full shrink-0 items-center gap-1.5 whitespace-nowrap px-5 text-[1.0625rem] font-medium text-white transition-colors duration-150 hover:bg-contrast-700;
     }
 
-    /* Covers the header rule, so the tab runs into the yellow hero below. */
     .ksb-nav-link--active,
     .ksb-nav-link--active:hover {
-        @apply -mb-px h-[calc(100%+1px)] bg-brand-500;
+        @apply bg-brand-500 font-semibold text-ink;
+    }
+
+    /* Line the first label up with the logo above it. */
+    nav > .ksb-nav-link:first-child:not(.ksb-nav-link--active) {
+        @apply -ml-5;
     }
 
     .ksb-menu-panel {
@@ -773,7 +788,7 @@
   @media (min-width: 1280px) {
     .sticky-summary {
       position: sticky;
-      top: 6rem;
+      top: 4.5rem;
     }
   }
 

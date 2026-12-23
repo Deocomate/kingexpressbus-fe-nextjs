@@ -92,10 +92,10 @@ export function TripBrowser({ items, rows, initialFilters, date, locale }) {
     ) : null;
 
   return (
-    <div className="lg:grid lg:grid-cols-[14.5rem_minmax(0,1fr)] lg:gap-10 xl:gap-12">
+    <div className="lg:grid lg:grid-cols-[15.25rem_minmax(0,1fr)] lg:gap-8 xl:gap-12">
       <aside className="hidden lg:block" aria-label={t("filters.title")}>
-        <div className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pb-4 pr-1">
-          <div className="mb-3 flex h-12 items-center justify-between">
+        <div className="ksb-scroll-on-hover sticky top-16 -ml-2 max-h-[calc(100vh-5rem)] overflow-y-auto overscroll-contain pb-4 pl-2 pr-3">
+          <div className="mb-1 flex h-12 items-center justify-between">
             <h2 className="ksb-heading-sm">{t("filters.title")}</h2>
             {clearButton}
           </div>

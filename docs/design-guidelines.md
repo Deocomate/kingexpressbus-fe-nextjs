@@ -25,6 +25,9 @@ Quy tắc cho mọi trang khách hàng:
 - Không số liệu, đánh giá hay cam kết không có nguồn.
 - Không để nút nổi đè lên giá hoặc nút đặt vé ở bất kỳ cỡ màn hình nào (320 đến 1440px).
 - Trên điện thoại, thanh tìm chuyến nằm ở màn hình đầu, trước mọi ảnh.
+- Đầu trang máy tính có hai hàng: hàng trắng (logo, số gọi, tài khoản) cuộn đi, hàng menu chàm
+  cao 48px ở lại. Phần tử dính khác đặt `lg:top-16`; trên điện thoại header cao 56px, dùng `top-14`.
+- Thanh cuộn mảnh cho mọi vùng cuộn, đã đặt chung trong `globals.css`.
 - Không gradient trang trí, blur, bóng đổ (trừ menu nổi), viên thuốc, ô icon.
 
 ### 1.1. Màu
