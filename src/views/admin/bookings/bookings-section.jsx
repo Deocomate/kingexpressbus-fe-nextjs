@@ -262,6 +262,7 @@ export function BookingsSection() {
               <BookingPaymentCell
                 booking={row.original}
                 onEdit={() => setCollecting(row.original)}
+                onChanged={refreshAll}
               />
             </div>
           ),

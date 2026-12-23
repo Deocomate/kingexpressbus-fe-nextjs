@@ -8,6 +8,7 @@ import {
   ClipboardCopy,
   Copy,
   Eye,
+  Mail,
   Wallet,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -19,6 +20,7 @@ import {
 } from "@/services/admin-bookings";
 import { getErrorMessage } from "@/services/admin-api";
 import { Button } from "@/components/ui/button";
+import { useConfirmDialog } from "@/components/admin/confirm-dialog";
 import { HoverPopover } from "@/components/admin/hover-popover";
 import { shortBookingCode } from "@/utils/booking-code";
 import { cn } from "@/utils/cn";
@@ -122,6 +124,73 @@ export function BookingCodeCell({ code }) {
   );
 }
 
+// Mirrors compute_payment_deadline in the backend (payment_expiry.py).
+const NEW_DEADLINE_HINT =
+  "hạn mới 6 giờ (2 giờ nếu chuyến chạy trong 24 giờ); ngoài 9h–17h thì đến 12h trưa kế tiếp. Luôn trước giờ chạy 1 tiếng.";
+
+function hasDeparted(booking) {
+  if (!booking.booking_date) return false;
+  const time = String(booking.trip_start_time ?? "23:59").slice(0, 5);
+  return new Date(`${booking.booking_date}T${time}:00+07:00`) <= new Date();
+}
+
+/**
+ * Payment overdue → hold the seat again with a fresh deadline and email the
+ * customer the payment QR once more. Hidden for other bookings and past trips.
+ */
+export function ResendPaymentMailButton({ booking, onChanged, className }) {
+  const { confirm, dialog } = useConfirmDialog();
+  if (
+    !booking.payment_expired ||
+    booking.payment_status === "paid" ||
+    booking.payment_method !== "online_banking" ||
+    hasDeparted(booking)
+  ) {
+    return null;
+  }
+
+  async function resend() {
+    try {
+      const res = await adminRestoreBooking(booking.id, {
+        mode: "transfer",
+        send_email: true,
+      });
+      const deadline = formatDeadline(res.booking?.payment_expires_at);
+      toast.success(
+        `Đang gửi lại mail thanh toán${deadline ? ` — hạn ${deadline}` : ""}`,
+      );
+      onChanged();
+    } catch (err) {
+      toast.error(getErrorMessage(err, "Không thể gửi lại mail."));
+    }
+  }
+
+  return (
+    <>
+      <Button
+        type="button"
+        size="sm"
+        variant="outline"
+        className={cn("h-7", className)}
+        disabled={!booking.customer_email}
+        title={booking.customer_email ? undefined : "Khách không có email"}
+        onClick={() =>
+          confirm({
+            title: "Gửi lại mail thanh toán?",
+            description: `Vé được giữ chỗ lại và mail kèm mã QR gửi tới ${booking.customer_email}. Thời hạn: ${NEW_DEADLINE_HINT}`,
+            destructive: false,
+            onConfirm: resend,
+          })
+        }
+      >
+        <Mail className="size-3.5" />
+        Gửi lại mail
+      </Button>
+      {dialog}
+    </>
+  );
+}
+
 /** Status pill; hover on pending/confirmed offers a one-click next step. */
 /**
  * Cancelled → "đã giữ chỗ" again: wait for the transfer with a fresh
@@ -181,7 +250,7 @@ function RestoreBookingPopover({ trigger, booking, onChanged }) {
       </div>
       {isTransfer && !paid ? (
         <p className="text-xs text-admin-muted">
-          Chờ chuyển khoản: hạn mới 6 giờ (2 giờ nếu chuyến chạy trong 24 giờ).
+          Chờ chuyển khoản: {NEW_DEADLINE_HINT}
           Thu tại nhà xe: không tự hủy.
         </p>
       ) : null}
@@ -376,10 +445,14 @@ const PAYMENT_STATE_META = {
 
 function formatDeadline(value) {
   if (!value) return "";
-  return new Date(value).toLocaleTimeString("vi-VN", {
+  const d = new Date(value);
+  const time = d.toLocaleTimeString("vi-VN", {
     hour: "2-digit",
     minute: "2-digit",
   });
+  // Off-hours deadlines fall on the next day: say which day.
+  if (d.toDateString() === new Date().toDateString()) return time;
+  return `${time} ${d.toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit" })}`;
 }
 
 /** Payment method + payment state of a booking, as shown to admins. */
@@ -420,8 +493,9 @@ function formatDateTime(value) {
 /**
  * Payment state pill with the method (and transfer deadline) underneath.
  * With `onEdit`, hovering shows what was collected and a "Sửa thu tiền" button.
+ * With `onChanged`, overdue bookings get a "Gửi lại mail" button.
  */
-export function BookingPaymentCell({ booking, className, onEdit }) {
+export function BookingPaymentCell({ booking, className, onEdit, onChanged }) {
   const { methodLabel, state, deadline } = bookingPaymentInfo(booking);
   const paid = booking.payment_status === "paid";
   const paidAmount = booking.paid_amount ?? (paid ? booking.total_price : null);
@@ -515,6 +589,9 @@ export function BookingPaymentCell({ booking, className, onEdit }) {
         pill
       )}
       {subline}
+      {onChanged ? (
+        <ResendPaymentMailButton booking={booking} onChanged={onChanged} />
+      ) : null}
     </div>
   );
 }

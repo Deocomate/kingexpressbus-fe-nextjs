@@ -205,7 +205,8 @@ function Countdown({ expiresAt, onExpired }) {
     if (left === 0) onExpired();
   }, [left, onExpired]);
 
-  const minutes = String(Math.floor(left / 60000)).padStart(2, "0");
+  const hours = Math.floor(left / 3600000);
+  const minutes = String(Math.floor((left % 3600000) / 60000)).padStart(2, "0");
   const seconds = String(Math.floor((left % 60000) / 1000)).padStart(2, "0");
   const urgent = left < 3 * 60 * 1000;
   return (
@@ -216,6 +217,7 @@ function Countdown({ expiresAt, onExpired }) {
     >
       <span className="font-medium">{t.time_left}</span>
       <span className="font-display text-xl font-extrabold tabular-nums">
+        {hours ? `${hours}:` : ""}
         {minutes}:{seconds}
       </span>
     </div>

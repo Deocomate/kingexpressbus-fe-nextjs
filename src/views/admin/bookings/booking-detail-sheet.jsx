@@ -11,6 +11,7 @@ import {
 import { parseBookingNotes } from "@/utils/booking-notes";
 import {
   BookingPaymentCell,
+  ResendPaymentMailButton,
   bookingRouteLabel,
   bookingStops,
 } from "@/views/admin/bookings/booking-table-cells";
@@ -201,6 +202,11 @@ export function BookingDetailDialog({
                 : "Ghi nhận đã thu tiền"}
             </Button>
           ) : null}
+          <ResendPaymentMailButton
+            booking={booking}
+            onChanged={onChanged}
+            className="h-9 w-full"
+          />
           {onSendPaidMail && booking.payment_status === "paid" ? (
             <div className="w-full space-y-1">
               <Button

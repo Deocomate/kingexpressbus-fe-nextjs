@@ -520,7 +520,7 @@
         "hotel_address_placeholder": "Tên khách sạn, số nhà, tên phố trong phố cổ...",
         "payment_method_title": "Phương thức thanh toán",
         "payment_online_label": "Thanh toán chuyển khoản",
-        "payment_online_desc": "Nhà xe xác nhận chỗ rồi gửi email kèm mã QR chuyển khoản. Vui lòng thanh toán trong 6 giờ (2 giờ nếu chuyến khởi hành trong 24 giờ tới) để giữ vé.",
+        "payment_online_desc": "Nhà xe xác nhận chỗ rồi gửi email kèm mã QR chuyển khoản. Vui lòng thanh toán trong 6 giờ (2 giờ nếu chuyến khởi hành trong 24 giờ tới) để giữ vé. Vé được xác nhận ngoài 9h–17h có hạn thanh toán đến 12h trưa kế tiếp, và luôn trước giờ khởi hành. Hạn chính xác có trong email.",
         "payment_online_domestic_note": "Quét mã VietQR bằng ứng dụng ngân hàng Việt Nam. Không có tài khoản Việt Nam? Bạn có thể nhờ lễ tân khách sạn chuyển giúp hoặc dùng ứng dụng cho du khách như Moreta Pay, PayMoji. Hướng dẫn chi tiết có trong email thanh toán.",
         "payment_cash_label": "Thanh toán tại nhà xe",
         "payment_cash_desc": "Sau khi nhà xe xác nhận, vui lòng thanh toán trong 24 giờ tại văn phòng hoặc qua Zalo nhà xe để giữ vé.",
