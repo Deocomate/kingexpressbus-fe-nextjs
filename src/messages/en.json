@@ -619,9 +619,7 @@
       },
       "offices_title": "Offices",
       "hours": {
-        "weekday_label": "Monday - Friday",
-        "weekend_label": "Saturday - Sunday",
-        "note": "Open on public holidays and Tet.",
+        "note": "Including weekends, public holidays and Tet.",
         "title": "Phone hours"
       },
       "faq_items": [
@@ -631,7 +629,7 @@
         },
         {
           "question": "What are the support hours for the call center?",
-          "answer": "The call center supports customers from 07:00 to 22:00 every day, including weekends and holidays. Outside working hours, you can message us via Zalo or Facebook."
+          "answer": "Our phone line is open 24/7, including weekends and holidays. You can also message us on Zalo or Facebook."
         },
         {
           "question": "Can I change or cancel my booking?",

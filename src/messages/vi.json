@@ -619,9 +619,7 @@
       },
       "offices_title": "Văn phòng",
       "hours": {
-        "weekday_label": "Thứ 2 - Thứ 6",
-        "weekend_label": "Thứ 7 - Chủ nhật",
-        "note": "Mở cả ngày lễ và Tết.",
+        "note": "Kể cả cuối tuần, ngày lễ và Tết.",
         "title": "Giờ tổng đài"
       },
       "faq_items": [
@@ -631,7 +629,7 @@
         },
         {
           "question": "Thời gian hỗ trợ của tổng đài là bao lâu?",
-          "answer": "Tổng đài hỗ trợ khách hàng từ 07:00 đến 22:00 mỗi ngày, kể cả cuối tuần và ngày lễ. Ngoài giờ làm việc, bạn có thể nhắn tin qua Zalo hoặc Facebook."
+          "answer": "Tổng đài hỗ trợ 24/7, kể cả cuối tuần và ngày lễ. Bạn cũng có thể nhắn tin qua Zalo hoặc Facebook."
         },
         {
           "question": "Có thể đổi lịch hoặc hủy vé không?",

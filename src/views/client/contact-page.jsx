@@ -121,17 +121,8 @@ export default async function ContactPage({ params }) {
             </dl>
           </div>
           <div>
-            <h2 className="ksb-heading-sm mb-4">{t("hours.title")}</h2>
-            <dl className="ksb-facts">
-              <div>
-                <dt>{t("hours.weekday_label")}</dt>
-                <dd className="ksb-time text-2xl leading-none">07:00 - 22:00</dd>
-              </div>
-              <div>
-                <dt>{t("hours.weekend_label")}</dt>
-                <dd className="ksb-time text-2xl leading-none">08:00 - 21:00</dd>
-              </div>
-            </dl>
+            <h2 className="ksb-heading-sm">{t("hours.title")}</h2>
+            <p className="ksb-time mt-2 text-6xl leading-none">24/7</p>
             <p className="mt-3 text-muted">{t("hours.note")}</p>
           </div>
         </div>
