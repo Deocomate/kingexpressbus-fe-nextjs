@@ -10,6 +10,7 @@ import {
   PaymentStatusBadge,
 } from "@/components/client/booking/payment-status-poller";
 import { BookingSuccessAccountCta } from "@/components/client/booking/booking-success-account-cta";
+import { TravelArt, artForRoute } from "@/components/client/travel/travel-art";
 import { ContactNumberLink } from "@/components/client/ui/contact-number";
 import { buildPageMetadata } from "@/lib/seo";
 import { formatMoney } from "@/utils/client-format";
@@ -125,11 +126,17 @@ export default async function BookingSuccessPage({ params, searchParams }) {
                 />
               ) : null}
             </div>
-            <div>
-              <p>{t("booking_code_label")}</p>
-              <p className="ksb-time break-all text-4xl leading-none">
-                {booking.booking_code}
-              </p>
+            <div className="flex items-center gap-5">
+              <TravelArt
+                name={artForRoute(trip?.route_name)}
+                className="ksb-stamp w-20 md:w-24"
+              />
+              <div>
+                <p>{t("booking_code_label")}</p>
+                <p className="ksb-time break-all text-4xl leading-none">
+                  {booking.booking_code}
+                </p>
+              </div>
             </div>
           </div>
         </section>

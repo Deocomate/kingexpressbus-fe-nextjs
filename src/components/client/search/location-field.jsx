@@ -79,7 +79,9 @@ export function LocationField({
             {labels.field}
           </span>
           <span className="block truncate font-display text-xl font-bold leading-tight text-ink">
-            {value?.name || labels.placeholder}
+            <span key={value?.id} className="ksb-pop">
+              {value?.name || labels.placeholder}
+            </span>
           </span>
         </span>
         <svg

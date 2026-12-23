@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { hrefFromHanoi } from "@/utils/route-from-hanoi";
 
 // Static curated photos; each links to the route from Hà Nội when one exists.
 const DESTINATIONS = [
@@ -21,23 +22,16 @@ const DESTINATIONS = [
  */
 export async function DestinationStrip({ routes, provinces, baseHref }) {
   const t = await getTranslations("client.home_page.destinations");
-  const provinceId = (key) =>
-    provinces.find((p) => p.slug === key.replace("_", "-"))?.id;
-  const hanoiId = provinces.find((p) => p.slug === "ha-noi")?.id;
 
   return (
     <div className="ksb-scroll-row snap-x">
       <div className="ksb-filmstrip lg:w-full">
         {DESTINATIONS.map(({ key, image }) => {
-          const endId = provinceId(key);
-          const route = routes.find(
-            (r) =>
-              endId && r.province_start_id === hanoiId && r.province_end_id === endId,
-          );
+          const slug = key.replace("_", "-");
           return (
             <Link
               key={key}
-              href={route ? `${baseHref}/${route.slug}` : baseHref}
+              href={hrefFromHanoi({ routes, provinces, baseHref, slug })}
               className="group snap-start"
             >
               <Image

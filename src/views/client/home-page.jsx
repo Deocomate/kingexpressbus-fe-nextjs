@@ -5,6 +5,7 @@ import { getWebProfile } from "@/services/client-api";
 import { SearchBar } from "@/components/client/search/search-bar";
 import { DestinationStrip } from "@/components/client/home/destination-strip";
 import { FleetPair } from "@/components/client/home/fleet-pair";
+import { TryList } from "@/components/client/home/try-list";
 import { RouteBoard } from "@/components/client/route/route-board";
 import { PageHero } from "@/components/client/ui/page-hero";
 import { SectionHeader } from "@/components/client/ui/section-header";
@@ -93,6 +94,13 @@ export default async function ClientHomePage({ params }) {
             provinces={provinces}
             baseHref={routesIndexHref}
           />
+        </div>
+      </section>
+
+      <section className="ksb-section pt-0 md:pt-0">
+        <div className="ksb-container">
+          <SectionHeader title={t("home_page.try_list.title")} />
+          <TryList routes={routes} provinces={provinces} baseHref={routesIndexHref} />
         </div>
       </section>
     </main>

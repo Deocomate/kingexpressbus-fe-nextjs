@@ -327,12 +327,10 @@
         "faq_3_answer": "Liên hệ tổng đài trước giờ khởi hành 12 giờ để được hỗ trợ hủy hoặc đổi vé theo quy định cụ thể từng tuyến."
       },
       "details_modal": {
-        "title": "Chi tiết chuyến xe",
         "close": "Đóng",
         "overview_title": "Tổng quan chuyến xe",
         "gallery_hint": "Nhấn ảnh để xem lớn",
         "bus_info_title": "Thông tin xe",
-        "bus_image_alt": "Hình xe",
         "lightbox_preview_aria": "Xem trước hình ảnh",
         "lightbox_close_aria": "Đóng",
         "lightbox_prev_aria": "Ảnh trước",
@@ -355,7 +353,12 @@
         "no_services": "Chưa cập nhật tiện ích.",
         "no_seat_map": "Sơ đồ ghế chưa được cập nhật.",
         "seat_map_error": "Không thể hiển thị sơ đồ ghế.",
-        "deck": "Tầng"
+        "deck": "Tầng",
+        "open_photos": "Xem {count} ảnh và chi tiết xe {bus}",
+        "photo_position": "Ảnh {current} trên {total}",
+        "expand": "Phóng to ảnh",
+        "collapse": "Thu nhỏ ảnh",
+        "loading_stops": "Đang tải điểm đón, trả…"
       },
       "bus_categories": {
         "limousine": "Limousine",
@@ -842,6 +845,33 @@
         "view_all": "Cả {count} tuyến",
         "price_from": "từ",
         "empty": "Chưa có tuyến nào."
+      },
+      "try_list": {
+        "title": "Đến nơi nhớ thử",
+        "ha_noi": {
+          "name": "Cà phê phin",
+          "place": "Hà Nội"
+        },
+        "sapa": {
+          "name": "Săn mây trên ruộng bậc thang",
+          "place": "Sa Pa"
+        },
+        "ninh_binh": {
+          "name": "Đi thuyền giữa núi đá",
+          "place": "Ninh Bình"
+        },
+        "ha_giang": {
+          "name": "Chạy đèo lên cột cờ",
+          "place": "Hà Giang"
+        },
+        "hue": {
+          "name": "Dạo Đại Nội mùa sen",
+          "place": "Huế"
+        },
+        "hoi_an": {
+          "name": "Ngắm đèn lồng bên sông",
+          "place": "Hội An"
+        }
       },
       "destinations": {
         "title": "Đi đâu?",

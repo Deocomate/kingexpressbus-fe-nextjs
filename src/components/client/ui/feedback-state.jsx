@@ -1,3 +1,5 @@
+import { BusArt } from "@/components/client/travel/travel-art";
+
 /** Shared loading / empty / error states for client flows. */
 export function FeedbackLoading({ label }) {
   return (
@@ -6,10 +8,9 @@ export function FeedbackLoading({ label }) {
       aria-live="polite"
       className="flex flex-col items-center justify-center gap-4 px-6 py-12 text-center"
     >
-      <div
-        className="h-10 w-10 animate-spin rounded-full border-4 border-line border-t-brand-700"
-        aria-hidden="true"
-      />
+      <div className="ksb-loading-bus" aria-hidden="true">
+        <BusArt className="w-20" />
+      </div>
       <p className="font-medium text-muted">{label}</p>
     </div>
   );

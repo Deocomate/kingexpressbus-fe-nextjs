@@ -327,12 +327,10 @@
         "faq_3_answer": "Contact the call center 12 hours before departure to be assisted with canceling or changing tickets according to the specific regulations of each route."
       },
       "details_modal": {
-        "title": "Trip Details",
         "close": "Close",
         "overview_title": "Trip overview",
         "gallery_hint": "Click image to preview",
         "bus_info_title": "Bus Information",
-        "bus_image_alt": "Bus image",
         "lightbox_preview_aria": "Image preview",
         "lightbox_close_aria": "Close",
         "lightbox_prev_aria": "Previous image",
@@ -355,7 +353,12 @@
         "no_services": "Amenities not updated.",
         "no_seat_map": "Seat map has not been updated.",
         "seat_map_error": "Could not display seat map.",
-        "deck": "Deck"
+        "deck": "Deck",
+        "open_photos": "See {count} photos and details of {bus}",
+        "photo_position": "Photo {current} of {total}",
+        "expand": "Enlarge photo",
+        "collapse": "Shrink photo",
+        "loading_stops": "Loading stops…"
       },
       "bus_categories": {
         "limousine": "Limousine",
@@ -842,6 +845,33 @@
         "view_all": "All {count} routes",
         "price_from": "from",
         "empty": "No routes yet."
+      },
+      "try_list": {
+        "title": "Try these when you get there",
+        "ha_noi": {
+          "name": "Phin-dripped coffee",
+          "place": "Hanoi"
+        },
+        "sapa": {
+          "name": "Clouds over rice terraces",
+          "place": "Sapa"
+        },
+        "ninh_binh": {
+          "name": "A sampan between the karsts",
+          "place": "Ninh Binh"
+        },
+        "ha_giang": {
+          "name": "The pass road to the flag tower",
+          "place": "Ha Giang"
+        },
+        "hue": {
+          "name": "The Imperial City in lotus season",
+          "place": "Hue"
+        },
+        "hoi_an": {
+          "name": "Lanterns along the river",
+          "place": "Hoi An"
+        }
       },
       "destinations": {
         "title": "Where to?",

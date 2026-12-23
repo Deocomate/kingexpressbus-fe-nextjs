@@ -1,13 +1,14 @@
 "use client";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { ArrowLeftRight, ArrowUpDown, Loader2, Plus, Search, X } from "lucide-react";
+import { ArrowLeftRight, ArrowUpDown, Plus, Search, X } from "lucide-react";
 import { ClientDatePicker } from "@/components/client/forms/date-picker";
 import {
   LocationField,
   normalizeLocationText,
 } from "@/components/client/search/location-field";
+import { BusArt } from "@/components/client/travel/travel-art";
 import { listRoutes } from "@/services/booking-api";
 import { localePath, CLIENT_ROUTES } from "@/services/client-routes";
 import { formatIsoDate, todayIso } from "@/utils/client-format";
@@ -65,7 +66,11 @@ export function SearchBar({
   const [showReturn, setShowReturn] = useState(() => !!initialReturnDate);
   const [activeDropdown, setActiveDropdown] = useState(null);
   const [error, setError] = useState(null);
-  const [loading, setLoading] = useState(false);
+  const [looking, setLooking] = useState(false);
+  // Stays true until the route page is ready, so the button never looks idle.
+  const [opening, startOpening] = useTransition();
+  const loading = looking || opening;
+  const [swaps, setSwaps] = useState(0);
   const [expanded, setExpanded] = useState(!collapsible);
   const rootRef = useRef(null);
 
@@ -121,6 +126,7 @@ export function SearchBar({
   function swapLocations() {
     setOrigin(destination);
     setDestination(origin);
+    setSwaps((n) => n + 1);
     setError(null);
   }
   function removeReturnDate() {
@@ -150,7 +156,7 @@ export function SearchBar({
       setError(t("date_placeholder"));
       return;
     }
-    setLoading(true);
+    setLooking(true);
     try {
       const routes = await listRoutes({
         originProvinceId: origin.id,
@@ -163,13 +169,15 @@ export function SearchBar({
       }
       const query = new URLSearchParams({ date: departureDate });
       if (showReturn && returnDate) query.set("return_date", returnDate);
-      router.push(
-        `${localePath(locale, CLIENT_ROUTES.routesIndex)}/${route.slug}?${query.toString()}`,
-      );
+      startOpening(() => {
+        router.push(
+          `${localePath(locale, CLIENT_ROUTES.routesIndex)}/${route.slug}?${query.toString()}`,
+        );
+      });
     } catch {
       setError(t("no_results"));
     } finally {
-      setLoading(false);
+      setLooking(false);
     }
   }
 
@@ -219,8 +227,13 @@ export function SearchBar({
                 aria-label={t("swap_aria")}
                 className="inline-flex h-full w-full items-center justify-center text-ink transition-colors hover:bg-brand-100"
               >
-                <ArrowUpDown className="h-5 w-5 lg:hidden" aria-hidden="true" />
-                <ArrowLeftRight className="hidden h-5 w-5 lg:block" aria-hidden="true" />
+                <span
+                  className="transition-transform duration-300"
+                  style={{ transform: `rotate(${swaps * 180}deg)` }}
+                >
+                  <ArrowUpDown className="h-5 w-5 lg:hidden" aria-hidden="true" />
+                  <ArrowLeftRight className="hidden h-5 w-5 lg:block" aria-hidden="true" />
+                </span>
               </button>
             </div>
             <LocationField
@@ -283,10 +296,12 @@ export function SearchBar({
           <button
             type="submit"
             disabled={loading}
-            className="ksb-btn-primary h-14 w-full rounded-none px-6 text-lg xl:px-8 lg:h-[4.5rem] lg:w-auto"
+            className="ksb-btn-primary relative h-14 w-full overflow-clip disabled:opacity-100 rounded-none px-6 text-lg xl:px-8 lg:h-[4.5rem] lg:w-auto"
           >
             {loading ? (
-              <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
+              <span className="ksb-button-bus" aria-hidden="true">
+                <BusArt className="w-7" />
+              </span>
             ) : (
               <Search className="h-5 w-5" aria-hidden="true" />
             )}

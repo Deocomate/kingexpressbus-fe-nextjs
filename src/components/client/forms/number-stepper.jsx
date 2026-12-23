@@ -49,7 +49,9 @@ export function NumberStepper({
           <Minus className="size-4" />
         </button>
         <span className="ksb-time min-w-9 text-center text-2xl">
-          {currentVal}
+          <span key={currentVal} className="ksb-pop">
+            {currentVal}
+          </span>
           {unitLabel ? ` ${unitLabel}` : ""}
         </span>
         <button

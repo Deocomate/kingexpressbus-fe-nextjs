@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { KmStone } from "@/components/client/ui/km-stone";
+import { RouteRowLine } from "@/components/client/route/route-row-line";
 import { formatRouteDuration } from "@/lib/seo/route-seo";
 import { formatMoney, routeThumbnail } from "@/utils/client-format";
 import { cn } from "@/utils/cn";
@@ -45,7 +46,7 @@ export function RouteBoard({
               href={`${baseHref}/${route.slug}`}
               onMouseEnter={() => setActiveId(route.id)}
               onFocus={() => setActiveId(route.id)}
-              className="group grid grid-cols-[3.5rem_minmax(0,1fr)_auto] items-center gap-4 border-b border-line py-3 transition-colors hover:bg-brand-50 sm:gap-6 lg:pr-3"
+              className="group relative grid grid-cols-[3.5rem_minmax(0,1fr)_auto] items-center gap-4 border-b border-line py-3 transition-colors hover:bg-brand-50 sm:gap-6 lg:pr-3"
             >
               <KmStone km={route.distance_km} />
               <span className="min-w-0">
@@ -70,6 +71,7 @@ export function RouteBoard({
                   aria-hidden="true"
                 />
               </span>
+              <RouteRowLine />
             </Link>
           </li>
         ))}

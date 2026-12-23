@@ -69,11 +69,13 @@ Không dùng `slate-*`, `amber-*`, `emerald-*`... thô trong client.
 |---|---|
 | `ui/PageHero` | Đầu trang vàng: `title, description, image, breadcrumbs, aside, size`; `children` là thanh tìm chuyến |
 | `ui/KmStone`, `route/RouteBoard` | Cột km và bảng tuyến |
+| `travel/TravelArt` | Cảnh du lịch trong khung cột km, mỗi điểm đến một hình. Chỉ dùng ở "Đến nơi nhớ thử" (trang chủ) và cạnh mã vé khi đặt xong; không đặt lên ảnh, không lặp trong danh sách. Quy tắc vẽ ghi ở đầu tệp |
 | `ui/InfoTip` | `<InfoTip label>chi tiết phụ</InfoTip>` |
 | `ui/FaqList`, `ui/Disclosure` | Hỏi đáp, danh sách mở tại chỗ |
 | `ui/MediaCard`, `ui/Filmstrip` | Hàng khách sạn/tour, dải ảnh |
 | `search/SearchBar` | Tìm chuyến. Nút đổi chiều có ô riêng, không đè lên ô nhập. `collapsible`: trên điện thoại thu thành một dòng |
 | `search/TripBrowser` + `utils/trip-filters.js` | Danh sách chuyến kèm bộ lọc tức thì, lưu trên URL. Máy tính: cột bên trái luôn hiện; điện thoại: thanh dính + bảng trượt lên |
+| `ui/PhotoStack`, `ui/PhotoPile` | Chồng ảnh: thumbnail bấm được và trình xem vuốt từng tấm. Không tự chạy; vuốt, bấm hai bên, nút và phím mũi tên đều dùng được |
 | `booking/StopMap` + `utils/stop-map.js` | Bản đồ theo điểm đón/trả |
 
 ### 2.1. Bản đồ điểm đón/trả
