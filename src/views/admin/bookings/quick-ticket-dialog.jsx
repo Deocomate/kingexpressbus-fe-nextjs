@@ -15,16 +15,10 @@ import { getErrorMessage } from "@/services/admin-api";
 import { ApiError } from "@/services/api-base";
 import { contactErrorFromApi } from "@/components/client/forms/contact-validation";
 import { DatePicker, toApiDate } from "@/components/admin/date-picker";
+import { SearchableSelect } from "@/components/admin/searchable-select";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import {
   Dialog,
   DialogBody,
@@ -49,23 +43,6 @@ function Field({ label, htmlFor, className, children }) {
       <Label htmlFor={htmlFor}>{label}</Label>
       {children}
     </div>
-  );
-}
-
-function Picker({ value, onChange, options, ...props }) {
-  return (
-    <Select value={value} onValueChange={onChange} disabled={!options.length}>
-      <SelectTrigger aria-label={props.label}>
-        <SelectValue placeholder={props.placeholder} />
-      </SelectTrigger>
-      <SelectContent>
-        {options.map((o) => (
-          <SelectItem key={o.value} value={o.value}>
-            {o.label}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
   );
 }
 
@@ -243,7 +220,7 @@ function QuickTicketForm({ onClose, onCreated }) {
 
         <div className="grid gap-3 sm:grid-cols-2">
           <Field label="Tuyến">
-            <Picker
+            <SearchableSelect
               label="Tuyến"
               value={routeId}
               onChange={setRouteId}
@@ -310,7 +287,7 @@ function QuickTicketForm({ onClose, onCreated }) {
         {detail ? (
           <div className="grid gap-3 sm:grid-cols-2">
             <Field label="Điểm đón">
-              <Picker
+              <SearchableSelect
                 label="Điểm đón"
                 value={pickup}
                 onChange={setPickup}
@@ -319,7 +296,7 @@ function QuickTicketForm({ onClose, onCreated }) {
               />
             </Field>
             <Field label="Điểm trả">
-              <Picker
+              <SearchableSelect
                 label="Điểm trả"
                 value={dropoff}
                 onChange={setDropoff}
