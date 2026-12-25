@@ -660,40 +660,47 @@ function customerNoteText(notes) {
     .replace(/^\[CUSTOMER_NOTE\]:\s*/, "");
 }
 
+const WEEKDAYS = ["CN", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
+
 /**
- * Booking as a short message to paste into Zalo / send to the driver:
- * name, phone, route - bus, time - date, pickup/dropoff/customer note.
+ * Booking as a message for the dispatcher / driver (Zalo, WhatsApp): trip,
+ * then customer, then pickup/dropoff, one labelled detail per line.
  */
 export function bookingSummaryText(booking) {
   const route = bookingRouteLabel(booking);
   const routeText = route ? (route.name ?? `${route.from} → ${route.to}`) : "";
-  const bus = busTypeLabel(booking.bus_name, " ");
   const time = booking.trip_start_time
     ? String(booking.trip_start_time).slice(0, 5)
     : "";
   const [y, m, d] = String(booking.booking_date ?? "").split("-");
-  const date = d ? `${d}/${m}/${y}` : "";
+  const date = d
+    ? `${WEEKDAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]}, ${d}/${m}/${y}`
+    : "";
   const { pickup, dropoff } = bookingStops(booking);
-  const note = customerNoteText(booking.notes);
-  const extras = [
-    pickup
-      ? pickup.startsWith("KS: ")
-        ? `Đón tại KS: ${pickup.slice(4)}`
-        : `Đón: ${pickup}`
-      : "",
-    dropoff ? `Trả: ${dropoff}` : "",
-    `${booking.quantity} vé`,
-    note ? `Ghi chú: ${note}` : "",
-  ].filter(Boolean);
-  return [
-    booking.customer_name,
-    booking.customer_phone,
-    [routeText, bus].filter(Boolean).join(" - "),
-    [time, date].filter(Boolean).join(" - "),
-    extras.join(" - "),
-  ]
+  const line = (label, value) => (value ? `${label}: ${value}` : "");
+  const blocks = [
+    [
+      routeText.toLocaleUpperCase("vi"),
+      line("Giờ chạy", [time, date].filter(Boolean).join(" - ")),
+      line("Loại xe", busTypeLabel(booking.bus_name, " ")),
+      line("Số vé", booking.quantity),
+    ],
+    [
+      line("Khách", booking.customer_name),
+      line("SĐT", booking.customer_phone),
+    ],
+    [
+      pickup?.startsWith("KS: ")
+        ? line("Đón tại KS", pickup.slice(4))
+        : line("Đón", pickup),
+      line("Trả", dropoff),
+      line("Ghi chú", customerNoteText(booking.notes)),
+    ],
+  ];
+  return blocks
+    .map((lines) => lines.filter(Boolean).join("\n"))
     .filter(Boolean)
-    .join("\n");
+    .join("\n\n");
 }
 
 /** One click: copy the booking summary text. */

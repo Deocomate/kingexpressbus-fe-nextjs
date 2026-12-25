@@ -20,6 +20,7 @@ import {
   Compass,
   ExternalLink,
   MessageSquareText,
+  MessagesSquare,
 } from "lucide-react";
 import { cn } from "@/utils/cn";
 import { ADMIN_ROUTES } from "@/services/admin-routes";
@@ -42,6 +43,7 @@ const NAV_GROUPS = [
       { label: "Đặt vé", href: ADMIN_ROUTES.bookings, icon: Ticket },
       { label: "Đặt phòng", href: ADMIN_ROUTES.hotelBookings, icon: BedDouble },
       { label: "Đặt tour", href: ADMIN_ROUTES.tourBookings, icon: Compass },
+      { label: "WhatsApp", href: ADMIN_ROUTES.whatsapp, icon: MessagesSquare },
       {
         label: "Mẫu tin nhắn",
         href: ADMIN_ROUTES.messageTemplates,
