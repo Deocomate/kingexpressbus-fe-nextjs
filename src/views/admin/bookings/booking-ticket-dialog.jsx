@@ -9,11 +9,18 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { toPng } from "html-to-image";
-import { ClipboardCopy, Download, MessageSquareText } from "lucide-react";
+import {
+  ClipboardCopy,
+  Download,
+  ExternalLink,
+  MapPin,
+  MessageSquareText,
+} from "lucide-react";
 import { toast } from "sonner";
 import { fetchPaginated } from "@/services/admin-api";
 import { apiFetch } from "@/services/api-base";
 import { phoneDigits } from "@/utils/contact-numbers";
+import { placeUrl, stopPlace } from "@/utils/stop-map";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -94,6 +101,19 @@ function guestsFor(booking) {
   return { guests: String(q), unit: "" };
 }
 
+/**
+ * Google Maps link of the pickup stop. Empty for a hotel pickup, and for a stop
+ * whose pin is only roughly right: a wrong pin makes the customer miss the bus.
+ */
+function pickupMapUrl(booking) {
+  const place = stopPlace({
+    name: booking.pickup_stop_name,
+    map_url: booking.pickup_map_url,
+  });
+  if (!place || (place.approx && !place.url)) return "";
+  return placeUrl(place);
+}
+
 function legFromBooking(booking) {
   const [y, m, d] = String(booking.booking_date ?? "").split("-");
   const { pickup, dropoff } = bookingStops(booking);
@@ -117,6 +137,8 @@ function legFromBooking(booking) {
     guests,
     unit,
     paymentNote: "",
+    mapUrl: pickupMapUrl(booking),
+    hotelPickup: booking.pickup_stop_id == null,
     sortKey: `${booking.booking_date} ${booking.trip_start_time ?? ""}`,
   };
 }
@@ -421,6 +443,54 @@ function LegEditor({ title, leg, onChange }) {
   );
 }
 
+function MapLinkField({ leg, several, onChange, onCopy }) {
+  const id = `map-link-${leg.id}`;
+  const url = leg.mapUrl.trim();
+  const valid = /^https?:\/\/\S+$/.test(url);
+  return (
+    <div className="space-y-1.5">
+      <Label htmlFor={id}>
+        Link Google Maps điểm đón{several ? ` · ${leg.route}` : ""}
+      </Label>
+      <div className="flex flex-wrap gap-2">
+        <Input
+          id={id}
+          type="url"
+          value={leg.mapUrl}
+          onChange={(e) => onChange({ ...leg, mapUrl: e.target.value })}
+          placeholder="Dán link Google Maps"
+          className="min-w-52 flex-1"
+        />
+        <Button
+          type="button"
+          variant="outline"
+          disabled={!valid}
+          onClick={() => window.open(url, "_blank", "noopener")}
+        >
+          <ExternalLink className="size-4" />
+          Mở xem
+        </Button>
+        <Button
+          type="button"
+          variant="outline"
+          disabled={!valid}
+          onClick={() => onCopy(url)}
+        >
+          <MapPin className="size-4" />
+          Copy link
+        </Button>
+      </div>
+      {url ? null : (
+        <p className="text-xs text-admin-warn">
+          {leg.hotelPickup
+            ? "Khách được đón tại khách sạn nên tin nhắn không kèm link bản đồ."
+            : "Điểm đón này chưa có link chính xác nên tin nhắn không kèm bản đồ. Dán link vào đây, hoặc lưu sẵn trong mục Địa điểm."}
+        </p>
+      )}
+    </div>
+  );
+}
+
 export function BookingTicketDialog({ booking, open, onOpenChange }) {
   const ticketRef = useRef(null);
   const [legs, setLegs] = useState([]);
@@ -539,10 +609,10 @@ export function BookingTicketDialog({ booking, open, onOpenChange }) {
     }
   }
 
-  async function copyMessage() {
+  async function copyText(text, done) {
     try {
-      await navigator.clipboard.writeText(message);
-      toast.success("Đã copy tin nhắn — dán vào WhatsApp");
+      await navigator.clipboard.writeText(text);
+      toast.success(done);
     } catch {
       toast.error("Không thể sao chép.");
     }
@@ -591,7 +661,9 @@ export function BookingTicketDialog({ booking, open, onOpenChange }) {
               type="button"
               variant="outline"
               disabled={exportDisabled}
-              onClick={copyMessage}
+              onClick={() =>
+                copyText(message, "Đã copy tin nhắn — dán vào WhatsApp")
+              }
             >
               <MessageSquareText className="size-4" />
               Copy tin nhắn
@@ -645,6 +717,18 @@ export function BookingTicketDialog({ booking, open, onOpenChange }) {
               </div>
             </div>
           </div>
+
+          {legs.map((leg, i) => (
+            <MapLinkField
+              key={leg.id}
+              leg={leg}
+              several={legs.length > 1}
+              onChange={(next) =>
+                setLegs(legs.map((l, j) => (j === i ? next : l)))
+              }
+              onCopy={(url) => copyText(url, "Đã copy link Google Maps")}
+            />
+          ))}
 
           <div className="space-y-1.5">
             <div className="flex items-center justify-between gap-2">

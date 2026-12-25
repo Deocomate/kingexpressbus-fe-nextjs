@@ -22,6 +22,7 @@ function legLines(leg) {
     leg.route && `🚌 Route: ${leg.route}`,
     when && `⏰ Pick-up time: *${when}*`,
     leg.from && leg.from !== "-" && `📍 Pick-up point: *${leg.from}*`,
+    leg.mapUrl?.trim() && `🗺️ Google Maps: ${leg.mapUrl.trim()}`,
   ]
     .filter(Boolean)
     .join("\n");
