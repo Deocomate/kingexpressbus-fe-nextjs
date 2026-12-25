@@ -12,7 +12,7 @@ const KEY = ["admin-web-profiles"];
 
 const NUMBERS = [
   { field: "whatsapp", label: "WhatsApp 1" },
-  { field: "whatsapp_2", label: "WhatsApp 2 (when busy)" },
+  { field: "whatsapp_2", label: "WhatsApp 2" },
 ];
 
 const STATUSES = [

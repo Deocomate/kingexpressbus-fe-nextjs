@@ -63,7 +63,7 @@ export function getWhatsappNumbers(profile) {
     contacts.push(
       whatsappContact(
         "whatsapp2",
-        "WhatsApp 2 (when busy)",
+        "WhatsApp 2",
         second,
         profile.whatsapp_2_status,
       ),
