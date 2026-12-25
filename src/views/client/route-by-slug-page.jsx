@@ -16,7 +16,10 @@ import { MobileStickyBookingBar } from "@/components/client/layout/mobile-sticky
 import { DateStrip } from "@/components/client/search/date-strip";
 import { KmStone } from "@/components/client/ui/km-stone";
 import { PageHero } from "@/components/client/ui/page-hero";
+import { SectionHeader } from "@/components/client/ui/section-header";
+import { PhotoRow } from "@/components/client/photos/photo-row";
 import { FeedbackEmpty } from "@/components/client/ui/feedback-state";
+import { PLACE_PHOTOS, routeDestination } from "@/utils/place-covers";
 import { filtersFromParams } from "@/utils/trip-filters";
 import {
   formatIsoDate,
@@ -149,7 +152,9 @@ export default async function RouteShowPage({ params, searchParams }) {
     : 0;
   const showHref = `${localePath(locale, CLIENT_ROUTES.routesIndex)}/${slug}`;
   const dateLabel = formatIsoDate(date);
-  const [tNav, tRoutes, tCommon] = await Promise.all([
+  const placePhotos = PLACE_PHOTOS[routeDestination(route.slug)];
+  const [tPhotos, tNav, tRoutes, tCommon] = await Promise.all([
+    getTranslations("client.photos"),
     getTranslations("client.nav"),
     getTranslations("client.home_page"),
     getTranslations("client.common"),
@@ -295,6 +300,14 @@ export default async function RouteShowPage({ params, searchParams }) {
           )}
         </div>
       </section>
+      {placePhotos ? (
+        <section className="ksb-section border-t border-line">
+          <div className="ksb-container">
+            <SectionHeader title={tPhotos("place_title", { place: destination })} />
+            <PhotoRow photos={placePhotos} />
+          </div>
+        </section>
+      ) : null}
       <RouteOverviewSection
         t={tSeo}
         routeName={route.name}

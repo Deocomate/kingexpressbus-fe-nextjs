@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Photo } from "@/components/client/photos/photo";
 import { cn } from "@/utils/cn";
 import { Breadcrumbs } from "@/components/client/ui/breadcrumbs";
 
@@ -28,10 +28,9 @@ export function PageHero({
               size === "lg" && !children ? "h-52 sm:h-72" : "hidden lg:block",
             )}
           >
-            <Image
+            <Photo
               src={image}
               alt={imageAlt}
-              fill
               priority
               sizes={size === "lg" && !children ? "(min-width: 1024px) 44vw, 100vw" : "(min-width: 1024px) 44vw, 1px"}
               className="object-cover"

@@ -41,6 +41,7 @@ export async function Footer({ locale, webProfile, routes = [], officeMapUrl }) 
     { label: t("links.intro"), href: aboutHref },
     { label: t("links.contact"), href: contactHref },
     { label: t("support_links.cancellation"), href: `${contactHref}#faq` },
+    { label: t("links.photo_credits"), href: localePath(locale, CLIENT_ROUTES.photoCredits) },
     webProfile.facebook_url && {
       label: "Facebook",
       href: webProfile.facebook_url,

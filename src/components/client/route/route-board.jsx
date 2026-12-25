@@ -1,8 +1,8 @@
 "use client";
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { Photo } from "@/components/client/photos/photo";
 import { KmStone } from "@/components/client/ui/km-stone";
 import { RouteRowLine } from "@/components/client/route/route-row-line";
 import { formatRouteDuration } from "@/lib/seo/route-seo";
@@ -88,11 +88,10 @@ export function RouteBoard({
       </div>
       <div className="relative hidden lg:block">
         <div className="sticky top-16 h-[min(100%,calc(100vh-6rem))]">
-          <Image
+          <Photo
             key={active.id}
             src={routeThumbnail(active)}
             alt=""
-            fill
             sizes="(min-width: 1024px) 38vw, 1px"
             className="object-cover"
           />

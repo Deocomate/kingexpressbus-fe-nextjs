@@ -73,7 +73,8 @@
         "news": "News",
         "routes": "Routes",
         "companies": "Operators",
-        "contact": "Contact"
+        "contact": "Contact",
+        "photo_credits": "Photo credits"
       },
       "support_links": {
         "cancellation": "Ticket cancellation policy"
@@ -883,7 +884,11 @@
           "hue": "Hue",
           "cat_ba": "Cat Ba",
           "phong_nha": "Phong Nha",
-          "ha_giang": "Ha Giang"
+          "ha_giang": "Ha Giang",
+          "ha_long": "Ha Long",
+          "mai_chau": "Mai Chau",
+          "pu_luong": "Pu Luong",
+          "tuan_chau": "Tuan Chau"
         },
         "tags": {
           "sapa": "Rice terraces, Fansipan",
@@ -893,7 +898,11 @@
           "hue": "Imperial City",
           "cat_ba": "Lan Ha Bay",
           "phong_nha": "Caves",
-          "ha_giang": "Ma Pi Leng pass"
+          "ha_giang": "Ma Pi Leng pass",
+          "ha_long": "Ha Long Bay, Bai Chay",
+          "mai_chau": "Lac village, rice fields",
+          "pu_luong": "Rice terraces, bamboo rafts",
+          "tuan_chau": "Harbour, Tuan Chau Island"
         }
       },
       "fleet": {
@@ -1073,6 +1082,133 @@
       "hint_online": "The QR code goes to this email.",
       "optional": "(optional)",
       "whatsapp_label": "Phone / WhatsApp"
+    },
+    "photos": {
+      "by": "Photo: {author}",
+      "place_title": "What {place} looks like",
+      "around_sapa": "Around Sapa",
+      "on_the_way": "Places our buses reach",
+      "by_destination": "Choose by destination",
+      "credits": {
+        "title": "Photo credits",
+        "description": "Authors and licences of the scenery photos on this website. Photos were resized and compressed.",
+        "meta_description": "Authors, licences and original links of the scenery photos on the King Express Bus website.",
+        "source": "Original"
+      },
+      "items": {
+        "sapa-muong-hoa": {
+          "caption": "Muong Hoa Valley, Sapa",
+          "alt": "A paraglider over green rice terraces"
+        },
+        "sapa-lao-chai": {
+          "caption": "Lao Chai, Sapa",
+          "alt": "A stream through the valley under low cloud"
+        },
+        "sapa-ta-van": {
+          "caption": "Ta Van, Sapa",
+          "alt": "Rice terraces on a misty hillside"
+        },
+        "sapa-cat-cat": {
+          "caption": "Cat Cat village, Sapa",
+          "alt": "A tall water wheel beside a stream and fields"
+        },
+        "ha-long-ti-top": {
+          "caption": "Ha Long Bay from Ti Top Island",
+          "alt": "Cruise boats among limestone islands"
+        },
+        "ha-long-bai-chay": {
+          "caption": "Bai Chay, Ha Long",
+          "alt": "Palm trees on a sandy beach"
+        },
+        "tuan-chau-ben-tau": {
+          "caption": "The harbour on Tuan Chau Island",
+          "alt": "Wooden boats moored along the quay"
+        },
+        "tuan-chau-hang-dua": {
+          "caption": "Tuan Chau Island",
+          "alt": "Palm trees reflected in still water"
+        },
+        "cat-ba-lang-chai": {
+          "caption": "Floating homes off Cat Ba Island",
+          "alt": "Colourful floating houses on green water below a cliff"
+        },
+        "cat-ba-lan-ha": {
+          "caption": "Lan Ha Bay, Cat Ba",
+          "alt": "A wooden boat on the bay among limestone hills"
+        },
+        "mai-chau-ban-lac": {
+          "caption": "Lac village, Mai Chau",
+          "alt": "Thatched huts in fields below the hills"
+        },
+        "mai-chau-thung-lung": {
+          "caption": "Rice fields in Mai Chau",
+          "alt": "A dirt road through rice fields with green hills behind"
+        },
+        "pu-luong-be-tre": {
+          "caption": "A lake near Pu Luong",
+          "alt": "A man in a conical hat poling a bamboo raft"
+        },
+        "pu-luong-ban-lang": {
+          "caption": "A village near Pu Luong",
+          "alt": "Red and thatched roofs among rice terraces"
+        },
+        "ninh-binh-trang-an": {
+          "caption": "Trang An, Ninh Binh",
+          "alt": "A small boat on the river below karst peaks"
+        },
+        "ninh-binh-tam-coc": {
+          "caption": "The boat landing at Tam Coc, Ninh Binh",
+          "alt": "Rows of green sampans at the landing"
+        },
+        "ha-giang-ma-pi-leng": {
+          "caption": "Ma Pi Leng, Ha Giang",
+          "alt": "The sun behind a peak above a deep river gorge"
+        },
+        "ha-giang-ruong-bac-thang": {
+          "caption": "Rice terraces near Tha village, Ha Giang",
+          "alt": "Green stepped rice fields with distant mountains"
+        },
+        "phong-nha-hang-dong": {
+          "caption": "A cave in Phong Nha - Ke Bang",
+          "alt": "A vast cave with coloured rock walls"
+        },
+        "phong-nha-thuyen": {
+          "caption": "A boat on the river at Phong Nha",
+          "alt": "A small boat on a green river below misty hills"
+        },
+        "hue-dai-noi": {
+          "caption": "The Imperial Palace, Hue",
+          "alt": "A cyclist passing an archway beside carved wooden doors"
+        },
+        "hue-lang-khai-dinh": {
+          "caption": "The tomb of Khai Dinh, Hue",
+          "alt": "Stone stairs leading up to the tomb gate"
+        },
+        "da-nang-hai-van": {
+          "caption": "Lang Co seen from the Hai Van Pass",
+          "alt": "Green slopes with a beach and bay in the distance"
+        },
+        "da-nang-my-khe": {
+          "caption": "My Khe Beach, Da Nang",
+          "alt": "A fishing boat on the grass under palm trees"
+        },
+        "hoi-an-song-hoai": {
+          "caption": "The riverside in Hoi An",
+          "alt": "Blue boats on the river with old houses on both banks"
+        },
+        "hoi-an-den-long": {
+          "caption": "Hoi An lanterns",
+          "alt": "Colourful lanterns glowing at night"
+        },
+        "ha-noi-van-mieu": {
+          "caption": "The Temple of Literature, Hanoi",
+          "alt": "A brick path under trees leading to the main gate"
+        },
+        "ha-noi-lang-huong": {
+          "caption": "Drying incense outside Hanoi",
+          "alt": "A person in a conical hat among bundles of red incense"
+        }
+      }
     }
   }
 }

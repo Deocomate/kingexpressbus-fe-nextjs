@@ -7,6 +7,7 @@ import { DestinationStrip } from "@/components/client/home/destination-strip";
 import { FleetPair } from "@/components/client/home/fleet-pair";
 import { VietnamMap } from "@/components/client/home/vietnam-map";
 import { TryList } from "@/components/client/home/try-list";
+import { PhotoMosaic } from "@/components/client/photos/photo-mosaic";
 import { RouteBoard } from "@/components/client/route/route-board";
 import { PageHero } from "@/components/client/ui/page-hero";
 import { SectionHeader } from "@/components/client/ui/section-header";
@@ -86,8 +87,26 @@ export default async function ClientHomePage({ params }) {
 
       <section className="ksb-section pt-0 md:pt-0">
         <div className="ksb-container">
+          <SectionHeader title={t("home_page.destinations.title")} />
+          <DestinationStrip
+            routes={routes}
+            provinces={provinces}
+            baseHref={routesIndexHref}
+          />
+        </div>
+      </section>
+
+      <section className="ksb-section pt-0 md:pt-0">
+        <div className="ksb-container">
           <SectionHeader title={t("home_page.fleet.title")} />
           <FleetPair />
+        </div>
+      </section>
+
+      <section className="ksb-section pt-0 md:pt-0">
+        <div className="ksb-container">
+          <SectionHeader title={t("photos.on_the_way")} />
+          <PhotoMosaic routes={routes} provinces={provinces} baseHref={routesIndexHref} />
         </div>
       </section>
 
@@ -106,17 +125,6 @@ export default async function ClientHomePage({ params }) {
           </div>
         </section>
       ) : null}
-
-      <section className="ksb-section pt-0 md:pt-0">
-        <div className="ksb-container">
-          <SectionHeader title={t("home_page.destinations.title")} />
-          <DestinationStrip
-            routes={routes}
-            provinces={provinces}
-            baseHref={routesIndexHref}
-          />
-        </div>
-      </section>
 
       <section className="ksb-section pt-0 md:pt-0">
         <div className="ksb-container">

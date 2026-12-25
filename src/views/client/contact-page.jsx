@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { OfficeFinder } from "@/components/client/contact/office-finder";
+import { PhotoRow } from "@/components/client/photos/photo-row";
 import { Breadcrumbs } from "@/components/client/ui/breadcrumbs";
 import { ContactNumberIcon, contactLinkProps } from "@/components/client/ui/contact-number";
 import { buildPageMetadata } from "@/lib/seo";
@@ -8,6 +9,8 @@ import { getWebProfile } from "@/services/client-api";
 import { CLIENT_ROUTES, localePath } from "@/services/client-routes";
 import { getContactNumbers, isSamePhone, readablePhone, telHref } from "@/utils/contact-numbers";
 import { stopKey, stopPlace } from "@/utils/stop-map";
+
+const PHOTOS = ["ha-noi-van-mieu", "sapa-ta-van", "ninh-binh-trang-an"];
 
 function safeExternalUrl(url) {
   if (!url) return null;
@@ -158,6 +161,12 @@ export default async function ContactPage({ params }) {
           </div>
         </section>
       ) : null}
+
+      <section className="pb-12 md:pb-16">
+        <div className="ksb-container">
+          <PhotoRow photos={PHOTOS} />
+        </div>
+      </section>
 
       <section id="faq" className="ksb-section scroll-mt-28 border-t border-line">
         <div className="ksb-container">

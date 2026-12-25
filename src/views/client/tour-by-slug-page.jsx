@@ -2,11 +2,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Filmstrip } from "@/components/client/ui/filmstrip";
+import { PhotoRow } from "@/components/client/photos/photo-row";
 import { PageHero } from "@/components/client/ui/page-hero";
 import { ApiError } from "@/services/api-base";
 import { getTourBySlug } from "@/services/tour-api";
 import { CLIENT_ROUTES, localePath } from "@/services/client-routes";
 import { formatMoney, normalizeImageList } from "@/utils/client-format";
+import { tourPhotos } from "@/utils/place-covers";
 import {
   JsonLd,
   buildBreadcrumbJsonLd,
@@ -108,7 +110,13 @@ export default async function TourDetailPage({ params }) {
         </div>
       </div>
 
-      <Filmstrip images={gallery.slice(0, 8)} />
+      {gallery.length > 1 ? (
+        <Filmstrip images={gallery.slice(0, 8)} />
+      ) : (
+        <div className="ksb-container pt-8 md:pt-12">
+          <PhotoRow photos={tourPhotos(tour.slug).slice(1)} />
+        </div>
+      )}
 
       <section className="ksb-container ksb-section grid gap-12 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-20">
         <div className="min-w-0 space-y-10">

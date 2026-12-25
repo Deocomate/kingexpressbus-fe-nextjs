@@ -2,12 +2,13 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { listTours } from "@/services/tour-api";
 import { CLIENT_ROUTES, localePath } from "@/services/client-routes";
 import { formatMoney } from "@/utils/client-format";
+import { photoSrc } from "@/utils/place-covers";
 import { buildPageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/client/ui/page-hero";
 import { MediaCard } from "@/components/client/ui/media-card";
 import { FeedbackEmpty } from "@/components/client/ui/feedback-state";
 
-const HERO_IMAGE = "/assets/client/images/city_imgs/sapa.jpg";
+const HERO_IMAGE = photoSrc("sapa-muong-hoa");
 
 export async function generateMetadata({ params }) {
   const { locale } = await params;

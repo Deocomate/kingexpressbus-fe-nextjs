@@ -3,15 +3,18 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { listProvinces, listRoutes } from "@/services/booking-api";
 import { SearchBar } from "@/components/client/search/search-bar";
 import { CLIENT_ROUTES, localePath } from "@/services/client-routes";
+import { DestinationGrid } from "@/components/client/photos/destination-grid";
 import { RouteBoard } from "@/components/client/route/route-board";
 import { PageHero } from "@/components/client/ui/page-hero";
 import { FeedbackEmpty } from "@/components/client/ui/feedback-state";
 import { SectionHeader } from "@/components/client/ui/section-header";
 import { cn } from "@/utils/cn";
+import { photoSrc } from "@/utils/place-covers";
 import { buildPageMetadata, groupRoutesByOrigin } from "@/lib/seo";
 
 const META_EXAMPLE_ROUTES = 4;
 const BOARD_ROUTES = 12;
+const HERO_IMAGE = photoSrc("ha-long-ti-top");
 
 export async function generateMetadata({ params }) {
   const { locale } = await params;
@@ -67,7 +70,7 @@ export default async function RoutesIndexPage({ params, searchParams }) {
 
   return (
     <main>
-      <PageHero title={t("routes.index.hero_title")}>
+      <PageHero title={t("routes.index.hero_title")} image={HERO_IMAGE}>
         <SearchBar locale={locale} provinces={provinces} />
       </PageHero>
 
@@ -108,6 +111,13 @@ export default async function RoutesIndexPage({ params, searchParams }) {
           ) : (
             <FeedbackEmpty title={t("routes.index.empty")} />
           )}
+        </div>
+      </section>
+
+      <section className="ksb-section pt-0 md:pt-0">
+        <div className="ksb-container">
+          <SectionHeader title={t("photos.by_destination")} />
+          <DestinationGrid routes={routes} provinces={provinces} baseHref={routesIndexHref} />
         </div>
       </section>
 

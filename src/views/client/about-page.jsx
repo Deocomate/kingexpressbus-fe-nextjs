@@ -5,6 +5,7 @@ import { listOffices, listProvinces, listRoutes } from "@/services/booking-api";
 import { getWebProfile } from "@/services/client-api";
 import { RoadFromHanoi } from "@/components/client/about/road-from-hanoi";
 import { FleetPair } from "@/components/client/home/fleet-pair";
+import { PhotoRow } from "@/components/client/photos/photo-row";
 import { ContactNumberLink } from "@/components/client/ui/contact-number";
 import { InfoTip } from "@/components/client/ui/info-tip";
 import { SectionHeader } from "@/components/client/ui/section-header";
@@ -14,6 +15,7 @@ import { getContactNumbers } from "@/utils/contact-numbers";
 import { mainOfficeUrl, mapEmbedUrl, mapsSearchUrl } from "@/utils/stop-map";
 
 const FOUNDING_YEAR = 2017;
+const PHOTOS = ["ha-giang-ma-pi-leng", "ninh-binh-tam-coc", "hue-dai-noi"];
 
 export async function generateMetadata({ params }) {
   const { locale } = await params;
@@ -122,6 +124,12 @@ export default async function AboutPage({ params }) {
               </dd>
             </div>
           </dl>
+        </div>
+      </section>
+
+      <section className="ksb-section pt-0 md:pt-0">
+        <div className="ksb-container">
+          <PhotoRow photos={PHOTOS} />
         </div>
       </section>
 

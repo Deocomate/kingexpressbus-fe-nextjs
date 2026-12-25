@@ -2,8 +2,11 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { listHotels } from "@/services/hotel-api";
 import { CLIENT_ROUTES, localePath } from "@/services/client-routes";
 import { normalizeImageList } from "@/utils/client-format";
+import { PLACE_PHOTOS } from "@/utils/place-covers";
 import { buildPageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/client/ui/page-hero";
+import { PhotoRow } from "@/components/client/photos/photo-row";
+import { SectionHeader } from "@/components/client/ui/section-header";
 import { MediaCard } from "@/components/client/ui/media-card";
 import { FeedbackEmpty } from "@/components/client/ui/feedback-state";
 
@@ -26,7 +29,10 @@ export default async function HotelsIndexPage({ params }) {
   const t = await getTranslations("client.hotels");
   const hotels = await listHotels().catch(() => []);
 
-  const tNav = await getTranslations("client.nav");
+  const [tNav, tPhotos] = await Promise.all([
+    getTranslations("client.nav"),
+    getTranslations("client.photos"),
+  ]);
   return (
     <main>
       <PageHero
@@ -57,6 +63,12 @@ export default async function HotelsIndexPage({ params }) {
             ))}
           </div>
         )}
+      </section>
+      <section className="ksb-section border-t border-line">
+        <div className="ksb-container">
+          <SectionHeader title={tPhotos("around_sapa")} />
+          <PhotoRow photos={PLACE_PHOTOS.sapa} />
+        </div>
       </section>
     </main>
   );

@@ -73,7 +73,8 @@
         "news": "Tin tức",
         "routes": "Tuyến đường",
         "companies": "Nhà xe",
-        "contact": "Liên hệ"
+        "contact": "Liên hệ",
+        "photo_credits": "Nguồn ảnh"
       },
       "support_links": {
         "cancellation": "Chính sách hủy vé"
@@ -883,7 +884,11 @@
           "hue": "Huế",
           "cat_ba": "Cát Bà",
           "phong_nha": "Phong Nha",
-          "ha_giang": "Hà Giang"
+          "ha_giang": "Hà Giang",
+          "ha_long": "Hạ Long",
+          "mai_chau": "Mai Châu",
+          "pu_luong": "Pù Luông",
+          "tuan_chau": "Tuần Châu"
         },
         "tags": {
           "sapa": "Ruộng bậc thang, Fansipan",
@@ -893,7 +898,11 @@
           "hue": "Đại Nội, bún bò",
           "cat_ba": "Vịnh Lan Hạ",
           "phong_nha": "Hang động",
-          "ha_giang": "Đèo Mã Pí Lèng"
+          "ha_giang": "Đèo Mã Pí Lèng",
+          "ha_long": "Vịnh Hạ Long, Bãi Cháy",
+          "mai_chau": "Bản Lác, đồng lúa",
+          "pu_luong": "Ruộng bậc thang, bè tre",
+          "tuan_chau": "Bến tàu, đảo Tuần Châu"
         }
       },
       "fleet": {
@@ -1073,6 +1082,133 @@
       "hint_online": "Mã QR gửi vào email này.",
       "optional": "(không bắt buộc)",
       "whatsapp_label": "Điện thoại / WhatsApp"
+    },
+    "photos": {
+      "by": "Ảnh: {author}",
+      "place_title": "{place} có gì đẹp",
+      "around_sapa": "Quanh Sa Pa",
+      "on_the_way": "Những nơi xe đưa bạn tới",
+      "by_destination": "Chọn theo nơi đến",
+      "credits": {
+        "title": "Nguồn ảnh",
+        "description": "Tác giả và giấy phép của ảnh phong cảnh trên website. Ảnh đã được thu nhỏ và nén.",
+        "meta_description": "Tác giả, giấy phép và liên kết gốc của ảnh phong cảnh trên website King Express Bus.",
+        "source": "Ảnh gốc"
+      },
+      "items": {
+        "sapa-muong-hoa": {
+          "caption": "Thung lũng Mường Hoa, Sa Pa",
+          "alt": "Dù lượn bay trên ruộng bậc thang xanh"
+        },
+        "sapa-lao-chai": {
+          "caption": "Lao Chải, Sa Pa",
+          "alt": "Suối chảy giữa thung lũng, mây phủ trên núi"
+        },
+        "sapa-ta-van": {
+          "caption": "Tả Van, Sa Pa",
+          "alt": "Ruộng bậc thang trên sườn núi có mây"
+        },
+        "sapa-cat-cat": {
+          "caption": "Bản Cát Cát, Sa Pa",
+          "alt": "Cọn nước lớn bên suối và ruộng"
+        },
+        "ha-long-ti-top": {
+          "caption": "Vịnh Hạ Long từ đảo Ti Tốp",
+          "alt": "Tàu du lịch giữa các đảo đá trên vịnh"
+        },
+        "ha-long-bai-chay": {
+          "caption": "Bãi Cháy, Hạ Long",
+          "alt": "Hàng dừa trên bãi cát sát biển"
+        },
+        "tuan-chau-ben-tau": {
+          "caption": "Bến tàu trên đảo Tuần Châu",
+          "alt": "Tàu gỗ đậu sát nhau bên bờ kè"
+        },
+        "tuan-chau-hang-dua": {
+          "caption": "Đảo Tuần Châu",
+          "alt": "Hàng dừa soi bóng xuống mặt nước"
+        },
+        "cat-ba-lang-chai": {
+          "caption": "Nhà bè ven đảo Cát Bà",
+          "alt": "Nhà bè nhiều màu trên mặt nước xanh dưới vách đá"
+        },
+        "cat-ba-lan-ha": {
+          "caption": "Vịnh Lan Hạ, Cát Bà",
+          "alt": "Thuyền gỗ trên vịnh giữa núi đá"
+        },
+        "mai-chau-ban-lac": {
+          "caption": "Bản Lác, Mai Châu",
+          "alt": "Chòi tranh giữa cánh đồng dưới chân núi"
+        },
+        "mai-chau-thung-lung": {
+          "caption": "Đồng lúa ở Mai Châu",
+          "alt": "Đường đất qua đồng lúa, núi xanh phía sau"
+        },
+        "pu-luong-be-tre": {
+          "caption": "Hồ gần Pù Luông",
+          "alt": "Người đội nón chèo bè tre trên hồ"
+        },
+        "pu-luong-ban-lang": {
+          "caption": "Bản làng gần Pù Luông",
+          "alt": "Nhà mái đỏ và mái lá giữa ruộng bậc thang"
+        },
+        "ninh-binh-trang-an": {
+          "caption": "Tràng An, Ninh Bình",
+          "alt": "Thuyền nhỏ trên sông dưới chân núi đá"
+        },
+        "ninh-binh-tam-coc": {
+          "caption": "Bến thuyền Tam Cốc, Ninh Bình",
+          "alt": "Nhiều thuyền nan xanh đậu kín bến"
+        },
+        "ha-giang-ma-pi-leng": {
+          "caption": "Mã Pí Lèng, Hà Giang",
+          "alt": "Mặt trời sau đỉnh núi, sông sâu dưới vực"
+        },
+        "ha-giang-ruong-bac-thang": {
+          "caption": "Ruộng bậc thang gần thôn Tha, Hà Giang",
+          "alt": "Ruộng lúa xanh nhiều bậc, núi ở xa"
+        },
+        "phong-nha-hang-dong": {
+          "caption": "Hang động ở Phong Nha - Kẻ Bàng",
+          "alt": "Vòm hang lớn với vách đá nhiều màu"
+        },
+        "phong-nha-thuyen": {
+          "caption": "Thuyền trên sông ở Phong Nha",
+          "alt": "Thuyền nhỏ trên sông xanh dưới núi mờ sương"
+        },
+        "hue-dai-noi": {
+          "caption": "Hoàng cung Huế",
+          "alt": "Người đi xe đạp qua vòm cổng, bên những cánh cửa gỗ"
+        },
+        "hue-lang-khai-dinh": {
+          "caption": "Lăng Khải Định, Huế",
+          "alt": "Bậc thang đá dẫn lên cổng lăng"
+        },
+        "da-nang-hai-van": {
+          "caption": "Lăng Cô nhìn từ đèo Hải Vân",
+          "alt": "Sườn đèo xanh, bãi biển và vịnh ở phía xa"
+        },
+        "da-nang-my-khe": {
+          "caption": "Biển Mỹ Khê, Đà Nẵng",
+          "alt": "Thuyền đánh cá trên cỏ, dưới hàng dừa"
+        },
+        "hoi-an-song-hoai": {
+          "caption": "Bến sông Hội An",
+          "alt": "Thuyền xanh trên sông, nhà cổ hai bên bờ"
+        },
+        "hoi-an-den-long": {
+          "caption": "Đèn lồng Hội An",
+          "alt": "Đèn lồng nhiều màu sáng trong đêm"
+        },
+        "ha-noi-van-mieu": {
+          "caption": "Văn Miếu, Hà Nội",
+          "alt": "Lối gạch dưới hàng cây dẫn tới cổng Văn Miếu"
+        },
+        "ha-noi-lang-huong": {
+          "caption": "Phơi hương ở ngoại thành Hà Nội",
+          "alt": "Người đội nón giữa những bó tăm hương đỏ"
+        }
+      }
     }
   }
 }

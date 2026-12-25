@@ -17,6 +17,7 @@ export const CLIENT_ROUTES = {
   resetPassword: "/dat-lai-mat-khau",
   contact: "/lien-he",
   about: "/gioi-thieu",
+  photoCredits: "/nguon-anh",
   page: "/trang",
   login: "/dang-nhap",
   register: "/dang-ky",

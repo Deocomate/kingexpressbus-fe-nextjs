@@ -70,6 +70,7 @@ Không dùng `slate-*`, `amber-*`, `emerald-*`... thô trong client.
 | `ui/PageHero` | Đầu trang vàng: `title, description, image, breadcrumbs, aside, size`; `children` là thanh tìm chuyến |
 | `ui/KmStone`, `route/RouteBoard` | Cột km và bảng tuyến |
 | `travel/TravelArt` | Cảnh du lịch trong khung cột km, mỗi điểm đến một hình. Chỉ dùng ở "Đến nơi nhớ thử" (trang chủ) và cạnh mã vé khi đặt xong; không đặt lên ảnh, không lặp trong danh sách. Quy tắc vẽ ghi ở đầu tệp |
+| `photos/PhotoRow`, `PhotoMosaic`, `DestinationGrid` | Ảnh phong cảnh. Khóa ảnh và ảnh bìa khai báo ở `utils/place-covers.js`, tác giả và giấy phép ở `data/place-photos.json` (hiện ở `/nguon-anh`), chú thích ở `client.photos.items`. Ảnh được phục vụ bằng các cỡ WebP tạo sẵn qua `photos/Photo`, không qua bộ thu nhỏ của Next.js. Thêm ảnh thì đặt tệp JPG, chạy `node scripts/photos/make-sizes.mjs` và điền đủ các nơi trên; chỉ ghi tên địa điểm khi trang gốc xác nhận. Ảnh quản trị viên tự đặt luôn được giữ |
 | `ui/InfoTip` | `<InfoTip label>chi tiết phụ</InfoTip>` |
 | `ui/FaqList`, `ui/Disclosure` | Hỏi đáp, danh sách mở tại chỗ |
 | `ui/MediaCard`, `ui/Filmstrip` | Hàng khách sạn/tour, dải ảnh |

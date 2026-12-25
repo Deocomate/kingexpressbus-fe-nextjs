@@ -1,11 +1,15 @@
 import { apiFetch } from "@/services/api-base";
+import { withTourCover } from "@/utils/place-covers";
 
-export function listTours() {
-  return apiFetch("/tours", { revalidate: 60 });
+export async function listTours() {
+  const tours = await apiFetch("/tours", { revalidate: 60 });
+  return tours.map(withTourCover);
 }
 
-export function getTourBySlug(slug) {
-  return apiFetch(`/tours/${encodeURIComponent(slug)}`, { revalidate: 30 });
+export async function getTourBySlug(slug) {
+  return withTourCover(
+    await apiFetch(`/tours/${encodeURIComponent(slug)}`, { revalidate: 30 }),
+  );
 }
 
 export function createTourBooking(payload) {

@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { Photo } from "@/components/client/photos/photo";
 
 const FALLBACK_IMAGE = "/assets/client/images/city_imgs/sapa.jpg";
 
@@ -24,10 +24,9 @@ export function MediaCard({
       className="group grid gap-5 border-b border-line py-8 first:pt-0 last:border-0 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:gap-10"
     >
       <div className="relative aspect-[3/2] w-full overflow-hidden bg-panel">
-        <Image
+        <Photo
           src={image || FALLBACK_IMAGE}
           alt={title}
-          fill
           priority={priority}
           sizes="(min-width: 768px) 55vw, 100vw"
           className="object-cover"

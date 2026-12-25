@@ -87,6 +87,11 @@ export default async function ClientLocaleLayout({ children, params }) {
     listRoutes().catch(() => []),
     listOffices().catch(() => []),
   ]);
+  // Photo captions are rendered on the server only; keep them out of every page.
+  const clientMessages = {
+    ...messages,
+    client: { ...messages.client, photos: undefined },
+  };
   const officeMapUrl = mainOfficeUrl(offices, webProfile.address);
   const mainMenu = buildMainMenu(menus, tMenu, routes);
   const brandTitle = webProfile.title || "King Express Bus";
@@ -95,7 +100,7 @@ export default async function ClientLocaleLayout({ children, params }) {
   const orgJsonLd = buildOrganizationWebsiteJsonLd(webProfile, locale, officeMapUrl);
   return (
     <RootDocument lang={locale} client>
-    <NextIntlClientProvider messages={messages}>
+    <NextIntlClientProvider messages={clientMessages}>
       <JsonLd data={orgJsonLd} />
       <div className="flex min-h-screen flex-col bg-page text-ink">
         <NavBar

@@ -1,3 +1,4 @@
+import { withRouteCover } from "@/utils/place-covers";
 import { apiFetch } from "@/services/api-base";
 
 /**
@@ -99,19 +100,21 @@ export function listOffices() {
     revalidate: 300
   });
 }
-export function listRoutes(params) {
+export async function listRoutes(params) {
   const qs = new URLSearchParams();
   if (params?.originProvinceId) qs.set("origin_province_id", String(params.originProvinceId));
   if (params?.destinationProvinceId) qs.set("destination_province_id", String(params.destinationProvinceId));
   const suffix = qs.toString() ? `?${qs.toString()}` : "";
-  return apiFetch(`/public/routes${suffix}`, {
+  const routes = await apiFetch(`/public/routes${suffix}`, {
     revalidate: 60
   });
+  return routes.map(withRouteCover);
 }
-export function getRouteBySlug(slug) {
-  return apiFetch(`/public/routes/${encodeURIComponent(slug)}`, {
+export async function getRouteBySlug(slug) {
+  const route = await apiFetch(`/public/routes/${encodeURIComponent(slug)}`, {
     revalidate: 60
   });
+  return withRouteCover(route);
 }
 export function searchTrips(params) {
   const qs = new URLSearchParams({

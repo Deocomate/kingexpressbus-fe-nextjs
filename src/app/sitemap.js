@@ -9,6 +9,7 @@ import { CMS_PAGE_SLUGS } from "@/services/client-api";
 const STATIC_PATHS = [
   { path: CLIENT_ROUTES.home, changeFrequency: "daily", priority: 1 },
   { path: CLIENT_ROUTES.about, changeFrequency: "monthly", priority: 0.8 },
+  { path: CLIENT_ROUTES.photoCredits, changeFrequency: "yearly", priority: 0.2 },
   { path: CLIENT_ROUTES.contact, changeFrequency: "monthly", priority: 0.7 },
   { path: CLIENT_ROUTES.routesIndex, changeFrequency: "daily", priority: 0.9 },
   { path: CLIENT_ROUTES.hotels, changeFrequency: "weekly", priority: 0.85 },
