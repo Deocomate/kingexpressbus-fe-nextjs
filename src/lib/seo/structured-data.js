@@ -7,8 +7,9 @@ import { googleMapsSearchUrl } from "@/lib/seo/route-seo";
  * Organization + WebSite graph from public web profile.
  * @param {object} webProfile
  * @param {string} locale
+ * @param {string|null} [officeMapUrl] exact map link of the main office
  */
-export function buildOrganizationWebsiteJsonLd(webProfile, locale) {
+export function buildOrganizationWebsiteJsonLd(webProfile, locale, officeMapUrl) {
   const siteUrl = getSiteUrl();
   const name = webProfile?.title || SITE_NAME;
   const logo = toAbsoluteUrl(
@@ -17,7 +18,7 @@ export function buildOrganizationWebsiteJsonLd(webProfile, locale) {
   const sameAs = [webProfile?.facebook_url, webProfile?.zalo_url].filter(Boolean);
 
   const telephone = webProfile?.hotline || webProfile?.phone || undefined;
-  const mapUrl = googleMapsSearchUrl(name, webProfile?.address);
+  const mapUrl = officeMapUrl ?? googleMapsSearchUrl(name, webProfile?.address);
 
   // LocalBusiness is an Organization that also has a physical office, which
   // lets search engines attach the address, phone and map to the brand.

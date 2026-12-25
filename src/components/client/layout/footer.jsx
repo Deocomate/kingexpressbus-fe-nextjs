@@ -14,7 +14,7 @@ import {
 const FOOTER_POPULAR_ROUTES = 8;
 
 /** Site footer: yellow booking band, contact details, route links. */
-export async function Footer({ locale, webProfile, routes = [] }) {
+export async function Footer({ locale, webProfile, routes = [], officeMapUrl }) {
   const [t, tCta, tRoute] = await Promise.all([
     getTranslations({ locale, namespace: "client.footer" }),
     getTranslations({ locale, namespace: "client.home_page.cta" }),
@@ -35,7 +35,7 @@ export async function Footer({ locale, webProfile, routes = [] }) {
     .filter((route) => route.slug)
     .sort((a, b) => b.priority - a.priority)
     .slice(0, FOOTER_POPULAR_ROUTES);
-  const addressMapUrl = googleMapsSearchUrl(brandTitle, webProfile.address);
+  const addressMapUrl = officeMapUrl ?? googleMapsSearchUrl(brandTitle, webProfile.address);
 
   const links = [
     { label: t("links.intro"), href: aboutHref },

@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { ExternalLink } from "lucide-react";
-import { mapEmbedUrl, mapsSearchUrl } from "@/utils/stop-map";
+import { mapEmbedUrl, placeUrl } from "@/utils/stop-map";
 import { cn } from "@/utils/cn";
 
 /**
@@ -10,7 +10,7 @@ import { cn } from "@/utils/cn";
  * there. Wide screens get every province in one scrolling list; phones get tabs
  * per province, with the map staying in view while the list scrolls under it.
  *
- * provinces: [{ id, name, points: [{ id, name, address, query, approx, isMain }] }]
+ * provinces: [{ id, name, points: [{ id, name, address, query, url, approx, isMain }] }]
  * `mainMapSrc`: the embed set in admin for the main office, when there is one.
  */
 export function OfficeFinder({ provinces, mainMapSrc, locale }) {
@@ -100,7 +100,7 @@ export function OfficeFinder({ provinces, mainMapSrc, locale }) {
                     </button>
                     {selected ? (
                       <a
-                        href={mapsSearchUrl(item.query)}
+                        href={placeUrl(item)}
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${t("directions")}: ${item.name}`}

@@ -908,6 +908,20 @@
           "detail": "Điều hoà, chăn gối và nước uống."
         }
       },
+      "network": {
+        "title": "Điểm đón trả từ Bắc vào Nam",
+        "view_all": "Tất cả điểm đón trả",
+        "map_label": "Bản đồ Việt Nam với các điểm đón trả của King Express Bus, gồm quần đảo Hoàng Sa và quần đảo Trường Sa",
+        "main_office": "Văn phòng chính",
+        "office": "Văn phòng",
+        "stop": "Điểm đón, trả khách",
+        "open_map": "Mở Google Maps",
+        "previous": "Điểm trước",
+        "next": "Điểm tiếp theo",
+        "sea": "Biển Đông",
+        "hoang_sa": "Quần đảo Hoàng Sa",
+        "truong_sa": "Quần đảo Trường Sa"
+      },
       "cta": {
         "title": "Đi chuyến nào tiếp?",
         "primary_button": "Xem tuyến xe"

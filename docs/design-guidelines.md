@@ -76,11 +76,13 @@ Không dùng `slate-*`, `amber-*`, `emerald-*`... thô trong client.
 | `search/SearchBar` | Tìm chuyến. Nút đổi chiều có ô riêng, không đè lên ô nhập. `collapsible`: trên điện thoại thu thành một dòng |
 | `search/TripBrowser` + `utils/trip-filters.js` | Danh sách chuyến kèm bộ lọc tức thì, lưu trên URL. Máy tính: cột bên trái luôn hiện; điện thoại: thanh dính + bảng trượt lên |
 | `ui/PhotoStack`, `ui/PhotoPile` | Chồng ảnh: thumbnail bấm được và trình xem vuốt từng tấm. Không tự chạy; vuốt, bấm hai bên, nút và phím mũi tên đều dùng được |
+| `home/VietnamMap` + `utils/vietnam-map.js` | Bản đồ Việt Nam ở trang chủ. Tự lấy các điểm có link và tọa độ. Nền xám nhạt, Việt Nam chia theo 34 tỉnh thành, tỉnh có điểm của nhà xe tô đậm hơn; nhãn thẳng một cột, thành phố mới cần thêm độ cao trong `CITIES`; chỉ gọi là văn phòng khi có trong `OFFICES`. Luôn giữ Hoàng Sa, Trường Sa |
 | `booking/StopMap` + `utils/stop-map.js` | Bản đồ theo điểm đón/trả |
 
 ### 2.1. Bản đồ điểm đón/trả
 
-Điểm dừng chưa có tọa độ trong dữ liệu, nên bản đồ tra theo chữ. `VERIFIED` trong
+Điểm có link Google Maps và tọa độ (ba ô trong admin, mục Điểm đón/trả) thì ghim đúng
+tọa độ và mở đúng link đó. Điểm chưa có thì bản đồ tra theo chữ: `VERIFIED` trong
 `utils/stop-map.js` giữ câu tra đã xem bằng mắt cho từng tên điểm. Thêm hoặc đổi tên
 điểm trong admin thì mở trang đặt vé xem ghim; nếu lệch, thêm một dòng vào bảng đó.
 Điểm chưa có trong bảng được ghi "Vị trí gần đúng".

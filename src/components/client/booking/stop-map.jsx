@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ExternalLink, Loader2 } from "lucide-react";
-import { mapEmbedRouteUrl, mapEmbedUrl, mapsSearchUrl } from "@/utils/stop-map";
+import { mapEmbedRouteUrl, mapEmbedUrl, placeUrl } from "@/utils/stop-map";
 import { cn } from "@/utils/cn";
 
 const TYPING_PAUSE_MS = 700;
@@ -114,7 +114,7 @@ export function StopMap({
         </p>
         {place && !isRoute ? (
           <a
-            href={mapsSearchUrl(place.query)}
+            href={placeUrl(place)}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex min-h-[32px] shrink-0 items-center gap-1.5 font-semibold underline-offset-4 hover:underline"

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { listProvinces, listRoutes } from "@/services/booking-api";
+import { listOffices, listProvinces, listRoutes } from "@/services/booking-api";
 import { getWebProfile } from "@/services/client-api";
 import { RoadFromHanoi } from "@/components/client/about/road-from-hanoi";
 import { FleetPair } from "@/components/client/home/fleet-pair";
@@ -11,7 +11,7 @@ import { SectionHeader } from "@/components/client/ui/section-header";
 import { buildPageMetadata } from "@/lib/seo";
 import { CLIENT_ROUTES, localePath } from "@/services/client-routes";
 import { getContactNumbers } from "@/utils/contact-numbers";
-import { mapEmbedUrl, mapsSearchUrl } from "@/utils/stop-map";
+import { mainOfficeUrl, mapEmbedUrl, mapsSearchUrl } from "@/utils/stop-map";
 
 const FOUNDING_YEAR = 2017;
 
@@ -30,12 +30,13 @@ export async function generateMetadata({ params }) {
 export default async function AboutPage({ params }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, tCommon, provinces, routes, webProfile] = await Promise.all([
+  const [t, tCommon, provinces, routes, webProfile, offices] = await Promise.all([
     getTranslations("client.about"),
     getTranslations("client.common"),
     listProvinces(),
     listRoutes(),
     getWebProfile().catch(() => ({})),
+    listOffices().catch(() => []),
   ]);
   const routesIndexHref = localePath(locale, CLIENT_ROUTES.routesIndex);
   const hanoi = provinces.find((p) => p.slug === "ha-noi");
@@ -145,7 +146,7 @@ export default async function AboutPage({ params }) {
                 />
               ))}
               <a
-                href={mapsSearchUrl(address)}
+                href={mainOfficeUrl(offices, webProfile.address) ?? mapsSearchUrl(address)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="ksb-link"

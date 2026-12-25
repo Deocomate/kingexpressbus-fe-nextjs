@@ -15,11 +15,28 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 
+/** Optional decimal degrees, kept as text in the form. */
+const coordinate = (limit) =>
+  z
+    .string()
+    .trim()
+    .refine(
+      (text) => !text || (/^-?\d+(\.\d+)?$/.test(text) && Math.abs(Number(text)) <= limit),
+      "Tọa độ không hợp lệ",
+    );
+
 const schema = z.object({
   province_id: z.number().nullable().optional(),
   district_id: z.number({ error: "Bắt buộc" }).nullable(),
   name: z.string().min(1, "Bắt buộc").max(1000),
   address: z.string().min(1, "Bắt buộc").max(1000),
+  map_url: z
+    .string()
+    .trim()
+    .max(1000)
+    .regex(/^(https:\/\/\S+)?$/, "Link phải bắt đầu bằng https://"),
+  latitude: coordinate(90),
+  longitude: coordinate(180),
 });
 
 const columns = [
@@ -79,6 +96,9 @@ export function StopsSection() {
         district_id: null,
         name: "",
         address: "",
+        map_url: "",
+        latitude: "",
+        longitude: "",
       }}
       reorderable
       reorderLabel={(item) => item.name}
@@ -87,11 +107,17 @@ export function StopsSection() {
         district_id: item.district_id,
         name: item.name,
         address: item.address,
+        map_url: item.map_url ?? "",
+        latitude: String(item.latitude ?? ""),
+        longitude: String(item.longitude ?? ""),
       })}
       transformSubmit={(values) => ({
         district_id: values.district_id,
         name: values.name,
         address: values.address,
+        map_url: values.map_url.trim() || null,
+        latitude: values.latitude.trim() ? Number(values.latitude) : null,
+        longitude: values.longitude.trim() ? Number(values.longitude) : null,
       })}
       renderFields={(form) => (
         <>
@@ -165,6 +191,50 @@ export function StopsSection() {
               </FormItem>
             )}
           />
+          <FormField
+            control={form.control}
+            name="map_url"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Link Google Maps</FormLabel>
+                <FormControl>
+                  <Input {...field} placeholder="https://maps.app.goo.gl/..." />
+                </FormControl>
+                <p className="text-sm text-muted-foreground">
+                  Đổi link thì đổi luôn tọa độ. Đủ cả ba ô thì điểm hiện trên bản đồ ở trang chủ.
+                </p>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <div className="grid gap-4 sm:grid-cols-2">
+            <FormField
+              control={form.control}
+              name="latitude"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Vĩ độ</FormLabel>
+                  <FormControl>
+                    <Input {...field} placeholder="21.0335" />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="longitude"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Kinh độ</FormLabel>
+                  <FormControl>
+                    <Input {...field} placeholder="105.8478" />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </div>
         </>
       )}
     />

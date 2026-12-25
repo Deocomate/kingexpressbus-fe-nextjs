@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import "react-day-picker/style.css";
 import { routing } from "@/i18n/routing";
 import { getMenus, getWebProfile } from "@/services/client-api";
-import { listRoutes } from "@/services/booking-api";
+import { listOffices, listRoutes } from "@/services/booking-api";
+import { mainOfficeUrl } from "@/utils/stop-map";
 import { NavBar } from "@/components/client/layout/nav-bar";
 import { Footer } from "@/components/client/layout/footer";
 import { FloatingContact } from "@/components/client/layout/floating-contact";
@@ -77,19 +78,21 @@ export default async function ClientLocaleLayout({ children, params }) {
     notFound();
   }
   setRequestLocale(locale);
-  const [messages, webProfile, menus, tMenu, routes] = await Promise.all([
+  const [messages, webProfile, menus, tMenu, routes, offices] = await Promise.all([
     getMessages(),
     // Chrome data must never take the whole site down when the API blips.
     getWebProfile().catch(() => ({})),
     getMenus().catch(() => []),
     getTranslations({ locale, namespace: "client.menu" }),
     listRoutes().catch(() => []),
+    listOffices().catch(() => []),
   ]);
+  const officeMapUrl = mainOfficeUrl(offices, webProfile.address);
   const mainMenu = buildMainMenu(menus, tMenu, routes);
   const brandTitle = webProfile.title || "King Express Bus";
   const brandLogo =
     webProfile.logo_url || "/assets/client/images/web-information/logo.jpg";
-  const orgJsonLd = buildOrganizationWebsiteJsonLd(webProfile, locale);
+  const orgJsonLd = buildOrganizationWebsiteJsonLd(webProfile, locale, officeMapUrl);
   return (
     <RootDocument lang={locale} client>
     <NextIntlClientProvider messages={messages}>
@@ -104,7 +107,7 @@ export default async function ClientLocaleLayout({ children, params }) {
           mainMenu={mainMenu}
         />
         <div className="flex-1">{children}</div>
-        <Footer locale={locale} webProfile={webProfile} routes={routes} />
+        <Footer locale={locale} webProfile={webProfile} routes={routes} officeMapUrl={officeMapUrl} />
         <FloatingContact locale={locale} webProfile={webProfile} />
       </div>
     </NextIntlClientProvider>

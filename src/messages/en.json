@@ -908,6 +908,20 @@
           "detail": "Air conditioning, blanket, pillow and water."
         }
       },
+      "network": {
+        "title": "Pickup and drop-off points, north to south",
+        "view_all": "All pickup points",
+        "map_label": "Map of Vietnam with King Express Bus pickup and drop-off points, including the Hoang Sa and Truong Sa islands",
+        "main_office": "Main office",
+        "office": "Office",
+        "stop": "Pickup and drop-off point",
+        "open_map": "Open Google Maps",
+        "previous": "Previous point",
+        "next": "Next point",
+        "sea": "East Sea",
+        "hoang_sa": "Hoang Sa Islands",
+        "truong_sa": "Truong Sa Islands"
+      },
       "cta": {
         "title": "Where to next?",
         "primary_button": "See routes"

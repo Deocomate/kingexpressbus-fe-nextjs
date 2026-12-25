@@ -17,7 +17,7 @@ import { formatMoney } from "@/utils/client-format";
 import { getContactNumbers } from "@/utils/contact-numbers";
 import { cn } from "@/utils/cn";
 import { escapeHtml } from "@/utils/escape-html";
-import { hotelPlace, mapsSearchUrl, stopPlace } from "@/utils/stop-map";
+import { hotelPlace, placeUrl, stopPlace } from "@/utils/stop-map";
 
 function formatDate(iso) {
   const [y, m, d] = iso.split("-");
@@ -290,7 +290,7 @@ function StopRow({ label, name, address, place, mapLabel, dropoff = false }) {
       </div>
       {place ? (
         <a
-          href={mapsSearchUrl(place.query)}
+          href={placeUrl(place)}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`${mapLabel}: ${name}`}

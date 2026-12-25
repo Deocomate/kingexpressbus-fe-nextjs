@@ -33,10 +33,10 @@ function groupPoints(groups, mainAddress) {
       for (const office of group.offices ?? []) {
         const place = stopPlace(office, group.province_name);
         if (!place) continue;
-        const key = stopKey(place.query);
+        const key = place.url ?? stopKey(place.query);
         const name = place.label.replace(/\s+/g, " ");
         if (byQuery.has(key)) continue;
-        const address = (place.approx ? office.address?.trim() : place.query) || name;
+        const address = (place.approx ? office.address?.trim() : place.text) || name;
         // One line is enough when the address already says the name.
         const repeats = stopKey(address).includes(stopKey(name));
         byQuery.set(key, {
@@ -44,8 +44,9 @@ function groupPoints(groups, mainAddress) {
           name: repeats ? address : name,
           address: repeats ? null : address,
           query: place.query,
+          url: place.url,
           approx: place.approx,
-          isMain: Boolean(main) && key === stopKey(main.query),
+          isMain: Boolean(main) && stopKey(place.text) === stopKey(main.text),
         });
       }
       const points = [...byQuery.values()].sort((a, b) => b.isMain - a.isMain);
@@ -54,7 +55,7 @@ function groupPoints(groups, mainAddress) {
     .filter((group) => group.points.length > 0);
 
   if (main && !provinces.some((group) => group.points.some((point) => point.isMain))) {
-    const point = { id: "main", name: mainAddress, address: null, query: main.query, approx: false, isMain: true };
+    const point = { id: "main", name: mainAddress, address: null, query: main.query, url: null, approx: false, isMain: true };
     if (provinces.length > 0) provinces[0].points.unshift(point);
     else provinces.push({ id: "main", name: mainAddress, points: [point] });
   }

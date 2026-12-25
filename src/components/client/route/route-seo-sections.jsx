@@ -1,7 +1,7 @@
 import { RouteBoard } from "@/components/client/route/route-board";
 import { FaqList } from "@/components/client/ui/faq-list";
 import { cn } from "@/utils/cn";
-import { mapsSearchUrl, stopPlace } from "@/utils/stop-map";
+import { placeUrl, stopPlace } from "@/utils/stop-map";
 import { isHanoi } from "@/utils/hanoi";
 
 /**
@@ -137,7 +137,7 @@ function StopList({ title, stops, mapLabel, note, dropoff = false }) {
               </div>
               {place ? (
                 <a
-                  href={mapsSearchUrl(place.query)}
+                  href={placeUrl(place)}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${mapLabel}: ${stop.name}`}

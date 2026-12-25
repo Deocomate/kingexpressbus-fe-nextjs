@@ -1,16 +1,18 @@
 import Link from "next/link";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { listProvinces, listRoutes } from "@/services/booking-api";
+import { listOffices, listProvinces, listRoutes } from "@/services/booking-api";
 import { getWebProfile } from "@/services/client-api";
 import { SearchBar } from "@/components/client/search/search-bar";
 import { DestinationStrip } from "@/components/client/home/destination-strip";
 import { FleetPair } from "@/components/client/home/fleet-pair";
+import { VietnamMap } from "@/components/client/home/vietnam-map";
 import { TryList } from "@/components/client/home/try-list";
 import { RouteBoard } from "@/components/client/route/route-board";
 import { PageHero } from "@/components/client/ui/page-hero";
 import { SectionHeader } from "@/components/client/ui/section-header";
 import { CLIENT_ROUTES, localePath } from "@/services/client-routes";
 import { buildPageMetadata } from "@/lib/seo";
+import { buildMapCities } from "@/utils/vietnam-map";
 
 const POPULAR_ROUTES_LIMIT = 8;
 const HERO_IMAGE = "/assets/client/images/kingexpressbus/cabin/3.jpg";
@@ -33,11 +35,14 @@ export async function generateMetadata({ params }) {
 export default async function ClientHomePage({ params }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, provinces, routes] = await Promise.all([
+  const [t, provinces, routes, offices, webProfile] = await Promise.all([
     getTranslations("client"),
     listProvinces(),
     listRoutes(),
+    listOffices().catch(() => []),
+    getWebProfile().catch(() => ({})),
   ]);
+  const mapCities = buildMapCities(offices, webProfile.address);
   const popularRoutes = routes.slice(0, POPULAR_ROUTES_LIMIT);
   const routesIndexHref = localePath(locale, CLIENT_ROUTES.routesIndex);
 
@@ -85,6 +90,22 @@ export default async function ClientHomePage({ params }) {
           <FleetPair />
         </div>
       </section>
+
+      {mapCities.length > 0 ? (
+        <section className="ksb-section pt-0 md:pt-0">
+          <div className="ksb-container">
+            <SectionHeader
+              title={t("home_page.network.title")}
+              action={
+                <Link href={localePath(locale, CLIENT_ROUTES.contact)} className="ksb-link">
+                  {t("home_page.network.view_all")}
+                </Link>
+              }
+            />
+            <VietnamMap cities={mapCities} />
+          </div>
+        </section>
+      ) : null}
 
       <section className="ksb-section pt-0 md:pt-0">
         <div className="ksb-container">

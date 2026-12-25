@@ -1,9 +1,9 @@
 /**
  * Turns a pickup / drop-off point into something Google Maps can find.
  *
- * Stops have no coordinates in the database, only a name and usually the same
- * text again as address, so the keyless Google Maps embed looks them up by
- * text. Raw names fail for about a third of them (the district is stored as
+ * A stop with `map_url` and coordinates (set in admin) uses exactly those. The
+ * others only have a name and usually the same text again as address, so the
+ * keyless Google Maps embed looks them up by text. Raw names fail for about a third of them (the district is stored as
  * "Thành Phố Sapa", names hold bus-bay notes...), so each known stop has a
  * query checked by eye on 2026-12-23. Small wording changes move the pin by
  * kilometres, so look at the map again after editing one. The table is keyed
@@ -57,9 +57,12 @@ export function stopKey(name) {
 }
 
 /**
- * @param {{name?: string|null, address?: string|null}|null|undefined} stop
+ * @param {{name?: string|null, address?: string|null, map_url?: string|null,
+ *   latitude?: number|null, longitude?: number|null}|null|undefined} stop
  * @param {string|null|undefined} provinceName fallback area for unknown stops
- * @returns {{label: string, query: string, approx: boolean}|null}
+ * @returns {{label: string, query: string, text: string, url: string|null, approx: boolean}|null}
+ *   query: what the map looks up; text: the readable address;
+ *   url: the company's own Google Maps link
  *   null when there is no text to look up
  */
 export function stopPlace(stop, provinceName) {
@@ -67,16 +70,36 @@ export function stopPlace(stop, provinceName) {
   const address = stop?.address?.trim() ?? "";
   if (!name && !address) return null;
   const known = VERIFIED[stopKey(name)];
+  const url = /^https:\/\//.test(stop.map_url ?? "") ? stop.map_url : null;
+  if (stop.latitude != null && stop.longitude != null) {
+    return {
+      label: name || address,
+      query: `${stop.latitude},${stop.longitude}`,
+      text: known?.query ?? (address || name),
+      url,
+      approx: false,
+    };
+  }
   if (known) {
-    return { label: name, query: known.query, approx: Boolean(known.approx) };
+    return { label: name, query: known.query, text: known.query, url, approx: Boolean(known.approx) };
   }
   // Unknown stop: best text we have, and never claim the pin is exact.
   const text = (address || name).replace(/\s*\([^)]*\)/g, "").replace(/\s+[-–]\s+/g, ", ");
-  return {
-    label: name || address,
-    query: [text, provinceName?.trim()].filter(Boolean).join(", "),
-    approx: true,
-  };
+  const query = [text, provinceName?.trim()].filter(Boolean).join(", ");
+  return { label: name || address, query, text: query, url, approx: true };
+}
+
+/**
+ * Google Maps link of the main office: the stop whose name is the first part of
+ * the address in the web profile. Null when no stop with a link matches.
+ */
+export function mainOfficeUrl(groups, mainAddress) {
+  const key = stopKey(mainAddress?.split(/\s+-\s+/)[0]);
+  if (!key || !Array.isArray(groups)) return null;
+  const office = groups
+    .flatMap((group) => group.offices ?? [])
+    .find((stop) => stop.map_url && stopKey(stop.name) === key);
+  return office ? stopPlace(office).url : null;
 }
 
 const HOTEL_AREA = "Hoàn Kiếm, Hà Nội";
@@ -120,4 +143,9 @@ export function mapEmbedRouteUrl({ from, to, locale = "vi" }) {
 /** Link that opens the place in Google Maps (app or site). */
 export function mapsSearchUrl(query) {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+}
+
+/** Link for a place from stopPlace: the company's own link when there is one. */
+export function placeUrl(place) {
+  return place.url ?? mapsSearchUrl(place.query);
 }
