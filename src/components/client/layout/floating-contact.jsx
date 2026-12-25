@@ -1,7 +1,7 @@
 import { Phone } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import { WhatsApp2Icon, WhatsAppIcon } from "@/components/client/ui/contact-number";
-import { secondWhatsapp, telHref, whatsappHref } from "@/utils/contact-numbers";
+import { ContactIconWithStatus, contactLinkProps } from "@/components/client/ui/contact-number";
+import { contactTitle, getWhatsappNumbers, telHref } from "@/utils/contact-numbers";
 
 /**
  * Contact rail in the right margin, only where that margin is wide enough. On
@@ -12,33 +12,19 @@ export async function FloatingContact({ locale, webProfile }) {
     locale,
     namespace: "client.nav",
   });
-  const second = secondWhatsapp(webProfile);
   return (
     <div className="ksb-floating-contact fixed bottom-6 right-0 hidden flex-col divide-y divide-white/20 min-[1420px]:flex">
-      {webProfile.whatsapp && (
+      {getWhatsappNumbers(webProfile).map((contact) => (
         <a
-          href={whatsappHref(webProfile.whatsapp)}
-          target="_blank"
-          rel="noopener noreferrer"
+          key={contact.key}
+          {...contactLinkProps(contact)}
           className="ksb-floating-btn"
-          aria-label={`WhatsApp: ${webProfile.whatsapp}`}
-          title={`WhatsApp: ${webProfile.whatsapp}`}
+          aria-label={contactTitle(contact)}
+          title={contactTitle(contact)}
         >
-          <WhatsAppIcon className="h-5 w-5" />
+          <ContactIconWithStatus contact={contact} className="h-5 w-5" />
         </a>
-      )}
-      {second && (
-        <a
-          href={second.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="ksb-floating-btn"
-          aria-label={`${second.label}: ${second.number}`}
-          title={`${second.label}: ${second.number}`}
-        >
-          <WhatsApp2Icon className="h-5 w-5" />
-        </a>
-      )}
+      ))}
       {webProfile.zalo_url && (
         <a
           href={webProfile.zalo_url}

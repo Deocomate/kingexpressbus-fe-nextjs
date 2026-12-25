@@ -2,7 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { OfficeFinder } from "@/components/client/contact/office-finder";
 import { PhotoRow } from "@/components/client/photos/photo-row";
 import { Breadcrumbs } from "@/components/client/ui/breadcrumbs";
-import { ContactNumberIcon, contactLinkProps } from "@/components/client/ui/contact-number";
+import { ContactNumberIcon, ContactStatus, contactLinkProps } from "@/components/client/ui/contact-number";
 import { buildPageMetadata } from "@/lib/seo";
 import { listOffices } from "@/services/booking-api";
 import { getWebProfile } from "@/services/client-api";
@@ -123,7 +123,10 @@ export default async function ContactPage({ params }) {
                 >
                   <ContactNumberIcon contact={contact} className="h-8 w-8 shrink-0" />
                   <span>
-                    <span className="block leading-tight">{contact.label}</span>
+                    <span className="flex flex-wrap items-center gap-x-3 leading-tight">
+                      {contact.label}
+                      <ContactStatus contact={contact} className="font-semibold" />
+                    </span>
                     <span className="ksb-time block whitespace-nowrap text-4xl leading-none md:text-5xl">
                       {readablePhone(contact.number, locale)}
                     </span>

@@ -245,7 +245,7 @@ export function WebProfileSection() {
                 ["phone", "Điện thoại"],
                 ["hotline", "Hotline"],
                 ["whatsapp", "WhatsApp 1"],
-                ["whatsapp_2", "WhatsApp 2 (bật/tắt ở mục WhatsApp)"],
+                ["whatsapp_2", "WhatsApp 2"],
               ].map(([name, label]) => (
                 <FormField
                   key={name}

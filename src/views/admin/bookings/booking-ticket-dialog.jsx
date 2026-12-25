@@ -53,7 +53,7 @@ function contactLinesFrom(profile) {
   for (const [label, number] of [
     ["Hotline", profile?.hotline],
     ["Zalo", zalo],
-    ["WhatsApp", profile?.whatsapp],
+    ["WhatsApp", profile?.whatsapp ?? profile?.whatsapp_2],
   ]) {
     const key = phoneDigits(number);
     if (!key) continue;

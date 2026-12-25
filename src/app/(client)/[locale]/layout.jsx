@@ -6,6 +6,7 @@ import { routing } from "@/i18n/routing";
 import { getMenus, getWebProfile } from "@/services/client-api";
 import { listOffices, listRoutes } from "@/services/booking-api";
 import { mainOfficeUrl } from "@/utils/stop-map";
+import { pickContactFields } from "@/utils/contact-numbers";
 import { NavBar } from "@/components/client/layout/nav-bar";
 import { Footer } from "@/components/client/layout/footer";
 import { FloatingContact } from "@/components/client/layout/floating-contact";
@@ -107,9 +108,7 @@ export default async function ClientLocaleLayout({ children, params }) {
           locale={locale}
           brandTitle={brandTitle}
           brandLogo={brandLogo}
-          hotline={webProfile.hotline}
-          whatsapp={webProfile.whatsapp}
-          whatsapp2={webProfile.whatsapp_2}
+          contactProfile={pickContactFields(webProfile)}
           mainMenu={mainMenu}
         />
         <div className="flex-1">{children}</div>

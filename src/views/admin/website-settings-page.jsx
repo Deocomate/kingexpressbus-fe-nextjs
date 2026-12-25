@@ -3,6 +3,7 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { PageHeader } from "@/components/admin/page-header";
 import { WebProfileSection } from "@/views/admin/website/web-profile-section";
+import { WebNumbersCard } from "@/views/admin/whatsapp/web-numbers-card";
 import { MenuTreeEditor } from "@/views/admin/editors/menu-tree-editor";
 
 export default function AdminWebsitePage() {
@@ -17,7 +18,8 @@ export default function AdminWebsitePage() {
           <TabsTrigger value="profile">Hồ sơ website</TabsTrigger>
           <TabsTrigger value="menu">Menu</TabsTrigger>
         </TabsList>
-        <TabsContent value="profile">
+        <TabsContent value="profile" className="space-y-4">
+          <WebNumbersCard showEditLink={false} />
           <WebProfileSection />
         </TabsContent>
         <TabsContent value="menu">

@@ -30,6 +30,51 @@ export function WhatsApp2Icon({ className }) {
   );
 }
 
+/** Green = online, hollow grey = offline. Decorative: always pair it with text or a title. */
+export function ContactStatusDot({ status, className }) {
+  if (!status) return null;
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "inline-block h-3 w-3 shrink-0 rounded-full border-2",
+        status === "online"
+          ? "border-white bg-green-600"
+          : "border-gray-500 bg-white",
+        className,
+      )}
+    />
+  );
+}
+
+/** Dot and word: "● Online". Nothing for the hotline, which has no status. */
+export function ContactStatus({ contact, className }) {
+  if (!contact.status) return null;
+  return (
+    <span className={cn("inline-flex items-center gap-1 whitespace-nowrap", className)}>
+      <ContactStatusDot status={contact.status} />
+      {contact.statusLabel}
+    </span>
+  );
+}
+
+/** Icon with the status dot on its corner, for links without visible text. */
+export function ContactIconWithStatus({ contact, className }) {
+  return (
+    <span className="relative inline-flex">
+      {contact.key === "whatsapp2" ? (
+        <WhatsApp2Icon className={className} />
+      ) : (
+        <ContactNumberIcon contact={contact} className={className} />
+      )}
+      <ContactStatusDot
+        status={contact.status}
+        className="absolute -bottom-1 -right-1.5"
+      />
+    </span>
+  );
+}
+
 /** Phone or WhatsApp glyph for an entry of `getContactNumbers`. */
 export function ContactNumberIcon({ contact, className }) {
   return contact.key.startsWith("whatsapp") ? (
@@ -68,6 +113,7 @@ export function ContactNumberLink({
         <span className={cn("whitespace-nowrap font-bold", numberClassName)}>
           {contact.number}
         </span>
+        <ContactStatus contact={contact} className="ml-2 text-sm" />
       </span>
     </a>
   );

@@ -1,7 +1,6 @@
 /**
  * Hotline and WhatsApp can be two different numbers. Every place that shows
- * them goes through here so each number always carries its own label, and the
- * two are merged into one entry only when they really are the same number.
+ * them goes through here so each number always carries its own label.
  */
 
 /** Digits in international form: "0924 300 366" and "+84 924300366" → "84924300366". */
@@ -26,63 +25,79 @@ export function isSamePhone(a, b) {
   return digits !== "" && digits === phoneDigits(b);
 }
 
-const WHATSAPP_2_LABEL = "WhatsApp 2 (when busy)";
+/** Profile fields the functions below read, to pass to client components. */
+export function pickContactFields(profile) {
+  const { hotline, whatsapp, whatsapp_status, whatsapp_2, whatsapp_2_status } = profile;
+  return { hotline, whatsapp, whatsapp_status, whatsapp_2, whatsapp_2_status };
+}
 
-/**
- * Second WhatsApp number, sent by the API only while staff have it switched on.
- * Often the hotline number too: it still gets its own entry, because that one
- * calls and this one opens a chat.
- */
-export function secondWhatsapp(profile) {
-  const number = profile?.whatsapp_2;
-  if (!phoneDigits(number) || isSamePhone(number, profile.whatsapp)) return null;
+const STATUS_LABELS = { online: "Online", offline: "Offline" };
+
+function whatsappContact(key, label, number, status) {
   return {
-    key: "whatsapp2",
-    label: WHATSAPP_2_LABEL,
+    key,
+    label,
     number,
     href: whatsappHref(number),
     external: true,
+    status: STATUS_LABELS[status] ? status : null,
+    statusLabel: STATUS_LABELS[status] ?? null,
   };
 }
 
 /**
- * @param {{hotline?: string|null, whatsapp?: string|null, whatsapp_2?: string|null}|null|undefined} profile
- * @returns {{key: "hotline"|"whatsapp"|"both"|"whatsapp2", label: string, number: string,
- *   href: string, external: boolean}[]}
+ * WhatsApp numbers shown to customers, with the status staff set in the admin.
+ * The API sends null for a hidden number; an offline one is still listed so
+ * customers who already chat with it find it.
+ */
+export function getWhatsappNumbers(profile) {
+  const first = phoneDigits(profile?.whatsapp) ? profile.whatsapp : null;
+  const second = phoneDigits(profile?.whatsapp_2) ? profile.whatsapp_2 : null;
+  if (!first) {
+    return second
+      ? [whatsappContact("whatsapp", "WhatsApp", second, profile.whatsapp_2_status)]
+      : [];
+  }
+  const contacts = [whatsappContact("whatsapp", "WhatsApp", first, profile.whatsapp_status)];
+  if (second && !isSamePhone(first, second)) {
+    contacts.push(
+      whatsappContact(
+        "whatsapp2",
+        "WhatsApp 2 (when busy)",
+        second,
+        profile.whatsapp_2_status,
+      ),
+    );
+  }
+  return contacts;
+}
+
+/**
+ * Hotline, then the WhatsApp numbers. A number used for both gets two entries:
+ * one calls, the other opens a chat and carries the online/offline status.
+ *
+ * @returns {{key: "hotline"|"whatsapp"|"whatsapp2", label: string, number: string,
+ *   href: string, external: boolean, status?: "online"|"offline"|null,
+ *   statusLabel?: string|null}[]}
  */
 export function getContactNumbers(profile) {
-  const hotline = phoneDigits(profile?.hotline) ? profile.hotline : null;
-  const whatsapp = phoneDigits(profile?.whatsapp) ? profile.whatsapp : null;
-  const second = secondWhatsapp(profile);
-  if (hotline && isSamePhone(hotline, whatsapp)) {
-    return [
-      {
-        key: "both",
-        label: "Hotline / WhatsApp",
-        number: hotline,
-        href: telHref(hotline),
-        external: false,
-      },
-      second,
-    ].filter(Boolean);
-  }
-  return [
-    hotline && {
+  const contacts = getWhatsappNumbers(profile);
+  if (phoneDigits(profile?.hotline)) {
+    contacts.unshift({
       key: "hotline",
       label: "Hotline",
-      number: hotline,
-      href: telHref(hotline),
+      number: profile.hotline,
+      href: telHref(profile.hotline),
       external: false,
-    },
-    whatsapp && {
-      key: "whatsapp",
-      label: "WhatsApp",
-      number: whatsapp,
-      href: whatsappHref(whatsapp),
-      external: true,
-    },
-    second,
-  ].filter(Boolean);
+    });
+  }
+  return contacts;
+}
+
+/** "WhatsApp: +84… (Online)", for links that show only an icon. */
+export function contactTitle(contact) {
+  const status = contact.statusLabel ? ` (${contact.statusLabel})` : "";
+  return `${contact.label}: ${contact.number}${status}`;
 }
 
 /** "+84924300366" as people read it: 0924 300 366 at home, +84 924 300 366 abroad. */

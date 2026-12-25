@@ -12,9 +12,8 @@ import {
   X,
 } from "lucide-react";
 import {
-  ContactNumberIcon,
+  ContactIconWithStatus,
   ContactNumberLink,
-  WhatsApp2Icon,
   contactLinkProps,
 } from "@/components/client/ui/contact-number";
 import { useBodyScrollLock } from "@/hooks/use-body-scroll-lock";
@@ -27,7 +26,7 @@ import {
 } from "@/services/client-routes";
 import { formatMoney } from "@/utils/client-format";
 import { cn } from "@/utils/cn";
-import { getContactNumbers, readablePhone } from "@/utils/contact-numbers";
+import { contactTitle, getContactNumbers, readablePhone } from "@/utils/contact-numbers";
 
 const LANGUAGE_FLAGS = {
   vi: "/assets/client/icons/vn-flag.svg",
@@ -44,7 +43,7 @@ function initialOf(name) {
  * section is a yellow tab that runs into the yellow hero. Below lg there is one
  * row and the menu moves into a slide-in drawer.
  */
-export function NavBar({ locale, brandTitle, brandLogo, hotline, whatsapp, whatsapp2, mainMenu }) {
+export function NavBar({ locale, brandTitle, brandLogo, contactProfile, mainMenu }) {
   const t = useTranslations("client.nav");
   const tLayout = useTranslations("client.layout");
   const tRoutes = useTranslations("client.routes.index");
@@ -139,7 +138,14 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, whatsapp, whats
   }));
   const currentLanguage =
     languageOptions.find((l) => l.code === locale) ?? languageOptions[0];
-  const contactNumbers = getContactNumbers({ hotline, whatsapp, whatsapp_2: whatsapp2 });
+  const contactNumbers = getContactNumbers(contactProfile);
+  // Narrow phones fit one WhatsApp icon: drop the offline one, else the second.
+  const whatsappNumbers = contactNumbers.filter((c) => c.key !== "hotline");
+  const firstToDrop =
+    whatsappNumbers.length > 1
+      ? (whatsappNumbers.find((c) => c.status === "offline" &&
+          whatsappNumbers.some((o) => o.status === "online")) ?? whatsappNumbers[1])
+      : null;
   const isCustomer =
     authUser?.role === "customer" || authUser?.role === "admin";
   const customerLinks = isCustomer
@@ -198,20 +204,17 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, whatsapp, whats
             <a
               key={contact.key}
               {...contactLinkProps(contact)}
-              aria-label={`${contact.label}: ${contact.number}`}
+              aria-label={contactTitle(contact)}
+              title={contactTitle(contact)}
               className={cn(
                 "inline-flex h-11 min-w-11 items-center justify-center gap-2.5 text-ink hover:text-brand-600",
                 // Three icons fit beside the brand on a 390px phone only when narrower.
                 contactNumbers.length > 2 && "max-[419px]:min-w-10",
-                contact.key === "whatsapp" && "max-[359px]:hidden",
-                contact.key === "whatsapp2" && "max-[389px]:hidden",
+                contact.key !== "hotline" && "max-[359px]:hidden",
+                contact === firstToDrop && "max-[389px]:hidden",
               )}
             >
-              {contact.key === "whatsapp2" ? (
-                <WhatsApp2Icon className="h-5 w-5" />
-              ) : (
-                <ContactNumberIcon contact={contact} className="h-5 w-5" />
-              )}
+              <ContactIconWithStatus contact={contact} className="h-5 w-5" />
               <span
                 className={cn(
                   "hidden text-left",

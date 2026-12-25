@@ -6,6 +6,7 @@ import { BookingForm } from "@/components/client/booking/booking-form";
 import { InfoTip } from "@/components/client/ui/info-tip";
 import { buildPageMetadata } from "@/lib/seo";
 import { CLIENT_ROUTES } from "@/services/client-routes";
+import { pickContactFields } from "@/utils/contact-numbers";
 
 function formatDate(iso) {
   const [y, m, d] = iso.split("-");
@@ -107,9 +108,7 @@ export default async function BookingCreatePage({ params, searchParams }) {
         date={date}
         locale={locale}
         webProfile={{
-          hotline: webProfile.hotline,
-          whatsapp: webProfile.whatsapp,
-          whatsapp_2: webProfile.whatsapp_2,
+          ...pickContactFields(webProfile),
           zalo_url: webProfile.zalo_url,
           online_payment_enabled: webProfile.online_payment_enabled !== false,
         }}

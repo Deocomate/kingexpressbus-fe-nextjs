@@ -96,9 +96,8 @@ export default async function BookingSuccessPage({ params, searchParams }) {
   const isVerifying = isAwaitingPaymentRequest && sepayReturned === "1";
   const hotlineDisplay = webProfile.hotline ?? "0865 095 066";
   const contactNumbers = getContactNumbers({
+    ...webProfile,
     hotline: hotlineDisplay,
-    whatsapp: webProfile.whatsapp,
-    whatsapp_2: webProfile.whatsapp_2,
   });
   const steps = [1, 2].map((n) => ({
     title: t(`next_step_${n}${online}_title`),
