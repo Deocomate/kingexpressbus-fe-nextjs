@@ -109,6 +109,7 @@ export default async function ClientLocaleLayout({ children, params }) {
           brandLogo={brandLogo}
           hotline={webProfile.hotline}
           whatsapp={webProfile.whatsapp}
+          whatsapp2={webProfile.whatsapp_2}
           mainMenu={mainMenu}
         />
         <div className="flex-1">{children}</div>

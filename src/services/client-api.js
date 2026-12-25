@@ -13,6 +13,7 @@ import "server-only";
  * @property {string|null} phone
  * @property {string|null} hotline
  * @property {string|null} whatsapp
+ * @property {string|null} whatsapp_2 null while switched off in the admin
  * @property {string|null} address
  * @property {string|null} facebook_url
  * @property {string|null} zalo_url

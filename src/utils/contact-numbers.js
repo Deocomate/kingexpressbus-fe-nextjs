@@ -26,14 +26,34 @@ export function isSamePhone(a, b) {
   return digits !== "" && digits === phoneDigits(b);
 }
 
+const WHATSAPP_2_LABEL = "WhatsApp 2 (when busy)";
+
 /**
- * @param {{hotline?: string|null, whatsapp?: string|null}|null|undefined} profile
- * @returns {{key: "hotline"|"whatsapp"|"both", label: string, number: string,
+ * Second WhatsApp number, sent by the API only while staff have it switched on.
+ * Often the hotline number too: it still gets its own entry, because that one
+ * calls and this one opens a chat.
+ */
+export function secondWhatsapp(profile) {
+  const number = profile?.whatsapp_2;
+  if (!phoneDigits(number) || isSamePhone(number, profile.whatsapp)) return null;
+  return {
+    key: "whatsapp2",
+    label: WHATSAPP_2_LABEL,
+    number,
+    href: whatsappHref(number),
+    external: true,
+  };
+}
+
+/**
+ * @param {{hotline?: string|null, whatsapp?: string|null, whatsapp_2?: string|null}|null|undefined} profile
+ * @returns {{key: "hotline"|"whatsapp"|"both"|"whatsapp2", label: string, number: string,
  *   href: string, external: boolean}[]}
  */
 export function getContactNumbers(profile) {
   const hotline = phoneDigits(profile?.hotline) ? profile.hotline : null;
   const whatsapp = phoneDigits(profile?.whatsapp) ? profile.whatsapp : null;
+  const second = secondWhatsapp(profile);
   if (hotline && isSamePhone(hotline, whatsapp)) {
     return [
       {
@@ -43,7 +63,8 @@ export function getContactNumbers(profile) {
         href: telHref(hotline),
         external: false,
       },
-    ];
+      second,
+    ].filter(Boolean);
   }
   return [
     hotline && {
@@ -60,6 +81,7 @@ export function getContactNumbers(profile) {
       href: whatsappHref(whatsapp),
       external: true,
     },
+    second,
   ].filter(Boolean);
 }
 

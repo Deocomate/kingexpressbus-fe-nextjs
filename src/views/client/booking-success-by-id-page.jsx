@@ -98,6 +98,7 @@ export default async function BookingSuccessPage({ params, searchParams }) {
   const contactNumbers = getContactNumbers({
     hotline: hotlineDisplay,
     whatsapp: webProfile.whatsapp,
+    whatsapp_2: webProfile.whatsapp_2,
   });
   const steps = [1, 2].map((n) => ({
     title: t(`next_step_${n}${online}_title`),

@@ -34,6 +34,7 @@ const schema = z.object({
   phone: z.string().nullable(),
   hotline: z.string().nullable(),
   whatsapp: z.string().nullable(),
+  whatsapp_2: z.string().nullable(),
   address: z.string().nullable(),
   facebook_url: z.string().nullable(),
   zalo_url: z.string().nullable(),
@@ -54,6 +55,7 @@ function toFormValues(p) {
     phone: p.phone,
     hotline: p.hotline,
     whatsapp: p.whatsapp,
+    whatsapp_2: p.whatsapp_2,
     address: p.address,
     facebook_url: p.facebook_url,
     zalo_url: p.zalo_url,
@@ -85,6 +87,7 @@ export function WebProfileSection() {
         phone: values.phone || null,
         hotline: values.hotline || null,
         whatsapp: values.whatsapp || null,
+        whatsapp_2: values.whatsapp_2 || null,
         address: values.address || null,
         facebook_url: values.facebook_url || null,
         zalo_url: values.zalo_url || null,
@@ -241,7 +244,8 @@ export function WebProfileSection() {
                 ["email", "Email"],
                 ["phone", "Điện thoại"],
                 ["hotline", "Hotline"],
-                ["whatsapp", "WhatsApp"],
+                ["whatsapp", "WhatsApp 1"],
+                ["whatsapp_2", "WhatsApp 2 (bật/tắt ở mục WhatsApp)"],
               ].map(([name, label]) => (
                 <FormField
                   key={name}

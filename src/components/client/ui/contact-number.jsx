@@ -15,9 +15,24 @@ export function WhatsAppIcon({ className }) {
   );
 }
 
+/** WhatsApp glyph marked "2", for places that show the icon without its label. */
+export function WhatsApp2Icon({ className }) {
+  return (
+    <span className="relative inline-flex">
+      <WhatsAppIcon className={className} />
+      <span
+        aria-hidden="true"
+        className="absolute -right-2 -top-2 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-500 text-xs font-bold leading-none text-ink"
+      >
+        2
+      </span>
+    </span>
+  );
+}
+
 /** Phone or WhatsApp glyph for an entry of `getContactNumbers`. */
 export function ContactNumberIcon({ contact, className }) {
-  return contact.key === "whatsapp" ? (
+  return contact.key.startsWith("whatsapp") ? (
     <WhatsAppIcon className={className} />
   ) : (
     <Phone className={className} aria-hidden="true" />

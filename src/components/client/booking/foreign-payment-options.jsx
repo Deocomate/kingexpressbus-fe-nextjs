@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { apiFetch } from "@/services/api-base";
-import { isSamePhone, telHref, whatsappHref } from "@/utils/contact-numbers";
+import { isSamePhone, secondWhatsapp, telHref, whatsappHref } from "@/utils/contact-numbers";
 
 // Ways for guests without a Vietnamese bank account to pay our VietQR code.
 // Keep in sync with the emails: kingexpressbus-be-fastapi
@@ -46,11 +46,13 @@ function contactLinks(profile) {
   const phone = profile.hotline || profile.phone;
   // Two different numbers: spell both out so guests don't mix them up.
   const separate = whatsapp && phone && !isSamePhone(whatsapp, phone);
+  const second = secondWhatsapp(profile);
   return [
     whatsapp && {
       label: separate ? `WhatsApp: ${whatsapp}` : "WhatsApp",
       href: whatsappHref(whatsapp),
     },
+    second && { label: `${second.label}: ${second.number}`, href: second.href },
     profile.zalo_url && { label: "Zalo", href: profile.zalo_url },
     phone && {
       label: separate ? `Hotline: ${phone}` : phone,

@@ -14,6 +14,7 @@ import {
 import {
   ContactNumberIcon,
   ContactNumberLink,
+  WhatsApp2Icon,
   contactLinkProps,
 } from "@/components/client/ui/contact-number";
 import { useBodyScrollLock } from "@/hooks/use-body-scroll-lock";
@@ -43,7 +44,7 @@ function initialOf(name) {
  * section is a yellow tab that runs into the yellow hero. Below lg there is one
  * row and the menu moves into a slide-in drawer.
  */
-export function NavBar({ locale, brandTitle, brandLogo, hotline, whatsapp, mainMenu }) {
+export function NavBar({ locale, brandTitle, brandLogo, hotline, whatsapp, whatsapp2, mainMenu }) {
   const t = useTranslations("client.nav");
   const tLayout = useTranslations("client.layout");
   const tRoutes = useTranslations("client.routes.index");
@@ -138,7 +139,7 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, whatsapp, mainM
   }));
   const currentLanguage =
     languageOptions.find((l) => l.code === locale) ?? languageOptions[0];
-  const contactNumbers = getContactNumbers({ hotline, whatsapp });
+  const contactNumbers = getContactNumbers({ hotline, whatsapp, whatsapp_2: whatsapp2 });
   const isCustomer =
     authUser?.role === "customer" || authUser?.role === "admin";
   const customerLinks = isCustomer
@@ -200,13 +201,25 @@ export function NavBar({ locale, brandTitle, brandLogo, hotline, whatsapp, mainM
               aria-label={`${contact.label}: ${contact.number}`}
               className={cn(
                 "inline-flex h-11 min-w-11 items-center justify-center gap-2.5 text-ink hover:text-brand-600",
+                // Three icons fit beside the brand on a 390px phone only when narrower.
+                contactNumbers.length > 2 && "max-[419px]:min-w-10",
                 contact.key === "whatsapp" && "max-[359px]:hidden",
+                contact.key === "whatsapp2" && "max-[389px]:hidden",
               )}
             >
-              <ContactNumberIcon contact={contact} className="h-5 w-5" />
-              <span className="hidden text-left lg:block">
+              {contact.key === "whatsapp2" ? (
+                <WhatsApp2Icon className="h-5 w-5" />
+              ) : (
+                <ContactNumberIcon contact={contact} className="h-5 w-5" />
+              )}
+              <span
+                className={cn(
+                  "hidden text-left",
+                  contact.key === "whatsapp2" ? "xl:block" : "lg:block",
+                )}
+              >
                 <span className="block text-sm leading-tight text-muted">
-                  {contact.key === "whatsapp" ? contact.label : t("call_24_7")}
+                  {contact.key.startsWith("whatsapp") ? contact.label : t("call_24_7")}
                 </span>
                 <span className="block whitespace-nowrap font-display text-xl font-bold leading-tight">
                   {readablePhone(contact.number, locale)}

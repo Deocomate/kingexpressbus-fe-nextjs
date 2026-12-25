@@ -109,6 +109,7 @@ export default async function BookingCreatePage({ params, searchParams }) {
         webProfile={{
           hotline: webProfile.hotline,
           whatsapp: webProfile.whatsapp,
+          whatsapp_2: webProfile.whatsapp_2,
           zalo_url: webProfile.zalo_url,
           online_payment_enabled: webProfile.online_payment_enabled !== false,
         }}
