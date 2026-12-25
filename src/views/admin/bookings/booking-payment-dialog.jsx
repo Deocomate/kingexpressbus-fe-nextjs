@@ -26,13 +26,19 @@ export const PAID_VIA_LABELS = {
   bank_transfer: "Chuyển khoản",
 };
 
-function Segmented({ value, onChange, options }) {
+export function Segmented({ value, onChange, options, className }) {
   return (
-    <div className="grid grid-cols-2 gap-1 rounded-admin-md bg-admin-bg p-1">
+    <div
+      className={cn(
+        "grid grid-cols-2 gap-1 rounded-admin-md bg-admin-bg p-1",
+        className,
+      )}
+    >
       {options.map((opt) => (
         <button
           key={opt.value}
           type="button"
+          aria-pressed={value === opt.value}
           onClick={() => onChange(opt.value)}
           className={cn(
             "rounded-admin-sm px-3 py-1.5 text-sm font-medium transition-colors",
@@ -48,7 +54,7 @@ function Segmented({ value, onChange, options }) {
   );
 }
 
-function digitsOnly(text) {
+export function digitsOnly(text) {
   const n = Number(String(text).replace(/\D/g, ""));
   return Number.isFinite(n) ? n : 0;
 }

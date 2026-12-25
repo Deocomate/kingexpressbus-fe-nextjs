@@ -37,6 +37,7 @@ import { FilterBar, FilterField } from "@/components/admin/filter-bar";
 import { ResourceSelect } from "@/components/admin/resource-select";
 import { DateRangePicker, toApiDate } from "@/components/admin/date-picker";
 import { BookingDetailDialog } from "@/views/admin/bookings/booking-detail-sheet";
+import { QuickTicketDialog } from "@/views/admin/bookings/quick-ticket-dialog";
 import { BookingFormDialog } from "@/views/admin/bookings/booking-form";
 import {
   BookingPaidMailDialog,
@@ -106,6 +107,7 @@ export function BookingsSection() {
   const [viewing, setViewing] = useState(null);
   const [editing, setEditing] = useState(null);
   const [creating, setCreating] = useState(false);
+  const [quickCreating, setQuickCreating] = useState(false);
   const [collecting, setCollecting] = useState(null);
   const [ticketFor, setTicketFor] = useState(null);
   const [mailFor, setMailFor] = useState(null);
@@ -335,10 +337,26 @@ export function BookingsSection() {
         title="Đặt vé"
         description="Quản lý đặt vé và trạng thái chuyến đi"
         actions={
-          <Button type="button" size="sm" onClick={() => setCreating(true)}>
-            <Plus className="size-3.5" />
-            Tạo đặt vé
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onClick={() => setCreating(true)}
+            >
+              <Plus className="size-3.5" />
+              Tạo đặt vé
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              title="Tạo và xuất vé ngay cho khách đặt qua WhatsApp"
+              onClick={() => setQuickCreating(true)}
+            >
+              <Ticket className="size-3.5" />
+              Vé nhanh
+            </Button>
+          </div>
         }
         filters={
           <Tabs value={tab} onValueChange={setTab}>
@@ -461,6 +479,15 @@ export function BookingsSection() {
           setViewing(null);
         }}
         onSendPaidMail={() => setMailFor(viewing)}
+      />
+      <QuickTicketDialog
+        open={quickCreating}
+        onOpenChange={setQuickCreating}
+        onCreated={(booking) => {
+          setQuickCreating(false);
+          refreshAll();
+          setTicketFor(booking);
+        }}
       />
       <BookingTicketDialog
         booking={ticketFor}

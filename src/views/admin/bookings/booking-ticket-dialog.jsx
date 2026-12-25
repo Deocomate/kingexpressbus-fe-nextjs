@@ -9,7 +9,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { toPng } from "html-to-image";
-import { ClipboardCopy, Download } from "lucide-react";
+import { ClipboardCopy, Download, MessageSquareText } from "lucide-react";
 import { toast } from "sonner";
 import { fetchPaginated } from "@/services/admin-api";
 import { apiFetch } from "@/services/api-base";
@@ -17,6 +17,7 @@ import { phoneDigits } from "@/utils/contact-numbers";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import {
   Dialog,
   DialogBody,
@@ -25,6 +26,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { bookingStops } from "@/views/admin/bookings/booking-table-cells";
+import { ticketMessage } from "@/views/admin/bookings/ticket-message";
 
 const COMPANY = {
   name: "SAPA KING EXPRESS BUS",
@@ -426,6 +428,8 @@ export function BookingTicketDialog({ booking, open, onOpenChange }) {
   const [otherId, setOtherId] = useState("");
   const [issued, setIssued] = useState(nowStamp);
   const [busy, setBusy] = useState(false);
+  // null: the template, kept in step with the ticket fields.
+  const [editedMessage, setEditedMessage] = useState(null);
   const profileQuery = useQuery({
     queryKey: ["public-web-profile"],
     queryFn: () => apiFetch("/public/web-profile"),
@@ -434,6 +438,13 @@ export function BookingTicketDialog({ booking, open, onOpenChange }) {
   const contactLines = contactLinesFrom(profileQuery.data);
   // Never export a ticket before its contact numbers are on it.
   const exportDisabled = busy || !profileQuery.data;
+  const message =
+    editedMessage ??
+    ticketMessage({
+      customerName: booking?.customer_name,
+      legs,
+      phone: profileQuery.data?.hotline || profileQuery.data?.whatsapp,
+    });
 
   // Fresh form each time the dialog opens; look for the customer's other
   // bookings (same phone) to offer as the return leg.
@@ -442,6 +453,7 @@ export function BookingTicketDialog({ booking, open, onOpenChange }) {
     setLegs([legFromBooking(booking)]);
     setIssued(nowStamp());
     setOtherId("");
+    setEditedMessage(null);
     setCandidates([]);
     if (!booking.customer_phone) return;
     let alive = true;
@@ -473,6 +485,7 @@ export function BookingTicketDialog({ booking, open, onOpenChange }) {
 
   function pickOther(id, list = candidates) {
     setOtherId(id);
+    setEditedMessage(null);
     const main = legFromBooking(booking);
     const other = list.find((b) => String(b.id) === id);
     const next = other ? [main, legFromBooking(other)] : [main];
@@ -526,6 +539,15 @@ export function BookingTicketDialog({ booking, open, onOpenChange }) {
     }
   }
 
+  async function copyMessage() {
+    try {
+      await navigator.clipboard.writeText(message);
+      toast.success("Đã copy tin nhắn — dán vào WhatsApp");
+    } catch {
+      toast.error("Không thể sao chép.");
+    }
+  }
+
   if (!booking) return null;
 
   return (
@@ -564,6 +586,15 @@ export function BookingTicketDialog({ booking, open, onOpenChange }) {
             >
               <ClipboardCopy className="size-4" />
               Copy ảnh
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              disabled={exportDisabled}
+              onClick={copyMessage}
+            >
+              <MessageSquareText className="size-4" />
+              Copy tin nhắn
             </Button>
             <Button
               type="button"
@@ -613,6 +644,29 @@ export function BookingTicketDialog({ booking, open, onOpenChange }) {
                 ))}
               </div>
             </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <Label htmlFor="ticket-message">
+                Tin nhắn gửi kèm vé (tiếng Anh)
+              </Label>
+              {editedMessage != null ? (
+                <button
+                  type="button"
+                  className="text-xs font-semibold text-admin-primary underline"
+                  onClick={() => setEditedMessage(null)}
+                >
+                  Dùng lại mẫu
+                </button>
+              ) : null}
+            </div>
+            <Textarea
+              id="ticket-message"
+              rows={12}
+              value={message}
+              onChange={(e) => setEditedMessage(e.target.value)}
+            />
           </div>
 
           <p className="text-xs text-admin-muted">
