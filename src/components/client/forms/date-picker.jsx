@@ -42,10 +42,10 @@ export const DateFieldShell = forwardRef(function DateFieldShell(
         aria-expanded={open}
         {...rest}
         className={cn(
-          "flex h-full min-h-[48px] w-full items-center gap-3 text-left transition disabled:cursor-not-allowed disabled:opacity-50",
+          "flex w-full items-center gap-3 text-left transition disabled:cursor-not-allowed disabled:opacity-50",
           variant === "search"
             ? "ksb-search-field"
-            : "rounded-control border border-line-strong bg-surface px-3.5 py-2.5 hover:border-ink",
+            : "h-full min-h-[48px] rounded-control border border-line-strong bg-surface px-3.5 py-2.5 hover:border-ink",
           open && (variant === "search" ? "ksb-search-field--active" : "border-brand-600"),
         )}
       >
