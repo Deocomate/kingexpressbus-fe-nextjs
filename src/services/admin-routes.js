@@ -12,6 +12,7 @@ export const ADMIN_ROUTES = {
   bookings: "/quan-tri/dat-ve",
   messageTemplates: "/quan-tri/mau-tin-nhan",
   whatsapp: "/quan-tri/whatsapp",
+  aiPrompt: "/quan-tri/tro-ly-ai",
   hotels: "/quan-tri/khach-san",
   hotelBookings: "/quan-tri/dat-phong",
   tours: "/quan-tri/tour",
