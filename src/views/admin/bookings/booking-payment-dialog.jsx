@@ -24,6 +24,7 @@ const DISCOUNTS = [50_000, 100_000];
 export const PAID_VIA_LABELS = {
   cash: "Tiền mặt",
   bank_transfer: "Chuyển khoản",
+  partner_office: "Thu hộ",
 };
 
 export function Segmented({ value, onChange, options, className }) {
@@ -145,13 +146,21 @@ export function BookingPaymentDialog({ booking, open, onOpenChange, onSaved }) {
               <div className="space-y-1.5">
                 <Label>Hình thức thu</Label>
                 <Segmented
+                  className="grid-cols-3"
                   value={via}
                   onChange={setVia}
                   options={[
-                    { value: "cash", label: "Tiền mặt (văn phòng)" },
-                    { value: "bank_transfer", label: "Chuyển khoản / QR" },
+                    { value: "cash", label: "Tiền mặt" },
+                    { value: "bank_transfer", label: "Chuyển khoản" },
+                    { value: "partner_office", label: "Thu hộ" },
                   ]}
                 />
+                {via === "partner_office" ? (
+                  <p className="text-xs text-admin-muted">
+                    Văn phòng khác thu giúp, bạn chưa cầm tiền. Ghi nơi thu vào
+                    ghi chú bên dưới.
+                  </p>
+                ) : null}
               </div>
 
               <div className="space-y-1.5">
@@ -210,7 +219,11 @@ export function BookingPaymentDialog({ booking, open, onOpenChange, onSaved }) {
               maxLength={255}
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              placeholder="VD: giảm 50k / đổi sang 2 cabin đơn, thu tại VP Hà Nội"
+              placeholder={
+                status === "paid" && via === "partner_office"
+                  ? "VD: VP Sa Pa thu hộ, chưa chuyển lại tiền"
+                  : "VD: giảm 50k / đổi sang 2 cabin đơn, thu tại VP Hà Nội"
+              }
             />
           </div>
         </DialogBody>

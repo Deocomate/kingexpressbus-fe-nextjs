@@ -523,6 +523,14 @@ export function BookingPaymentCell({ booking, className, onEdit, onChanged }) {
       booking.payment_method === "online_banking"
         ? " (đặt QR)"
         : ""}
+      {paid && booking.paid_via === "partner_office" && booking.payment_note ? (
+        <span
+          className="inline-block max-w-40 truncate align-bottom"
+          title={booking.payment_note}
+        >
+          : {booking.payment_note}
+        </span>
+      ) : null}
       {deadline ? ` · hạn ${deadline}` : ""}
       {discount > 0 ? (
         <span className="text-admin-warn"> · giảm {vnd.format(discount)}đ</span>

@@ -78,7 +78,7 @@ export function adminCancelBooking(id, reason) {
 /**
  * Record payment collection (BookingPaymentUpdateIn).
  * @param {number} id
- * @param {{payment_status: "paid"|"unpaid", paid_amount?: number|null, paid_via?: "cash"|"bank_transfer"|null, payment_note?: string|null}} body
+ * @param {{payment_status: "paid"|"unpaid", paid_amount?: number|null, paid_via?: "cash"|"bank_transfer"|"partner_office"|null, payment_note?: string|null}} body
  * @returns {Promise<BookingActionResult>}
  */
 export function adminUpdateBookingPayment(id, body) {

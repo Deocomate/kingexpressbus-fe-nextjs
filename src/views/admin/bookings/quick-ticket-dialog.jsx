@@ -63,6 +63,7 @@ function QuickTicketForm({ onClose, onCreated }) {
   const [pickedDropoff, setDropoff] = useState("");
   const [paidVia, setPaidVia] = useState("unpaid");
   const [editedAmount, setAmount] = useState(null); // null: the full price
+  const [paymentNote, setPaymentNote] = useState("");
   const [notes, setNotes] = useState("");
   const [saving, setSaving] = useState(false);
 
@@ -159,6 +160,7 @@ function QuickTicketForm({ onClose, onCreated }) {
                 payment_status: "paid",
                 paid_via: paidVia,
                 paid_amount: amount,
+                payment_note: paymentNote.trim() || null,
               },
       });
       toast.success(`Đã tạo vé ${booking.booking_code}`);
@@ -339,32 +341,46 @@ function QuickTicketForm({ onClose, onCreated }) {
 
         <Field label="Thanh toán">
           <Segmented
-            className="grid-cols-3"
+            className="grid-cols-2 sm:grid-cols-4"
             value={paidVia}
             onChange={setPaidVia}
             options={[
               { value: "unpaid", label: "Chưa thu" },
               { value: "bank_transfer", label: "Đã chuyển khoản" },
               { value: "cash", label: "Đã thu tiền mặt" },
+              { value: "partner_office", label: "Thu hộ" },
             ]}
           />
         </Field>
         <div className="grid gap-3 sm:grid-cols-2">
           {paidVia !== "unpaid" ? (
-            <Field label="Số tiền thực thu (đ)" htmlFor="qt-amount">
-              <Input
-                id="qt-amount"
-                inputMode="numeric"
-                value={currency.format(amount)}
-                onChange={(e) => setAmount(digitsOnly(e.target.value))}
-                className="text-right font-semibold tabular-nums"
-              />
-            </Field>
+            <>
+              <Field label="Số tiền thực thu (đ)" htmlFor="qt-amount">
+                <Input
+                  id="qt-amount"
+                  inputMode="numeric"
+                  value={currency.format(amount)}
+                  onChange={(e) => setAmount(digitsOnly(e.target.value))}
+                  className="text-right font-semibold tabular-nums"
+                />
+              </Field>
+              <Field label="Ghi chú thu tiền" htmlFor="qt-payment-note">
+                <Input
+                  id="qt-payment-note"
+                  maxLength={255}
+                  value={paymentNote}
+                  onChange={(e) => setPaymentNote(e.target.value)}
+                  placeholder={
+                    paidVia === "partner_office" ? "VD: VP Sa Pa thu hộ" : ""
+                  }
+                />
+              </Field>
+            </>
           ) : null}
           <Field
-            label="Ghi chú"
+            label="Ghi chú trên vé"
             htmlFor="qt-notes"
-            className={paidVia === "unpaid" ? "sm:col-span-2" : undefined}
+            className="sm:col-span-2"
           >
             <Input
               id="qt-notes"
