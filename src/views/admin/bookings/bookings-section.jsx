@@ -31,6 +31,7 @@ import {
   BookingStatusCell,
   BookingTrashCell,
   CopyBookingInfoButton,
+  ticketCountLabel,
 } from "@/views/admin/bookings/booking-table-cells";
 import { AdminCard } from "@/components/admin/admin-card";
 import { FilterBar, FilterField } from "@/components/admin/filter-bar";
@@ -243,7 +244,7 @@ export function BookingsSection() {
               </span>
             ) : null}
             <span className="text-xs text-admin-muted">
-              {row.original.quantity} vé
+              {ticketCountLabel(row.original)}
             </span>
           </div>
         ),

@@ -32,6 +32,12 @@ import {
   digitsOnly,
 } from "@/views/admin/bookings/booking-payment-dialog";
 import { busTypeLabel } from "@/views/admin/bookings/booking-table-cells";
+import {
+  ExtraTicketsField,
+  extraTickets,
+  mixableTrips,
+  tripPrice,
+} from "@/views/admin/bookings/extra-tickets-field";
 import { cn } from "@/utils/cn";
 
 const currency = new Intl.NumberFormat("vi-VN");
@@ -58,6 +64,7 @@ function QuickTicketForm({ onClose, onCreated }) {
   const [date, setDate] = useState(() => toApiDate(new Date()));
   const [routeId, setRouteId] = useState("");
   const [tripId, setTripId] = useState(null);
+  const [extraCounts, setExtraCounts] = useState({});
   const [pickedPickup, setPickup] = useState("");
   const [hotel, setHotel] = useState("");
   const [pickedDropoff, setDropoff] = useState("");
@@ -115,7 +122,13 @@ function QuickTicketForm({ onClose, onCreated }) {
 
   const count = digitsOnly(quantity);
   const unitPrice = detail?.price_breakdown?.final_unit_price ?? null;
-  const total = unitPrice == null ? null : unitPrice * count;
+  const mixable = mixableTrips(trip, trips);
+  const extras = extraTickets(mixable, extraCounts);
+  const extrasTotal = mixable.reduce(
+    (sum, t) => sum + tripPrice(t) * (extraCounts[t.trip_id] ?? 0),
+    0,
+  );
+  const total = unitPrice == null ? null : unitPrice * count + extrasTotal;
   const amount = editedAmount ?? total ?? 0;
 
   function missing() {
@@ -150,6 +163,7 @@ function QuickTicketForm({ onClose, onCreated }) {
         hotel_pickup_address: pickup === HOTEL ? hotel.trim() : null,
         dropoff_stop_id: Number(dropoff),
         total_price: total,
+        extra_tickets: extras,
         payment_method: "cash_on_pickup",
         notes: notes.trim() || null,
         issue_ticket: true,
@@ -285,6 +299,12 @@ function QuickTicketForm({ onClose, onCreated }) {
             ) : null}
           </Field>
         ) : null}
+
+        <ExtraTicketsField
+          options={mixable}
+          counts={extraCounts}
+          onChange={setExtraCounts}
+        />
 
         {detail ? (
           <div className="grid gap-3 sm:grid-cols-2">

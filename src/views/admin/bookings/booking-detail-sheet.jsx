@@ -14,6 +14,8 @@ import {
   ResendPaymentMailButton,
   bookingRouteLabel,
   bookingStops,
+  bookingTickets,
+  ticketCountLabel,
 } from "@/views/admin/bookings/booking-table-cells";
 import { paidMailBlocker } from "@/views/admin/bookings/booking-paid-mail-dialog";
 import { getErrorMessage } from "@/services/admin-api";
@@ -123,7 +125,7 @@ export function BookingDetailDialog({
           ) : null}
           <Row label="Điểm trả" value={stops.dropoff ?? "—"} />
           {booking.bus_name ? (
-            <Row label="Xe" value={booking.bus_name} />
+            <Row label="Xe" value={bookingTickets(booking).map((t) => t.name).join(" + ")} />
           ) : null}
           <Row
             label="Ngày đi"
@@ -136,7 +138,7 @@ export function BookingDetailDialog({
               .filter(Boolean)
               .join(" · ")}
           />
-          <Row label="Số lượng" value={booking.quantity} />
+          <Row label="Số lượng" value={ticketCountLabel(booking)} />
           <Row
             label="Tổng tiền"
             value={`${currency.format(booking.total_price)}đ`}

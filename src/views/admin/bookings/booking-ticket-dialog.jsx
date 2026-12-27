@@ -88,6 +88,17 @@ function pad(n) {
 
 /** Cabin đôi: 1 ticket = 1 cabin for 2 guests. */
 function guestsFor(booking) {
+  const extras = booking.extra_tickets ?? [];
+  if (extras.length) {
+    // Only cabins can be mixed: "[2 DBL + 1 SGL Cabin]".
+    let guests = 0;
+    const parts = [booking, ...extras].map((t) => {
+      const double = /double|đôi|doi/i.test(t.bus_name ?? "");
+      guests += t.quantity * (double ? 2 : 1);
+      return `${t.quantity} ${double ? "DBL" : "SGL"}`;
+    });
+    return { guests: String(guests), unit: `[${parts.join(" + ")} Cabin]` };
+  }
   const q = Number(booking.quantity) || 1;
   const bus = booking.bus_name ?? "";
   if (/cabin.*(double|đôi|doi)/i.test(bus)) {

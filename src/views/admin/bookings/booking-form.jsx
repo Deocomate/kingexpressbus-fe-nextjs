@@ -18,6 +18,14 @@ import { contactErrorFromApi } from "@/components/client/forms/contact-validatio
 import { OptionsCombobox } from "@/components/admin/options-combobox";
 import { DatePicker } from "@/components/admin/date-picker";
 import { FormSection } from "@/components/admin/form-section";
+import {
+  ExtraTicketsField,
+  extraTickets,
+  mixableTrips,
+  tripPrice,
+  useRouteTrips,
+} from "@/views/admin/bookings/extra-tickets-field";
+import { busTypeLabel } from "@/views/admin/bookings/booking-table-cells";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -55,6 +63,8 @@ const CONTACT_ERROR_TEXT = {
     "Email không nhận được thư (tên miền không tồn tại/không nhận mail).",
   phone_invalid: "Số điện thoại không hợp lệ (nhập kèm mã quốc gia, vd +84…).",
 };
+
+const money = (value) => `${new Intl.NumberFormat("vi-VN").format(value)}đ`;
 
 const schema = z
   .object({
@@ -96,6 +106,18 @@ function emptyValues() {
 export function BookingFormDialog({ open, onOpenChange, editing, onSaved }) {
   const [tripDetail, setTripDetail] = useState(null);
   const [loadingTrip, setLoadingTrip] = useState(false);
+  const [extraCounts, setExtraCounts] = useState({});
+  const [sendEmail, setSendEmail] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    setSendEmail(false);
+    setExtraCounts(
+      Object.fromEntries(
+        (editing?.extra_tickets ?? []).map((t) => [t.trip_id, t.quantity]),
+      ),
+    );
+  }, [open, editing]);
 
   const { data: webProfiles } = useQuery({
     queryKey: ["admin-web-profiles"],
@@ -140,6 +162,29 @@ export function BookingFormDialog({ open, onOpenChange, editing, onSaved }) {
   const availableStops = tripDetail?.stops ?? [];
   const finalUnitPrice = tripDetail?.price_breakdown?.final_unit_price ?? null;
 
+  const routeTrips = useRouteTrips(tripDetail?.route_id, bookingDate, open);
+  const mainTrip = routeTrips.find((t) => t.trip_id === trip?.id);
+  const mixable = mixableTrips(mainTrip, routeTrips);
+  const extras = extraTickets(mixable, extraCounts);
+  const locked = editing?.payment_status === "paid";
+  // On the same date the customer keeps the price given for a type they had.
+  const priceOf = (t) => {
+    if (editing && bookingDate === editing.booking_date) {
+      if (t.trip_id === editing.trip_id) return editing.final_unit_price;
+      const had = editing.extra_tickets?.find((x) => x.trip_id === t.trip_id);
+      if (had) return had.final_unit_price;
+    }
+    return tripPrice(t);
+  };
+  const newTotal = mainTrip
+    ? priceOf(mainTrip) * quantity +
+      mixable.reduce(
+        (sum, t) => sum + priceOf(t) * (extraCounts[t.trip_id] ?? 0),
+        0,
+      )
+    : null;
+  const canEmail = editing?.status === "confirmed" && editing.customer_email;
+
   useEffect(() => {
     if (!trip || !bookingDate) {
       setTripDetail(null);
@@ -170,7 +215,23 @@ export function BookingFormDialog({ open, onOpenChange, editing, onSaved }) {
           toast.error("Nhập địa chỉ đón tại khách sạn.");
           return;
         }
+        const moved =
+          values.trip?.id !== editing.trip_id ||
+          values.booking_date !== editing.booking_date;
+        if (!locked && !mainTrip && moved) {
+          toast.error("Đang tải chuyến xe, thử lại sau giây lát.");
+          return;
+        }
         await adminUpdateBooking(editing.id, {
+          // Left out = unchanged (paid, or the trip list is not available).
+          ...(!locked && mainTrip
+            ? {
+                trip_id: values.trip.id,
+                booking_date: values.booking_date,
+                extra_tickets: extras,
+              }
+            : null),
+          send_email: Boolean(canEmail && sendEmail),
           customer_name: values.customer_name,
           customer_phone: values.customer_phone?.trim() || null,
           customer_email: values.customer_email?.trim() || null,
@@ -188,7 +249,11 @@ export function BookingFormDialog({ open, onOpenChange, editing, onSaved }) {
           return;
         }
         const totalPrice =
-          tripDetail.price_breakdown.final_unit_price * values.quantity;
+          tripDetail.price_breakdown.final_unit_price * values.quantity +
+          mixable.reduce(
+            (sum, t) => sum + tripPrice(t) * (extraCounts[t.trip_id] ?? 0),
+            0,
+          );
         await adminCreateBooking({
           trip_id: values.trip.id,
           booking_date: values.booking_date,
@@ -198,6 +263,7 @@ export function BookingFormDialog({ open, onOpenChange, editing, onSaved }) {
           customer_email: values.customer_email?.trim() || null,
           dropoff_stop_id: values.dropoff_stop_id,
           total_price: totalPrice,
+          extra_tickets: extras,
           payment_method: values.payment_method,
           pickup_stop_id: values.is_hotel_pickup ? null : values.pickup_stop_id,
           is_hotel_pickup: values.is_hotel_pickup,
@@ -280,25 +346,108 @@ export function BookingFormDialog({ open, onOpenChange, editing, onSaved }) {
                       </FormItem>
                     )}
                   />
+                  <ExtraTicketsField
+                    options={mixable}
+                    counts={extraCounts}
+                    onChange={setExtraCounts}
+                  />
                   {loadingTrip ? (
                     <p className="text-sm text-admin-muted sm:col-span-2">
                       Đang tải giá…
                     </p>
                   ) : finalUnitPrice != null ? (
                     <p className="text-sm text-admin-ink sm:col-span-2">
-                      Đơn giá:{" "}
-                      {new Intl.NumberFormat("vi-VN").format(finalUnitPrice)}đ ×{" "}
-                      {quantity} ={" "}
+                      Đơn giá: {money(finalUnitPrice)} × {quantity}
+                      {extras.length ? " + vé kèm" : ""} ={" "}
                       <strong>
-                        {new Intl.NumberFormat("vi-VN").format(
-                          finalUnitPrice * quantity,
-                        )}
-                        đ
+                        {money(newTotal ?? finalUnitPrice * quantity)}
                       </strong>
                     </p>
                   ) : null}
                 </FormSection>
-              ) : null}
+              ) : (
+                <FormSection
+                  title="Chuyến & loại vé"
+                  description={
+                    locked
+                      ? "Vé đã thu tiền. Muốn đổi loại vé hoặc ngày đi, mở Thu tiền và chuyển về Chưa thu trước."
+                      : undefined
+                  }
+                  columns={2}
+                >
+                  <FormField
+                    control={form.control}
+                    name="booking_date"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Ngày đi</FormLabel>
+                        <FormControl>
+                          <DatePicker
+                            value={field.value}
+                            onChange={field.onChange}
+                            disabled={locked}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="trip"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Giờ chạy & loại xe</FormLabel>
+                        <FormControl>
+                          <Select
+                            value={mainTrip ? String(mainTrip.trip_id) : ""}
+                            onValueChange={(v) =>
+                              // Radix reports "" while the options reload.
+                              v && field.onChange({ id: Number(v), text: v })
+                            }
+                            disabled={locked || routeTrips.length === 0}
+                          >
+                            <SelectTrigger>
+                              <SelectValue
+                                placeholder={
+                                  editing.bus_name ?? "Đang tải chuyến…"
+                                }
+                              />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {routeTrips.map((t) => (
+                                <SelectItem
+                                  key={t.trip_id}
+                                  value={String(t.trip_id)}
+                                >
+                                  {t.start_time.slice(0, 5)} ·{" "}
+                                  {busTypeLabel(t.bus_name)} ·{" "}
+                                  {money(priceOf(t))}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </FormControl>
+                      </FormItem>
+                    )}
+                  />
+                  <ExtraTicketsField
+                    options={mixable}
+                    counts={extraCounts}
+                    onChange={setExtraCounts}
+                    priceOf={priceOf}
+                    disabled={locked}
+                  />
+                  {newTotal != null ? (
+                    <p className="text-sm text-admin-ink sm:col-span-2">
+                      Tổng tiền: <strong>{money(newTotal)}</strong>
+                      {newTotal !== editing.total_price
+                        ? ` (trước khi sửa: ${money(editing.total_price)})`
+                        : ""}
+                    </p>
+                  ) : null}
+                </FormSection>
+              )}
 
               <FormSection title="Khách hàng" columns={2}>
                 <FormField
@@ -349,7 +498,11 @@ export function BookingFormDialog({ open, onOpenChange, editing, onSaved }) {
                   name="quantity"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Số lượng vé</FormLabel>
+                      <FormLabel>
+                        {mixable.length
+                          ? `Số vé ${busTypeLabel(mainTrip.bus_name)}`
+                          : "Số lượng vé"}
+                      </FormLabel>
                       <FormControl>
                         <Input
                           type="number"
@@ -516,6 +669,15 @@ export function BookingFormDialog({ open, onOpenChange, editing, onSaved }) {
                   </FormItem>
                 )}
               />
+              {canEmail ? (
+                <label className="flex items-center gap-2 text-sm text-admin-ink">
+                  <Checkbox
+                    checked={sendEmail}
+                    onCheckedChange={(v) => setSendEmail(v === true)}
+                  />
+                  Gửi email thông tin vé và giá mới cho khách
+                </label>
+              ) : null}
             </DialogBody>
             <DialogFooter>
               <Button

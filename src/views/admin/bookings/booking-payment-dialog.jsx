@@ -15,6 +15,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { ticketCountLabel } from "@/views/admin/bookings/booking-table-cells";
 import { shortBookingCode } from "@/utils/booking-code";
 import { cn } from "@/utils/cn";
 
@@ -123,7 +124,7 @@ export function BookingPaymentDialog({ booking, open, onOpenChange, onSaved }) {
         </DialogHeader>
         <DialogBody className="space-y-4">
           <p className="text-sm text-admin-muted">
-            {booking.customer_name} · {booking.quantity} vé · Tổng{" "}
+            {booking.customer_name} · {ticketCountLabel(booking)} · Tổng{" "}
             <span className="font-semibold text-admin-ink">
               {currency.format(total)}đ
             </span>

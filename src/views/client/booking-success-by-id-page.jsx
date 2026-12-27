@@ -152,6 +152,11 @@ export default async function BookingSuccessPage({ params, searchParams }) {
               <h2 className="ksb-heading-md">{trip?.route_name ?? tCommon("updating")}</h2>
               <p className="mt-1 text-muted">
                 {trip?.bus_name ?? t("bus_name_fallback")}, {booking.quantity} {t("tickets")}
+                {(booking.extra_tickets ?? []).map((extra) => (
+                  <span key={extra.trip_id} className="block">
+                    {extra.bus_name}, {extra.quantity} {t("tickets")}
+                  </span>
+                ))}
               </p>
               <p className="ksb-time mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-5xl leading-none">
                 {trip?.start_time.slice(0, 5) ?? "--:--"}

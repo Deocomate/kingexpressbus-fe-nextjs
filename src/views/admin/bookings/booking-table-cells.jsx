@@ -224,7 +224,7 @@ function RestoreBookingPopover({ trigger, booking, onChanged }) {
         Khôi phục vé, giữ chỗ lại?
       </p>
       <p className="text-xs text-admin-muted">
-        {booking.customer_name} · {booking.quantity} vé · cần còn chỗ trên
+        {booking.customer_name} · {ticketCountLabel(booking)} · cần còn chỗ trên
         chuyến
       </p>
       <div className="flex flex-col gap-1.5">
@@ -388,7 +388,7 @@ export function BookingStatusCell({ booking, onChanged, onView }) {
     <HoverPopover trigger={pill} className="w-56 space-y-2">
       <p className="text-sm font-medium text-admin-ink">{nextAction.prompt}</p>
       <p className="text-xs text-admin-muted">
-        {booking.customer_name} · {booking.quantity} vé
+        {booking.customer_name} · {ticketCountLabel(booking)}
       </p>
       <div className="flex gap-2">
         <Button
@@ -656,6 +656,29 @@ export function busTypeLabel(name, separator = " · ") {
   return kind ? `${kind.label}${size ? `${separator}${size}` : ""}` : name;
 }
 
+/** Every ticket type of a booking, main type first. */
+export function bookingTickets(booking) {
+  return [
+    { name: booking.bus_name, quantity: booking.quantity },
+    ...(booking.extra_tickets ?? []).map((t) => ({
+      name: t.bus_name,
+      quantity: t.quantity,
+    })),
+  ];
+}
+
+/** "2 vé", or "3 vé (2 Cabin đôi + 1 Cabin đơn)" when types are mixed. */
+export function ticketCountLabel(booking) {
+  const tickets = bookingTickets(booking);
+  const total = tickets.reduce((sum, t) => sum + t.quantity, 0);
+  if (tickets.length === 1) return `${total} vé`;
+  const parts = tickets.map(({ name, quantity }) => {
+    const kind = BUS_KINDS.find((k) => k.test.test(name ?? ""));
+    return `${quantity} ${kind?.label ?? name}`;
+  });
+  return `${total} vé (${parts.join(" + ")})`;
+}
+
 /** Customer's own note, without system lines like "[PAYMENT_EXPIRED]: …". */
 function customerNoteText(notes) {
   const { customerNotes } = parseBookingNotes(notes);
@@ -690,8 +713,13 @@ export function bookingSummaryText(booking) {
     [
       routeText.toLocaleUpperCase("vi"),
       line("Giờ chạy", [time, date].filter(Boolean).join(" - ")),
-      line("Loại xe", busTypeLabel(booking.bus_name, " ")),
-      line("Số vé", booking.quantity),
+      line(
+        "Loại xe",
+        bookingTickets(booking)
+          .map((t) => busTypeLabel(t.name, " "))
+          .join(" + "),
+      ),
+      line("Số vé", ticketCountLabel(booking).replace(" vé", "")),
     ],
     [
       line("Khách", booking.customer_name),
@@ -766,7 +794,11 @@ export function BookingRouteCell({ booking, children }) {
   const { pickup, dropoff } = bookingStops(booking);
   return (
     <div className="flex w-60 flex-col items-start gap-1">
-      <BusTypeBadge name={booking.bus_name} />
+      <div className="flex flex-wrap gap-1">
+        {bookingTickets(booking).map((t, i) => (
+          <BusTypeBadge key={i} name={t.name} />
+        ))}
+      </div>
       {route ? (
         <span
           className="flex flex-wrap items-center gap-x-1.5 font-semibold text-admin-ink"
