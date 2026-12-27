@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
   Ticket,
+  Bot,
   Bus,
   Route as RouteIcon,
   Truck,
@@ -73,6 +74,11 @@ const NAV_GROUPS = [
     label: "Hệ thống",
     items: [
       { label: "Cấu hình website", href: ADMIN_ROUTES.website, icon: Settings },
+      {
+        label: "Cài đặt trợ lý",
+        href: ADMIN_ROUTES.assistantSettings,
+        icon: Bot,
+      },
     ],
   },
 ];

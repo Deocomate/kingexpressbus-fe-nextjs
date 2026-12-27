@@ -26,6 +26,8 @@ const schema = z.object({
   end_date: z.string().min(1, "Bắt buộc"),
   global_surcharge_amount: z.number().min(0),
   is_active: z.boolean(),
+  // Read-only here: the server ignores it.
+  trip_amounts: z.array(z.any()),
   route_amounts: z.array(
     z.object({
       route_id: z.number({ error: "Chọn tuyến" }),
@@ -41,6 +43,7 @@ const empty = {
   end_date: "",
   global_surcharge_amount: 0,
   is_active: true,
+  trip_amounts: [],
   route_amounts: [],
 };
 
@@ -59,8 +62,23 @@ const columns = [
   {
     accessorKey: "global_surcharge_amount",
     header: "Phụ thu chung",
-    cell: ({ getValue }) =>
-      `${new Intl.NumberFormat("vi-VN").format(getValue())}đ`,
+    cell: ({ getValue, row }) => {
+      const { route_amounts: routes, trip_amounts: trips } = row.original;
+      const extra = [
+        routes?.length ? `${routes.length} tuyến` : "",
+        trips?.length ? `${trips.length} chuyến` : "",
+      ].filter(Boolean);
+      return (
+        <>
+          {new Intl.NumberFormat("vi-VN").format(getValue())}đ
+          {extra.length ? (
+            <span className="block text-xs text-admin-muted">
+              Riêng {extra.join(", ")}
+            </span>
+          ) : null}
+        </>
+      );
+    },
   },
   {
     accessorKey: "is_active",
@@ -73,6 +91,28 @@ const columns = [
       ),
   },
 ];
+
+/** Amounts of single trips, set through the staff assistant. */
+function TripAmounts({ items }) {
+  if (!items.length) return null;
+  return (
+    <div className="sm:col-span-2">
+      <p className="text-sm font-medium text-admin-ink">
+        Phụ thu theo chuyến ({items.length}), tạo từ Trợ lý
+      </p>
+      <ul className="mt-2 max-h-48 divide-y divide-admin-border overflow-y-auto rounded-admin-md border border-admin-border px-3 text-sm">
+        {items.map((t) => (
+          <li key={t.trip_id} className="flex justify-between gap-3 py-1.5">
+            <span>{t.label}</span>
+            <span className="tabular-nums text-admin-muted">
+              +{new Intl.NumberFormat("vi-VN").format(t.amount)}đ
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export function SurchargesSection() {
   return (
@@ -91,6 +131,7 @@ export function SurchargesSection() {
         global_surcharge_amount: item.global_surcharge_amount,
         is_active: item.is_active,
         route_amounts: item.route_amounts,
+        trip_amounts: item.trip_amounts ?? [],
       })}
       renderFields={(form) => (
         <>
@@ -185,6 +226,7 @@ export function SurchargesSection() {
               <FormLabel>Phụ thu theo tuyến (cộng thêm)</FormLabel>
               <RouteAmountsField control={form.control} />
             </FormItem>
+            <TripAmounts items={form.getValues("trip_amounts")} />
           </FormSection>
         </>
       )}

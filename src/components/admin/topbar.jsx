@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { ChevronDown, ExternalLink, LogOut, Menu } from "lucide-react";
+import { Bot, ChevronDown, ExternalLink, LogOut, Menu } from "lucide-react";
 import { toast } from "sonner";
 import { logout } from "@/services/admin-auth";
 import { ADMIN_ROUTES } from "@/services/admin-routes";
@@ -16,7 +16,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-export function AdminTopbar({ onMenuClick }) {
+export function AdminTopbar({ onMenuClick, assistantOpen, onAssistantClick }) {
   const user = useAdminUser();
   const { title } = useAdminPage();
   const router = useRouter();
@@ -66,6 +66,16 @@ export function AdminTopbar({ onMenuClick }) {
       </div>
 
       <div className="flex shrink-0 items-center gap-2">
+        <Button
+          type="button"
+          size="sm"
+          variant={assistantOpen ? "secondary" : "default"}
+          aria-expanded={assistantOpen}
+          onClick={onAssistantClick}
+        >
+          <Bot aria-hidden="true" />
+          Trợ lý
+        </Button>
         <Button
           asChild
           variant="outline"
