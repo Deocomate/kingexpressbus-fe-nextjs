@@ -594,6 +594,16 @@
         "description": "The fare was updated because a surcharge applies to this date. Please review the new price below.",
         "confirm_new_price": "Confirm booking at the new price"
       },
+      "distance": {
+        "button": "See how far each pickup point is",
+        "refresh": "Measure again from your location",
+        "away": "About {distance} from you",
+        "nearest": "Nearest to you",
+        "note": "Straight-line distance; the actual way is longer.",
+        "note_rough": "Your location is not precise, so distances may be off by a few km.",
+        "denied": "Location access is blocked. Allow it in your browser settings and tap again.",
+        "failed": "We could not get your location. Turn on location and tap again."
+      },
       "map": {
         "title": "Pickup and drop-off map",
         "tab_pickup": "Pickup",

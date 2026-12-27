@@ -594,6 +594,16 @@
         "description": "Giá vé đã được cập nhật do phụ thu áp dụng cho ngày này. Vui lòng kiểm tra lại giá mới bên dưới.",
         "confirm_new_price": "Xác nhận đặt vé với giá mới"
       },
+      "distance": {
+        "button": "Xem điểm đón cách bạn bao xa",
+        "refresh": "Đo lại từ vị trí của bạn",
+        "away": "Cách bạn khoảng {distance}",
+        "nearest": "Gần bạn nhất",
+        "note": "Tính theo đường chim bay, đường đi thực tế sẽ dài hơn.",
+        "note_rough": "Vị trí của bạn chưa chính xác nên khoảng cách có thể lệch vài km.",
+        "denied": "Bạn đã chặn quyền vị trí. Hãy cho phép trong cài đặt trình duyệt rồi bấm lại.",
+        "failed": "Chưa lấy được vị trí của bạn. Hãy bật định vị rồi bấm lại."
+      },
       "map": {
         "title": "Bản đồ điểm đón, trả",
         "tab_pickup": "Điểm đón",

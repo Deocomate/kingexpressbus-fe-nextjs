@@ -38,7 +38,7 @@ const VERIFIED = {
   "mr khanh travel agency ninh binh": { query: "Mr Khanh Travel Agency, Ninh Bình" },
   "tam coc boat station": { query: "Bến thuyền Tam Cốc, Ninh Bình" },
   "trang an boat station": { query: "Tràng An Boat Station, Ninh Bình" },
-  "travel agency tam coc": { query: "Tam Cốc, Ninh Bình", approx: true },
+  "travel agency tam coc": { query: "Mike's Travel Agency, Tam Cốc, Ninh Bình" },
   "100 tran phu ha giang": { query: "100 Đ. Trần Phú, P. Trần Phú, Hà Giang", approx: true },
   "ben xe ha giang": { query: "Bến xe khách Hà Giang" },
   "217 mot thang tu": { query: "217 Một Tháng Tư, Cát Bà, Hải Phòng" },
@@ -75,7 +75,8 @@ export function stopPlace(stop, provinceName) {
     return {
       label: name || address,
       query: `${stop.latitude},${stop.longitude}`,
-      text: known?.query ?? (address || name),
+      // A real address (house number, street) beats the lookup text.
+      text: address && stopKey(address) !== stopKey(name) ? address : (known?.query ?? name),
       url,
       approx: false,
     };
@@ -100,6 +101,31 @@ export function mainOfficeUrl(groups, mainAddress) {
     .flatMap((group) => group.offices ?? [])
     .find((stop) => stop.map_url && stopKey(stop.name) === key);
   return office ? stopPlace(office).url : null;
+}
+
+export function hasPoint(stop) {
+  return stop?.latitude != null && stop?.longitude != null;
+}
+
+/** Straight-line distance in km between two { latitude, longitude } points. */
+export function distanceKm(a, b) {
+  const rad = (deg) => (deg * Math.PI) / 180;
+  const h =
+    Math.sin(rad(b.latitude - a.latitude) / 2) ** 2 +
+    Math.cos(rad(a.latitude)) *
+      Math.cos(rad(b.latitude)) *
+      Math.sin(rad(b.longitude - a.longitude) / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.sqrt(h));
+}
+
+/** 0.32 -> "300 m", 2.34 -> "2.3 km", 41.7 -> "42 km" */
+export function formatDistance(km, locale) {
+  if (km < 0.95) return `${Math.max(100, Math.round(km * 10) * 100)} m`;
+  const digits = km < 10 ? 1 : 0;
+  const number = km.toLocaleString(locale === "vi" ? "vi-VN" : "en-US", {
+    maximumFractionDigits: digits,
+  });
+  return `${number} km`;
 }
 
 const HOTEL_AREA = "Hoàn Kiếm, Hà Nội";

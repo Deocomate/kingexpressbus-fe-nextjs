@@ -10,6 +10,7 @@ import { CLIENT_ROUTES, localePath } from "@/services/client-routes";
 import { BookingActionBar } from "@/components/client/booking/booking-action-bar";
 import { BookingDetailSheet } from "@/components/client/booking/booking-detail-sheet";
 import { BookingStopSection } from "@/components/client/booking/booking-stop-section";
+import { LocateButton } from "@/components/client/booking/locate-button";
 import { StopMap, useSettled } from "@/components/client/booking/stop-map";
 import { Field } from "@/components/client/forms/field";
 import { NumberStepper } from "@/components/client/forms/number-stepper";
@@ -31,7 +32,7 @@ import {
 import { ContactNumberLink } from "@/components/client/ui/contact-number";
 import { InfoTip } from "@/components/client/ui/info-tip";
 import { getContactNumbers } from "@/utils/contact-numbers";
-import { hotelPlace, stopPlace } from "@/utils/stop-map";
+import { hasPoint, hotelPlace, stopPlace } from "@/utils/stop-map";
 import { isHanoi } from "@/utils/hanoi";
 import { cn } from "@/utils/cn";
 
@@ -88,6 +89,7 @@ export function BookingForm({ trip, date, locale, webProfile }) {
   const [hotelAddress, setHotelAddress] = useState("");
   const [stopSearch, setStopSearch] = useState("");
   const [mapView, setMapView] = useState("pickup");
+  const [origin, setOrigin] = useState(null);
 
   const [customerName, setCustomerName] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
@@ -335,6 +337,9 @@ export function BookingForm({ trip, date, locale, webProfile }) {
 
             <fieldset className="min-w-0">
               <legend className="ksb-heading-sm mb-2">{t("pickup_label")}</legend>
+              {pickupStops.some(hasPoint) && (
+                <LocateButton origin={origin} onLocate={setOrigin} />
+              )}
               <div id="pickup-stops-container">
                 {trip.available_hotel_pickup && (
                   <div
@@ -391,6 +396,8 @@ export function BookingForm({ trip, date, locale, webProfile }) {
                   selectedId={pickupStopId}
                   searchQuery={stopSearch}
                   onSelect={selectPickup}
+                  origin={origin}
+                  locale={locale}
                 />
               </div>
             </fieldset>
