@@ -55,7 +55,6 @@ const TABS = [
   { value: "all", label: "Tất cả" },
   { value: "pending", label: "Chờ xác nhận" },
   { value: "confirmed", label: "Đã xác nhận" },
-  { value: "completed", label: "Hoàn thành" },
   { value: "cancelled", label: "Đã hủy" },
   { value: "trash", label: "Thùng rác" },
 ];

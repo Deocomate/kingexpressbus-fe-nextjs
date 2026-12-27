@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import {
-  adminCompleteBooking,
+  adminCancelBooking,
   adminConfirmBooking,
   adminRestoreBooking,
   adminUntrashBooking,
@@ -326,26 +326,17 @@ export function BookingTrashCell({ booking, onChanged }) {
 
 export function BookingStatusCell({ booking, onChanged, onView }) {
   const [busy, setBusy] = useState(false);
+  const { confirm, dialog } = useConfirmDialog();
   const meta = STATUS_META[booking.status] ?? {
     label: booking.status,
     pill: "bg-admin-surface-hover text-admin-muted",
     dot: "bg-admin-muted",
   };
 
-  const nextAction =
-    booking.status === "pending"
-      ? {
-          label: "Xác nhận đặt vé",
-          prompt: "Xác nhận nhanh vé này?",
-          run: () => adminConfirmBooking(booking.id),
-        }
-      : booking.status === "confirmed"
-        ? {
-            label: "Hoàn thành chuyến",
-            prompt: "Đánh dấu chuyến đã hoàn thành?",
-            run: () => adminCompleteBooking(booking.id),
-          }
-        : null;
+  const isPending = booking.status === "pending";
+  // Paid bookings need a refund, so they are cancelled from the detail dialog.
+  const canCancel =
+    booking.status === "confirmed" && booking.payment_status !== "paid";
 
   const pill = (
     <span
@@ -369,13 +360,13 @@ export function BookingStatusCell({ booking, onChanged, onView }) {
     );
   }
 
-  if (!nextAction) return pill;
+  if (!isPending && !canCancel) return pill;
 
-  async function handleRun() {
+  async function run(action, done) {
     setBusy(true);
     try {
-      await nextAction.run();
-      toast.success("Đã cập nhật");
+      await action();
+      toast.success(done);
       onChanged();
     } catch (err) {
       toast.error(getErrorMessage(err, "Không thể cập nhật."));
@@ -384,34 +375,72 @@ export function BookingStatusCell({ booking, onChanged, onView }) {
     }
   }
 
+  const hasEmail = !!booking.customer_email;
+
+  function askCancel() {
+    confirm({
+      title: `Hủy vé ${shortBookingCode(booking.booking_code)} của ${booking.customer_name}?`,
+      description: hasEmail
+        ? `Email báo hủy vé sẽ được gửi tới ${booking.customer_email}.`
+        : "Khách không có email, bạn cần tự báo cho khách.",
+      confirmLabel: "Hủy vé",
+      cancelLabel: "Đóng",
+      onConfirm: () =>
+        run(
+          () => adminCancelBooking(booking.id),
+          hasEmail ? "Đã hủy vé, đang gửi email báo khách" : "Đã hủy vé",
+        ),
+    });
+  }
+
   return (
-    <HoverPopover trigger={pill} className="w-56 space-y-2">
-      <p className="text-sm font-medium text-admin-ink">{nextAction.prompt}</p>
-      <p className="text-xs text-admin-muted">
-        {booking.customer_name} · {ticketCountLabel(booking)}
-      </p>
-      <div className="flex gap-2">
-        <Button
-          type="button"
-          size="sm"
-          className="flex-1"
-          disabled={busy}
-          onClick={handleRun}
-        >
-          {nextAction.label}
-        </Button>
-        <Button
-          type="button"
-          variant="outline"
-          size="icon"
-          className="size-8"
-          aria-label="Xem chi tiết"
-          onClick={onView}
-        >
-          <Eye className="size-3.5" />
-        </Button>
-      </div>
-    </HoverPopover>
+    <>
+      <HoverPopover trigger={pill} className="w-60 space-y-2">
+        <p className="text-sm font-medium text-admin-ink">
+          {isPending ? "Xác nhận nhanh vé này?" : "Vé chưa thanh toán"}
+        </p>
+        <p className="text-xs text-admin-muted">
+          {booking.customer_name} · {ticketCountLabel(booking)}
+        </p>
+        <div className="flex gap-2">
+          {isPending ? (
+            <Button
+              type="button"
+              size="sm"
+              className="flex-1"
+              disabled={busy}
+              onClick={() =>
+                run(() => adminConfirmBooking(booking.id), "Đã cập nhật")
+              }
+            >
+              Xác nhận đặt vé
+            </Button>
+          ) : (
+            <Button
+              type="button"
+              size="sm"
+              variant="destructive"
+              className="flex-1"
+              disabled={busy}
+              onClick={askCancel}
+            >
+              {hasEmail ? "Hủy vé & báo khách" : "Hủy vé"}
+            </Button>
+          )}
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            className="size-8"
+            aria-label="Xem chi tiết"
+            onClick={onView}
+          >
+            <Eye className="size-3.5" />
+          </Button>
+        </div>
+      </HoverPopover>
+      {dialog}
+    </>
   );
 }
 

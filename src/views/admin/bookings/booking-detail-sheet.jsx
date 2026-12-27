@@ -5,7 +5,6 @@ import { Mail } from "lucide-react";
 import { toast } from "sonner";
 import {
   adminCancelBooking,
-  adminCompleteBooking,
   adminConfirmBooking,
 } from "@/services/admin-bookings";
 import { parseBookingNotes } from "@/utils/booking-notes";
@@ -244,23 +243,6 @@ export function BookingDetailDialog({
               }
             >
               Xác nhận đặt vé
-            </Button>
-          ) : null}
-          {booking.status === "confirmed" ? (
-            <Button
-              type="button"
-              className="w-full"
-              size="sm"
-              disabled={pending}
-              onClick={() =>
-                confirm({
-                  title: "Đánh dấu hoàn thành chuyến đi?",
-                  destructive: false,
-                  onConfirm: () => run(() => adminCompleteBooking(booking.id)),
-                })
-              }
-            >
-              Hoàn thành
             </Button>
           ) : null}
           {booking.status !== "cancelled" && booking.status !== "completed" ? (

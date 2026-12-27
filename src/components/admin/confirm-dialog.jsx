@@ -76,6 +76,8 @@ export function useConfirmDialog() {
       onOpenChange={(open) => setState((s) => (s ? { ...s, open } : s))}
       title={state.title}
       description={state.description}
+      confirmLabel={state.confirmLabel}
+      cancelLabel={state.cancelLabel}
       destructive={state.destructive}
       onConfirm={state.onConfirm}
     />

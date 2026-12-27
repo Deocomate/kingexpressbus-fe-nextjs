@@ -2,7 +2,7 @@
 // (BookingOut, BookingActionOut, BookingCancelIn, BookingAdminUpdateIn).
 // Named actions cover the UI (+ PATCH /payment for cash collection); PATCH
 // /admin/bookings/{id}/status exists on BE
-// but is unused here (confirm/complete/cancel are enough).
+// but is unused here (confirm/cancel are enough).
 import { apiFetch } from "@/services/api-base";
 
 /**
@@ -50,14 +50,6 @@ export function adminUpdateBooking(id, body) {
 /** @param {number} id @returns {Promise<BookingActionResult>} */
 export function adminConfirmBooking(id) {
   return apiFetch(`/admin/bookings/${id}/confirm`, {
-    method: "POST",
-    credentials: "include",
-  });
-}
-
-/** @param {number} id @returns {Promise<BookingActionResult>} */
-export function adminCompleteBooking(id) {
-  return apiFetch(`/admin/bookings/${id}/complete`, {
     method: "POST",
     credentials: "include",
   });
