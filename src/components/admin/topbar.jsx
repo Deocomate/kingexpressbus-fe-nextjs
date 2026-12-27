@@ -66,16 +66,18 @@ export function AdminTopbar({ onMenuClick, assistantOpen, onAssistantClick }) {
       </div>
 
       <div className="flex shrink-0 items-center gap-2">
-        <Button
-          type="button"
-          size="sm"
-          variant={assistantOpen ? "secondary" : "default"}
-          aria-expanded={assistantOpen}
-          onClick={onAssistantClick}
-        >
-          <Bot aria-hidden="true" />
-          Trợ lý
-        </Button>
+        {onAssistantClick ? (
+          <Button
+            type="button"
+            size="sm"
+            variant={assistantOpen ? "secondary" : "default"}
+            aria-expanded={assistantOpen}
+            onClick={onAssistantClick}
+          >
+            <Bot aria-hidden="true" />
+            Trợ lý
+          </Button>
+        ) : null}
         <Button
           asChild
           variant="outline"

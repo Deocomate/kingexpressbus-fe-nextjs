@@ -3,7 +3,7 @@
 // ReorderRequest{ids}, MessageOut{message}. Server owns sort/search columns;
 // client only sends page/page_size/q (+ module-specific extra filters).
 // Bulk delete is per-id DELETE (no BE bulk-delete route).
-import { apiFetch, ApiError } from "@/services/api-base";
+import { API_BASE, apiFetch, ApiError } from "@/services/api-base";
 
 /**
  * @template T
@@ -66,6 +66,33 @@ export function adminCreate(path, body) {
     credentials: "include",
     body: JSON.stringify(body)
   });
+}
+/**
+ * POST whose answer arrives as server-sent events; `onEvent` gets each one while
+ * the server is still working. Resolves when the stream ends.
+ */
+export async function adminStream(path, body, onEvent) {
+  const res = await fetch(`${API_BASE}/api/v1${path}`, {
+    method: "POST",
+    headers: JSON_HEADERS,
+    credentials: "include",
+    body: JSON.stringify(body)
+  });
+  if (!res.ok) {
+    throw new ApiError(res.status, await res.json().catch(() => null));
+  }
+  const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
+  let buffer = "";
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) return;
+    buffer += value;
+    const events = buffer.split("\n\n");
+    buffer = events.pop();
+    for (const event of events) {
+      if (event.startsWith("data: ")) onEvent(JSON.parse(event.slice(6)));
+    }
+  }
 }
 export function adminUpdate(path, body) {
   return apiFetch(path, {

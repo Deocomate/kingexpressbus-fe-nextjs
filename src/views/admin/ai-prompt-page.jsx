@@ -8,7 +8,7 @@ export default function AdminAiPromptPage() {
   return (
     <div className="space-y-4">
       <PageHeader
-        title="Trợ lý AI"
+        title="Thư viện prompt"
         description="Copy prompt, dán vào ChatGPT, Claude hoặc Gemini kèm ảnh chụp đoạn chat để có câu trả lời tiếng Anh."
       />
       <CopyPromptCard />

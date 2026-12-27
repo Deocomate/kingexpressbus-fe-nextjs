@@ -5,6 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
+  Library,
+  SlidersHorizontal,
   Ticket,
   Bot,
   Bus,
@@ -22,7 +24,6 @@ import {
   ExternalLink,
   MessageSquareText,
   MessagesSquare,
-  Sparkles,
 } from "lucide-react";
 import { cn } from "@/utils/cn";
 import { ADMIN_ROUTES } from "@/services/admin-routes";
@@ -46,7 +47,8 @@ const NAV_GROUPS = [
       { label: "Đặt phòng", href: ADMIN_ROUTES.hotelBookings, icon: BedDouble },
       { label: "Đặt tour", href: ADMIN_ROUTES.tourBookings, icon: Compass },
       { label: "WhatsApp", href: ADMIN_ROUTES.whatsapp, icon: MessagesSquare },
-      { label: "Trợ lý AI", href: ADMIN_ROUTES.aiPrompt, icon: Sparkles },
+      { label: "Trợ lý vận hành", href: ADMIN_ROUTES.assistant, icon: Bot },
+      { label: "Thư viện prompt", href: ADMIN_ROUTES.aiPrompt, icon: Library },
       {
         label: "Mẫu tin nhắn",
         href: ADMIN_ROUTES.messageTemplates,
@@ -77,7 +79,7 @@ const NAV_GROUPS = [
       {
         label: "Cài đặt trợ lý",
         href: ADMIN_ROUTES.assistantSettings,
-        icon: Bot,
+        icon: SlidersHorizontal,
       },
     ],
   },

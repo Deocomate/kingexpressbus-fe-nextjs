@@ -13,6 +13,7 @@ export const ADMIN_ROUTES = {
   messageTemplates: "/quan-tri/mau-tin-nhan",
   whatsapp: "/quan-tri/whatsapp",
   aiPrompt: "/quan-tri/tro-ly-ai",
+  assistant: "/quan-tri/tro-ly-van-hanh",
   assistantSettings: "/quan-tri/cai-dat-tro-ly",
   hotels: "/quan-tri/khach-san",
   hotelBookings: "/quan-tri/dat-phong",
