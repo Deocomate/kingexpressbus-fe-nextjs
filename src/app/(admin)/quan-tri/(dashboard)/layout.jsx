@@ -27,7 +27,7 @@ export default function AdminDashboardLayout({ children }) {
       <AuthGate>
         <AdminPageProvider>
           <AssistantProvider active={panelOpen || onAssistantPage}>
-            <div className="flex h-screen overflow-hidden">
+            <div className="flex h-dvh overflow-hidden">
               <AdminSidebar
                 collapsed={collapsed}
                 onCollapsedChange={setCollapsed}

@@ -12,11 +12,12 @@ const buttonVariants = cva("inline-flex items-center justify-center gap-2 whites
       ghost: "text-admin-ink hover:bg-admin-surface-hover",
       link: "text-admin-accent underline-offset-4 hover:underline"
     },
+    // Taller below `md`: fingers need about 44px.
     size: {
-      default: "h-9 px-4 py-2",
-      sm: "h-8 rounded-admin-sm px-3 text-xs",
-      lg: "h-10 rounded-admin-md px-6",
-      icon: "h-9 w-9"
+      default: "h-9 px-4 py-2 max-md:h-11",
+      sm: "h-8 rounded-admin-sm px-3 text-xs max-md:h-10 max-md:text-sm",
+      lg: "h-10 rounded-admin-md px-6 max-md:h-12",
+      icon: "h-9 w-9 max-md:size-11"
     }
   },
   defaultVariants: {

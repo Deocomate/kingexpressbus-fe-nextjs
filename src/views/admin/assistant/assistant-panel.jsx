@@ -37,7 +37,8 @@ export function AssistantPanel({ onClose }) {
     <aside
       aria-label="Trợ lý vận hành"
       onKeyDown={(e) => {
-        if (e.key === "Escape") onClose();
+        // Prevented: a dialog opened from the chat has just closed itself.
+        if (e.key === "Escape" && !e.defaultPrevented) onClose();
       }}
       className="fixed inset-0 z-drawer flex flex-col bg-admin-surface lg:static lg:z-auto lg:w-[25rem] lg:shrink-0 lg:border-l lg:border-admin-border"
     >

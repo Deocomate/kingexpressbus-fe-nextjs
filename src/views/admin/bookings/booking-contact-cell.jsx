@@ -247,7 +247,7 @@ export function BookingContactCell({ booking, onSaved }) {
       onOpenChange={(next) => (next ? setOpen(true) : close())}
     >
       <PopoverAnchor asChild>
-        <div className="flex max-w-56 flex-col items-start gap-1">
+        <div className="flex max-w-56 flex-col max-md:max-w-full items-start gap-1">
           {booking.contacted_by ? (
             <button
               type="button"
@@ -272,7 +272,7 @@ export function BookingContactCell({ booking, onSaved }) {
                 title={
                   name ? `Ghi "${name} đã liên hệ"` : "Đánh dấu đã liên hệ"
                 }
-                className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-dashed border-admin-border-strong px-2 py-0.5 text-xs text-admin-muted hover:border-admin-primary hover:text-admin-primary disabled:opacity-50"
+                className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-dashed border-admin-border-strong px-2 py-0.5 text-xs text-admin-muted max-md:min-h-10 max-md:px-4 max-md:text-sm hover:border-admin-primary hover:text-admin-primary disabled:opacity-50"
               >
                 <PhoneCall className="size-3" />
                 Đã liên hệ
@@ -282,7 +282,7 @@ export function BookingContactCell({ booking, onSaved }) {
                   type="button"
                   onClick={() => setOpen(true)}
                   aria-label="Thêm ghi chú"
-                  className="inline-flex size-6 items-center justify-center rounded-full text-admin-muted hover:bg-admin-bg hover:text-admin-ink"
+                  className="inline-flex size-6 items-center justify-center rounded-full max-md:size-10 text-admin-muted hover:bg-admin-bg hover:text-admin-ink"
                 >
                   <MessageSquareText className="size-3.5" />
                 </button>

@@ -7,6 +7,7 @@ import {
   Eye,
   Pencil,
   Plus,
+  SlidersHorizontal,
   Ticket,
   Trash2,
   X,
@@ -33,10 +34,12 @@ import {
   CopyBookingInfoButton,
   ticketCountLabel,
 } from "@/views/admin/bookings/booking-table-cells";
+import { useIsPhone } from "@/hooks/use-media-query";
 import { AdminCard } from "@/components/admin/admin-card";
 import { FilterBar, FilterField } from "@/components/admin/filter-bar";
 import { ResourceSelect } from "@/components/admin/resource-select";
 import { DateRangePicker, toApiDate } from "@/components/admin/date-picker";
+import { BookingCard } from "@/views/admin/bookings/booking-card";
 import { BookingDetailDialog } from "@/views/admin/bookings/booking-detail-sheet";
 import { QuickTicketDialog } from "@/views/admin/bookings/quick-ticket-dialog";
 import { BookingFormDialog } from "@/views/admin/bookings/booking-form";
@@ -102,7 +105,40 @@ function BookedAt({ value }) {
   );
 }
 
+function PriceCell({ booking }) {
+  const { total_price: total, paid_amount: paid, payment_status } = booking;
+  return (
+    <div className="flex flex-col gap-0.5 whitespace-nowrap">
+      <span className="font-semibold tabular-nums text-admin-ink">
+        {currency.format(total)}đ
+      </span>
+      {payment_status === "paid" && paid != null && paid !== total ? (
+        <span className="text-xs font-medium tabular-nums text-admin-success">
+          Thu {currency.format(paid)}đ
+        </span>
+      ) : null}
+      <span className="text-xs text-admin-muted">
+        {ticketCountLabel(booking)}
+      </span>
+    </div>
+  );
+}
+
+function TripCell({ booking }) {
+  return (
+    <BookingRouteCell booking={booking}>
+      <DateCell value={booking.booking_date} time={booking.trip_start_time} />
+    </BookingRouteCell>
+  );
+}
+
+const canIssue = (booking) => booking.status !== "cancelled";
+const canEdit = (booking) =>
+  booking.status !== "cancelled" && booking.status !== "completed";
+
 export function BookingsSection() {
+  const isPhone = useIsPhone();
+  const [showFilters, setShowFilters] = useState(false);
   const [tab, setTab] = useState("all");
   const [viewing, setViewing] = useState(null);
   const [editing, setEditing] = useState(null);
@@ -152,6 +188,7 @@ export function BookingsSection() {
   }
 
   const inTrash = tab === "trash";
+  const showFields = !isPhone || showFilters;
 
   /** Soft delete; the toast offers an undo (single booking). */
   async function moveToTrash(ids) {
@@ -180,11 +217,50 @@ export function BookingsSection() {
     }
   }
 
+  function renderStatus(booking) {
+    return inTrash ? (
+      <BookingTrashCell booking={booking} onChanged={refreshAll} />
+    ) : (
+      <div className="flex flex-col items-start gap-1.5 max-md:items-end">
+        <BookingStatusCell
+          booking={booking}
+          onChanged={refreshAll}
+          onView={() => setViewing(booking)}
+        />
+        <BookingPaymentCell
+          booking={booking}
+          className="max-md:items-end"
+          onEdit={() => setCollecting(booking)}
+          onChanged={refreshAll}
+        />
+      </div>
+    );
+  }
+
+  function renderCard(booking) {
+    return (
+      <BookingCard
+        booking={booking}
+        bookedAt={<BookedAt value={booking.created_at} />}
+        contact={<BookingContactCell booking={booking} onSaved={refreshAll} />}
+        trip={<TripCell booking={booking} />}
+        price={<PriceCell booking={booking} />}
+        status={renderStatus(booking)}
+        onView={() => setViewing(booking)}
+        onTicket={
+          !inTrash && canIssue(booking) ? () => setTicketFor(booking) : null
+        }
+        onEdit={!inTrash && canEdit(booking) ? () => setEditing(booking) : null}
+        onTrash={inTrash ? null : () => moveToTrash([booking.id])}
+      />
+    );
+  }
+
   // Cells read handlers through a ref so `columns` stays the same object
   // between renders. New column objects make TanStack remount every cell,
   // which closed/reset the note popover while someone was typing in it.
   const handlers = useRef({});
-  handlers.current = { refreshAll, moveToTrash };
+  handlers.current = { refreshAll, moveToTrash, renderStatus };
 
   const columns = useMemo(() => {
     const refreshAll = () => handlers.current.refreshAll();
@@ -218,56 +294,17 @@ export function BookingsSection() {
       {
         accessorKey: "booking_date",
         header: "Chuyến đi",
-        cell: ({ row }) => (
-          <BookingRouteCell booking={row.original}>
-            <DateCell
-              value={row.original.booking_date}
-              time={row.original.trip_start_time}
-            />
-          </BookingRouteCell>
-        ),
+        cell: ({ row }) => <TripCell booking={row.original} />,
       },
       {
         accessorKey: "total_price",
         header: "Tổng tiền",
-        cell: ({ row }) => (
-          <div className="flex flex-col gap-0.5 whitespace-nowrap">
-            <span className="font-semibold tabular-nums text-admin-ink">
-              {currency.format(row.original.total_price)}đ
-            </span>
-            {row.original.payment_status === "paid" &&
-            row.original.paid_amount != null &&
-            row.original.paid_amount !== row.original.total_price ? (
-              <span className="text-xs font-medium tabular-nums text-admin-success">
-                Thu {currency.format(row.original.paid_amount)}đ
-              </span>
-            ) : null}
-            <span className="text-xs text-admin-muted">
-              {ticketCountLabel(row.original)}
-            </span>
-          </div>
-        ),
+        cell: ({ row }) => <PriceCell booking={row.original} />,
       },
       {
         accessorKey: "status",
         header: "Trạng thái",
-        cell: ({ row }) =>
-          inTrash ? (
-            <BookingTrashCell booking={row.original} onChanged={refreshAll} />
-          ) : (
-            <div className="flex flex-col items-start gap-1.5">
-              <BookingStatusCell
-                booking={row.original}
-                onChanged={refreshAll}
-                onView={() => setViewing(row.original)}
-              />
-              <BookingPaymentCell
-                booking={row.original}
-                onEdit={() => setCollecting(row.original)}
-                onChanged={refreshAll}
-              />
-            </div>
-          ),
+        cell: ({ row }) => handlers.current.renderStatus(row.original),
       },
       {
         id: "actions",
@@ -275,7 +312,7 @@ export function BookingsSection() {
         cell: ({ row }) => (
           <div className="flex justify-end gap-0.5">
             <CopyBookingInfoButton booking={row.original} />
-            {!inTrash && row.original.status !== "cancelled" ? (
+            {!inTrash && canIssue(row.original) ? (
               <Button
                 type="button"
                 variant="ghost"
@@ -298,9 +335,7 @@ export function BookingsSection() {
             >
               <Eye className="size-3.5" />
             </Button>
-            {!inTrash &&
-            row.original.status !== "cancelled" &&
-            row.original.status !== "completed" ? (
+            {!inTrash && canEdit(row.original) ? (
               <Button
                 type="button"
                 variant="ghost"
@@ -374,34 +409,44 @@ export function BookingsSection() {
 
       <AdminCard title="Danh sách đặt vé" bodyClassName="p-0">
         <FilterBar>
-          <FilterField label="Tuyến" className="max-w-xs">
-            <ResourceSelect
-              resourcePath="/admin/routes"
-              labelKey="name"
-              value={routeId}
-              onChange={setRouteId}
-              placeholder="Tất cả tuyến"
-              allowClear
-              clearLabel="Tất cả tuyến"
-            />
-          </FilterField>
-          <FilterField label="Ngày đi" className="min-w-[19rem] max-w-sm">
-            <DateRangePicker
-              startDate={dateFrom}
-              endDate={dateTo}
-              onStartChange={setDateFrom}
-              onEndChange={setDateTo}
-            />
-          </FilterField>
-          <FilterField label="Ngày đặt" className="min-w-[19rem] max-w-sm">
-            <DateRangePicker
-              startDate={createdFrom}
-              endDate={createdTo}
-              onStartChange={setCreatedFrom}
-              onEndChange={setCreatedTo}
-            />
-          </FilterField>
-          <div className="flex flex-wrap gap-1.5">
+          {showFields ? (
+            <>
+              <FilterField label="Tuyến" className="md:max-w-xs">
+                <ResourceSelect
+                  resourcePath="/admin/routes"
+                  labelKey="name"
+                  value={routeId}
+                  onChange={setRouteId}
+                  placeholder="Tất cả tuyến"
+                  allowClear
+                  clearLabel="Tất cả tuyến"
+                />
+              </FilterField>
+              <FilterField
+                label="Ngày đi"
+                className="min-w-full md:min-w-[19rem] md:max-w-sm"
+              >
+                <DateRangePicker
+                  startDate={dateFrom}
+                  endDate={dateTo}
+                  onStartChange={setDateFrom}
+                  onEndChange={setDateTo}
+                />
+              </FilterField>
+              <FilterField
+                label="Ngày đặt"
+                className="min-w-full md:min-w-[19rem] md:max-w-sm"
+              >
+                <DateRangePicker
+                  startDate={createdFrom}
+                  endDate={createdTo}
+                  onStartChange={setCreatedFrom}
+                  onEndChange={setCreatedTo}
+                />
+              </FilterField>
+            </>
+          ) : null}
+          <div className="flex flex-wrap gap-1.5 max-md:grid max-md:w-full max-md:grid-cols-2">
             {(() => {
               const today = dayFromToday(0);
               const active = createdFrom === today && createdTo === today;
@@ -436,6 +481,18 @@ export function BookingsSection() {
                 </Button>
               );
             })}
+            {isPhone ? (
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                aria-expanded={showFields}
+                onClick={() => setShowFilters((open) => !open)}
+              >
+                <SlidersHorizontal className="size-3.5" />
+                Bộ lọc
+              </Button>
+            ) : null}
             {hasTripFilters ? (
               <Button
                 type="button"
@@ -453,6 +510,7 @@ export function BookingsSection() {
         <DataTable
           resourcePath="/admin/bookings"
           columns={columns}
+          renderCard={renderCard}
           enableSelection={!inTrash}
           onBulkDelete={inTrash ? undefined : moveToTrash}
           extraParams={{

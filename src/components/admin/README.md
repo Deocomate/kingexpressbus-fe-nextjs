@@ -23,6 +23,9 @@ wrappers.
 Bound to FastAPI `Paginated { items, total, page, page_size }`. Client only
 sends `page`, `page_size`, `q` (+ module filters). No client column-sort UI.
 
+`renderCard={(item) => <li>…</li>}` shows cards instead of the table below 768px
+(see `views/admin/bookings/booking-card.jsx`).
+
 Bulk delete = per-id `DELETE` (no bulk route):
 
 ```jsx

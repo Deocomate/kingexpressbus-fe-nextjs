@@ -55,13 +55,13 @@ const DialogContent = React.forwardRef(
         {children}
         <DialogPrimitive.Close
           className={cn(
-            "absolute right-3 top-3 rounded-admin-sm p-1 opacity-80 transition-opacity hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-admin-ring",
+            "absolute right-3 top-3 rounded-admin-sm p-1 opacity-80 max-md:right-1 max-md:top-1 max-md:p-3 transition-opacity hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-admin-ring",
             headerVariant === "primary"
               ? "text-white hover:bg-white/20"
               : "text-admin-muted hover:bg-admin-surface-hover",
           )}
         >
-          <X className="size-4" />
+          <X className="size-4 max-md:size-5" />
           <span className="sr-only">Đóng</span>
         </DialogPrimitive.Close>
       </DialogPrimitive.Content>

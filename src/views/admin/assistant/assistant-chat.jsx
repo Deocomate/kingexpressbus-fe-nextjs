@@ -7,14 +7,13 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { ADMIN_ROUTES } from "@/services/admin-routes";
 import { cn } from "@/utils/cn";
-import {
-  ActionCard,
-  InfoRows,
-} from "@/views/admin/assistant/action-card";
+import { ActionCard, InfoRows } from "@/views/admin/assistant/action-card";
 import { useAssistant } from "@/views/admin/assistant/assistant-provider";
 import { RunLog } from "@/views/admin/assistant/run-log";
+import { TicketsReady } from "@/views/admin/assistant/tickets-ready";
 
 const EXAMPLES = [
+  "Xuất vé cho John Smith, WhatsApp +44 7911 123456, 22h Hà Nội - Sapa ngày mai, 1 cabin đôi, đã chuyển khoản",
   "Hết vé chuyến 22:00 Hà Nội - Sapa ngày mai",
   "Phụ thu 50k tất cả chuyến từ 31/12 đến 2/1",
   "Mai còn chỗ chuyến nào từ Ninh Bình về Hà Nội?",
@@ -109,7 +108,7 @@ export function AssistantChat({ columnClassName, onLeave }) {
               rows={2}
               maxLength={1000}
               className="min-h-0 flex-1 resize-none max-md:text-base"
-              placeholder="VD: khoá chuyến 22h Hà Nội Sapa ngày mai"
+              placeholder="VD: xuất vé cho khách, khoá chuyến 22h mai"
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
               onKeyDown={(e) => {
@@ -151,7 +150,11 @@ function Welcome({ chat, onPick, onLeave }) {
     return (
       <p className="text-sm text-admin-danger">
         Không tải được trợ lý.{" "}
-        <button type="button" className="underline" onClick={() => chat.refetch()}>
+        <button
+          type="button"
+          className="underline"
+          onClick={() => chat.refetch()}
+        >
           Thử lại
         </button>
       </p>
@@ -172,8 +175,8 @@ function Welcome({ chat, onPick, onLeave }) {
   return (
     <div className="space-y-3">
       <p className="text-sm text-admin-ink">
-        Nhắn như nói với đồng nghiệp để khoá, mở chuyến, đổi giá hoặc thêm phụ
-        thu. Đổi giá và khoá diện rộng sẽ hỏi bạn trước khi làm.
+        Nhắn như nói với đồng nghiệp để xuất vé, khoá, mở chuyến, đổi giá hoặc
+        thêm phụ thu. Đổi giá và khoá diện rộng sẽ hỏi bạn trước khi làm.
       </p>
       <ul className="space-y-2">
         {EXAMPLES.map((text) => (
@@ -217,6 +220,7 @@ function AnswerText({ text, isError }) {
 function Answer({ message, latest }) {
   const { actions, tables, steps, running } = message;
   const interrupted = !running && !message.body && !actions.length;
+  const tickets = actions.map((a) => a.booking_id).filter(Boolean);
   return (
     <div className="space-y-2">
       <RunLog
@@ -224,7 +228,7 @@ function Answer({ message, latest }) {
         running={running}
         startedAt={new Date(message.created_at).getTime()}
         durationMs={message.duration_ms}
-        latest={latest}
+        latest={latest && !tickets.length}
       />
       {tables.map((table) => (
         <section
@@ -250,6 +254,7 @@ function Answer({ message, latest }) {
       {actions.map((action) => (
         <ActionCard key={action.id} action={action} />
       ))}
+      {tickets.length ? <TicketsReady ids={tickets} latest={latest} /> : null}
       <AnswerText
         isError={message.is_error}
         text={

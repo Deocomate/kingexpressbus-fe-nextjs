@@ -73,13 +73,13 @@ export function CopyableText({ value }) {
       type="button"
       onClick={copy}
       title="Bấm để sao chép"
-      className="group inline-flex items-center gap-1.5 whitespace-nowrap rounded-admin-sm px-1.5 py-0.5 text-left tabular-nums hover:bg-admin-surface-hover"
+      className="group inline-flex items-center gap-1.5 whitespace-nowrap rounded-admin-sm px-1.5 py-0.5 text-left tabular-nums hover:bg-admin-surface-hover max-md:py-2"
     >
       {value}
       {copied ? (
         <Check className="size-3.5 text-admin-success" />
       ) : (
-        <Copy className="size-3.5 text-admin-muted-fg opacity-0 transition-opacity group-hover:opacity-100" />
+        <Copy className="size-3.5 text-admin-muted-fg opacity-0 transition-opacity group-hover:opacity-100 max-md:opacity-100" />
       )}
     </button>
   );
@@ -822,7 +822,7 @@ export function BookingRouteCell({ booking, children }) {
   const route = bookingRouteLabel(booking);
   const { pickup, dropoff } = bookingStops(booking);
   return (
-    <div className="flex w-60 flex-col items-start gap-1">
+    <div className="flex w-60 flex-col items-start gap-1 max-md:w-full">
       <div className="flex flex-wrap gap-1">
         {bookingTickets(booking).map((t, i) => (
           <BusTypeBadge key={i} name={t.name} />
