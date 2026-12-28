@@ -15,6 +15,7 @@ import { getErrorMessage } from "@/services/admin-api";
 import { ApiError } from "@/services/api-base";
 import { contactErrorFromApi } from "@/components/client/forms/contact-validation";
 import { DatePicker, toApiDate } from "@/components/admin/date-picker";
+import { useConfirmDialog } from "@/components/admin/confirm-dialog";
 import { SearchableSelect } from "@/components/admin/searchable-select";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -34,8 +35,12 @@ import {
 import { busTypeLabel } from "@/views/admin/bookings/booking-table-cells";
 import {
   ExtraTicketsField,
+  closedTrips,
+  closedTripsWarning,
   extraTickets,
+  isFull,
   mixableTrips,
+  seatsLabel,
   tripPrice,
 } from "@/views/admin/bookings/extra-tickets-field";
 import { cn } from "@/utils/cn";
@@ -73,6 +78,7 @@ function QuickTicketForm({ onClose, onCreated }) {
   const [paymentNote, setPaymentNote] = useState("");
   const [notes, setNotes] = useState("");
   const [saving, setSaving] = useState(false);
+  const { confirm, dialog } = useConfirmDialog();
 
   const routesQuery = useQuery({
     queryKey: ["quick-ticket-routes"],
@@ -143,13 +149,25 @@ function QuickTicketForm({ onClose, onCreated }) {
     return null;
   }
 
-  async function submit(e) {
+  function submit(e) {
     e.preventDefault();
     const problem = missing();
     if (problem) {
       toast.error(problem);
       return;
     }
+    const closed = closedTrips(trip, mixable, extraCounts);
+    if (closed.length) {
+      confirm({
+        ...closedTripsWarning(closed, date),
+        onConfirm: () => create(true),
+      });
+    } else {
+      create(false);
+    }
+  }
+
+  async function create(allowBlocked) {
     setSaving(true);
     try {
       const booking = await adminCreateBooking({
@@ -167,6 +185,7 @@ function QuickTicketForm({ onClose, onCreated }) {
         payment_method: "cash_on_pickup",
         notes: notes.trim() || null,
         issue_ticket: true,
+        allow_blocked: allowBlocked,
         payment:
           paidVia === "unpaid"
             ? null
@@ -200,11 +219,7 @@ function QuickTicketForm({ onClose, onCreated }) {
     routesQuery.isError || tripsQuery.isError || detailQuery.isError;
 
   return (
-    <form
-      onSubmit={submit}
-      className="flex min-h-0 flex-1 flex-col"
-      noValidate
-    >
+    <form onSubmit={submit} className="flex min-h-0 flex-1 flex-col" noValidate>
       <DialogBody className="space-y-4">
         <div className="grid gap-3 sm:grid-cols-[1fr_1fr_6rem]">
           <Field label="Số WhatsApp" htmlFor="qt-phone">
@@ -261,7 +276,7 @@ function QuickTicketForm({ onClose, onCreated }) {
             ) : trips.length ? (
               <div className="grid max-h-56 gap-1.5 overflow-y-auto sm:grid-cols-2">
                 {trips.map((t) => {
-                  const full = t.is_blocked || t.available_seats < 1;
+                  const full = isFull(t);
                   return (
                     <button
                       key={t.trip_id}
@@ -285,7 +300,13 @@ function QuickTicketForm({ onClose, onCreated }) {
                         </span>
                         <span className="block text-xs text-admin-muted">
                           {currency.format(t.effective_price ?? t.price)}đ ·{" "}
-                          {full ? "Hết chỗ / nghỉ" : `còn ${t.available_seats}`}
+                          <span
+                            className={cn(
+                              t.is_blocked && "font-semibold text-admin-warn",
+                            )}
+                          >
+                            {seatsLabel(t)}
+                          </span>
                         </span>
                       </span>
                     </button>
@@ -427,6 +448,7 @@ function QuickTicketForm({ onClose, onCreated }) {
           {saving ? "Đang tạo…" : "Tạo & xuất vé"}
         </Button>
       </DialogFooter>
+      {dialog}
     </form>
   );
 }

@@ -15,11 +15,14 @@ import { parseBookingNotes } from "@/utils/booking-notes";
 import { adminGet, getErrorMessage } from "@/services/admin-api";
 import { ApiError } from "@/services/api-base";
 import { contactErrorFromApi } from "@/components/client/forms/contact-validation";
+import { useConfirmDialog } from "@/components/admin/confirm-dialog";
 import { OptionsCombobox } from "@/components/admin/options-combobox";
 import { DatePicker } from "@/components/admin/date-picker";
 import { FormSection } from "@/components/admin/form-section";
 import {
   ExtraTicketsField,
+  closedTrips,
+  closedTripsWarning,
   extraTickets,
   mixableTrips,
   tripPrice,
@@ -108,6 +111,7 @@ export function BookingFormDialog({ open, onOpenChange, editing, onSaved }) {
   const [loadingTrip, setLoadingTrip] = useState(false);
   const [extraCounts, setExtraCounts] = useState({});
   const [sendEmail, setSendEmail] = useState(false);
+  const { confirm, dialog } = useConfirmDialog();
 
   useEffect(() => {
     if (!open) return;
@@ -208,7 +212,16 @@ export function BookingFormDialog({ open, onOpenChange, editing, onSaved }) {
     }
   }, [editing, onlinePaymentEnabled, form]);
 
-  async function onSubmit(values) {
+  function onSubmit(values) {
+    const closed = editing ? [] : closedTrips(tripDetail, mixable, extraCounts);
+    if (!closed.length) return save(values, false);
+    confirm({
+      ...closedTripsWarning(closed, values.booking_date),
+      onConfirm: () => save(values, true),
+    });
+  }
+
+  async function save(values, allowBlocked) {
     try {
       if (editing) {
         if (values.is_hotel_pickup && !values.hotel_pickup_address?.trim()) {
@@ -269,6 +282,7 @@ export function BookingFormDialog({ open, onOpenChange, editing, onSaved }) {
           is_hotel_pickup: values.is_hotel_pickup,
           hotel_pickup_address: values.hotel_pickup_address,
           notes: values.notes,
+          allow_blocked: allowBlocked,
         });
       }
       toast.success("Đã lưu");
@@ -698,6 +712,7 @@ export function BookingFormDialog({ open, onOpenChange, editing, onSaved }) {
             </DialogFooter>
           </form>
         </Form>
+        {dialog}
       </DialogContent>
     </Dialog>
   );

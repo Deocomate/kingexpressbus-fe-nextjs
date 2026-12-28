@@ -22,6 +22,39 @@ const minutes = (time) => {
 
 export const tripPrice = (trip) => trip.effective_price ?? trip.price;
 
+const BLOCK_LABELS = { sold_out: "hết vé", off_day: "nghỉ chạy" };
+
+/** No seat left. A trip that is only closed for sale can still be issued by staff. */
+export const isFull = (trip) => !trip.is_blocked && trip.available_seats < 1;
+
+export function seatsLabel(trip) {
+  if (trip.is_blocked) {
+    return `Đang khóa (${BLOCK_LABELS[trip.block_type] ?? "nghỉ"})`;
+  }
+  return isFull(trip) ? "Hết chỗ" : `còn ${trip.available_seats}`;
+}
+
+/** Closed trips in this order: the main one and extra tickets with a count. */
+export function closedTrips(main, options, counts) {
+  return [main, ...options.filter((t) => counts[t.trip_id] > 0)].filter(
+    (t) => t?.is_blocked,
+  );
+}
+
+/** Text for useConfirmDialog before selling closed trips. */
+export function closedTripsWarning(trips, date) {
+  const names = trips.map(
+    (t) =>
+      `${t.start_time.slice(0, 5)} ${busTypeLabel(t.bus_name)}: ${seatsLabel(t).toLowerCase()}`,
+  );
+  return {
+    title: "Chuyến đang khóa, vẫn tạo vé?",
+    description: `${names.join(", ")}, ngày ${date.split("-").reverse().join("/")}. Khách trên web vẫn không đặt được chuyến này.`,
+    confirmLabel: "Vẫn tạo",
+    destructive: false,
+  };
+}
+
 /** Trips of one route on a date, always fresh: seats and prices move. */
 export function useRouteTrips(routeId, date, enabled = true) {
   const routesQuery = useQuery({
@@ -87,10 +120,7 @@ export function ExtraTicketsField({
               {busTypeLabel(t.bus_name)}
             </span>
             <span className="block text-xs text-admin-muted">
-              {currency.format(priceOf(t))}đ ·{" "}
-              {t.is_blocked || t.available_seats < 1
-                ? "Hết chỗ / nghỉ"
-                : `còn ${t.available_seats}`}
+              {currency.format(priceOf(t))}đ · {seatsLabel(t)}
             </span>
           </label>
           <Input
