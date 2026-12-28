@@ -25,6 +25,7 @@ import {
   closedTripsWarning,
   extraTickets,
   mixableTrips,
+  seatsLabel,
   tripPrice,
   useRouteTrips,
 } from "@/views/admin/bookings/extra-tickets-field";
@@ -212,11 +213,29 @@ export function BookingFormDialog({ open, onOpenChange, editing, onSaved }) {
     }
   }, [editing, onlinePaymentEnabled, form]);
 
+  function hadBefore(t, date) {
+    if (!editing || date !== editing.booking_date) return 0;
+    if (t.trip_id === editing.trip_id) return editing.quantity;
+    const extra = editing.extra_tickets?.find((x) => x.trip_id === t.trip_id);
+    return extra?.quantity ?? 0;
+  }
+
   function onSubmit(values) {
-    const closed = editing ? [] : closedTrips(tripDetail, mixable, extraCounts);
+    const count = (t) =>
+      t.trip_id === values.trip.id ? values.quantity : extraCounts[t.trip_id];
+    // Editing: only tickets it did not have yet need a seat on a closed trip.
+    const closed = closedTrips(
+      editing ? mainTrip : tripDetail,
+      mixable,
+      extraCounts,
+    ).filter((t) => count(t) > hadBefore(t, values.booking_date));
     if (!closed.length) return save(values, false);
     confirm({
-      ...closedTripsWarning(closed, values.booking_date),
+      ...closedTripsWarning(
+        closed,
+        values.booking_date,
+        editing ? "lưu" : "tạo",
+      ),
       onConfirm: () => save(values, true),
     });
   }
@@ -244,6 +263,7 @@ export function BookingFormDialog({ open, onOpenChange, editing, onSaved }) {
                 extra_tickets: extras,
               }
             : null),
+          allow_blocked: allowBlocked,
           send_email: Boolean(canEmail && sendEmail),
           customer_name: values.customer_name,
           customer_phone: values.customer_phone?.trim() || null,
@@ -437,6 +457,7 @@ export function BookingFormDialog({ open, onOpenChange, editing, onSaved }) {
                                   {t.start_time.slice(0, 5)} ·{" "}
                                   {busTypeLabel(t.bus_name)} ·{" "}
                                   {money(priceOf(t))}
+                                  {t.is_blocked ? ` · ${seatsLabel(t)}` : ""}
                                 </SelectItem>
                               ))}
                             </SelectContent>

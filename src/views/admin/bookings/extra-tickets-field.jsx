@@ -41,16 +41,16 @@ export function closedTrips(main, options, counts) {
   );
 }
 
-/** Text for useConfirmDialog before selling closed trips. */
-export function closedTripsWarning(trips, date) {
+/** Text for useConfirmDialog before selling closed trips. `verb`: tạo | lưu */
+export function closedTripsWarning(trips, date, verb = "tạo") {
   const names = trips.map(
     (t) =>
       `${t.start_time.slice(0, 5)} ${busTypeLabel(t.bus_name)}: ${seatsLabel(t).toLowerCase()}`,
   );
   return {
-    title: "Chuyến đang khóa, vẫn tạo vé?",
+    title: `Chuyến đang khóa, vẫn ${verb} vé?`,
     description: `${names.join(", ")}, ngày ${date.split("-").reverse().join("/")}. Khách trên web vẫn không đặt được chuyến này.`,
-    confirmLabel: "Vẫn tạo",
+    confirmLabel: `Vẫn ${verb}`,
     destructive: false,
   };
 }
