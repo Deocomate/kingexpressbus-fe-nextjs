@@ -290,6 +290,7 @@
         "select_trip_button": "Chọn chuyến",
         "book_button": "Chọn chuyến",
         "sold_out_button": "Hết chỗ",
+        "departed_button": "Đã khởi hành",
         "off_day_button": "Ngừng chạy",
         "details_button": "Xem chi tiết"
       },
@@ -453,6 +454,7 @@
         "quantity_label": "Số vé",
         "seats_available": "Còn chỗ",
         "sold_out": "Hết vé",
+        "departed": "Chuyến này đã khởi hành. Vui lòng chọn chuyến khác.",
         "passenger_info_title": "Hành khách",
         "name_label": "Họ tên",
         "phone_label": "Số điện thoại",

@@ -219,7 +219,9 @@ export function TripDetail({ trip, date, locale, hasSeats, children }) {
               <span className="font-semibold text-muted">
                 {trip.is_blocked && trip.block_type === "off_day"
                   ? t("trip_card.off_day_button")
-                  : t("trip_card.sold_out_button")}
+                  : trip.is_departed
+                    ? t("trip_card.departed_button")
+                    : t("trip_card.sold_out_button")}
               </span>
             )}
           </div>

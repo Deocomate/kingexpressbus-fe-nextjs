@@ -54,6 +54,9 @@ export function BookingForm({ trip, date, locale, webProfile }) {
   const router = useRouter();
 
   const availableSeats = Math.max(0, Number(trip.available_seats ?? 0));
+  // The page may stay open past departure: the server then answers 410.
+  const [departed, setDeparted] = useState(Boolean(trip.is_departed));
+  const unavailable = departed || availableSeats <= 0;
   const stops = useMemo(
     () => (Array.isArray(trip.stops) ? trip.stops : []),
     [trip.stops],
@@ -222,6 +225,12 @@ export function BookingForm({ trip, date, locale, webProfile }) {
         setBreakdown(next);
         setPriceChanged(true);
         setFormError(tPrice("description"));
+        return;
+      }
+
+      if (err instanceof ApiError && err.status === 410) {
+        setDeparted(true);
+        setFormError(t("departed"));
         return;
       }
 
@@ -440,8 +449,8 @@ export function BookingForm({ trip, date, locale, webProfile }) {
                 decreaseLabel={tCommon("decrease")}
                 increaseLabel={tCommon("increase")}
               />
-              {availableSeats <= 0 ? (
-                <p className="ksb-alert-box mb-6">{t("sold_out")}</p>
+              {unavailable ? (
+                <p className="ksb-alert-box mb-6">{departed ? t("departed") : t("sold_out")}</p>
               ) : null}
               <div className="grid gap-x-6 gap-y-5 md:grid-cols-2">
                 <Field label={t("name_label")} htmlFor="customer_name">
@@ -589,7 +598,7 @@ export function BookingForm({ trip, date, locale, webProfile }) {
               />
               <button
                 type="submit"
-                disabled={submitting || availableSeats <= 0}
+                disabled={submitting || unavailable}
                 className="ksb-btn-primary mt-6 hidden min-h-[56px] px-10 text-lg xl:inline-flex"
               >
                 {submitLabel}
@@ -633,7 +642,7 @@ export function BookingForm({ trip, date, locale, webProfile }) {
         submitLabel={submitLabel}
         formId="booking-form"
         onOpenDetails={() => setPriceSheetOpen(true)}
-        disabled={availableSeats <= 0}
+        disabled={unavailable}
         submitting={submitting}
       />
 
