@@ -16,7 +16,7 @@ import { buildPageMetadata } from "@/lib/seo";
 import { buildMapCities } from "@/utils/vietnam-map";
 
 const POPULAR_ROUTES_LIMIT = 8;
-const HERO_IMAGE = "/assets/client/images/kingexpressbus/cabin/3.jpg";
+const HERO_IMAGE = "/assets/client/images/kingexpressbus/cabin/6.jpg";
 
 export async function generateMetadata({ params }) {
   const { locale } = await params;

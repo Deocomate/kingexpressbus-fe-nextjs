@@ -60,7 +60,7 @@ export default async function AboutPage({ params }) {
         <div className="grid lg:grid-cols-2">
           <div className="relative h-60 sm:h-80 lg:order-2 lg:h-auto">
             <Image
-              src="/assets/client/images/kingexpressbus/cabin/1.jpg"
+              src="/assets/client/images/kingexpressbus/cabin/7.jpg"
               alt={t("hero.image_alt")}
               fill
               priority
