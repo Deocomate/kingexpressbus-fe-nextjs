@@ -10,6 +10,7 @@ import {
   formatDurationMinutes,
   formatIsoDate,
   formatMoney,
+  hasCabinVariants,
   normalizeImageList,
   primaryBusImage,
   tripDurationMinutes,
@@ -155,6 +156,9 @@ export function TripDetail({ trip, date, locale, hasSeats, children }) {
               <DialogDescription className="mt-1 text-base text-muted">
                 {trip.route_name}, {formatIsoDate(date)}
               </DialogDescription>
+              {hasCabinVariants(trip) ? (
+                <p className="mt-3 text-base">{t("details_modal.cabin_note")}</p>
+              ) : null}
             </div>
             <div>
               <p className="ksb-time flex items-center gap-3 text-4xl leading-none">

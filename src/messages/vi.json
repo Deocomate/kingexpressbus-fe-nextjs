@@ -359,6 +359,7 @@
         "deck": "Tầng",
         "open_photos": "Xem {count} ảnh và chi tiết xe {bus}",
         "photo_position": "Ảnh {current} trên {total}",
+        "cabin_note": "Kiểu dáng cabin có thể hơi khác nhau giữa các xe, nhưng kích cỡ và chất lượng như nhau.",
         "expand": "Phóng to ảnh",
         "collapse": "Thu nhỏ ảnh",
         "loading_stops": "Đang tải điểm đón, trả…"
@@ -435,6 +436,7 @@
       "create": {
         "meta_title": "Đặt vé King Express Bus",
         "meta_description": "Hoàn tất thông tin để đặt vé xe giường nằm, cabin, limousine một cách nhanh chóng và an toàn.",
+        "cabin_note": "Kiểu dáng cabin có thể hơi khác nhau giữa các xe, nhưng kích cỡ và chất lượng như nhau.",
         "insurance_badge": "Có bảo hiểm chuyến đi",
         "error_title": "Đã có lỗi xảy ra!",
         "general_validation_error": "Vui lòng kiểm tra lại và điền đầy đủ thông tin.",

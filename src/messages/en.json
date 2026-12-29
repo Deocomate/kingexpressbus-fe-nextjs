@@ -359,6 +359,7 @@
         "deck": "Deck",
         "open_photos": "See {count} photos and details of {bus}",
         "photo_position": "Photo {current} of {total}",
+        "cabin_note": "Cabin design may vary slightly between buses, but the size and quality are the same.",
         "expand": "Enlarge photo",
         "collapse": "Shrink photo",
         "loading_stops": "Loading stops…"
@@ -435,6 +436,7 @@
       "create": {
         "meta_title": "Book Tickets - King Express Bus",
         "meta_description": "Complete your information to book sleeper, cabin, and limousine bus tickets quickly and securely.",
+        "cabin_note": "Cabin design may vary slightly between buses, but the size and quality are the same.",
         "insurance_badge": "Trip insurance included",
         "error_title": "An error occurred!",
         "general_validation_error": "Please check and fill in all required information.",

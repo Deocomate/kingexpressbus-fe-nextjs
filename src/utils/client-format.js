@@ -97,6 +97,12 @@ export function normalizeImageList(value) {
   return [];
 }
 
+/** Our own cabin buses come in more than one interior; Queen cabins are another fleet. */
+export function hasCabinVariants(trip) {
+  const name = trip?.bus_name ?? "";
+  return /cabin/i.test(name) && !/queen/i.test(name);
+}
+
 export function primaryBusImage(trip, fallback = FALLBACK_BUS_IMAGE) {
   const fromList = normalizeImageList(trip?.bus_images);
   if (fromList[0]) return fromList[0];

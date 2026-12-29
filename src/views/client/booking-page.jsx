@@ -6,6 +6,7 @@ import { BookingForm } from "@/components/client/booking/booking-form";
 import { InfoTip } from "@/components/client/ui/info-tip";
 import { buildPageMetadata } from "@/lib/seo";
 import { CLIENT_ROUTES } from "@/services/client-routes";
+import { hasCabinVariants } from "@/utils/client-format";
 import { pickContactFields } from "@/utils/contact-numbers";
 
 function formatDate(iso) {
@@ -95,6 +96,7 @@ export default async function BookingCreatePage({ params, searchParams }) {
                 ) : null}
               </span>
             </p>
+            {hasCabinVariants(trip) ? <p className="mt-1">{t("cabin_note")}</p> : null}
           </div>
           <p className="ksb-time flex w-full items-center gap-4 text-4xl leading-none sm:w-auto lg:text-6xl">
             {trip.start_time.slice(0, 5)}
