@@ -15,6 +15,7 @@ import {
   bookingTickets,
   ticketCountLabel,
 } from "@/views/admin/bookings/booking-table-cells";
+import { BookingMailStatus } from "@/views/admin/bookings/booking-mail-status";
 import { paidMailBlocker } from "@/views/admin/bookings/booking-paid-mail-dialog";
 import { getErrorMessage } from "@/services/admin-api";
 import { CancelBookingDialog } from "@/views/admin/bookings/booking-cancel-dialog";
@@ -187,6 +188,7 @@ export function BookingDetailDialog({
             <Row label="Đón tại khách sạn" value={hotelPickupAddress} />
           ) : null}
           {customerNotes ? <Row label="Ghi chú" value={customerNotes} /> : null}
+          <BookingMailStatus booking={booking} />
         </DialogBody>
         <DialogFooter className="flex-col gap-2 sm:flex-col">
           {onEditPayment ? (

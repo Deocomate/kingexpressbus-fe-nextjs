@@ -29,6 +29,11 @@ export function getBookingCounts(filters = {}) {
   });
 }
 
+/** Email history, newest first: `{kind, recipient, status, error, at}`. */
+export function adminGetBookingEmails(id) {
+  return apiFetch(`/admin/bookings/${id}/emails`, { credentials: "include" });
+}
+
 export function adminCreateBooking(body) {
   return apiFetch("/admin/bookings", {
     method: "POST",
