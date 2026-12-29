@@ -21,8 +21,6 @@ const VERIFIED = {
   "cv hoa binh bac tu liem": { query: "CV Hòa Bình - Bắc Từ Liêm, Hà Nội" },
   "san bay noi bai noi dia arrival e2": { query: "Nhà ga T1 Sân bay Nội Bài", approx: true },
   "san bay noi bai quoc te cot so 01": { query: "Nhà ga T2 Sân bay quốc tế Nội Bài" },
-  "458 dien bien phu": { query: "458 Điện Biên Phủ, Sa Pa, Lào Cai" },
-  "458 dien bien phu sapa": { query: "458 Điện Biên Phủ, Sa Pa, Lào Cai" },
   "8 vo van kiet soc son": { query: "8 Võ Văn Kiệt, Sóc Sơn, Hà Nội" },
   "nga tu nam hong dong anh": { query: "Ngã 4 Nam Hồng, Đông Anh, Hà Nội" },
   "nha hang diem hen coc san lao cai": { query: "Nhà hàng SaPa Điểm Hẹn, Cốc San, Lào Cai" },

@@ -98,13 +98,6 @@ const CITIES = {
 };
 
 /**
- * Offices besides the main one, by stop name, with the landmark to look for.
- * Every other point belongs to a partner or is only a stop: do not call it an
- * office unless the company says so.
- */
-const OFFICES = { "458 dien bien phu": "Sapa Cosy Hotel" };
-
-/**
  * Stops filed under another city's group: Lào Cai has no province entry, so its
  * stop sits in the Sapa group.
  */
@@ -151,14 +144,14 @@ export function buildMapCities(groups, mainAddress) {
           .filter((text) => !known.includes(stopKey(text)) && !stops.some((s) => stopKey(s.name) === stopKey(text))),
       );
       const isMain = Boolean(mainKey) && stops.some((stop) => stopKey(stop.name) === mainKey);
-      const officeKey = stops.map((stop) => stopKey(stop.name)).find((key) => key in OFFICES);
       const [x, y] = DOTS[stopKey(city)] ?? project(stops[0].longitude, stops[0].latitude);
       return {
         id: stops[0].id,
         url,
         name,
-        address: address || OFFICES[officeKey] || (isMain && tidy(mainAddress)) || (known.includes(stopKey(city)) ? null : city),
-        kind: isMain ? "main_office" : officeKey ? "office" : "stop",
+        address: address || (isMain && tidy(mainAddress)) || (known.includes(stopKey(city)) ? null : city),
+        // Points besides the main office belong to a partner or are only a stop.
+        kind: isMain ? "main_office" : "stop",
         lat: stops[0].latitude,
         x,
         y,

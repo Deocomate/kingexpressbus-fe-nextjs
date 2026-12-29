@@ -14,7 +14,7 @@ const COMPANY = {
   name: "SAPA KING EXPRESS BUS",
   offices: [
     "Office in Ha Noi: 19 Hang Thiec - Hoan Kiem",
-    "Office in Sapa: 458 Dien Bien Phu - Sapa",
+    "Bus station in Sapa: Opposite 468 Dien Bien Phu",
   ],
 };
 
@@ -51,7 +51,8 @@ function plain(text) {
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/đ/g, "d")
     .replace(/Đ/g, "D")
-    .trim();
+    .trim()
+    .replace(/^doi dien /i, "Opposite ");
   if (/^ha noi$/i.test(s)) return "Hanoi";
   if (/^sa pa$/i.test(s)) return "Sapa";
   return s;
