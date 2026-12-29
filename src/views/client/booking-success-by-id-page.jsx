@@ -99,9 +99,10 @@ export default async function BookingSuccessPage({ params, searchParams }) {
     ...webProfile,
     hotline: hotlineDisplay,
   });
+  const pickupTime = (booking.pickup_time ?? trip?.start_time)?.slice(0, 5);
   const steps = [1, 2].map((n) => ({
     title: t(`next_step_${n}${online}_title`),
-    desc: t(`next_step_${n}${online}_desc`),
+    desc: t(`next_step_${n}${online}_desc`, { time: pickupTime ?? "--:--" }),
   }));
 
   return (
@@ -164,6 +165,12 @@ export default async function BookingSuccessPage({ params, searchParams }) {
                 {trip?.end_time.slice(0, 5) ?? "--:--"}
                 <span className="text-2xl">{formatDate(booking.booking_date)}</span>
               </p>
+
+              {pickupTime && pickupTime !== trip?.start_time?.slice(0, 5) ? (
+                <p className="mt-3 text-lg font-semibold">
+                  {t("pickup_time", { time: pickupTime })}
+                </p>
+              ) : null}
 
               <ol className="mt-8 border-t border-line">
                 <StopRow

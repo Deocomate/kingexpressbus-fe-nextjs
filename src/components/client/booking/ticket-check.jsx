@@ -53,6 +53,10 @@ export function TicketCheck({ code }) {
     ? [
         [t("route"), [ticket.route_from, ticket.route_to].filter(Boolean).join(" - ") || ticket.route_name],
         [t("date"), formatIsoDate(ticket.booking_date)],
+        [
+          t("pickup_time"),
+          ticket.pickup_time === ticket.trip_start_time ? null : ticket.pickup_time?.slice(0, 5),
+        ],
         [t("time"), ticket.trip_start_time?.slice(0, 5)],
         [t("pickup"), ticket.pickup_stop_name ?? t("hotel_pickup")],
         [t("dropoff"), ticket.dropoff_stop_name],

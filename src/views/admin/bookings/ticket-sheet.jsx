@@ -113,9 +113,11 @@ export function legFromBooking(booking) {
         : plain(booking.route_name),
     code: booking.booking_code,
     date: d ? `${d}/${m}/${y.slice(2)}` : "",
-    pickupTime: booking.trip_start_time
-      ? String(booking.trip_start_time).slice(0, 5)
-      : "",
+    // Usually 30 minutes before departure; the server decides (pickup_time.py).
+    pickupTime: String(
+      booking.pickup_time ?? booking.trip_start_time ?? "",
+    ).slice(0, 5),
+    departureTime: String(booking.trip_start_time ?? "").slice(0, 5),
     from: plain(pickup?.replace(/^KS: /, "")) || "-",
     to: plain(dropoff) || "-",
     name: [booking.customer_name, booking.customer_phone]
@@ -267,6 +269,19 @@ function Leg({ leg, issued, contactLines }) {
           valueStyle={{ fontSize: 20, lineHeight: "26px", color: "#c4161c" }}
         >
           {leg.pickupTime}
+          {leg.departureTime && leg.departureTime !== leg.pickupTime ? (
+            <span
+              style={{
+                display: "block",
+                fontSize: 13,
+                lineHeight: "17px",
+                fontWeight: 400,
+                color: INK,
+              }}
+            >
+              Bus departs at {leg.departureTime}
+            </span>
+          ) : null}
         </Fact>
       </div>
       <div style={rowStyle}>

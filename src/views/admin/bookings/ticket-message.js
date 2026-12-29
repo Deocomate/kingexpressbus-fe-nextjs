@@ -21,6 +21,9 @@ function legLines(leg) {
     `🎫 Booking code: *${leg.code}*`,
     leg.route && `🚌 Route: ${leg.route}`,
     when && `⏰ Pick-up time: *${when}*`,
+    leg.departureTime &&
+      leg.departureTime !== leg.pickupTime &&
+      `🕙 Bus departs at: ${leg.departureTime}`,
     leg.from && leg.from !== "-" && `📍 Pick-up point: *${leg.from}*`,
     leg.mapUrl?.trim() && `🗺️ Google Maps: ${leg.mapUrl.trim()}`,
   ]

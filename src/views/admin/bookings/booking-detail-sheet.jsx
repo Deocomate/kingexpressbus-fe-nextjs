@@ -137,6 +137,9 @@ export function BookingDetailDialog({
               .filter(Boolean)
               .join(" · ")}
           />
+          {booking.pickup_time ? (
+            <Row label="Giờ đón" value={String(booking.pickup_time).slice(0, 5)} />
+          ) : null}
           <Row label="Số lượng" value={ticketCountLabel(booking)} />
           <Row
             label="Tổng tiền"

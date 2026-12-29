@@ -42,6 +42,7 @@ const FIELDS = [
   ["route", "Tuyến (tiêu đề)"],
   ["date", "Ngày (dd/mm/yy)"],
   ["pickupTime", "Giờ đón"],
+  ["departureTime", "Giờ xe chạy"],
   ["from", "Đón (From)"],
   ["to", "Trả (To)"],
   ["name", "Tên + SĐT"],
