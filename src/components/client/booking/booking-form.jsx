@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Loader2, Search } from "lucide-react";
@@ -51,6 +52,7 @@ export function BookingForm({ trip, date, locale, webProfile }) {
   const tStore = useTranslations("client.booking.store");
   const tPrice = useTranslations("client.booking.price_changed");
   const tContact = useTranslations("client.contact_check");
+  const tRoute = useTranslations("client.route_show.mobile_bar");
   const router = useRouter();
 
   const availableSeats = Math.max(0, Number(trip.available_seats ?? 0));
@@ -229,8 +231,9 @@ export function BookingForm({ trip, date, locale, webProfile }) {
       }
 
       if (err instanceof ApiError && err.status === 410) {
+        // The notice sits at the top of the form, far from the submit button.
         setBookingClosed(true);
-        setFormError(t("booking_closed"));
+        window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
 
@@ -308,6 +311,21 @@ export function BookingForm({ trip, date, locale, webProfile }) {
             )}
           </div>
         )}
+
+        {unavailable ? (
+          <div
+            className="ksb-alert-box my-4 flex flex-wrap items-center gap-x-6 gap-y-2 lg:mb-8 lg:mt-0"
+            role="alert"
+          >
+            <p>{bookingClosed ? t("booking_closed") : t("sold_out")}</p>
+            <Link
+              href={`${localePath(locale, CLIENT_ROUTES.routesIndex)}/${trip.route_slug}?date=${date}`}
+              className="ksb-link min-h-[36px]"
+            >
+              {tRoute("view_trips")}
+            </Link>
+          </div>
+        ) : null}
 
         <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-12">
           <StopMap
@@ -449,9 +467,6 @@ export function BookingForm({ trip, date, locale, webProfile }) {
                 decreaseLabel={tCommon("decrease")}
                 increaseLabel={tCommon("increase")}
               />
-              {unavailable ? (
-                <p className="ksb-alert-box mb-6">{bookingClosed ? t("booking_closed") : t("sold_out")}</p>
-              ) : null}
               <div className="grid gap-x-6 gap-y-5 md:grid-cols-2">
                 <Field label={t("name_label")} htmlFor="customer_name">
                   <input

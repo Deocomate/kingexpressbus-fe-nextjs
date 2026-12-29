@@ -72,7 +72,7 @@ export async function TripRowCard({ trip, locale, date }) {
               {t("trip_card.book_button")}
             </Link>
           ) : (
-            <span className="inline-flex min-h-[48px] w-full items-center justify-center bg-panel px-4 font-semibold text-muted">
+            <span className="inline-flex min-h-[48px] w-full items-center justify-center bg-panel px-4 text-center font-semibold text-muted max-[389px]:px-2">
               {isOffDay
                 ? t("trip_card.off_day_button")
                 : trip.is_departed
