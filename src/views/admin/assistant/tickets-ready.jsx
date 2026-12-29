@@ -10,6 +10,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { BookingTicketDialog } from "@/views/admin/bookings/booking-ticket-dialog";
 import {
   issuedStamp,
+  TICKET_WIDTH,
   legFromBooking,
 } from "@/views/admin/bookings/ticket-sheet";
 import {
@@ -57,7 +58,7 @@ function TicketToSend({ bookings, scrollHere }) {
     phone: first.customer_phone,
   });
 
-  const width = legs.length * 376;
+  const width = legs.length * TICKET_WIDTH;
 
   return (
     <section

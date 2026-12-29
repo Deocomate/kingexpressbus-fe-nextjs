@@ -6,7 +6,7 @@ const MONTHS = [
 ];
 
 /** "27/12/26" → "27 Dec 2026" (foreign customers misread dd/mm). */
-function readableDate(text) {
+export function readableDate(text) {
   const [, d, m, y] =
     /^(\d{1,2})\/(\d{1,2})\/(\d{2})$/.exec(text.trim()) ?? [];
   const month = MONTHS[Number(m) - 1];

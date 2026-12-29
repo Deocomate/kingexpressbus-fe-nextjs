@@ -147,6 +147,10 @@ export function getSignedBooking(bookingId, expires, signature) {
   });
   return apiFetch(`/bookings/${bookingId}?${qs.toString()}`);
 }
+/** Public check of a ticket code: trip and status, no contact details. */
+export function checkTicket(code) {
+  return apiFetch(`/bookings/ticket/${encodeURIComponent(code)}`);
+}
 export function getPaymentStatus(code) {
   return apiFetch(`/payments/status/${encodeURIComponent(code)}`);
 }

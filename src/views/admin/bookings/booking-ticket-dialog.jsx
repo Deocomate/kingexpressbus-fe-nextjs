@@ -47,7 +47,7 @@ const FIELDS = [
   ["name", "Tên + SĐT"],
   ["guests", "Số khách"],
   ["unit", "Loại chỗ, VD [2 Cabin DBL]"],
-  ["paymentNote", "Ghi chú trước mã (Payment code)"],
+  ["paymentNote", "Ghi chú thanh toán"],
 ];
 
 function LegEditor({ title, leg, onChange }) {

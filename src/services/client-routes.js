@@ -9,6 +9,7 @@ export const CLIENT_ROUTES = {
   search: "/tim-kiem",
   booking: "/dat-ve",
   paymentStatus: "/dat-ve/trang-thai-thanh-toan",
+  ticketCheck: "/ve",
   hotels: "/khach-san",
   hotelBooking: "/khach-san/dat-phong",
   tours: "/tour",

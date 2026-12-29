@@ -1086,6 +1086,32 @@
         "back": "Back to tours"
       }
     },
+    "ticket_check": {
+      "title": "Ticket check",
+      "description": "Check a King Express Bus ticket by its booking code.",
+      "loading": "Checking the ticket…",
+      "valid_title": "Valid ticket",
+      "valid_text": "Issued and confirmed by King Express Bus.",
+      "used_title": "Travel date has passed",
+      "used_text": "Issued by King Express Bus for a trip that is over.",
+      "pending_title": "Waiting for confirmation",
+      "pending_text": "We received this booking but have not confirmed the seats yet.",
+      "cancelled_title": "Cancelled ticket",
+      "cancelled_text": "This ticket can no longer be used for boarding.",
+      "not_found_title": "Ticket not found",
+      "not_found_text": "No ticket has this code. Please contact us before paying.",
+      "error_title": "Could not check the ticket",
+      "error_text": "Please reload the page in a few minutes or contact us.",
+      "route": "Route",
+      "date": "Travel date",
+      "time": "Departure time",
+      "pickup": "Pick-up point",
+      "dropoff": "Drop-off point",
+      "hotel_pickup": "Hotel pick-up",
+      "tickets": "Tickets",
+      "passenger": "Passenger",
+      "support": "Need help?"
+    },
     "contact_check": {
       "contact_required": "Please enter an email or WhatsApp number so we can contact you.",
       "email_required_for_online": "QR bank transfer needs an email that can receive mail for payment details and your ticket.",

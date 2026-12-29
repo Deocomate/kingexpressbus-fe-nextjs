@@ -1,17 +1,20 @@
 "use client";
 
 /**
- * The paper-style "Booking confirmation" e-ticket (same layout as the
- * Excel/Gmail template), one column per leg. Inline styles only: it is
- * exported as an image, see use-ticket.js.
+ * The e-ticket sent to customers, one column per leg, with a QR code leading to
+ * the public ticket check page. Inline styles only: it is exported as an image,
+ * see use-ticket.js.
  */
 import { useLayoutEffect, useRef, useState } from "react";
+import { getSiteUrl } from "@/lib/seo/site-url";
 import { phoneDigits } from "@/utils/contact-numbers";
 import { placeUrl, stopPlace } from "@/utils/stop-map";
 import { bookingStops } from "@/views/admin/bookings/booking-table-cells";
+import { readableDate } from "@/views/admin/bookings/ticket-message";
+import { TicketQr } from "@/views/admin/bookings/ticket-qr";
 
 const COMPANY = {
-  name: "SAPA KING EXPRESS BUS",
+  name: "KING EXPRESS BUS",
   offices: [
     "Office in Ha Noi: 19 Hang Thiec - Hoan Kiem",
     "Bus station in Sapa: Opposite 468 Dien Bien Phu",
@@ -39,9 +42,6 @@ export function contactLinesFrom(profile) {
     ({ labels, number }) => `${labels.join("/ ")}: ${number}`,
   );
 }
-
-const BORDER = "1pt solid rgb(248,203,173)";
-const FONT = '"Times New Roman", Times, serif';
 
 /** "Hà Nội" → "Hanoi", "Hàng Thiếc" → "Hang Thiec" (the ticket is in English). */
 function plain(text) {
@@ -141,272 +141,209 @@ export function issuedStamp(value) {
 
 /* ---------- the ticket (inline styles: exported as an image) ---------- */
 
-const cellBase = {
-  fontFamily: FONT,
-  color: "black",
-  fontSize: "11pt",
-  padding: "1px",
-  verticalAlign: "middle",
-  whiteSpace: "nowrap",
-};
+/** Width of one leg, in px. */
+export const TICKET_WIDTH = 400;
 
-/** Borders for a column: left edge always, right edge always, plus top/bottom. */
-function edge(top, bottom) {
-  return {
-    borderLeft: BORDER,
-    borderRight: BORDER,
-    borderTop: top ? BORDER : "none",
-    borderBottom: bottom ? BORDER : "none",
-  };
-}
+const NAVY = "#1e1656";
+const YELLOW = "#fdc71a";
+const INK = "#17132f";
+const MUTED = "#625e78";
+const LINE = "#dcdae6";
+// System fonts only: web fonts are not embedded in the exported image.
+const FONT = 'Arial, "Helvetica Neue", Helvetica, Roboto, sans-serif';
+const PAD = 22;
 
-/** One line that shrinks when the phone's serif font is wider than Times. */
+/** One line that shrinks when the text is wider than the ticket. */
 function OneLine({ children }) {
   const ref = useRef(null);
   useLayoutEffect(() => {
     const line = ref.current;
     line.style.fontSize = "";
-    const room = line.parentElement.clientWidth - 8;
+    const room = line.parentElement.clientWidth;
     if (line.offsetWidth > room) {
       line.style.fontSize = `${Math.floor((room / line.offsetWidth) * 100)}%`;
     }
   }, [children]);
   return (
-    <span ref={ref} style={{ display: "inline-block" }}>
+    <span ref={ref} style={{ display: "inline-block", whiteSpace: "nowrap" }}>
       {children}
     </span>
   );
 }
 
-function Leg({ leg, issued, contactLines }) {
-  const label = { ...cellBase, paddingLeft: "12px" };
+function Crown() {
   return (
-    <table
-      style={{
-        borderCollapse: "collapse",
-        width: "372px",
-        tableLayout: "fixed",
-        background: "white",
-      }}
-    >
-      <colgroup>
-        {Array.from({ length: 6 }).map((_, i) => (
-          <col key={i} style={{ width: "62px" }} />
-        ))}
-      </colgroup>
-      <tbody>
-        <tr style={{ height: "33.6pt" }}>
-          <td
-            colSpan={6}
-            style={{
-              ...cellBase,
-              ...edge(true, false),
-              fontSize: "20pt",
-              fontWeight: 700,
-              textAlign: "center",
-              verticalAlign: "bottom",
-            }}
-          >
-            <OneLine>{COMPANY.name}</OneLine>
-          </td>
-        </tr>
-        {COMPANY.offices.map((office) => (
-          <tr key={office} style={{ height: "22.95pt" }}>
-            <td
-              colSpan={6}
-              style={{
-                ...cellBase,
-                ...edge(false, false),
-                fontSize: "12pt",
-                fontWeight: 700,
-                textAlign: "center",
-                verticalAlign: "bottom",
-              }}
-            >
-              <OneLine>{office}</OneLine>
-            </td>
-          </tr>
-        ))}
-        {contactLines.map((line, i) => (
-          <tr key={line} style={{ height: "22.95pt" }}>
-            <td
-              colSpan={6}
-              style={{
-                ...cellBase,
-                ...edge(false, i === contactLines.length - 1),
-                color: "red",
-                fontSize: "12pt",
-                fontWeight: 700,
-                textAlign: "center",
-                verticalAlign: "bottom",
-              }}
-            >
-              <OneLine>{line}</OneLine>
-            </td>
-          </tr>
-        ))}
-        <tr style={{ height: "42pt" }}>
-          <td
-            colSpan={6}
-            style={{
-              ...cellBase,
-              ...edge(true, false),
-              fontSize: "18pt",
-              fontWeight: 700,
-              textAlign: "center",
-            }}
-          >
-            Booking confirmation
-          </td>
-        </tr>
-        <tr style={{ height: "22.95pt" }}>
-          <td
-            colSpan={6}
-            style={{
-              ...cellBase,
-              ...edge(false, false),
-              fontSize: "16pt",
-              fontWeight: 700,
-              textAlign: "center",
-            }}
-          >
-            <OneLine>{leg.route}</OneLine>
-          </td>
-        </tr>
-        <tr style={{ height: "24pt" }}>
-          <td
-            colSpan={3}
-            style={{
-              ...cellBase,
-              borderLeft: BORDER,
-              fontWeight: 700,
-              textAlign: "right",
-            }}
-          >
-            Code:
-          </td>
-          <td
-            colSpan={3}
-            style={{
-              ...cellBase,
-              borderRight: BORDER,
-              fontWeight: 700,
-              paddingLeft: "4px",
-            }}
-          >
-            {leg.code}
-          </td>
-        </tr>
-        <Row label="Date:" value={leg.date} labelStyle={label} />
-        <Row
-          label="Pick up time:"
-          value={leg.pickupTime}
-          labelStyle={label}
-          valueStyle={{ color: "red", fontWeight: 700 }}
-        />
-        <Row label="From:" value={leg.from} labelStyle={label} wrap />
-        <Row label="To:" value={leg.to} labelStyle={label} wrap />
-        <Row
-          label="Name:"
-          value={leg.name}
-          labelStyle={label}
-          height="28.2pt"
-          wrap
-        />
-        <tr style={{ height: "24pt" }}>
-          <td colSpan={2} style={{ ...label, borderLeft: BORDER }}>
-            No. of guests:
-          </td>
-          <td style={cellBase}>{leg.guests}</td>
-          <td colSpan={3} style={{ ...cellBase, borderRight: BORDER }}>
-            {leg.unit ? `\u00a0${leg.unit}` : ""}
-          </td>
-        </tr>
-        <tr style={{ height: "24pt" }}>
-          <td
-            colSpan={2}
-            style={{ ...label, borderLeft: BORDER, borderBottom: BORDER }}
-          >
-            Payment code:
-          </td>
-          <td
-            colSpan={4}
-            style={{ ...cellBase, borderRight: BORDER, borderBottom: BORDER }}
-          >
-            {[leg.paymentNote, leg.code].filter(Boolean).join("\u00a0 ")}
-          </td>
-        </tr>
-        <tr style={{ height: "24pt" }}>
-          <td
-            colSpan={6}
-            style={{
-              ...cellBase,
-              ...edge(true, false),
-              fontSize: "10pt",
-              fontStyle: "italic",
-              textAlign: "center",
-            }}
-          >
-            This is your e-ticket. Please show at check-in.
-          </td>
-        </tr>
-        <tr style={{ height: "24pt" }}>
-          <td
-            colSpan={3}
-            style={{
-              ...cellBase,
-              borderLeft: BORDER,
-              borderBottom: BORDER,
-              fontSize: "10pt",
-              textAlign: "right",
-            }}
-          >
-            Ticket issued date:
-          </td>
-          <td
-            style={{
-              ...cellBase,
-              borderBottom: BORDER,
-              fontSize: "10pt",
-              textAlign: "center",
-            }}
-          >
-            {issued.time}
-          </td>
-          <td style={{ ...cellBase, borderBottom: BORDER, fontSize: "10pt" }}>
-            {issued.date}
-          </td>
-          <td
-            style={{ ...cellBase, borderRight: BORDER, borderBottom: BORDER }}
-          />
-        </tr>
-      </tbody>
-    </table>
+    <svg width="42" height="32" viewBox="0 0 42 32" aria-hidden="true" style={{ display: "block", flex: "none" }}>
+      <path d="M3 10l8 7 10-14 10 14 8-7-4 15H7z" fill={YELLOW} />
+      <rect x="7" y="27" width="28" height="3" fill={YELLOW} />
+      <circle cx="3" cy="8" r="2.5" fill={YELLOW} />
+      <circle cx="21" cy="3" r="3" fill={YELLOW} />
+      <circle cx="39" cy="8" r="2.5" fill={YELLOW} />
+    </svg>
   );
 }
 
-function Row({ label, value, labelStyle, valueStyle, height = "24pt", wrap }) {
+function Fact({ label, children, style, valueStyle }) {
   return (
-    <tr style={{ height }}>
-      <td colSpan={2} style={{ ...labelStyle, borderLeft: BORDER }}>
-        {label}
-      </td>
-      <td
-        colSpan={4}
+    <div style={{ minWidth: 0, flex: 1, ...style }}>
+      <div style={{ fontSize: 12, lineHeight: "16px", color: MUTED }}>{label}</div>
+      <div
         style={{
-          ...cellBase,
-          borderRight: BORDER,
-          ...(wrap ? { whiteSpace: "normal" } : null),
+          marginTop: 2,
+          fontSize: 16,
+          lineHeight: "21px",
+          fontWeight: 700,
+          overflowWrap: "anywhere",
           ...valueStyle,
         }}
       >
-        {value}
-      </td>
-    </tr>
+        {children || "-"}
+      </div>
+    </div>
   );
 }
 
-/** All legs next to each other, sharing the middle border as in the template. */
+const rowStyle = {
+  display: "flex",
+  gap: 16,
+  padding: `12px ${PAD}px`,
+  borderTop: `1px solid ${LINE}`,
+};
+
+function Leg({ leg, issued, contactLines }) {
+  return (
+    <div
+      style={{
+        boxSizing: "border-box",
+        width: TICKET_WIDTH,
+        display: "flex",
+        flexDirection: "column",
+        background: "#ffffff",
+        border: `1px solid ${NAVY}`,
+        color: INK,
+        fontFamily: FONT,
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: 14,
+          padding: `16px ${PAD}px`,
+          background: NAVY,
+          color: "#ffffff",
+          borderBottom: `5px solid ${YELLOW}`,
+        }}
+      >
+        <Crown />
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div style={{ fontSize: 24, lineHeight: "28px", fontWeight: 700 }}>
+            <OneLine>{COMPANY.name}</OneLine>
+          </div>
+          <div style={{ marginTop: 2, fontSize: 13, lineHeight: "17px" }}>
+            E-ticket / Booking confirmation
+          </div>
+        </div>
+      </div>
+
+      <div
+        style={{
+          padding: `16px ${PAD}px 14px`,
+          fontSize: 26,
+          lineHeight: "32px",
+          fontWeight: 700,
+          color: NAVY,
+        }}
+      >
+        <OneLine>{leg.route || "-"}</OneLine>
+      </div>
+
+      <div style={rowStyle}>
+        <Fact label="Date" valueStyle={{ fontSize: 20, lineHeight: "26px" }}>
+          {readableDate(leg.date)}
+        </Fact>
+        <Fact
+          label="Pick-up time"
+          valueStyle={{ fontSize: 20, lineHeight: "26px", color: "#c4161c" }}
+        >
+          {leg.pickupTime}
+        </Fact>
+      </div>
+      <div style={rowStyle}>
+        <Fact label="From">{leg.from}</Fact>
+        <Fact label="To">{leg.to}</Fact>
+      </div>
+      <div style={rowStyle}>
+        <Fact label="Passenger">{leg.name}</Fact>
+        <Fact label="Guests">
+          {leg.guests}
+          {leg.unit ? (
+            <span style={{ display: "block", fontSize: 13, lineHeight: "17px", fontWeight: 400 }}>
+              {leg.unit.replace(/^\[(.*)\]$/, "$1")}
+            </span>
+          ) : null}
+        </Fact>
+      </div>
+
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: 16,
+          // Lines up the two halves of a round trip when one has longer names.
+          marginTop: "auto",
+          padding: `14px ${PAD}px 14px ${PAD - 8}px`,
+          borderTop: `2px dashed ${NAVY}`,
+        }}
+      >
+        <TicketQr code={leg.code} size={138} />
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div style={{ fontSize: 12, lineHeight: "16px", color: MUTED }}>Booking code</div>
+          <div style={{ fontSize: 24, lineHeight: "30px", fontWeight: 700, color: NAVY }}>
+            <OneLine>{leg.code}</OneLine>
+          </div>
+          {leg.paymentNote ? (
+            <div style={{ fontSize: 13, lineHeight: "17px", fontWeight: 700 }}>
+              Payment: {leg.paymentNote}
+            </div>
+          ) : null}
+          <div style={{ marginTop: 6, fontSize: 13, lineHeight: "18px" }}>
+            Scan to check this ticket on our website
+          </div>
+          <div style={{ fontSize: 13, lineHeight: "18px", fontWeight: 700 }}>
+            {new URL(getSiteUrl()).host}
+          </div>
+        </div>
+      </div>
+
+      <div
+        style={{
+          padding: `12px ${PAD}px 14px`,
+          background: "#f3f2f8",
+          fontSize: 12,
+          lineHeight: "18px",
+        }}
+      >
+        {contactLines.map((line) => (
+          <div key={line} style={{ fontSize: 14, lineHeight: "20px", fontWeight: 700 }}>
+            <OneLine>{line}</OneLine>
+          </div>
+        ))}
+        {COMPANY.offices.map((office) => (
+          <div key={office}>
+            <OneLine>{office}</OneLine>
+          </div>
+        ))}
+        <div style={{ marginTop: 6, color: MUTED }}>
+          Please show this e-ticket at check-in. Issued {issued.time.slice(0, 5)},{" "}
+          {readableDate(issued.date)}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** All legs next to each other, sharing the middle border. */
 export function TicketSheet({ ref, legs, issued, contactLines }) {
   return (
     <div
@@ -415,13 +352,11 @@ export function TicketSheet({ ref, legs, issued, contactLines }) {
         display: "flex",
         background: "white",
         width: "max-content",
-        // Collapsed borders stick out by half their width.
-        padding: "2px",
         textAlign: "left",
       }}
     >
       {legs.map((leg, i) => (
-        <div key={leg.id} style={i ? { marginLeft: "-1.34px" } : null}>
+        <div key={leg.id} style={{ display: "flex", marginLeft: i ? -1 : 0 }}>
           <Leg leg={leg} issued={issued} contactLines={contactLines} />
         </div>
       ))}
