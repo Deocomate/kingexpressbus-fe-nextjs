@@ -4,7 +4,6 @@ import { useState } from "react";
 import { Mail } from "lucide-react";
 import { toast } from "sonner";
 import {
-  adminCancelBooking,
   adminConfirmBooking,
 } from "@/services/admin-bookings";
 import { parseBookingNotes } from "@/utils/booking-notes";
@@ -18,9 +17,9 @@ import {
 } from "@/views/admin/bookings/booking-table-cells";
 import { paidMailBlocker } from "@/views/admin/bookings/booking-paid-mail-dialog";
 import { getErrorMessage } from "@/services/admin-api";
+import { CancelBookingDialog } from "@/views/admin/bookings/booking-cancel-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
 import {
   Dialog,
   DialogBody,
@@ -58,7 +57,7 @@ export function BookingDetailDialog({
   onSendPaidMail,
 }) {
   const [pending, setPending] = useState(false);
-  const [cancelReason, setCancelReason] = useState("");
+  const [cancelling, setCancelling] = useState(false);
   const { confirm, dialog } = useConfirmDialog();
 
   if (!booking) return null;
@@ -246,33 +245,25 @@ export function BookingDetailDialog({
             </Button>
           ) : null}
           {booking.status !== "cancelled" && booking.status !== "completed" ? (
-            <div className="w-full space-y-2">
-              <Textarea
-                value={cancelReason}
-                onChange={(e) => setCancelReason(e.target.value)}
-                placeholder="Lý do hủy (tùy chọn)"
-                rows={2}
-              />
-              <Button
-                type="button"
-                variant="destructive"
-                className="w-full"
-                size="sm"
-                disabled={pending}
-                onClick={() =>
-                  confirm({
-                    title: "Hủy đặt vé này?",
-                    onConfirm: () =>
-                      run(() => adminCancelBooking(booking.id, cancelReason)),
-                  })
-                }
-              >
-                Hủy đặt vé
-              </Button>
-            </div>
+            <Button
+              type="button"
+              variant="destructive"
+              className="w-full"
+              size="sm"
+              disabled={pending}
+              onClick={() => setCancelling(true)}
+            >
+              Hủy đặt vé
+            </Button>
           ) : null}
         </DialogFooter>
         {dialog}
+        <CancelBookingDialog
+          booking={booking}
+          open={cancelling}
+          onOpenChange={setCancelling}
+          onCancelled={onChanged}
+        />
       </DialogContent>
     </Dialog>
   );

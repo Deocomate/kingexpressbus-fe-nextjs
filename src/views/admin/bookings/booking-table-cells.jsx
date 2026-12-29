@@ -13,7 +13,6 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import {
-  adminCancelBooking,
   adminConfirmBooking,
   adminRestoreBooking,
   adminUntrashBooking,
@@ -26,6 +25,7 @@ import { shortBookingCode } from "@/utils/booking-code";
 import { cn } from "@/utils/cn";
 import { parseBookingNotes } from "@/utils/booking-notes";
 import { PAID_VIA_LABELS } from "@/views/admin/bookings/booking-payment-dialog";
+import { CancelBookingDialog } from "@/views/admin/bookings/booking-cancel-dialog";
 
 const STATUS_META = {
   pending: {
@@ -326,7 +326,7 @@ export function BookingTrashCell({ booking, onChanged }) {
 
 export function BookingStatusCell({ booking, onChanged, onView }) {
   const [busy, setBusy] = useState(false);
-  const { confirm, dialog } = useConfirmDialog();
+  const [cancelling, setCancelling] = useState(false);
   const meta = STATUS_META[booking.status] ?? {
     label: booking.status,
     pill: "bg-admin-surface-hover text-admin-muted",
@@ -377,22 +377,6 @@ export function BookingStatusCell({ booking, onChanged, onView }) {
 
   const hasEmail = !!booking.customer_email;
 
-  function askCancel() {
-    confirm({
-      title: `Hủy vé ${shortBookingCode(booking.booking_code)} của ${booking.customer_name}?`,
-      description: hasEmail
-        ? `Email báo hủy vé sẽ được gửi tới ${booking.customer_email}.`
-        : "Khách không có email, bạn cần tự báo cho khách.",
-      confirmLabel: "Hủy vé",
-      cancelLabel: "Đóng",
-      onConfirm: () =>
-        run(
-          () => adminCancelBooking(booking.id),
-          hasEmail ? "Đã hủy vé, đang gửi email báo khách" : "Đã hủy vé",
-        ),
-    });
-  }
-
   return (
     <>
       <HoverPopover trigger={pill} className="w-60 space-y-2">
@@ -422,7 +406,7 @@ export function BookingStatusCell({ booking, onChanged, onView }) {
               variant="destructive"
               className="flex-1"
               disabled={busy}
-              onClick={askCancel}
+              onClick={() => setCancelling(true)}
             >
               {hasEmail ? "Hủy vé & báo khách" : "Hủy vé"}
             </Button>
@@ -439,7 +423,12 @@ export function BookingStatusCell({ booking, onChanged, onView }) {
           </Button>
         </div>
       </HoverPopover>
-      {dialog}
+      <CancelBookingDialog
+        booking={booking}
+        open={cancelling}
+        onOpenChange={setCancelling}
+        onCancelled={onChanged}
+      />
     </>
   );
 }
