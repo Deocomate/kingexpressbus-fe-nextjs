@@ -145,7 +145,7 @@ export default async function RouteShowPage({ params, searchParams }) {
     price: trip.effective_price ?? trip.price,
     bus: trip.bus_name,
     services: Array.isArray(trip.bus_services) ? trip.bus_services : [],
-    bookable: trip.available_seats > 0 && !trip.is_blocked && !trip.is_departed,
+    bookable: trip.available_seats > 0 && !trip.is_blocked && !trip.is_booking_closed,
   }));
   const lowestPrice = tripItems.length
     ? Math.min(...tripItems.map((item) => item.price))

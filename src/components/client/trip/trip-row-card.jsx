@@ -16,7 +16,7 @@ import {
 /** One departure as a timetable row: times, bus, price, book. */
 export async function TripRowCard({ trip, locale, date }) {
   const t = await getTranslations({ locale, namespace: "client.route_show" });
-  const hasSeats = trip.available_seats > 0 && !trip.is_blocked && !trip.is_departed;
+  const hasSeats = trip.available_seats > 0 && !trip.is_blocked && !trip.is_booking_closed;
   const isOffDay = trip.is_blocked && trip.block_type === "off_day";
   const bookingHref = `${localePath(locale, CLIENT_ROUTES.booking)}?trip_id=${trip.trip_id}&date=${date}`;
   const services = Array.isArray(trip.bus_services) ? trip.bus_services : [];
@@ -77,7 +77,9 @@ export async function TripRowCard({ trip, locale, date }) {
                 ? t("trip_card.off_day_button")
                 : trip.is_departed
                   ? t("trip_card.departed_button")
-                  : t("trip_card.sold_out_button")}
+                  : trip.is_booking_closed
+                    ? t("trip_card.booking_closed_button")
+                    : t("trip_card.sold_out_button")}
             </span>
           )}
         </div>

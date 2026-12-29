@@ -291,6 +291,7 @@
         "book_button": "Chọn chuyến",
         "sold_out_button": "Hết chỗ",
         "departed_button": "Đã khởi hành",
+        "booking_closed_button": "Ngừng nhận vé",
         "off_day_button": "Ngừng chạy",
         "details_button": "Xem chi tiết"
       },
@@ -454,7 +455,7 @@
         "quantity_label": "Số vé",
         "seats_available": "Còn chỗ",
         "sold_out": "Hết vé",
-        "departed": "Chuyến này đã khởi hành. Vui lòng chọn chuyến khác.",
+        "booking_closed": "Chuyến này đã ngừng nhận vé online (trước giờ chạy 30 phút). Vui lòng chọn chuyến khác.",
         "passenger_info_title": "Hành khách",
         "name_label": "Họ tên",
         "phone_label": "Số điện thoại",

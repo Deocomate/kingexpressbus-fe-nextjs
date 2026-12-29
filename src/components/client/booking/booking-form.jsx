@@ -54,9 +54,9 @@ export function BookingForm({ trip, date, locale, webProfile }) {
   const router = useRouter();
 
   const availableSeats = Math.max(0, Number(trip.available_seats ?? 0));
-  // The page may stay open past departure: the server then answers 410.
-  const [departed, setDeparted] = useState(Boolean(trip.is_departed));
-  const unavailable = departed || availableSeats <= 0;
+  // The page may stay open past the booking cutoff: the server then answers 410.
+  const [bookingClosed, setBookingClosed] = useState(Boolean(trip.is_booking_closed));
+  const unavailable = bookingClosed || availableSeats <= 0;
   const stops = useMemo(
     () => (Array.isArray(trip.stops) ? trip.stops : []),
     [trip.stops],
@@ -229,8 +229,8 @@ export function BookingForm({ trip, date, locale, webProfile }) {
       }
 
       if (err instanceof ApiError && err.status === 410) {
-        setDeparted(true);
-        setFormError(t("departed"));
+        setBookingClosed(true);
+        setFormError(t("booking_closed"));
         return;
       }
 
@@ -450,7 +450,7 @@ export function BookingForm({ trip, date, locale, webProfile }) {
                 increaseLabel={tCommon("increase")}
               />
               {unavailable ? (
-                <p className="ksb-alert-box mb-6">{departed ? t("departed") : t("sold_out")}</p>
+                <p className="ksb-alert-box mb-6">{bookingClosed ? t("booking_closed") : t("sold_out")}</p>
               ) : null}
               <div className="grid gap-x-6 gap-y-5 md:grid-cols-2">
                 <Field label={t("name_label")} htmlFor="customer_name">

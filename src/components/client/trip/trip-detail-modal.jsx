@@ -221,7 +221,9 @@ export function TripDetail({ trip, date, locale, hasSeats, children }) {
                   ? t("trip_card.off_day_button")
                   : trip.is_departed
                     ? t("trip_card.departed_button")
-                    : t("trip_card.sold_out_button")}
+                    : trip.is_booking_closed
+                      ? t("trip_card.booking_closed_button")
+                      : t("trip_card.sold_out_button")}
               </span>
             )}
           </div>

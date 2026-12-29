@@ -291,6 +291,7 @@
         "book_button": "Select Trip",
         "sold_out_button": "Sold Out",
         "departed_button": "Departed",
+        "booking_closed_button": "Booking Closed",
         "off_day_button": "Not Running",
         "details_button": "View Details"
       },
@@ -454,7 +455,7 @@
         "quantity_label": "Tickets",
         "seats_available": "Seats available",
         "sold_out": "Sold out",
-        "departed": "This trip has already departed. Please choose another one.",
+        "booking_closed": "Online booking for this trip has closed (30 minutes before departure). Please choose another one.",
         "passenger_info_title": "Passenger",
         "name_label": "Full name",
         "phone_label": "Phone Number",
