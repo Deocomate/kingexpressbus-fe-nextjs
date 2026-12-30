@@ -667,6 +667,7 @@
       "about": "Giới thiệu",
       "routes": "Tuyến xe",
       "hot_routes": "Tuyến phổ biến",
+      "bus_pictures": "Ảnh xe",
       "contact": "Liên hệ"
     },
     "about": {
@@ -1085,6 +1086,26 @@
         "total": "Tổng tiền",
         "missing": "Không tải được chi tiết.",
         "back": "Về danh sách tour"
+      }
+    },
+    "bus_pictures": {
+      "title": "Ảnh xe",
+      "subtitle": "Bấm vào ảnh để xem cỡ lớn.",
+      "meta_title": "Ảnh các loại xe - King Express Bus",
+      "meta_description": "Xem ảnh bên trong từng loại xe của King Express Bus: Cabin, VIP 32 Sleeper và Normal Sleeper.",
+      "types": "Các loại xe",
+      "empty": "Chưa có ảnh xe.",
+      "names": {
+        "cabin": "Cabin",
+        "vip-32-sleeper": "VIP 32 Sleeper",
+        "normal-sleeper": "Normal Sleeper",
+        "limousine": "Limousine"
+      },
+      "notes": {
+        "cabin": "Cabin đơn và cabin đôi là cùng một loại xe, chỉ khác giá khi nằm 1 hoặc 2 người.",
+        "vip-32-sleeper": "Xe giường nằm có rèm che.",
+        "normal-sleeper": "Xe giường nằm không có rèm che.",
+        "limousine": "Xe ghế ngồi."
       }
     },
     "ticket_check": {

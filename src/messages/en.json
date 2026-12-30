@@ -667,6 +667,7 @@
       "about": "About Us",
       "routes": "Routes",
       "hot_routes": "Popular routes",
+      "bus_pictures": "Bus pictures",
       "contact": "Contact"
     },
     "about": {
@@ -1085,6 +1086,26 @@
         "total": "Total",
         "missing": "Could not load details.",
         "back": "Back to tours"
+      }
+    },
+    "bus_pictures": {
+      "title": "Bus pictures",
+      "subtitle": "Tap a photo to see it larger.",
+      "meta_title": "Bus pictures - King Express Bus",
+      "meta_description": "See inside each King Express Bus: Cabin, VIP 32 Sleeper and Normal Sleeper.",
+      "types": "Bus types",
+      "empty": "No bus pictures yet.",
+      "names": {
+        "cabin": "Cabin",
+        "vip-32-sleeper": "VIP 32 Sleeper",
+        "normal-sleeper": "Normal Sleeper",
+        "limousine": "Limousine"
+      },
+      "notes": {
+        "cabin": "Single and double cabins are on the same bus. Only the price differs, for 1 or 2 people.",
+        "vip-32-sleeper": "Sleeper bus with privacy curtains.",
+        "normal-sleeper": "Sleeper bus without curtains.",
+        "limousine": "Bus with seats."
       }
     },
     "ticket_check": {

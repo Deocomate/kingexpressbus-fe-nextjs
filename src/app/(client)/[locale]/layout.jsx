@@ -5,6 +5,7 @@ import "react-day-picker/style.css";
 import { routing } from "@/i18n/routing";
 import { getMenus, getWebProfile } from "@/services/client-api";
 import { listOffices, listRoutes } from "@/services/booking-api";
+import { CLIENT_ROUTES } from "@/services/client-routes";
 import { mainOfficeUrl } from "@/utils/stop-map";
 import { pickContactFields } from "@/utils/contact-numbers";
 import { NavBar } from "@/components/client/layout/nav-bar";
@@ -35,6 +36,7 @@ function buildMainMenu(dynamicItems, t, routes) {
   return [
     staticItem(-1, t("home"), "/"),
     staticItem(-3, t("routes"), "/tuyen-duong", { children: routeLinks, count: routes.length }),
+    staticItem(-5, t("bus_pictures"), CLIENT_ROUTES.busPictures),
     ...dynamicItems.filter((item) => !isRouteGroup(item)),
     staticItem(-2, t("about"), "/gioi-thieu"),
     staticItem(-4, t("contact"), "/lien-he"),

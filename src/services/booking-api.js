@@ -100,6 +100,12 @@ export function listOffices() {
     revalidate: 300
   });
 }
+/** Running bus types with their photos from the admin. */
+export function listBuses() {
+  return apiFetch("/public/buses", {
+    revalidate: 60
+  });
+}
 export async function listRoutes(params) {
   const qs = new URLSearchParams();
   if (params?.originProvinceId) qs.set("origin_province_id", String(params.originProvinceId));

@@ -11,7 +11,9 @@ const ROUTES = [
   '/vi/lien-he',
   '/vi/dang-nhap',
   '/vi/dang-ky',
+  '/vi/bus-pictures',
   '/en',
+  '/en/bus-pictures',
   '/en/tuyen-duong'
 ];
 
