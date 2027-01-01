@@ -24,6 +24,7 @@ import {
   ExternalLink,
   MessageSquareText,
   MessagesSquare,
+  MonitorSmartphone,
 } from "lucide-react";
 import { cn } from "@/utils/cn";
 import { ADMIN_ROUTES } from "@/services/admin-routes";
@@ -80,6 +81,11 @@ const NAV_GROUPS = [
         label: "Cài đặt trợ lý",
         href: ADMIN_ROUTES.assistantSettings,
         icon: SlidersHorizontal,
+      },
+      {
+        label: "Thiết bị đăng nhập",
+        href: ADMIN_ROUTES.devices,
+        icon: MonitorSmartphone,
       },
     ],
   },

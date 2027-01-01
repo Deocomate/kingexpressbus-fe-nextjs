@@ -8,6 +8,7 @@ import { Field } from "@/components/client/forms/field";
 import { TextInput } from "@/components/client/forms/text-input";
 import { ApiError } from "@/services/api-base";
 import { login, isSafeRedirectPath } from "@/services/client-auth";
+import { ADMIN_ROUTES } from "@/services/admin-routes";
 import { CLIENT_ROUTES, localePath } from "@/services/client-routes";
 
 /**
@@ -54,6 +55,10 @@ export function LoginForm({ locale, redirectTo, initialEmail = "" }) {
     } catch (err) {
       if (err instanceof ApiError && err.status === 403) {
         const detail = String(err.body?.detail ?? "").toLowerCase();
+        if (detail.includes("admin login")) {
+          router.push(ADMIN_ROUTES.login);
+          return;
+        }
         if (detail.includes("not verified")) {
           const params = new URLSearchParams({
             redirect_to: target,

@@ -15,7 +15,9 @@ stay in `src/components/admin/`.
 ## Auth
 
 `AuthGate` calls `GET /auth/me` with browser cookies and redirects on 401 /
-non-admin. `services/admin-auth.js` + `services/admin-api.js` hold fetch
+non-admin. It also signs out a browser that refuses its location
+(`utils/admin-location.js`); signing in needs the location too. Signed-in
+devices: `views/admin/devices-page.jsx`. `services/admin-auth.js` + `services/admin-api.js` hold fetch
 wrappers.
 
 ## DataTable

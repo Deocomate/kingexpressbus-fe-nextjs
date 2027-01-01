@@ -1,8 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Bot, ChevronDown, ExternalLink, LogOut, Menu } from "lucide-react";
+import { Bot, ChevronDown, ExternalLink, LogOut, Menu, MonitorSmartphone } from "lucide-react";
 import { toast } from "sonner";
 import { logout } from "@/services/admin-auth";
 import { ADMIN_ROUTES } from "@/services/admin-routes";
@@ -116,6 +117,12 @@ export function AdminTopbar({ onMenuClick, assistantOpen, onAssistantClick }) {
             />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
+            <DropdownMenuItem asChild>
+              <Link href={ADMIN_ROUTES.devices}>
+                <MonitorSmartphone className="size-4" aria-hidden="true" />
+                Thiết bị đăng nhập
+              </Link>
+            </DropdownMenuItem>
             <DropdownMenuItem
               destructive
               disabled={loggingOut}

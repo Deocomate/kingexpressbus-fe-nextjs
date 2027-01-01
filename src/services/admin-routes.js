@@ -15,6 +15,7 @@ export const ADMIN_ROUTES = {
   aiPrompt: "/quan-tri/tro-ly-ai",
   assistant: "/quan-tri/tro-ly-van-hanh",
   assistantSettings: "/quan-tri/cai-dat-tro-ly",
+  devices: "/quan-tri/thiet-bi",
   hotels: "/quan-tri/khach-san",
   hotelBookings: "/quan-tri/dat-phong",
   tours: "/quan-tri/tour",

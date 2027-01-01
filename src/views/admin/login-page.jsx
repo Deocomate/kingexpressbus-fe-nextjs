@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Image from "next/image";
 import { BarChart3, Bus, ShieldCheck } from "lucide-react";
 import { AdminLoginForm } from "@/components/admin/login-form";
@@ -88,7 +89,10 @@ export default function AdminLoginPage() {
             Dùng tài khoản quản trị để vào bảng điều khiển.
           </p>
           <div className="mt-8 rounded-admin-lg border border-admin-border bg-admin-surface p-6 shadow-xs">
-            <AdminLoginForm />
+            {/* The form reads ?ly-do= in the browser. */}
+            <Suspense>
+              <AdminLoginForm />
+            </Suspense>
           </div>
         </div>
       </section>
